@@ -1,0 +1,96 @@
+# MediaGrabber
+
+[English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | **Português**
+
+MediaGrabber é um aplicativo para Windows que baixa e converte vídeo e áudio.
+Funciona com YouTube, Spotify, Deezer, TikTok, Twitch e mais de 1000 outros sites suportados pelo yt-dlp.
+
+![Aba Download](docs/screenshots/01_download.png)
+
+## Baixar
+
+Baixe o instalador para Windows na [página de Releases](https://github.com/TGGSIO/MediaGrabber/releases/latest).
+Execute `MediaGrabber_Setup_v2.3.exe` e siga os passos. Não precisa de direitos de administrador.
+
+O instalador não é assinado, então o Windows pode mostrar um aviso na primeira vez. Clique em "Mais informações" e depois em "Executar assim mesmo".
+
+## Funcionalidades
+
+- Baixar vídeo (MP4, até 2K) ou áudio (MP3, WAV, M4A).
+- Baixar playlists e álbuns, com uma fila de downloads.
+- Cortar um trecho curto de um vídeo.
+- Downloads do Spotify via spotDL, downloads do Deezer com alternativa pelo YouTube Music.
+- Converter arquivos locais, um por vez ou em lote.
+- Histórico de downloads com busca e filtros.
+- Letras sincronizadas, arrastar e soltar, detecção da área de transferência.
+- Enviar um arquivo baixado para o celular (mesma rede Wi-Fi) com um QR code.
+- Interface em francês e inglês, modo escuro e modo claro.
+- O yt-dlp se atualiza sozinho.
+
+## Como usar
+
+1. Copie o link de um vídeo e cole na aba Download. O app mostra o título, a duração e as qualidades disponíveis.
+2. Escolha um formato e uma pasta de destino. Para guardar só uma parte do vídeo, preencha o início e o fim do trecho (Clip).
+3. Clique em Download. Ou clique em "+ Queue" para adicionar vários links e baixá-los um após o outro.
+4. No fim, clique em "Open folder", ou em "Send to phone" para obter um QR code.
+
+![Download concluído](docs/screenshots/02_download_done.png)
+
+As outras abas:
+
+- **Convert**: escolha um arquivo ou uma pasta inteira, o formato de saída e clique em Convert.
+- **History**: encontre downloads anteriores, baixe de novo ou exporte a lista em CSV.
+- **Settings**: chave do Spotify, conta do Deezer, cookies do navegador para o YouTube, limite de velocidade, tema e mais.
+
+| Histórico | Configurações |
+|---|---|
+| ![Aba History](docs/screenshots/04_history.png) | ![Aba Settings](docs/screenshots/05_settings.png) |
+
+| Converter | Modo claro |
+|---|---|
+| ![Aba Convert](docs/screenshots/03_convert.png) | ![Modo claro](docs/screenshots/06_light_mode.png) |
+
+A interface do app está disponível em inglês e francês.
+
+## Executar a partir do código-fonte
+
+Você precisa do Windows 10 ou 11 e do Python 3.10 ou mais recente.
+
+```
+git clone https://github.com/TGGSIO/MediaGrabber.git
+cd MediaGrabber
+python -m pip install -r requirements.txt
+python download_ffmpeg.py
+python download_spotdl.py
+python download_deno.py
+python mediagrabber.py
+```
+
+As credenciais do Spotify e do Deezer são guardadas criptografadas no seu computador (Windows DPAPI), nunca na pasta do projeto.
+
+## Criar o instalador
+
+- `build.bat` cria o app em `dist\MediaGrabber\`.
+- `build_installer.bat` cria o instalador em `installer_output\` (usa o Inno Setup).
+
+## Testes
+
+Execute `lancer_tests.bat`. Ele verifica a interface, a fila de downloads, a criptografia, a atualização automática do yt-dlp e downloads reais do YouTube (138 verificações). Ele usa uma configuração temporária, então suas configurações e seu histórico reais não são alterados. É preciso conexão com a internet.
+
+## Estrutura do projeto
+
+```
+mediagrabber.py        ponto de entrada
+mediagrabber_app/      código do app (downloads, Deezer, armazenamento, traduções)
+mediagrabber_app/ui/   interface (um arquivo por aba, downloads)
+tests/                 testes automáticos
+docs/screenshots/      imagens deste README
+```
+
+## Aviso
+
+Baixe apenas conteúdo que você tem o direito de baixar. Respeite os termos de uso de cada site e os direitos autorais.
+
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).
