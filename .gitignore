@@ -1,0 +1,56 @@
+# Sorties de build (regenerees par build.bat / build_installer.bat)
+build/
+dist/
+installer_output/
+*.spec
+installer.iss
+version_info.txt
+
+# Binaires externes (retelecharges par download_*.py)
+ffmpeg.exe
+spotdl.exe
+deno.exe
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Divers
+tmp_sc.vbs
+Thumbs.db
+desktop.ini
+
+# Genere au build (version de yt-dlp integree)
+mediagrabber_app/_build_info.py
+*.pyo
+env/
+.env
+.env.*
+
+# Config locale et donnees perso (l'app les range dans %APPDATA%, jamais ici)
+config.json
+history.json
+cookies.txt
+*.log
+logs/
+cache/
+
+# Telechargements
+downloads/
+Downloads/
+*.mp4
+*.mkv
+*.webm
+*.mp3
+*.m4a
+*.flac
+*.wav
+*.opus
+
+# Editeurs
+.vscode/
+.idea/
+.claude/

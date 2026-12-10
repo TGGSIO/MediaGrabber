@@ -1,0 +1,75 @@
+"""
+Mise à jour de l'application elle-même via les releases GitHub.
+
+Publier une mise à jour = créer une release sur le dépôt UPDATE_REPO avec
+un tag "vX.Y.Z" et y joindre l'installateur MediaGrabber_Setup_vX.Y.exe.
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.request
+
+from .logs import log
+from .version import UPDATE_REPO, VERSION
+
+_UA = {"User-Agent": "MediaGrabber-Updater", "Accept": "application/vnd.github+json"}
+
+
+def _vtuple(v):
+    return tuple(int(x) for x in re.findall(r"\d+", v or "0"))
+
+
+def enabled():
+    return bool(UPDATE_REPO.strip())
+
+
+def latest_release():
+    """Retourne la release si elle est plus récente que la version en cours, sinon None."""
+    url = f"https://api.github.com/repos/{UPDATE_REPO.strip()}/releases/latest"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=_UA), timeout=15) as r:
+        rel = json.loads(r.read())
+    tag = rel.get("tag_name", "")
+    if _vtuple(tag) <= _vtuple(VERSION):
+        return None
+    asset = next((a for a in rel.get("assets", [])
+                  if a["name"].lower().endswith(".exe") and "setup" in a["name"].lower()), None)
+    return {
+        "version": tag.lstrip("vV"),
+        "notes": (rel.get("body") or "").strip()[:600],
+        "page": rel.get("html_url", ""),
+        "asset_url": asset["browser_download_url"] if asset else None,
+        "asset_name": asset["name"] if asset else None,
+        "asset_size": asset.get("size", 0) if asset else 0,
+    }
+
+
+def download_installer(rel, on_progress=None):
+    dest = os.path.join(tempfile.gettempdir(), rel["asset_name"])
+    tmp = dest + ".part"
+    with urllib.request.urlopen(urllib.request.Request(rel["asset_url"], headers={"User-Agent": _UA["User-Agent"]}),
+                                timeout=60) as r, open(tmp, "wb") as f:
+        total = int(r.headers.get("Content-Length") or rel.get("asset_size") or 0)
+        done = 0
+        while chunk := r.read(262144):
+            f.write(chunk); done += len(chunk)
+            if on_progress and total: on_progress(done / total)
+    if rel.get("asset_size") and os.path.getsize(tmp) != rel["asset_size"]:
+        os.remove(tmp)
+        raise ValueError("téléchargement incomplet")
+    os.replace(tmp, dest)
+    return dest
+
+
+def run_installer(path):
+    """Lance l'installateur en mode silencieux ; l'app doit se fermer juste après."""
+    # Même mode d'installation que la copie actuelle, sinon on créerait une 2e installation
+    exe_dir = os.path.normcase(os.path.dirname(sys.executable))
+    pf = [os.path.normcase(os.environ.get(k, "")) for k in ("ProgramFiles", "ProgramFiles(x86)")]
+    mode = "/ALLUSERS" if any(p and exe_dir.startswith(p) for p in pf) else "/CURRENTUSER"
+    args = [path, "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS", mode]
+    log.info("Lancement de l'installateur : %s", args)
+    subprocess.Popen(args, close_fds=True)

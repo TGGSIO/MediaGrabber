@@ -1,0 +1,147 @@
+﻿"""
+Génère version_info.txt (métadonnées de l'exe) et installer.iss (Inno Setup)
+à partir de mediagrabber_app/version.py — la version n'est écrite qu'à un endroit.
+Appelé automatiquement par build.bat et build_installer.bat.
+"""
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _read_version():
+    # Lecture texte (pas d'import) : n'exécute pas le package
+    src = open(os.path.join(HERE, "mediagrabber_app", "version.py"), encoding="utf-8").read()
+    get = lambda k: re.search(rf'^{k}\s*=\s*"([^"]*)"', src, re.M).group(1)
+    return get("APP_NAME"), get("VERSION"), get("AUTHOR"), get("DESCRIPTION")
+
+
+name, version, author, description = _read_version()
+parts = (version.split(".") + ["0", "0", "0"])[:4]
+v4 = tuple(int(p) for p in parts)
+v4s = ".".join(map(str, v4))
+short = ".".join(parts[:2])
+setup_name = f"{name}_Setup_v{short}"
+
+# ── _build_info.py : version de yt-dlp intégrée à l'exe ─────────────────────
+# Permet à l'app de savoir si le yt-dlp téléchargé est plus récent que l'intégré.
+try:
+    from importlib.metadata import version as _pkg_version
+    ytdlp_version = _pkg_version("yt-dlp")
+except Exception:
+    ytdlp_version = "0"
+with open(os.path.join(HERE, "mediagrabber_app", "_build_info.py"), "w", encoding="utf-8") as f:
+    f.write(f'# Généré par gen_build_files.py\nYTDLP_VERSION = "{ytdlp_version}"\n')
+
+# ── version_info.txt (PyInstaller --version-file) ───────────────────────────
+version_info = f"""# Généré par gen_build_files.py — ne pas modifier à la main
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers={v4}, prodvers={v4}, mask=0x3f, flags=0x0,
+                    OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),
+  kids=[
+    StringFileInfo([
+      StringTable('040c04b0', [
+        StringStruct('CompanyName', {author!r}),
+        StringStruct('FileDescription', {description!r}),
+        StringStruct('FileVersion', {v4s!r}),
+        StringStruct('InternalName', {name!r}),
+        StringStruct('LegalCopyright', '© 2026 {author}. Tous droits réservés.'),
+        StringStruct('OriginalFilename', '{name}.exe'),
+        StringStruct('ProductName', {name!r}),
+        StringStruct('ProductVersion', {v4s!r})])
+    ]),
+    VarFileInfo([VarStruct('Translation', [1036, 1200])])
+  ]
+)
+"""
+with open(os.path.join(HERE, "version_info.txt"), "w", encoding="utf-8") as f:
+    f.write(version_info)
+
+# ── installer.iss (Inno Setup, fins de ligne CRLF) ──────────────────────────
+icon = next((i for i in ("icon (2).ico", "mediagrabber.ico") if os.path.exists(os.path.join(HERE, i))), "")
+
+iss = [
+    "; Généré par gen_build_files.py — ne pas modifier à la main",
+    "[Setup]",
+    # Pas d'AppId explicite : Inno utilise AppName, comme la v2 déjà installée chez
+    # tes potes -> la nouvelle version se met à jour par-dessus au lieu de se dupliquer
+    f"AppName={name}",
+    f"AppVersion={version}",
+    f"AppVerName={name} v{short}",
+    f"AppPublisher={author}",
+    f"DefaultDirName={{autopf}}\\{name}",
+    f"DefaultGroupName={name}",
+    "AllowNoIcons=yes",
+    "OutputDir=installer_output",
+    f"OutputBaseFilename={setup_name}",
+]
+if icon:
+    iss.append(f"SetupIconFile={icon}")
+iss += [
+    "Compression=lzma2",
+    "SolidCompression=yes",
+    "WizardStyle=modern",
+    "PrivilegesRequired=lowest",
+    # commandline : la mise à jour automatique passe /CURRENTUSER ou /ALLUSERS
+    "PrivilegesRequiredOverridesAllowed=commandline dialog",
+    # Ferme l'app si elle tourne pendant une mise à jour
+    "CloseApplications=yes",
+    f"UninstallDisplayIcon={{app}}\\{name}.exe",
+    f"UninstallDisplayName={name} v{short}",
+    f"VersionInfoVersion={v4s}",
+    f"VersionInfoProductVersion={version}",
+    f"VersionInfoProductName={name}",
+    f"VersionInfoDescription={description}",
+    f"VersionInfoCopyright=© 2026 {author}. Tous droits réservés.",
+    f"VersionInfoCompany={author}",
+    f"VersionInfoOriginalFileName={setup_name}.exe",
+    "",
+    "[Languages]",
+    'Name: "french";  MessagesFile: "compiler:Languages\\French.isl"',
+    'Name: "english"; MessagesFile: "compiler:Default.isl"',
+    "",
+    "[Tasks]",
+    'Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"',
+    f'Name: "startup"; Description: "Lancer {name} au démarrage de Windows"; GroupDescription: "Options :"; Flags: unchecked',
+    "",
+    # Ancienne version (exe unique) ou anciennes bibliothèques : on repart propre
+    "[InstallDelete]",
+    'Type: filesandordirs; Name: "{app}\\_internal"',
+    "",
+    "[Files]",
+    # Build --onedir : MediaGrabber.exe + dossier _internal (démarrage ~2x plus rapide)
+    f'Source: "dist\\{name}\\*"; DestDir: "{{app}}"; Flags: ignoreversion recursesubdirs createallsubdirs',
+    "",
+    "[Icons]",
+    f'Name: "{{group}}\\{name}";              Filename: "{{app}}\\{name}.exe"',
+    f'Name: "{{group}}\\Desinstaller {name}"; Filename: "{{uninstallexe}}"',
+    # {autodesktop} : bureau de l'utilisateur en install sans admin, bureau commun sinon
+    # (avant : {commondesktop}, inadapté à PrivilegesRequired=lowest)
+    f'Name: "{{autodesktop}}\\{name}";        Filename: "{{app}}\\{name}.exe"; Tasks: desktopicon',
+    "",
+    "[Registry]",
+    f'Root: HKCU; Subkey: "Software\\Microsoft\\Windows\\CurrentVersion\\Run"; ValueType: string; ValueName: "{name}"; ValueData: """{{app}}\\{name}.exe"""; Flags: uninsdeletevalue; Tasks: startup',
+    "",
+    "[Run]",
+    f'Filename: "{{app}}\\{name}.exe"; Description: "Lancer {name} maintenant"; Flags: nowait postinstall skipifsilent',
+    # Mise à jour automatique (installation silencieuse) : relance l'app à la fin
+    f'Filename: "{{app}}\\{name}.exe"; Flags: nowait runasoriginaluser; Check: WizardSilent',
+    "",
+    "[UninstallDelete]",
+    'Type: filesandordirs; Name: "{app}"',
+    "",
+    "[Code]",
+    "procedure InitializeWizard();",
+    "begin",
+    "  WizardForm.WelcomeLabel2.Caption :=",
+    f"    '{name} v{short} va etre installe sur votre ordinateur.' + #13#10 + #13#10 +",
+    "    'Telecharge des videos et musiques depuis YouTube,' + #13#10 +",
+    "    'Spotify, TikTok, Twitch et +1000 sites.' + #13#10 + #13#10 +",
+    "    'Cliquez sur Suivant pour continuer.';",
+    "end;",
+]
+with open(os.path.join(HERE, "installer.iss"), "w", encoding="utf-8-sig", newline="") as f:
+    # BOM UTF-8 : sans lui, Inno Setup lit le fichier en ANSI et casse les accents
+    f.write("\r\n".join(iss) + "\r\n")
+
+print(f"version {version} -> version_info.txt + installer.iss ({setup_name}.exe)" + (f", icone: {icon}" if icon else ", sans icone"))
