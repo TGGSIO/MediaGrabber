@@ -25,7 +25,7 @@ L'installateur n'est pas signé, Windows peut donc afficher un avertissement la 
 - Paroles synchronisées, glisser-déposer, détection du presse-papier.
 - Envoyer un fichier téléchargé sur ton téléphone (même Wi-Fi) avec un QR code.
 - Interface en français et en anglais, mode sombre et mode clair.
-- yt-dlp se met à jour tout seul.
+- L'app et yt-dlp se mettent à jour tout seuls.
 
 ## Utilisation
 

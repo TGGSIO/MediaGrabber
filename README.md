@@ -25,7 +25,7 @@ The installer is not signed, so Windows may show a warning the first time. Click
 - Synced lyrics, drag and drop, clipboard detection.
 - Send a downloaded file to your phone on the same Wi-Fi with a QR code.
 - French and English interface, dark and light mode.
-- yt-dlp updates itself automatically.
+- The app and yt-dlp update themselves automatically.
 
 ## How to use
 

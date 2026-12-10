@@ -25,7 +25,7 @@ El instalador no está firmado, así que Windows puede mostrar un aviso la prime
 - Letras sincronizadas, arrastrar y soltar, detección del portapapeles.
 - Enviar un archivo descargado al móvil (misma red Wi-Fi) con un código QR.
 - Interfaz en francés e inglés, modo oscuro y modo claro.
-- yt-dlp se actualiza solo.
+- La app y yt-dlp se actualizan solos.
 
 ## Cómo se usa
 

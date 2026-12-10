@@ -25,7 +25,7 @@ O instalador não é assinado, então o Windows pode mostrar um aviso na primeir
 - Letras sincronizadas, arrastar e soltar, detecção da área de transferência.
 - Enviar um arquivo baixado para o celular (mesma rede Wi-Fi) com um QR code.
 - Interface em francês e inglês, modo escuro e modo claro.
-- O yt-dlp se atualiza sozinho.
+- O app e o yt-dlp se atualizam sozinhos.
 
 ## Como usar
 

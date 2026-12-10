@@ -25,7 +25,7 @@ L'installer non è firmato, quindi Windows può mostrare un avviso la prima volt
 - Testi sincronizzati, trascinamento, rilevamento degli appunti.
 - Inviare un file scaricato al telefono (stessa rete Wi-Fi) con un codice QR.
 - Interfaccia in francese e inglese, modalità scura e chiara.
-- yt-dlp si aggiorna da solo.
+- L'app e yt-dlp si aggiornano da soli.
 
 ## Come si usa
 

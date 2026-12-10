@@ -52,7 +52,7 @@ class MediaGrabber(IconsMixin, OnboardingMixin, DownloadTabMixin, YtdlpWorkerMix
 
         super().__init__()
         first_run_setup()
-        self.title(APP_NAME); self.geometry("900x800"); self.minsize(760, 660)
+        self.title(APP_NAME); self.geometry(f"900x{self._default_height()}"); self.minsize(760, 660)
 
         self._lang = self._config.get("lang", "FR")
         if self._lang not in STRINGS: self._lang = "FR"
@@ -90,6 +90,15 @@ class MediaGrabber(IconsMixin, OnboardingMixin, DownloadTabMixin, YtdlpWorkerMix
         # Mises à jour (yt-dlp + application), au plus une fois toutes les 12 h
         if self._config.get("auto_update", True) and time.time() - self._config.get("last_update_check", 0) > 12 * 3600:
             self.after(5000, lambda: self._check_updates(manual=False))
+
+    def _default_height(self):
+        """940 px si l'écran le permet (aperçu + file d'attente tiennent sans couper le bas), sinon 800."""
+        try:
+            scale = ctk.ScalingTracker.get_window_scaling(self) or 1
+            screen = self.winfo_screenheight() / scale
+        except Exception:
+            return 800
+        return int(max(800, min(940, screen - 100)))
 
     def _init_dnd(self):
         if TkinterDnD is None:

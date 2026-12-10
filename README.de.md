@@ -25,7 +25,7 @@ Der Installer ist nicht signiert. Windows kann beim ersten Start eine Warnung ze
 - Synchronisierte Songtexte, Drag and Drop, Erkennung der Zwischenablage.
 - Eine heruntergeladene Datei per QR-Code aufs Handy schicken (gleiches WLAN).
 - Oberfläche auf Französisch und Englisch, dunkler und heller Modus.
-- yt-dlp aktualisiert sich automatisch.
+- Die App und yt-dlp aktualisieren sich automatisch.
 
 ## Bedienung
 
