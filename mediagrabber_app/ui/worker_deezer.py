@@ -1,4 +1,4 @@
-"""Téléchargement Deezer : Deezer Direct (cookie ARL) puis repli YouTube Music."""
+"""Liens Deezer : chaque piste est retrouvée et téléchargée depuis YouTube Music."""
 
 import concurrent.futures
 import os
@@ -79,30 +79,6 @@ class DeezerWorkerMixin:
             os.makedirs(out_folder, exist_ok=True)
             self.after(0, self._log, self.t("log_folder").format(name=playlist_name))
 
-        # ── Deezer Direct : session + pré-chargement des tokens par lots de 50 ──
-        arl = self._get_secret("deezer_arl").strip()
-        lic = csrf = None
-        use_direct = bool(arl) and dz.HAS_DEEZER_DIRECT
-        track_data_map = {}
-        if use_direct:
-            try:
-                self.after(0, self._log, self.t("log_deezer_connect"))
-                master, lic, csrf = dz.session(arl)
-                self.after(0, self._log, self.t("log_deezer_connected"))
-                all_ids = [tid for (*_, tid) in tracks if tid]
-                for start in range(0, len(all_ids), 50):
-                    try:
-                        for row in dz.track_data_batch(master, csrf, all_ids[start:start + 50]):
-                            if row.get("SNG_ID"):
-                                track_data_map[str(row["SNG_ID"])] = row
-                    except Exception as e:
-                        self.after(0, self._log, self.t("log_deezer_batch_skip").format(msg=e))
-                self.after(0, self._log, self.t("log_deezer_tokens").format(n=f"{len(track_data_map)}/{len(all_ids)}"))
-            except Exception as e:
-                self.after(0, self._log, self.t("log_deezer_fallback_connect").format(msg=e))
-                use_direct = False
-
-        yt_fallback = self._config.get("deezer_yt_fallback", True)
         lock = threading.Lock()
         ok_count = [0]
         skipped = []
@@ -137,42 +113,8 @@ class DeezerWorkerMixin:
             self._history_add(name, track_url, fmt_txt, out_folder)
             self.after(0, self._log, self.t("log_deezer_done").format(query=name))
 
-        def _direct(i, artist, title, cover_url, track_id, name, d):
-            """PATH A : Deezer Direct. Lève une exception si la piste n'est pas disponible."""
-            td = track_data_map.get(str(track_id)) or dz.track_data(dz.make_opener(arl), csrf, track_id)
-            tok = td.get("TRACK_TOKEN", ""); sng = str(td.get("SNG_ID", ""))
-            if not tok or not sng:
-                raise ValueError("TRACK_TOKEN or SNG_ID missing")
-            opener = dz.make_opener(arl)   # un opener par thread
-            cdn = quality = None
-            for q in ("MP3_320", "MP3_128"):
-                try:
-                    cdn = dz.cdn_url(opener, lic, tok, q); quality = q; break
-                except Exception:
-                    continue
-            if not cdn:
-                raise ValueError("Aucun format CDN disponible")
-            out_mp3 = os.path.join(out_folder, safe_name(name, 150) + ".mp3")
-            self.after(0, self._log, self.t("log_deezer_streaming").format(fmt=quality))
-            try:
-                dz.stream_decrypt(opener, cdn, dz.calc_key(sng), out_mp3,
-                                  on_progress=lambda p: self.after(0, self._progress.set, (d - 1) / total + p / total),
-                                  cancel_event=self._cancel_event)
-            except BaseException:
-                # Avant : un MP3 à moitié écrit restait sur le disque
-                try: os.remove(out_mp3)
-                except OSError: pass
-                raise
-            try:
-                _tag_mp3(out_mp3, artist, title, td.get("ALB_TITLE", ""), dz.download_cover(cover_url) if cover_url else None)
-                self.after(0, self._log, self.t("log_deezer_tags_ok"))
-            except Exception as e:
-                self.after(0, self._log, self.t("log_deezer_tags_skip").format(msg=e))
-            _lyrics(out_mp3, artist, title, td.get("ALB_TITLE", ""), td.get("DURATION") and int(td["DURATION"]) or 0)
-            _success(out_mp3, name, f"https://www.deezer.com/track/{track_id}", f"{quality} (Deezer)")
-
         def _youtube(i, artist, title, cover_url, duration, isrc, name):
-            """PATH B : recherche de la piste sur YouTube Music."""
+            """Recherche de la piste sur YouTube Music puis téléchargement."""
             self.after(0, self._log, f"    {self.t('deezer_search')} {name}")
             best_url, source = dz.find_on_youtube(artist, title, duration, isrc)
             if best_url is None:
@@ -233,16 +175,6 @@ class DeezerWorkerMixin:
                 with lock: already[0] += 1
                 return
 
-            if use_direct and track_id:
-                try:
-                    return _direct(i, artist, title, cover_url, track_id, name, d)
-                except dz.Cancelled:
-                    return
-                except Exception as e:
-                    if not yt_fallback:
-                        self.after(0, self._log, self.t("log_deezer_skip_direct").format(msg=e))
-                        _skip(name); return
-                    self.after(0, self._log, self.t("log_deezer_fallback").format(msg=e))
             try:
                 _youtube(i, artist, title, cover_url, duration, isrc, name)
             except Exception as e:

@@ -90,6 +90,9 @@ class UpdatesMixin:
                 self.after(500, self._on_close)
             except Exception as e:
                 log.exception("Échec de la mise à jour")
+                # Python efface "e" à la fin du bloc except : on garde le texte
+                # avant que la lambda ne s'exécute (sinon NameError et bouton bloqué)
+                msg = str(e)
                 self.after(0, lambda: (self._btn_dl.configure(state="normal"),
-                                       messagebox.showerror(APP_NAME, self.t("upd_failed").format(msg=e))))
+                                       messagebox.showerror(APP_NAME, self.t("upd_failed").format(msg=msg))))
         threading.Thread(target=_work, daemon=True, name="app-update").start()

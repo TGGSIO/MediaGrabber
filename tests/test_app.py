@@ -77,8 +77,9 @@ check("iss CRLF", "\r\n" in open(os.path.join(PROJECT, "installer.iss"), "rb").r
 # ── Interface : construction, langue, migration config ──────────────────────
 from mediagrabber_app.paths import CONFIG_FILE, HISTORY_FILE, ONBOARDING_FLAG
 storage.save_json(ONBOARDING_FLAG, {"seen": 1})
-# Ancienne config v2 : format en libellé FR + ARL en clair
-storage.save_json(CONFIG_FILE, {"format": "🎬 MP4 — Meilleure qualité", "deezer_arl": "ARLCLAIR", "theme": "blue"})
+# Ancienne config v2 : format en libellé FR, secret Spotify en clair, ancien cookie Deezer (ARL)
+storage.save_json(CONFIG_FILE, {"format": "🎬 MP4 — Meilleure qualité", "spotify_client_secret": "SPCLAIR",
+                                "deezer_arl": "ARLCLAIR", "deezer_yt_fallback": False, "theme": "blue"})
 storage.save_json(HISTORY_FILE, [
     {"title": "recent", "url": "https://youtu.be/a", "format": "🎬 MP4 — 720p", "folder": d, "date": "18/10/2026 10:00"},
     {"title": "ancien", "url": "deezer/999", "format": "mp3", "folder": d, "date": "01/01/2025 10:00"},
@@ -88,8 +89,10 @@ from mediagrabber_app.ui.app import MediaGrabber
 app = MediaGrabber(); app.update()
 cfg = json.load(open(CONFIG_FILE, encoding="utf-8"))
 check("migration format -> clé", cfg.get("format_key") == "fmt_mp4_best", cfg)
-check("migration ARL chiffré", cfg.get("deezer_arl", "").startswith("dpapi:") and "ARLCLAIR" not in json.dumps(cfg))
-check("ARL relu", app._get_secret("deezer_arl") == "ARLCLAIR")
+check("migration secret Spotify chiffré", cfg.get("spotify_client_secret", "").startswith("dpapi:") and "SPCLAIR" not in json.dumps(cfg))
+check("secret Spotify relu", app._get_secret("spotify_client_secret") == "SPCLAIR")
+check("ancien cookie Deezer effacé", "deezer_arl" not in cfg and "ARLCLAIR" not in json.dumps(cfg) and "deezer_yt_fallback" not in cfg)
+check("plus de code de déchiffrement Deezer", not any(hasattr(deezer, n) for n in ("stream_decrypt", "calc_key", "session", "make_opener", "cdn_url")))
 check("format affiché", app._fmt_var.get() == "🎬 MP4 — Meilleure qualité")
 app._hist_build_filtered()
 check("historique : plus récent en premier", [e["title"] for e in app._hist_filtered] == ["recent", "ancien"])

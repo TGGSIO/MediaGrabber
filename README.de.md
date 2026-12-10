@@ -19,7 +19,7 @@ Der Installer ist nicht signiert. Windows kann beim ersten Start eine Warnung ze
 - Videos (MP4, bis 2K) oder Audio (MP3, WAV, M4A) herunterladen.
 - Playlists und Alben herunterladen, mit einer Warteschlange.
 - Einen kurzen Ausschnitt aus einem Video schneiden.
-- Spotify-Downloads über spotDL, Deezer-Downloads mit YouTube Music als Ersatz.
+- Spotify- und Deezer-Links: Jeder Titel wird auf YouTube Music gesucht und von dort heruntergeladen.
 - Lokale Dateien konvertieren, einzeln oder im Stapel.
 - Download-Verlauf mit Suche und Filtern.
 - Synchronisierte Songtexte, Drag and Drop, Erkennung der Zwischenablage.
@@ -40,7 +40,7 @@ Die anderen Tabs:
 
 - **Convert**: Datei oder ganzen Ordner wählen, Ausgabeformat wählen, auf Convert klicken.
 - **History**: frühere Downloads finden, erneut herunterladen oder die Liste als CSV exportieren.
-- **Settings**: Spotify-Schlüssel, Deezer-Konto, Browser-Cookies für YouTube, Geschwindigkeitslimit, Design und mehr.
+- **Settings**: Spotify-Schlüssel, Browser-Cookies für YouTube, Geschwindigkeitslimit, Design und mehr.
 
 | Verlauf | Einstellungen |
 |---|---|
@@ -66,7 +66,7 @@ python download_deno.py
 python mediagrabber.py
 ```
 
-Spotify- und Deezer-Zugangsdaten werden verschlüsselt auf deinem Computer gespeichert (Windows DPAPI), nie im Projektordner.
+Der Spotify-Schlüssel wird verschlüsselt auf deinem Computer gespeichert (Windows DPAPI), nie im Projektordner.
 
 ## Installer bauen
 
@@ -75,7 +75,7 @@ Spotify- und Deezer-Zugangsdaten werden verschlüsselt auf deinem Computer gespe
 
 ## Tests
 
-Starte `lancer_tests.bat`. Es prüft die Oberfläche, die Warteschlange, die Verschlüsselung, das automatische Update von yt-dlp und echte YouTube-Downloads (138 Prüfungen). Es nutzt eine temporäre Konfiguration, deine echten Einstellungen und dein Verlauf bleiben unberührt. Eine Internetverbindung ist nötig.
+Starte `lancer_tests.bat`. Es prüft die Oberfläche, die Warteschlange, die Verschlüsselung, das automatische Update von yt-dlp und echte YouTube-Downloads (140 Prüfungen). Es nutzt eine temporäre Konfiguration, deine echten Einstellungen und dein Verlauf bleiben unberührt. Eine Internetverbindung ist nötig.
 
 ## Projektstruktur
 

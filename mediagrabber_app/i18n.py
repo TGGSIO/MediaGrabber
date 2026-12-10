@@ -58,24 +58,25 @@ STRINGS = {
     "sp_hint":"YouTube Music : aucune clé requise.\nSpotify : clé API gratuite (2 min).",
     "sp_open_dev":"Ouvrir Spotify Developer",
     "sp_client_id":"Client ID :","sp_client_secret":"Client Secret :",
-    "sp_save":"Sauvegarder","sp_status_ok":"Clé Spotify configurée ✓",
-    "dz_title":"🎵 Deezer Direct — MP3 320 / FLAC sans clip",
-    "dz_enabled":"✅ Activé","dz_disabled":"⚠️ Désactivé (pip install pycryptodome)",
-    "dz_arl_lbl":"Cookie ARL :","dz_arl_ph":"Colle ici le cookie arl…",
-    "dz_arl_ok":"Cookie ARL sauvegardé ✓","dz_arl_empty":"Champ vide — mode YT Music",
-    "dz_arl_missing":"Colle d'abord ton cookie ARL","dz_crypto_missing":"pycryptodome manquant (pip install pycryptodome)",
-    "dz_connecting":"Connexion en cours…","dz_connected":"Connexion réussie ✓ — Deezer Direct activé",
-    "dz_connect_fail":"Échec : ","dz_save":"Sauvegarder","dz_test":"Tester la connexion",
-    "dz_fallback_title":"Fallback YouTube Music",
-    "dz_fallback_on":"Activé  —  si Deezer Direct échoue sur une piste, elle est\ntéléchargée depuis YouTube Music en secours.\nRisque de mauvaises correspondances.",
-    "dz_fallback_off":"Désactivé  —  seul Deezer Direct est utilisé.\nLes pistes non disponibles sont ignorées (skip).",
+    "sp_save":"Sauvegarder","sp_status_ok":"Clé Spotify configurée ✓","sp_status_empty":"Champ vide — mode YouTube Music",
+    "dz_title":"🎵 Deezer",
+    "dz_info":"Colle un lien Deezer (titre, album ou playlist) : chaque piste est\nretrouvée et téléchargée depuis YouTube Music. Aucun compte requis.",
+
+
+
+
+
+
+
+
+
     "dz_parallel_title":"⚡ Connexions simultanées",
     "dz_parallel_hint":"Plus élevé = playlist plus rapide. Recommandé : 3–6.\nAu-delà de 8, Deezer peut limiter temporairement les requêtes.",
     # Settings — Cache / Raccourci
     "cache_title":"Cache","shortcut_fail":"Fonctionne uniquement avec le .exe compilé.",
-    "dz_step1":"1. Ouvre deezer.com dans ton navigateur et connecte-toi",
-    "dz_step2":"2. F12  →  Application  →  Cookies  →  deezer.com",
-    "dz_step3":"3. Copie la valeur du cookie  « arl »  (~192 caractères)",
+
+
+
     "sp_step1":"1. developer.spotify.com/dashboard",
     "sp_step2":"2. Create app  →  nom (ex: MediaGrabber)",
     "sp_step3":"3. Redirect URI : http://localhost:8888/callback",
@@ -103,13 +104,13 @@ STRINGS = {
     "log_deezer_pagination":"Deezer annonce {total} pistes - pagination en cours...",
     "log_deezer_pagination2":"...{done}/{total} pistes récupérées",
     "log_deezer_tracks":"{n} piste(s) trouvée(s) sur Deezer",
-    "log_deezer_connect":"[Deezer Direct] Connexion avec cookie ARL…",
-    "log_deezer_connected":"[Deezer Direct] Connecté ✓ — pré-chargement des tokens…",
-    "log_deezer_batch_skip":"[Deezer Direct] Batch SKIP: {msg}",
-    "log_deezer_streaming":"[Deezer/{fmt}] streaming…",
-    "log_deezer_tags_ok":"[tags + cover OK]","log_deezer_tags_skip":"[tags SKIP: {msg}]",
-    "log_deezer_done":"✓ {query}","log_deezer_skip_direct":"[Deezer Direct SKIP: {msg}] — fallback YT désactivé, piste ignorée",
-    "log_deezer_fallback":"[Deezer Direct SKIP: {msg}] → YT Music",
+
+
+
+
+
+    "log_deezer_done":"✓ {query}",
+
     "log_deezer_skip_yt":"Piste ignorée (fallback YT désactivé)",
     "log_deezer_skip_ytm":"SKIP (introuvable sur YT Music) — {query}",
     "log_deezer_cover_ok":"[cover OK]","log_deezer_cover_skip":"[cover SKIP: {msg}]",
@@ -117,8 +118,8 @@ STRINGS = {
     "log_deezer_done_final":"TERMINÉ — {ok}/{total} piste(s) téléchargée(s)",
     "log_deezer_missing":"{n} piste(s) manquante(s) → pistes_manquantes.txt",
     "log_deezer_cancel":"[Annulé]","log_deezer_unexpected":"ERREUR inattendue: {msg}",
-    "log_deezer_fallback_connect":"[Deezer Direct] Échec ({msg}) → fallback YT Music",
-    "log_deezer_tokens":"{n} tokens pré-chargés",
+
+
     "log_spotdl_cancel":"[Annulé]","log_spotdl_error":"ERREUR spotdl",
     "missing_tracks_header":"Pistes introuvables ({n}/{total}) :\n\n",
     "missing_tracks_file":"pistes_manquantes.txt",
@@ -160,17 +161,14 @@ STRINGS = {
         "Sans clé, Spotify ne fonctionnera pas.\n"
         "YouTube Music fonctionne sans aucune configuration !"
     ),
-    "onb_p3_icon":"🎧","onb_p3_title":"Deezer Direct — MP3 320 kbps sans clip",
+    "onb_p3_icon":"🎧","onb_p3_title":"Deezer — sans configuration",
     "onb_p3_body":(
-        "Deezer Direct télécharge l'audio officiel (MP3 320) "
-        "sans passer par YouTube. Il faut ton cookie ARL :\n\n"
-        "  1. Ouvre deezer.com dans ton navigateur et connecte-toi\n"
-        "  2. Appuie sur F12 → onglet Application\n"
-        "  3. Cookies → deezer.com → copie la valeur du cookie « arl »\n"
-        "     (environ 192 caractères)\n"
-        "  4. Colle-le dans ⚙ Paramètres → Deezer → Cookie ARL\n\n"
-        "Sans ARL, Deezer utilise YouTube Music comme source "
-        "(qualité légèrement inférieure)."
+        "Colle un lien Deezer (titre, album ou playlist) dans l'onglet "
+        "Télécharger, comme pour YouTube.\n\n"
+        "MediaGrabber lit la liste des pistes sur Deezer, puis retrouve "
+        "et télécharge chaque piste depuis YouTube Music, avec le titre, "
+        "l'artiste et la pochette.\n\n"
+        "Aucun compte ni aucune clé n'est nécessaire."
     ),
     "onb_btn_skip":"Ne plus afficher",
     "onb_btn_prev":"← Précédent",
@@ -178,7 +176,7 @@ STRINGS = {
     "onb_btn_finish":"Terminer ✓",
     # Settings — Help section
     "help_section_title":"❓  Aide",
-    "help_section_desc":"Revoir le guide de démarrage (YouTube, Spotify, Deezer, cookie ARL…)",
+    "help_section_desc":"Revoir le guide de démarrage (YouTube, Spotify, Deezer…)",
     "help_btn":"🎓  Revoir le tutoriel",
     # Hardcoded log messages
     "log_ffmpeg_fail":"ffmpeg n'a pas pu assembler la vidéo. Vérifiez que ffmpeg.exe est bien présent.",
@@ -305,24 +303,25 @@ STRINGS = {
     "sp_hint":"YouTube Music: no key required.\nSpotify: free API key (2 min).",
     "sp_open_dev":"Open Spotify Developer",
     "sp_client_id":"Client ID:","sp_client_secret":"Client Secret:",
-    "sp_save":"Save","sp_status_ok":"Spotify key configured ✓",
-    "dz_title":"🎵 Deezer Direct — MP3 320 / FLAC no video",
-    "dz_enabled":"✅ Enabled","dz_disabled":"⚠️ Disabled (pip install pycryptodome)",
-    "dz_arl_lbl":"ARL Cookie:","dz_arl_ph":"Paste ARL cookie here…",
-    "dz_arl_ok":"ARL cookie saved ✓","dz_arl_empty":"Empty field — YT Music mode",
-    "dz_arl_missing":"Paste your ARL cookie first","dz_crypto_missing":"pycryptodome missing (pip install pycryptodome)",
-    "dz_connecting":"Connecting…","dz_connected":"Connection successful ✓ — Deezer Direct enabled",
-    "dz_connect_fail":"Failed: ","dz_save":"Save","dz_test":"Test connection",
-    "dz_fallback_title":"YouTube Music Fallback",
-    "dz_fallback_on":"Enabled  —  if Deezer Direct fails on a track, it will\nbe downloaded from YouTube Music as a fallback.\nRisk of wrong matches.",
-    "dz_fallback_off":"Disabled  —  only Deezer Direct is used.\nTracks not available are skipped.",
+    "sp_save":"Save","sp_status_ok":"Spotify key configured ✓","sp_status_empty":"Empty field — YouTube Music mode",
+    "dz_title":"🎵 Deezer",
+    "dz_info":"Paste a Deezer link (track, album or playlist): each track is\nfound and downloaded from YouTube Music. No account needed.",
+
+
+
+
+
+
+
+
+
     "dz_parallel_title":"⚡ Simultaneous connections",
     "dz_parallel_hint":"Higher = faster playlist. Recommended: 3–6.\nAbove 8, Deezer may temporarily throttle requests.",
     # Settings — Cache / Shortcut
     "cache_title":"Cache","shortcut_fail":"Only works with the compiled .exe.",
-    "dz_step1":"1. Open deezer.com in your browser and log in",
-    "dz_step2":"2. F12  →  Application  →  Cookies  →  deezer.com",
-    "dz_step3":"3. Copy the value of the cookie  « arl »  (~192 chars)",
+
+
+
     "sp_step1":"1. developer.spotify.com/dashboard",
     "sp_step2":"2. Create app  →  name (e.g. MediaGrabber)",
     "sp_step3":"3. Redirect URI: http://localhost:8888/callback",
@@ -350,13 +349,13 @@ STRINGS = {
     "log_deezer_pagination":"Deezer reports {total} tracks - paginating...",
     "log_deezer_pagination2":"...{done}/{total} tracks fetched",
     "log_deezer_tracks":"{n} track(s) found on Deezer",
-    "log_deezer_connect":"[Deezer Direct] Connecting with ARL cookie…",
-    "log_deezer_connected":"[Deezer Direct] Connected ✓ — pre-loading tokens…",
-    "log_deezer_batch_skip":"[Deezer Direct] Batch SKIP: {msg}",
-    "log_deezer_streaming":"[Deezer/{fmt}] streaming…",
-    "log_deezer_tags_ok":"[tags + cover OK]","log_deezer_tags_skip":"[tags SKIP: {msg}]",
-    "log_deezer_done":"✓ {query}","log_deezer_skip_direct":"[Deezer Direct SKIP: {msg}] — YT fallback disabled, track skipped",
-    "log_deezer_fallback":"[Deezer Direct SKIP: {msg}] → YT Music",
+
+
+
+
+
+    "log_deezer_done":"✓ {query}",
+
     "log_deezer_skip_yt":"Track skipped (YT fallback disabled)",
     "log_deezer_skip_ytm":"SKIP (not found on YT Music) — {query}",
     "log_deezer_cover_ok":"[cover OK]","log_deezer_cover_skip":"[cover SKIP: {msg}]",
@@ -364,8 +363,8 @@ STRINGS = {
     "log_deezer_done_final":"DONE — {ok}/{total} track(s) downloaded",
     "log_deezer_missing":"{n} missing track(s) → missing_tracks.txt",
     "log_deezer_cancel":"[Cancelled]","log_deezer_unexpected":"Unexpected ERROR: {msg}",
-    "log_deezer_fallback_connect":"[Deezer Direct] Failed ({msg}) → YT Music fallback",
-    "log_deezer_tokens":"{n} tokens pre-loaded",
+
+
     "log_spotdl_cancel":"[Cancelled]","log_spotdl_error":"ERROR spotdl",
     "missing_tracks_header":"Missing tracks ({n}/{total}):\n\n",
     "missing_tracks_file":"missing_tracks.txt",
@@ -407,17 +406,14 @@ STRINGS = {
         "Without a key, Spotify will not work.\n"
         "YouTube Music works with no configuration at all!"
     ),
-    "onb_p3_icon":"🎧","onb_p3_title":"Deezer Direct — MP3 320 kbps, no video",
+    "onb_p3_icon":"🎧","onb_p3_title":"Deezer — no setup needed",
     "onb_p3_body":(
-        "Deezer Direct downloads the official audio (MP3 320) "
-        "directly from Deezer, bypassing YouTube. You need your ARL cookie:\n\n"
-        "  1. Open deezer.com in your browser and log in\n"
-        "  2. Press F12 → Application tab\n"
-        "  3. Cookies → deezer.com → copy the value of the « arl » cookie\n"
-        "     (approximately 192 characters)\n"
-        "  4. Paste it in ⚙ Settings → Deezer → ARL Cookie\n\n"
-        "Without an ARL, Deezer falls back to YouTube Music "
-        "(slightly lower quality)."
+        "Paste a Deezer link (track, album or playlist) in the "
+        "Download tab, just like a YouTube link.\n\n"
+        "MediaGrabber reads the track list from Deezer, then finds "
+        "and downloads each track from YouTube Music, with the title, "
+        "artist and cover art.\n\n"
+        "No account or key needed."
     ),
     "onb_btn_skip":"Don't show again",
     "onb_btn_prev":"← Previous",
@@ -425,7 +421,7 @@ STRINGS = {
     "onb_btn_finish":"Finish ✓",
     # Settings — Help section
     "help_section_title":"❓  Help",
-    "help_section_desc":"View the getting started guide (YouTube, Spotify, Deezer, ARL cookie…)",
+    "help_section_desc":"View the getting started guide (YouTube, Spotify, Deezer…)",
     "help_btn":"🎓  Open tutorial",
     # Hardcoded log messages
     "log_ffmpeg_fail":"ffmpeg could not assemble the video. Make sure ffmpeg.exe is present.",

@@ -13,7 +13,7 @@ class OnboardingMixin:
 
     def _show_onboarding(self):
         """
-        Fenêtre modale en 4 pages (Bienvenue / YouTube & sites / Spotify / Deezer ARL).
+        Fenêtre modale en 4 pages (Bienvenue / YouTube & sites / Spotify / Deezer).
         Bouton "Ne plus afficher" disponible sur toutes les pages.
         """
         pop = ctk.CTkToplevel(self)

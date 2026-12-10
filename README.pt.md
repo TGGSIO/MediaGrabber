@@ -19,7 +19,7 @@ O instalador não é assinado, então o Windows pode mostrar um aviso na primeir
 - Baixar vídeo (MP4, até 2K) ou áudio (MP3, WAV, M4A).
 - Baixar playlists e álbuns, com uma fila de downloads.
 - Cortar um trecho curto de um vídeo.
-- Downloads do Spotify via spotDL, downloads do Deezer com alternativa pelo YouTube Music.
+- Links do Spotify e do Deezer: cada faixa é encontrada e baixada do YouTube Music.
 - Converter arquivos locais, um por vez ou em lote.
 - Histórico de downloads com busca e filtros.
 - Letras sincronizadas, arrastar e soltar, detecção da área de transferência.
@@ -40,7 +40,7 @@ As outras abas:
 
 - **Convert**: escolha um arquivo ou uma pasta inteira, o formato de saída e clique em Convert.
 - **History**: encontre downloads anteriores, baixe de novo ou exporte a lista em CSV.
-- **Settings**: chave do Spotify, conta do Deezer, cookies do navegador para o YouTube, limite de velocidade, tema e mais.
+- **Settings**: chave do Spotify, cookies do navegador para o YouTube, limite de velocidade, tema e mais.
 
 | Histórico | Configurações |
 |---|---|
@@ -66,7 +66,7 @@ python download_deno.py
 python mediagrabber.py
 ```
 
-As credenciais do Spotify e do Deezer são guardadas criptografadas no seu computador (Windows DPAPI), nunca na pasta do projeto.
+A chave do Spotify é guardada criptografada no seu computador (Windows DPAPI), nunca na pasta do projeto.
 
 ## Criar o instalador
 
@@ -75,7 +75,7 @@ As credenciais do Spotify e do Deezer são guardadas criptografadas no seu compu
 
 ## Testes
 
-Execute `lancer_tests.bat`. Ele verifica a interface, a fila de downloads, a criptografia, a atualização automática do yt-dlp e downloads reais do YouTube (138 verificações). Ele usa uma configuração temporária, então suas configurações e seu histórico reais não são alterados. É preciso conexão com a internet.
+Execute `lancer_tests.bat`. Ele verifica a interface, a fila de downloads, a criptografia, a atualização automática do yt-dlp e downloads reais do YouTube (140 verificações). Ele usa uma configuração temporária, então suas configurações e seu histórico reais não são alterados. É preciso conexão com a internet.
 
 ## Estrutura do projeto
 

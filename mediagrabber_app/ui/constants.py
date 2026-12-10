@@ -19,11 +19,9 @@ PANEL         = ("#e4e9f0", "#111827")   # graphe de vitesse, mini-stats
 CARD_INFO     = ("#dde7f3", "#1e2a3a")   # aperçu de la vidéo
 SUB_PANEL     = ("#e8e8e8", "#1a1a1a")
 SPOTIFY_PANEL = ("#dcefdc", "#1a2a1a")
-DEEZER_PANEL  = ("#dbe7f2", "#0d1f2d")
 WARN_BG       = ("#ffe2c4", "#4a2000")
 WARN_TXT      = ("#a14d00", "#ffaa55")
 TXT_SOFT      = ("#333333", "#cccccc")
-TXT_DZ        = ("#1d4f7a", "#aac8e4")
 TOAST_BG      = ("#d6e8fa", "#16324f")
 
 # tk.Canvas n'accepte pas les couples de couleurs : valeurs par mode

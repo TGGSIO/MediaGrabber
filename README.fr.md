@@ -19,7 +19,7 @@ L'installateur n'est pas signé, Windows peut donc afficher un avertissement la 
 - Télécharger une vidéo (MP4, jusqu'en 2K) ou de l'audio (MP3, WAV, M4A).
 - Télécharger des playlists et des albums, avec une file d'attente.
 - Découper un extrait d'une vidéo.
-- Téléchargements Spotify via spotDL, téléchargements Deezer avec repli sur YouTube Music.
+- Liens Spotify et Deezer : chaque piste est retrouvée et téléchargée depuis YouTube Music.
 - Convertir des fichiers locaux, un par un ou par lot.
 - Historique des téléchargements avec recherche et filtres.
 - Paroles synchronisées, glisser-déposer, détection du presse-papier.
@@ -40,7 +40,7 @@ Les autres onglets :
 
 - **Convertir** : choisis un fichier ou un dossier entier, le format de sortie, puis clique sur Convertir.
 - **Historique** : retrouve tes téléchargements, relance-les ou exporte la liste en CSV.
-- **Paramètres** : clé Spotify, compte Deezer, cookies du navigateur pour YouTube, limite de vitesse, thème, etc.
+- **Paramètres** : clé Spotify, cookies du navigateur pour YouTube, limite de vitesse, thème, etc.
 
 | Historique | Paramètres |
 |---|---|
@@ -66,7 +66,7 @@ python download_deno.py
 python mediagrabber.py
 ```
 
-Les identifiants Spotify et Deezer sont enregistrés chiffrés sur ton ordinateur (Windows DPAPI), jamais dans le dossier du projet.
+La clé Spotify est enregistrée chiffrée sur ton ordinateur (Windows DPAPI), jamais dans le dossier du projet.
 
 ## Compiler l'installateur
 
@@ -75,7 +75,7 @@ Les identifiants Spotify et Deezer sont enregistrés chiffrés sur ton ordinateu
 
 ## Tests
 
-Lance `lancer_tests.bat`. Il vérifie l'interface, la file d'attente, le chiffrement, la mise à jour automatique de yt-dlp et de vrais téléchargements YouTube (138 vérifications). Il utilise une config temporaire : tes vrais réglages et ton historique ne sont pas touchés. Une connexion internet est nécessaire.
+Lance `lancer_tests.bat`. Il vérifie l'interface, la file d'attente, le chiffrement, la mise à jour automatique de yt-dlp et de vrais téléchargements YouTube (140 vérifications). Il utilise une config temporaire : tes vrais réglages et ton historique ne sont pas touchés. Une connexion internet est nécessaire.
 
 ## Organisation du projet
 

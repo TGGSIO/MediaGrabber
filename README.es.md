@@ -19,7 +19,7 @@ El instalador no está firmado, así que Windows puede mostrar un aviso la prime
 - Descargar vídeo (MP4, hasta 2K) o audio (MP3, WAV, M4A).
 - Descargar listas de reproducción y álbumes, con una cola de descargas.
 - Recortar un fragmento de un vídeo.
-- Descargas de Spotify con spotDL, descargas de Deezer con respaldo en YouTube Music.
+- Enlaces de Spotify y Deezer: cada canción se busca y se descarga desde YouTube Music.
 - Convertir archivos locales, uno a uno o por lotes.
 - Historial de descargas con búsqueda y filtros.
 - Letras sincronizadas, arrastrar y soltar, detección del portapapeles.
@@ -40,7 +40,7 @@ Las otras pestañas:
 
 - **Convert**: elige un archivo o una carpeta, el formato de salida y haz clic en Convert.
 - **History**: encuentra descargas anteriores, vuelve a descargarlas o exporta la lista en CSV.
-- **Settings**: clave de Spotify, cuenta de Deezer, cookies del navegador para YouTube, límite de velocidad, tema y más.
+- **Settings**: clave de Spotify, cookies del navegador para YouTube, límite de velocidad, tema y más.
 
 | Historial | Ajustes |
 |---|---|
@@ -66,7 +66,7 @@ python download_deno.py
 python mediagrabber.py
 ```
 
-Las credenciales de Spotify y Deezer se guardan cifradas en tu ordenador (Windows DPAPI), nunca en la carpeta del proyecto.
+La clave de Spotify se guarda cifrada en tu ordenador (Windows DPAPI), nunca en la carpeta del proyecto.
 
 ## Crear el instalador
 
@@ -75,7 +75,7 @@ Las credenciales de Spotify y Deezer se guardan cifradas en tu ordenador (Window
 
 ## Pruebas
 
-Ejecuta `lancer_tests.bat`. Comprueba la interfaz, la cola de descargas, el cifrado, la actualización automática de yt-dlp y descargas reales de YouTube (138 comprobaciones). Usa una configuración temporal, así que tus ajustes y tu historial reales no se tocan. Se necesita conexión a internet.
+Ejecuta `lancer_tests.bat`. Comprueba la interfaz, la cola de descargas, el cifrado, la actualización automática de yt-dlp y descargas reales de YouTube (140 comprobaciones). Usa una configuración temporal, así que tus ajustes y tu historial reales no se tocan. Se necesita conexión a internet.
 
 ## Estructura del proyecto
 

@@ -3,7 +3,6 @@ yt-dlp
 pillow>=10
 plyer>=2.1
 mutagen>=1.47
-pycryptodome>=3.20
 qrcode[pil]>=7.4
 pyinstaller>=6.10
 tkinterdnd2>=0.4.3

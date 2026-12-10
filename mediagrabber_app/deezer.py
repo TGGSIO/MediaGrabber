@@ -1,166 +1,21 @@
 """
-Deezer : API publique (métadonnées), Deezer Direct (cookie ARL) et
-recherche de l'équivalent sur YouTube Music.
+Deezer : API publique (métadonnées : titres, artistes, pochettes) et
+recherche de l'équivalent de chaque piste sur YouTube Music.
 
-Deezer Direct — BF_CBC_STRIPE (Blowfish), 100% urllib.
-Chaque 3ème bloc de 2048 octets est chiffré ; les autres sont en clair.
+Les fichiers audio ne sont jamais téléchargés depuis Deezer : seules les
+informations publiques des pistes sont lues, l'audio vient de YouTube Music.
 """
 
 import http.cookiejar as _cookiejar
 import json
 import re
-import time
 import urllib.request
 
 import yt_dlp
 
 from .utils import CLIP_RE
 
-try:
-    from Crypto.Cipher import Blowfish as _BF
-    from Crypto.Hash import MD5 as _MD5H
-    from binascii import b2a_hex as _b2a_hex
-    HAS_DEEZER_DIRECT = True
-except ImportError:
-    HAS_DEEZER_DIRECT = False
-
-
-class Cancelled(Exception):
-    pass
-
-
-_DZ_UA    = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0"
-_DZ_BLOCK = 2048
-_DZ_KEY   = b"g4el58wc0zvf9na1"
-_DZ_IV    = bytes.fromhex("0001020304050607")
-_API_UA   = {"User-Agent": "MediaGrabber/2.0"}
-
-
-def calc_key(sng_id: str) -> str:
-    """Dérive la clé Blowfish depuis le SNG_ID de la piste."""
-    h = _MD5H.new(); h.update(sng_id.encode())
-    m = _b2a_hex(h.digest())
-    return "".join(chr(m[i] ^ m[i + 16] ^ _DZ_KEY[i]) for i in range(16))
-
-
-def _decrypt(chunk: bytes, key: str) -> bytes:
-    return _BF.new(key.encode(), _BF.MODE_CBC, _DZ_IV).decrypt(chunk)
-
-
-def make_opener(arl: str):
-    """Opener urllib avec les cookies ARL. Un par thread (CookieJar n'est pas partagé)."""
-    jar = _cookiejar.CookieJar()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-    opener.addheaders = [
-        ("User-Agent",      _DZ_UA),
-        ("Accept-Language", "en-US,en;q=0.9"),
-        ("Accept",          "application/json, text/plain, */*"),
-    ]
-    for name, value in [("arl", arl.strip()), ("comeback", "1")]:
-        jar.set_cookie(_cookiejar.Cookie(
-            version=0, name=name, value=value,
-            port=None, port_specified=False,
-            domain=".deezer.com", domain_specified=True, domain_initial_dot=True,
-            path="/", path_specified=True, secure=True, expires=None,
-            discard=False, comment=None, comment_url=None, rest={}
-        ))
-    return opener
-
-
-def _post_json(opener, url, payload, timeout):
-    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"),
-                                 headers={"Content-Type": "application/json"})
-    with opener.open(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8"))
-
-
-def session(arl: str):
-    """
-    Ouvre une session Deezer.
-    Retourne (opener, license_token, csrf_token) ou lève ValueError.
-    """
-    opener = make_opener(arl)
-    url = ("https://www.deezer.com/ajax/gw-light.php"
-           "?method=deezer.getUserData&input=3&api_version=1.0&api_token=")
-    with opener.open(urllib.request.Request(url), timeout=15) as r:
-        data = json.loads(r.read().decode("utf-8"))
-
-    res = data.get("results", {})
-    if not res.get("USER", {}).get("USER_ID", 0):
-        raise ValueError("Invalid or expired ARL cookie — please log in again on deezer.com")
-    try:
-        return opener, res["USER"]["OPTIONS"]["license_token"], res["checkForm"]
-    except KeyError as e:
-        raise ValueError(f"Réponse Deezer inattendue ({e})") from None
-
-
-def track_data_batch(opener, csrf: str, track_ids: list) -> list:
-    """Données GW-Light pour jusqu'à 50 pistes en UNE requête (ordre non garanti)."""
-    url = ("https://www.deezer.com/ajax/gw-light.php"
-           f"?method=song.getListData&input=3&api_version=1.0&api_token={csrf}")
-    data = _post_json(opener, url, {"sng_ids": [int(tid) for tid in track_ids]}, 30)
-    return data.get("results", {}).get("data", [])
-
-
-def track_data(opener, csrf: str, track_id: str) -> dict:
-    rows = track_data_batch(opener, csrf, [track_id])
-    if not rows:
-        raise ValueError(f"Piste {track_id} introuvable via GW-Light")
-    return rows[0]
-
-
-def cdn_url(opener, license_token: str, track_token: str, fmt: str) -> str:
-    """URL CDN du fichier audio chiffré (MP3_320, MP3_128 ou FLAC)."""
-    payload = {
-        "license_token": license_token,
-        "media": [{"type": "FULL", "formats": [{"cipher": "BF_CBC_STRIPE", "format": fmt}]}],
-        "track_tokens": [track_token],
-    }
-    data = _post_json(opener, "https://media.deezer.com/v1/get_url", payload, 15)
-    entry = (data.get("data") or [{}])[0]
-    if "errors" in entry:
-        raise ValueError(entry["errors"][0].get("message", fmt))
-    media = entry.get("media", [])
-    if not media:
-        raise ValueError(f"Pas de source CDN pour {fmt}")
-    return media[0]["sources"][0]["url"]
-
-
-def stream_decrypt(opener, url: str, bf_key: str, out_path: str, on_progress=None, cancel_event=None):
-    """
-    Télécharge en streaming et déchiffre BF_CBC_STRIPE.
-    Règle : bloc i chiffré si i % 3 == 0 ET len(bloc) == 2048.
-    on_progress est throttlé (~8x/s) pour ne pas inonder la boucle Tkinter.
-    Lève Cancelled si cancel_event est déclenché (le fichier partiel est laissé
-    à l'appelant, qui le supprime).
-    """
-    with opener.open(urllib.request.Request(url), timeout=60) as resp:
-        total = int(resp.headers.get("Content-Length") or 0)
-        done = 0; i = 0
-        last_t = 0.0
-        with open(out_path, "wb") as fout:
-            while True:
-                if cancel_event is not None and cancel_event.is_set():
-                    raise Cancelled()
-                # read() peut renvoyer moins de 2048 octets en plein flux : on
-                # complète le bloc, sinon l'alignement des blocs chiffrés se décale
-                chunk = resp.read(_DZ_BLOCK)
-                while chunk and len(chunk) < _DZ_BLOCK:
-                    more = resp.read(_DZ_BLOCK - len(chunk))
-                    if not more: break
-                    chunk += more
-                if not chunk:
-                    break
-                if i % 3 == 0 and len(chunk) == _DZ_BLOCK:
-                    chunk = _decrypt(chunk, bf_key)
-                fout.write(chunk); done += len(chunk); i += 1
-                if on_progress and total:
-                    now = time.monotonic()
-                    if now - last_t >= 0.12:
-                        last_t = now
-                        on_progress(done / total)
-        if on_progress and total:
-            on_progress(1.0)
+_API_UA = {"User-Agent": "MediaGrabber/2.0"}
 
 
 # ── API publique (sans clé) ──────────────────────────────────────────────────

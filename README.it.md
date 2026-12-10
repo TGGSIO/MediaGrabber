@@ -19,7 +19,7 @@ L'installer non è firmato, quindi Windows può mostrare un avviso la prima volt
 - Scaricare video (MP4, fino a 2K) o audio (MP3, WAV, M4A).
 - Scaricare playlist e album, con una coda di download.
 - Tagliare una breve clip da un video.
-- Download da Spotify tramite spotDL, download da Deezer con ripiego su YouTube Music.
+- Link Spotify e Deezer: ogni brano viene cercato e scaricato da YouTube Music.
 - Convertire file locali, uno alla volta o in blocco.
 - Cronologia dei download con ricerca e filtri.
 - Testi sincronizzati, trascinamento, rilevamento degli appunti.
@@ -40,7 +40,7 @@ Le altre schede:
 
 - **Convert**: scegli un file o un'intera cartella, il formato di uscita, poi clicca su Convert.
 - **History**: ritrova i download passati, riscaricali o esporta l'elenco in CSV.
-- **Settings**: chiave Spotify, account Deezer, cookie del browser per YouTube, limite di velocità, tema e altro.
+- **Settings**: chiave Spotify, cookie del browser per YouTube, limite di velocità, tema e altro.
 
 | Cronologia | Impostazioni |
 |---|---|
@@ -66,7 +66,7 @@ python download_deno.py
 python mediagrabber.py
 ```
 
-Le credenziali di Spotify e Deezer sono salvate cifrate sul tuo computer (Windows DPAPI), mai nella cartella del progetto.
+La chiave Spotify è salvata cifrata sul tuo computer (Windows DPAPI), mai nella cartella del progetto.
 
 ## Creare l'installer
 
@@ -75,7 +75,7 @@ Le credenziali di Spotify e Deezer sono salvate cifrate sul tuo computer (Window
 
 ## Test
 
-Avvia `lancer_tests.bat`. Controlla l'interfaccia, la coda di download, la cifratura, l'aggiornamento automatico di yt-dlp e veri download da YouTube (138 controlli). Usa una configurazione temporanea, quindi le tue impostazioni e la tua cronologia reali non vengono toccate. Serve una connessione a internet.
+Avvia `lancer_tests.bat`. Controlla l'interfaccia, la coda di download, la cifratura, l'aggiornamento automatico di yt-dlp e veri download da YouTube (140 controlli). Usa una configurazione temporanea, quindi le tue impostazioni e la tua cronologia reali non vengono toccate. Serve una connessione a internet.
 
 ## Struttura del progetto
 

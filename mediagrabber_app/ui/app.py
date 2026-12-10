@@ -36,7 +36,9 @@ except Exception:
     _DnDBase = object
 
 # Identifiants stockés chiffrés dans config.json
-SECRET_KEYS = ("spotify_client_secret", "deezer_arl")
+SECRET_KEYS = ("spotify_client_secret",)
+# Réglages de l'ancien mode "Deezer Direct" (retiré en 2.3.2) : effacés au démarrage
+OBSOLETE_KEYS = ("deezer_arl", "deezer_yt_fallback")
 
 
 class MediaGrabber(IconsMixin, OnboardingMixin, DownloadTabMixin, YtdlpWorkerMixin,
@@ -145,6 +147,10 @@ class MediaGrabber(IconsMixin, OnboardingMixin, DownloadTabMixin, YtdlpWorkerMix
         if "format_key" not in self._config:
             self._config["format_key"] = format_key_from_label(self._config.pop("format", "")) or DEFAULT_FORMAT_KEY
             changed = True
+        # Ancien cookie Deezer (ARL) : plus utilisé, on ne le garde pas
+        for k in OBSOLETE_KEYS:
+            if k in self._config:
+                del self._config[k]; changed = True
         # Anciens identifiants en clair -> chiffrés
         for k in SECRET_KEYS:
             v = self._config.get(k, "")

@@ -4,20 +4,18 @@ import os
 import platform
 import shutil
 import sys
-import threading
 import webbrowser
 from tkinter import filedialog, messagebox
 
 import customtkinter as ctk
 
-from .. import deezer as dz
 from ..i18n import get_themes
 from ..logs import LOG_DIR, build_report
 from ..paths import CONFIG_FILE, INFO_CACHE, THUMB_DIR
 from ..storage import get_cache_size_kb, save_json
 from ..utils import create_desktop_shortcut, is_installed_copy, open_in_explorer
 from ..version import APP_NAME, VERSION
-from .constants import TAB_SETTINGS, BTN_GREY, BTN_GREY2, BTN_GREY_HOV, SPOTIFY_PANEL, DEEZER_PANEL, SUB_PANEL, TXT_SOFT, TXT_DZ
+from .constants import TAB_SETTINGS, BTN_GREY, BTN_GREY2, BTN_GREY_HOV, SPOTIFY_PANEL, SUB_PANEL, TXT_SOFT
 
 _SUBTITLE_OPTIONS = [("none", "subtitle_none"), ("auto", "subtitle_auto"), ("all", "subtitle_lbl")]
 # Clé interne -> nom affiché (none/file sont traduits)
@@ -83,46 +81,17 @@ class SettingsTabMixin:
         self._lbl_sp_status = ctk.CTkLabel(sp, text="", font=ctk.CTkFont(size=11), text_color="#888"); self._lbl_sp_status.grid(row=7, column=0, padx=14, pady=(0,4), sticky="w")
         self._btn_sp_save = ctk.CTkButton(sp, text="", height=36, command=self._save_spotify_creds); self._btn_sp_save.grid(row=8, column=0, padx=14, pady=(0,14), sticky="ew")
 
-        # ── Deezer Direct ────────────────────────────────────────────────────
+        # ── Deezer (liens retrouvés sur YouTube Music) ───────────────────────
         dzf = ctk.CTkFrame(tab); dzf.grid(row=4, column=0, pady=(0,8), sticky="ew"); dzf.grid_columnconfigure(0, weight=1)
         dz_hdr = ctk.CTkFrame(dzf, fg_color="transparent"); dz_hdr.grid(row=0, column=0, padx=14, pady=(12,2), sticky="w")
         ctk.CTkLabel(dz_hdr, image=self._icon_deezer, text="", width=28, height=28).pack(side="left", padx=(0, 8))
         self._lbl_dz_title = ctk.CTkLabel(dz_hdr, text="", font=ctk.CTkFont(size=13, weight="bold")); self._lbl_dz_title.pack(side="left")
-        self._lbl_dz_badge = ctk.CTkLabel(dzf, text="", font=ctk.CTkFont(size=11),
-                                          text_color="#2ecc71" if dz.HAS_DEEZER_DIRECT else "#e67e22")
-        self._lbl_dz_badge.grid(row=1, column=0, padx=14, pady=(0,4), sticky="w")
-        dz_inst = ctk.CTkFrame(dzf, fg_color=DEEZER_PANEL, corner_radius=8)
-        dz_inst.grid(row=2, column=0, padx=14, pady=(0,8), sticky="ew")
-        self._dz_step_lbls = []
-        for step_key in ["dz_step1","dz_step2","dz_step3"]:
-            lbl = ctk.CTkLabel(dz_inst, text="", font=ctk.CTkFont(size=11), text_color=TXT_DZ, anchor="w"); lbl.pack(padx=10, pady=2, anchor="w")
-            self._dz_step_lbls.append((step_key, lbl))
-        self._lbl_dz_arl = ctk.CTkLabel(dzf, text="", font=ctk.CTkFont(size=12)); self._lbl_dz_arl.grid(row=3, column=0, padx=14, pady=(4,2), sticky="w")
-        self._dz_arl_entry = ctk.CTkEntry(dzf, height=36, font=ctk.CTkFont(size=11), show="*", placeholder_text=self.t("dz_arl_ph"))
-        self._dz_arl_entry.grid(row=4, column=0, padx=14, pady=(0,6), sticky="ew")
-        if (v := self._get_secret("deezer_arl")): self._dz_arl_entry.insert(0, v)
-        self._lbl_dz_status = ctk.CTkLabel(dzf, text="", font=ctk.CTkFont(size=11), text_color="#888")
-        self._lbl_dz_status.grid(row=5, column=0, padx=14, pady=(0,4), sticky="w")
-        dz_btn_row = ctk.CTkFrame(dzf, fg_color="transparent"); dz_btn_row.grid(row=6, column=0, padx=14, pady=(0,8), sticky="ew")
-        dz_btn_row.grid_columnconfigure((0, 1), weight=1)
-        self._btn_dz_save = ctk.CTkButton(dz_btn_row, text="", height=36, command=self._save_deezer_arl); self._btn_dz_save.grid(row=0, column=0, padx=(0,4), sticky="ew")
-        self._btn_dz_test = ctk.CTkButton(dz_btn_row, text="", height=36, fg_color="#1a3a5a", hover_color="#2a5a8a",
-                                          command=self._test_deezer_arl); self._btn_dz_test.grid(row=0, column=1, padx=(4,0), sticky="ew")
-
-        # Fallback YouTube Music
-        fb = ctk.CTkFrame(dzf, fg_color=SUB_PANEL, corner_radius=8)
-        fb.grid(row=7, column=0, padx=14, pady=(0, 14), sticky="ew"); fb.grid_columnconfigure(0, weight=1)
-        fb_row = ctk.CTkFrame(fb, fg_color="transparent"); fb_row.grid(row=0, column=0, padx=12, pady=(10, 4), sticky="ew"); fb_row.grid_columnconfigure(0, weight=1)
-        self._lbl_dz_fallback_title = ctk.CTkLabel(fb_row, text="", font=ctk.CTkFont(size=12, weight="bold")); self._lbl_dz_fallback_title.grid(row=0, column=0, sticky="w")
-        self._dz_fallback_var = ctk.BooleanVar(value=self._config.get("deezer_yt_fallback", True))
-        ctk.CTkSwitch(fb_row, text="", variable=self._dz_fallback_var, onvalue=True, offvalue=False,
-                      width=46, height=24, command=self._save_deezer_fallback_pref).grid(row=0, column=1)
-        self._lbl_dz_fallback_desc = ctk.CTkLabel(fb, text="", font=ctk.CTkFont(size=11), text_color="#888", justify="left", anchor="w")
-        self._lbl_dz_fallback_desc.grid(row=1, column=0, padx=12, pady=(0, 10), sticky="w")
+        self._lbl_dz_info = ctk.CTkLabel(dzf, text="", font=ctk.CTkFont(size=11), text_color="#888", justify="left", anchor="w")
+        self._lbl_dz_info.grid(row=1, column=0, padx=14, pady=(0,8), sticky="w")
 
         # Connexions simultanées
         par = ctk.CTkFrame(dzf, fg_color=SUB_PANEL, corner_radius=8)
-        par.grid(row=8, column=0, padx=14, pady=(0, 14), sticky="ew"); par.grid_columnconfigure(0, weight=1)
+        par.grid(row=2, column=0, padx=14, pady=(0, 14), sticky="ew"); par.grid_columnconfigure(0, weight=1)
         par_hdr = ctk.CTkFrame(par, fg_color="transparent"); par_hdr.grid(row=0, column=0, padx=12, pady=(10, 2), sticky="ew"); par_hdr.grid_columnconfigure(0, weight=1)
         self._lbl_dz_par_title = ctk.CTkLabel(par_hdr, text="", font=ctk.CTkFont(size=12, weight="bold")); self._lbl_dz_par_title.grid(row=0, column=0, sticky="w")
         par_init = self._config.get("deezer_parallel", 3)
@@ -230,15 +199,8 @@ class SettingsTabMixin:
         if self._config.get("spotify_client_id") and self._get_secret("spotify_client_secret"):
             self._lbl_sp_status.configure(text=t("sp_status_ok"), text_color="#2ecc71")
         # Deezer
-        self._lbl_dz_title.configure(text=t("dz_title")); self._lbl_dz_arl.configure(text=t("dz_arl_lbl"))
-        self._lbl_dz_badge.configure(text=t("dz_enabled") if dz.HAS_DEEZER_DIRECT else t("dz_disabled"))
-        self._btn_dz_save.configure(text=t("dz_save")); self._btn_dz_test.configure(text=t("dz_test"))
-        for key, lbl in self._dz_step_lbls: lbl.configure(text=t(key))
-        if self._get_secret("deezer_arl"):
-            self._lbl_dz_status.configure(text=t("dz_arl_ok"), text_color="#2ecc71")
-        self._lbl_dz_fallback_title.configure(text=t("dz_fallback_title"))
+        self._lbl_dz_title.configure(text=t("dz_title")); self._lbl_dz_info.configure(text=t("dz_info"))
         self._lbl_dz_par_title.configure(text=t("dz_parallel_title")); self._lbl_dz_par_hint.configure(text=t("dz_parallel_hint"))
-        self._update_dz_fallback_label()
         # Aide
         self._lbl_help_title.configure(text=t("help_section_title")); self._lbl_help_desc.configure(text=t("help_section_desc"))
         self._btn_help.configure(text=t("help_btn"))
@@ -305,41 +267,8 @@ class SettingsTabMixin:
         self._set_secret("spotify_client_secret", sec)
         save_json(CONFIG_FILE, self._config)
         ok = bool(cid and sec)
-        self._lbl_sp_status.configure(text=self.t("sp_status_ok") if ok else self.t("dz_arl_empty"),
+        self._lbl_sp_status.configure(text=self.t("sp_status_ok") if ok else self.t("sp_status_empty"),
                                       text_color="#2ecc71" if ok else "#f0a500")
-
-    def _save_deezer_arl(self):
-        arl = self._dz_arl_entry.get().strip()
-        self._set_secret("deezer_arl", arl)
-        save_json(CONFIG_FILE, self._config)
-        self._lbl_dz_status.configure(text=self.t("dz_arl_ok") if arl else self.t("dz_arl_empty"),
-                                      text_color="#2ecc71" if arl else "#f0a500")
-
-    def _test_deezer_arl(self):
-        arl = self._dz_arl_entry.get().strip()
-        if not arl:
-            self._lbl_dz_status.configure(text=self.t("dz_arl_missing"), text_color="#e74c3c"); return
-        if not dz.HAS_DEEZER_DIRECT:
-            self._lbl_dz_status.configure(text=self.t("dz_crypto_missing"), text_color="#e74c3c"); return
-        self._lbl_dz_status.configure(text=self.t("dz_connecting"), text_color="#f0a500")
-        def _test():
-            try:
-                dz.session(arl)
-                self.after(0, lambda: self._lbl_dz_status.configure(text=self.t("dz_connected"), text_color="#2ecc71"))
-            except Exception as e:
-                msg = self.t("dz_connect_fail") + str(e)
-                self.after(0, lambda: self._lbl_dz_status.configure(text=msg, text_color="#e74c3c"))
-        threading.Thread(target=_test, daemon=True).start()
-
-    def _save_deezer_fallback_pref(self):
-        self._config["deezer_yt_fallback"] = self._dz_fallback_var.get()
-        save_json(CONFIG_FILE, self._config)
-        self._update_dz_fallback_label()
-
-    def _update_dz_fallback_label(self):
-        on = self._dz_fallback_var.get()
-        self._lbl_dz_fallback_desc.configure(text=self.t("dz_fallback_on" if on else "dz_fallback_off"),
-                                             text_color="#888" if on else "#e67e22")
 
     # ── Cookies ──────────────────────────────────────────────────────────────
 
@@ -387,7 +316,7 @@ class SettingsTabMixin:
         info = [f"{APP_NAME} {VERSION}", self._versions_text().replace("\n", " "),
                 f"Windows : {platform.platform()}", f"Python : {platform.python_version()}",
                 f"exe : {getattr(sys, 'frozen', False)} | installé : {is_installed_copy()}",
-                f"ffmpeg : {self._ffmpeg} | Deezer Direct : {dz.HAS_DEEZER_DIRECT}",
+                f"ffmpeg : {self._ffmpeg}",
                 f"cookies : {self._config.get('cookies_source', 'none')}"]
         self.clipboard_clear()
         self.clipboard_append(build_report(info))

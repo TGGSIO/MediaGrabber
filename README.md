@@ -19,7 +19,7 @@ The installer is not signed, so Windows may show a warning the first time. Click
 - Download video (MP4, up to 2K) or audio (MP3, WAV, M4A).
 - Download playlists and albums, with a download queue.
 - Cut a short clip from a video.
-- Spotify downloads through spotDL, Deezer downloads with a fallback to YouTube Music.
+- Spotify and Deezer links: each track is found and downloaded from YouTube Music.
 - Convert local files, one at a time or in batch.
 - Download history with search and filters.
 - Synced lyrics, drag and drop, clipboard detection.
@@ -40,7 +40,7 @@ The other tabs:
 
 - **Convert**: pick a file or a whole folder, choose the output format, click Convert.
 - **History**: find past downloads, download again, or export the list as CSV.
-- **Settings**: Spotify key, Deezer account, browser cookies for YouTube, speed limit, theme and more.
+- **Settings**: Spotify key, browser cookies for YouTube, speed limit, theme and more.
 
 | History | Settings |
 |---|---|
@@ -64,7 +64,7 @@ python download_deno.py
 python mediagrabber.py
 ```
 
-Spotify and Deezer credentials are stored encrypted on your computer (Windows DPAPI), never in the project folder.
+The Spotify key is stored encrypted on your computer (Windows DPAPI), never in the project folder.
 
 ## Build the installer
 
@@ -73,7 +73,7 @@ Spotify and Deezer credentials are stored encrypted on your computer (Windows DP
 
 ## Tests
 
-Run `lancer_tests.bat`. It checks the interface, the download queue, encryption, the yt-dlp auto-update and real YouTube downloads (138 checks). It uses a temporary config, so your real settings and history are not touched. An internet connection is needed.
+Run `lancer_tests.bat`. It checks the interface, the download queue, encryption, the yt-dlp auto-update and real YouTube downloads (140 checks). It uses a temporary config, so your real settings and history are not touched. An internet connection is needed.
 
 ## Project layout
 
