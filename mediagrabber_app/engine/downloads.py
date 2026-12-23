@@ -1,0 +1,552 @@
+"""Télécharger : aperçu, file d'attente, journal, progression, presse-papier, dépôt, partage."""
+
+import base64
+import hashlib
+import itertools
+import os
+import re
+import subprocess
+import sys
+import threading
+import urllib.request
+from datetime import datetime
+from io import BytesIO
+
+import yt_dlp
+from PIL import Image, ImageOps
+
+from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA
+from ..logs import log
+from ..media_info import estimate, parse_time, quality_summary
+from ..paths import HISTORY_FILE, INFO_CACHE, MEDIA_EXTS, NO_WINDOW, THUMB_DIR
+from ..storage import save_json
+from ..utils import cache_key, extract_domain, is_media_url, now_str, open_in_explorer
+
+HISTORY_MAX = 5000
+LOG_MAX = 350
+THUMB_SIZE = (640, 360)
+
+
+def _data_uri(raw, mime="image/jpeg"):
+    return f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")
+
+
+def is_playlist_url(url):
+    # "watch?v=...&list=..." n'est PAS une playlist : YouTube attache un list= à presque toutes les vidéos
+    u = url.lower()
+    return "/playlist" in u or "/browse/" in u
+
+
+class DownloadsMixin:
+
+    def _init_downloads(self):
+        self._cancel_event = threading.Event()
+        self._is_downloading = False
+        self._queue = []; self._queue_lock = threading.RLock(); self._queue_ids = itertools.count(1)
+        self._stop_queue = False
+        self._last_result = None; self._item_error = None
+        self._current = None              # élément affiché sur la carte
+        self._result = None               # bilan de la dernière file
+        self._status = {"text": "", "kind": "idle"}
+        self._progress = {}
+        self._log_lines = []; self._log_lock = threading.Lock()
+        self._spotdl_proc = None
+        self._last_dl_path = None; self._last_dl_files = []
+        self._share = None; self._share_info = None
+        self._thumb_small = {}
+        self._clip_last = ""
+
+    # ── Aperçu d'un lien ─────────────────────────────────────────────────────
+
+    def _is_spotdl_url(self, url):
+        # YouTube Music n'utilise pas spotDL : ses playlists passent par yt-dlp
+        return "spotify.com" in url
+
+    def _is_deezer_url(self, url):
+        return "deezer.com" in url or "deezer.page.link" in url
+
+    def _source(self, url):
+        return "spotify" if self._is_spotdl_url(url) else "deezer" if self._is_deezer_url(url) else ""
+
+    def preview(self, url):
+        """Titre, miniature, durée, qualités d'un lien. `found` est faux si le site ne répond pas."""
+        url = (url or "").strip()
+        base = {"url": url, "site": extract_domain(url), "source": self._source(url), "found": False,
+                "playlist": is_playlist_url(url), "clip": not is_playlist_url(url) and not self._source(url)}
+        if base["source"]:
+            return base          # yt-dlp ne sait pas lire Spotify / Deezer : inutile d'attendre un échec
+        info = self._info_cache.get(cache_key(url)) or self._fetch_info(url)
+        if not info:
+            return base
+        q = info.get("q") if (info.get("q") or {}).get("h") else None
+        formats = {}
+        if q:
+            for key in FORMAT_KEYS:
+                res, size, wanted = estimate(q, key)
+                formats[key] = {"res": res, "size": size, "wanted": wanted}
+        return {**base, "found": True, "title": info["title"], "author": info.get("author", ""),
+                "duration": info.get("duration", 0), "count": info.get("count"),
+                "clip": base["clip"] and not info.get("count"),
+                "best": f"{q['h'][0][0]}p" if q else "", "formats": formats, "thumb": self._thumb_big(url)}
+
+    def _fetch_info(self, url):
+        try:
+            with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "noplaylist": not is_playlist_url(url),
+                                   "extract_flat": "in_playlist", **self._ytdlp_cookie_opts()}) as ydl:
+                info = ydl.extract_info(url, download=False)
+                q = quality_summary(info, ydl) if info and "entries" not in info else None
+        except Exception as e:
+            log.info("Aperçu impossible pour %s : %s", url, str(e).splitlines()[-1] if str(e) else e)
+            return None
+        if not info:
+            return None
+        if "entries" in info:
+            entries = [e for e in (info.get("entries") or []) if e]
+            first = entries[0] if entries else {}
+            thumb_url = first.get("thumbnail") or ((first.get("thumbnails") or [{}])[-1].get("url", ""))
+            data = {"title": info.get("title") or "Playlist", "count": len(entries)}
+        else:
+            thumb_url = info.get("thumbnail", "")
+            data = {"title": info.get("title") or "?", "duration": int(info.get("duration") or 0)}
+        data["author"] = info.get("uploader") or info.get("channel") or ""
+        return self._remember(url, data, thumb_url, q)
+
+    def _remember(self, url, data, thumb_url, q=None):
+        """Garde un aperçu (200 au plus) et sa miniature sur le disque."""
+        data = {**data, "q": q, "thumb_path": None, "cached_at": datetime.now().isoformat()}
+        if thumb_url:
+            try:
+                with urllib.request.urlopen(thumb_url, timeout=6) as r:
+                    pil = Image.open(BytesIO(r.read())).convert("RGB")
+                # Recadrée au centre : avant, une image carrée était étirée
+                pil = ImageOps.fit(pil, THUMB_SIZE, Image.LANCZOS)
+                path = os.path.join(THUMB_DIR, hashlib.md5(cache_key(url).encode()).hexdigest() + ".jpg")
+                pil.save(path, "JPEG", quality=86); data["thumb_path"] = path
+            except (OSError, ValueError):
+                pass
+        with self._queue_lock:
+            self._info_cache[cache_key(url)] = data
+            while len(self._info_cache) > 200:
+                del self._info_cache[next(iter(self._info_cache))]
+            save_json(INFO_CACHE, dict(self._info_cache))
+        return data
+
+    def _cached_info(self, url):
+        key = cache_key(url)
+        # "v2|" : aperçus gardés par la version 2.x, encore utiles pour les miniatures
+        return self._info_cache.get(key) or self._info_cache.get("v2|" + key.split("|", 1)[1]) or {}
+
+    def _thumb_big(self, url):
+        try:
+            with open(self._cached_info(url).get("thumb_path") or "", "rb") as f:
+                return _data_uri(f.read())
+        except OSError:
+            return ""
+
+    def thumbs(self, urls, big=False):
+        """Miniatures pour les listes : {adresse: image} (vide si inconnue)."""
+        if big:
+            return {u: self._thumb_big(str(u)) for u in list(urls)[:3]}
+        out = {}
+        for url in list(urls)[:300]:
+            path = self._cached_info(str(url)).get("thumb_path") or ""
+            if path not in self._thumb_small:
+                small = ""
+                if path:
+                    try:
+                        buf = BytesIO()
+                        with Image.open(path) as im:
+                            ImageOps.fit(im.convert("RGB"), (144, 81), Image.LANCZOS).save(buf, "JPEG", quality=82)
+                        small = _data_uri(buf.getvalue())
+                    except (OSError, ValueError):
+                        pass
+                self._thumb_small[path] = small
+            out[url] = self._thumb_small[path]
+        return out
+
+    # ── Journal / état / progression ─────────────────────────────────────────
+
+    def _log(self, msg):
+        msg = msg.strip()
+        if not msg:
+            return
+        log.info("journal | %s", msg)      # part aussi dans le rapport d'erreur
+        with self._log_lock:
+            self._log_lines.append(msg)
+            del self._log_lines[:-LOG_MAX]
+        self.emit("log", msg)
+
+    def log_clear(self):
+        with self._log_lock:
+            self._log_lines.clear()
+        return True
+
+    def _set_status(self, text, kind="work"):
+        """kind : idle, work, ok, warn, error."""
+        self._status = {"text": text, "kind": kind}
+        self.emit("status", self._status)
+
+    def _set_progress(self, **values):
+        """value : 0 à 1, ou None si on ne peut pas savoir. done/total en octets, speed en octets/s, eta en s."""
+        self._progress = {**self._progress, **values}
+        self.emit("progress", self._progress)
+
+    def _progress_reset(self):
+        self._progress = {"value": None, "done": 0, "total": 0, "speed": 0, "eta": None, "index": 0, "count": 0}
+        self.emit("progress", self._progress)
+
+    def _fail(self, text, hint=None):
+        """Note l'échec de l'élément en cours : journal, conseil, carte."""
+        self._item_error = {"text": text, "hint": hint or ""}
+        self._log(self.t("log_error").format(msg=text))
+        if hint: self._log(hint)
+        self._set_status(self.t("error"), "error")
+
+    # ── Historique (appelé par les téléchargements) ──────────────────────────
+
+    def _history_add(self, title, url, fmt_label, folder, save=True):
+        entry = {"title": title, "url": url, "format": fmt_label, "folder": folder, "date": now_str()}
+        with self._history_lock:
+            self._history.insert(0, entry)
+            del self._history[HISTORY_MAX:]
+            if save: save_json(HISTORY_FILE, list(self._history))
+        if save: self.emit("history")
+
+    def _history_save(self):
+        with self._history_lock:
+            save_json(HISTORY_FILE, list(self._history))
+        self.emit("history")
+
+    # ── File d'attente ───────────────────────────────────────────────────────
+    # Les éléments passent un par un. Le format est figé à l'ajout : on peut
+    # donc mettre un MP3 puis un MP4 à la suite.
+
+    def _queue_pending(self):
+        return [q for q in self._queue if q["status"] == "pending"]
+
+    def _queue_has(self, url):
+        return any(q["url"] == url and q["status"] in ("pending", "running") for q in self._queue)
+
+    def _queue_item_public(self, q):
+        info = self._cached_info(q["url"])
+        return {"id": q["id"], "url": q["url"], "title": q.get("title") or info.get("title") or "",
+                "author": info.get("author", ""), "site": extract_domain(q["url"]), "format": self._item_label(q),
+                "audio": q["audio"], "clip": q["clip"], "status": q["status"], "error": q.get("error")}
+
+    def _item_label(self, q):
+        return q["fmt_label"] if not q["fmt_key"] else self.t(q["fmt_key"])
+
+    def _emit_queue(self):
+        self.emit("queue", self._queue_state())
+
+    def _queue_state(self):
+        with self._queue_lock:
+            return {"items": [self._queue_item_public(q) for q in self._queue[-200:]],
+                    "current": self._current, "busy": self._is_downloading, "result": self._result}
+
+    def _download_state(self):
+        with self._log_lock:
+            lines = list(self._log_lines)
+        return {"queue": self._queue_state(), "status": self._status, "progress": self._progress,
+                "log": lines, "share": self._share_info}
+
+    def _make_item(self, url, fmt_key, clip):
+        """(élément, None) ou (None, code d'erreur)."""
+        fmt = FORMATS_DATA[fmt_key]; label = self.t(fmt_key)
+        if self._is_spotdl_url(url):
+            if not self._config.get("spotify_client_id"):
+                return None, "spot_no_key"
+            fmt_key, label, fmt = None, "MP3 (Spotify)", FORMATS_DATA["fmt_mp3_320"]
+        elif fmt.get("audio_only") and not self._ffmpeg:
+            return None, "no_ffmpeg"
+        return {"id": next(self._queue_ids), "url": url, "fmt_key": fmt_key, "fmt_label": label, "fmt": fmt,
+                "audio": bool(fmt.get("audio_only")), "clip": clip, "status": "pending"}, None
+
+    def _queue_add(self, urls, clip=None, fmt_key=None):
+        """Ajoute des liens (doublons ignorés). Renvoie (nombre ajouté, dernier code d'erreur)."""
+        added, error = 0, None
+        with self._queue_lock:
+            for url in urls:
+                if self._queue_has(url):
+                    error = error or "queue_dup"; continue
+                item, err = self._make_item(url, fmt_key or self._current_format_key(), clip)
+                if err:
+                    error = err; continue
+                self._queue.append(item); added += 1
+        if added:
+            self._emit_queue()
+        return added, error
+
+    def _read_clip(self, start, end):
+        """(début, fin) en secondes, ou None si vide. Lève ValueError."""
+        s, e = parse_time(start), parse_time(end)
+        if s is None and e is None:
+            return None
+        s = s or 0.0
+        if e is not None and e <= s:
+            raise ValueError("fin avant début")
+        return (s, e)
+
+    def _refused(self, code):
+        return {"ok": False, "code": code, "text": self.t(code)}
+
+    def add(self, url, clip_start="", clip_end="", start=True):
+        """Boutons « Télécharger » (start) et « Ajouter à la file »."""
+        url = (url or "").strip()
+        if not re.match(r"https?://\S+$", url):
+            return self._refused("bad_link")
+        try:
+            clip = self._read_clip(clip_start, clip_end)
+        except ValueError:
+            return self._refused("clip_invalid")
+        if clip and (self._source(url) or is_playlist_url(url)):
+            self._log(self.t("log_clip_no")); clip = None
+        added, err = self._queue_add([url], clip=clip)
+        if not added and not (start and err == "queue_dup"):
+            return self._refused(err)
+        if start:
+            self.queue_start()
+        self._fill_titles([url])
+        return {"ok": True}
+
+    def _fill_titles(self, urls):
+        """Cherche en arrière-plan le titre des liens ajoutés sans aperçu (quelques-uns seulement)."""
+        todo = [u for u in urls if not self._source(u) and not self._cached_info(u).get("title")]
+        if not todo or len(todo) > 5:
+            return
+        def work():
+            for u in todo:
+                if self.closing.is_set(): return
+                if self._fetch_info(u): self._emit_queue()
+        threading.Thread(target=work, daemon=True, name="titles").start()
+
+    def queue_remove(self, item_id):
+        with self._queue_lock:
+            self._queue[:] = [q for q in self._queue if q["id"] != item_id or q["status"] == "running"]
+        self._emit_queue(); return True
+
+    def queue_clear_finished(self):
+        with self._queue_lock:
+            self._queue[:] = [q for q in self._queue if q["status"] in ("pending", "running")]
+        self._emit_queue(); return True
+
+    def queue_retry(self, item_id):
+        with self._queue_lock:
+            for q in self._queue:
+                if q["id"] == item_id and q["status"] in ("error", "cancelled"):
+                    q["status"] = "pending"; q["error"] = None
+        self.queue_start(); return True
+
+    def queue_start(self):
+        with self._queue_lock:
+            if self._is_downloading or not self._queue_pending():
+                return False
+            self._is_downloading = True; self._stop_queue = False
+            self._cancel_event.clear()
+            self._last_dl_files = []; self._result = None
+        self.share_stop()
+        self._emit_queue()
+        threading.Thread(target=self._queue_runner, daemon=True, name="queue").start()
+        return True
+
+    def cancel(self):
+        """Annule l'élément en cours et met la file en pause (les suivants restent)."""
+        if self._is_downloading:
+            self._stop_queue = True
+            self._cancel_event.set()
+            self._kill_spotdl()
+        return True
+
+    def _run_item(self, item):
+        url = item["url"]
+        self._log(self.t("log_start").format(url=url))
+        if self._is_deezer_url(url):
+            self._deezer_worker(url, item["fmt_label"], item["fmt"])
+        elif self._is_spotdl_url(url):
+            self._spotdl_worker(url)
+        else:
+            self._dl_worker(url, item["fmt_label"], item["fmt"], item["clip"])
+
+    def _queue_runner(self):
+        files, tally = [], {"ok": 0, "bad": 0, "cancelled": 0}
+        item = None
+        while True:
+            with self._queue_lock:
+                item = None if self._stop_queue else next(iter(self._queue_pending()), None)
+                if item is None:
+                    # Sous le verrou : un lien ajouté au même instant relancera bien la file
+                    self._is_downloading = False
+                    break
+                item["status"] = "running"; self._current = item["id"]
+            self._cancel_event.clear()
+            self._last_result = "error"; self._last_dl_files = []; self._item_error = None
+            self._progress_reset(); self._set_status(self.t("w_prepare")); self._emit_queue()
+            log.info("Téléchargement : %s [%s]", item["url"], item["fmt_label"])
+            # Un lien qui échoue ne bloque pas la suite de la file
+            try:
+                self._run_item(item)
+            except Exception as e:
+                log.exception("Erreur sur %s", item["url"])
+                self._fail(self.t("log_item_error").format(url=item["url"], msg=e))
+            if self._cancel_event.is_set():
+                item["status"] = "cancelled"; tally["cancelled"] += 1
+            elif self._last_result == "ok":
+                item["status"] = "done"; tally["ok"] += 1
+            else:
+                item["status"] = "error"; tally["bad"] += 1
+                item["error"] = self._item_error or {"text": self.t("log_no_file"), "hint": ""}
+            log.info("→ %s : %s", item["url"], item["status"])
+            files.extend(self._last_dl_files)
+        self._last_dl_files = [f for f in files if os.path.isfile(f)]
+        self._result = {**tally, "files": len(self._last_dl_files),
+                        "bytes": sum(os.path.getsize(f) for f in self._last_dl_files)}
+        self._emit_queue()
+
+    def _finish_ok(self, out_folder, files):
+        """À appeler par un téléchargement réussi."""
+        self._last_result = "ok"
+        self._last_dl_path = out_folder
+        self._last_dl_files = [f for f in files if os.path.isfile(f)]
+
+    def _kill_spotdl(self):
+        """Arrête spotDL ET ses sous-programmes (ffmpeg compris)."""
+        proc = self._spotdl_proc
+        if not proc or proc.poll() is not None:
+            return
+        if sys.platform == "win32":
+            try:
+                subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                               capture_output=True, timeout=3, **NO_WINDOW)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+        try: proc.kill()
+        except OSError: pass
+
+    # ── Import d'une liste, dépôt sur la fenêtre ─────────────────────────────
+
+    @staticmethod
+    def _links_in_file(path):
+        with open(path, encoding="utf-8", errors="ignore") as f:
+            return [s for line in f if (s := line.strip().lstrip("\ufeff")).startswith(("http://", "https://"))]
+
+    def import_list(self):
+        """Ouvre un .txt (un lien par ligne) et lance tout."""
+        picked = self.host.pick_files(self.t("import_dialog"), [(self.t("text_file"), ("*.txt",)),
+                                                                (self.t("all_files"), ("*.*",))])
+        if not picked:
+            return {"ok": False, "code": "none"}
+        try:
+            urls = self._links_in_file(picked[0])
+        except OSError as e:
+            return {"ok": False, "code": "file", "text": str(e)}
+        added, err = self._queue_add(urls)
+        if not added:
+            return self._refused(err if err in ("spot_no_key", "no_ffmpeg") else "import_empty")
+        self._log(self.t("log_import").format(name=os.path.basename(picked[0]), n=added))
+        self.queue_start(); self._fill_titles(urls)
+        return {"ok": True, "text": self.t("imported").format(n=added)}
+
+    def drop(self, paths=(), text=""):
+        """Liens, fichiers .txt ou fichiers à convertir lâchés sur la fenêtre."""
+        urls = [w for w in (text or "").split() if w.startswith(("http://", "https://"))]
+        media = []
+        for p in paths:
+            if not os.path.isfile(p):
+                if os.path.isdir(p): media.append(p)
+            elif p.lower().endswith(".txt"):
+                try: urls += self._links_in_file(p)
+                except OSError: pass
+            elif p.lower().endswith(MEDIA_EXTS):
+                media.append(p)
+        urls = list(dict.fromkeys(urls))
+        res = {"links": 0, "files": 0, "text": ""}
+        if urls:
+            res["links"], err = self._queue_add(urls)
+            if res["links"]:
+                res["text"] = self.t("imported").format(n=res["links"]) if res["links"] > 1 else self.t("queue_added")
+                if self._config.get("dnd_autostart", True): self.queue_start()
+                self._fill_titles(urls)
+            else:
+                res["text"] = self.t(err)
+        if media:
+            res["files"] = self.conv_add(media)
+        if (urls or paths) and not res["links"] and not res["files"] and not res["text"]:
+            res["text"] = self.t("conv_none")
+        self.emit("dropped", res)
+        return res
+
+    # ── Dossiers ─────────────────────────────────────────────────────────────
+
+    def choose_folder(self):
+        f = self.host.pick_folder(self._out_folder)
+        if f:
+            self._out_folder = f; self._save_config(out_folder=f)
+        return self._folder_name(self._out_folder)
+
+    def _folder_name(self, path):
+        return {"path": os.path.normpath(path), "name": os.path.basename(os.path.normpath(path)) or path}
+
+    def set_format(self, key):
+        self._save_config(format_key=key if key in FORMAT_KEYS else DEFAULT_FORMAT_KEY)
+        return self._config["format_key"]
+
+    def open_result(self):
+        """Ouvre le dossier d'arrivée (montre le fichier s'il n'y en a qu'un)."""
+        if len(self._last_dl_files) == 1 and os.path.isfile(self._last_dl_files[0]):
+            open_in_explorer(self._last_dl_files[0])
+        else:
+            open_in_explorer(self._last_dl_path or self._out_folder)
+        return True
+
+    # ── Partage vers le téléphone ────────────────────────────────────────────
+
+    def share_start(self):
+        import qrcode
+        from ..share import LocalShare
+        share = LocalShare(self._last_dl_files)
+        if not share.has_files:
+            return self._refused("qr_none")
+        self.share_stop()    # un seul partage à la fois
+        try:
+            url = share.start()
+        except OSError as e:
+            return {"ok": False, "code": "share", "text": str(e)}
+        self._share = share
+        qr = qrcode.QRCode(box_size=8, border=1); qr.add_data(url); qr.make(fit=True)
+        buf = BytesIO(); qr.make_image(fill_color="black", back_color="white").convert("RGB").save(buf, "PNG")
+        self._share_info = {"ok": True, "url": url, "image": _data_uri(buf.getvalue(), "image/png"),
+                            "files": len(self._last_dl_files)}
+        return self._share_info
+
+    def share_stop(self):
+        share, self._share, self._share_info = self._share, None, None
+        if share:
+            try: share.stop()
+            except OSError: pass
+        return True
+
+    # ── Presse-papier ────────────────────────────────────────────────────────
+
+    def paste(self):
+        return (self.host.clipboard_text() or "").strip()
+
+    def _clip_watch(self):
+        """Chaque seconde : un nouveau lien copié ? Ce qui était copié avant le lancement est ignoré."""
+        seq = self.host.clipboard_seq(); self._clip_last = self.paste()
+        while not self.closing.wait(1):
+            try:
+                new = self.host.clipboard_seq()
+                if new != seq:
+                    seq = new; self._clip_check()
+            except Exception:
+                log.exception("Presse-papier")
+
+    def _clip_check(self):
+        if not self._config.get("clipboard_watch", True):
+            return
+        txt = self.paste()
+        if txt == self._clip_last:
+            return
+        self._clip_last = txt
+        if is_media_url(txt) and not self._queue_has(txt):
+            self.emit("clip", {"url": txt, "site": extract_domain(txt)})

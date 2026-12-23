@@ -1,3 +1,5 @@
+<img src="docs/logo.png" alt="Logo di MediaGrabber" width="96">
+
 # MediaGrabber
 
 [English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | **Italiano** | [Português](README.pt.md)
@@ -10,9 +12,11 @@ Funziona con YouTube, Spotify, Deezer, TikTok, Twitch e oltre 1000 altri siti su
 ## Download
 
 Scarica l'installer per Windows dalla [pagina Releases](https://github.com/TGGSIO/MediaGrabber/releases/latest).
-Avvia `MediaGrabber_Setup_v2.3.exe` e segui i passaggi. Non servono i diritti di amministratore.
+Avvia `MediaGrabber_Setup_v2.4.exe` e segui i passaggi. Non servono i diritti di amministratore.
 
 L'installer non è firmato, quindi Windows può mostrare un avviso la prima volta. Clicca su "Ulteriori informazioni" e poi su "Esegui comunque".
+
+L'app usa WebView2, un componente gratuito di Microsoft già presente in Windows 11 e in quasi tutti i PC con Windows 10. Se manca, l'app apre la pagina per scaricarlo.
 
 ## Funzioni
 
@@ -30,8 +34,8 @@ L'installer non è firmato, quindi Windows può mostrare un avviso la prima volt
 ## Come si usa
 
 1. Copia il link di un video e incollalo nella scheda Download. L'app mostra titolo, durata e qualità disponibili.
-2. Scegli un formato e una cartella di destinazione. Per tenere solo una parte del video, inserisci inizio e fine della clip (Clip).
-3. Clicca su Download. Oppure clicca su "+ Queue" per aggiungere più link e scaricarli uno dopo l'altro.
+2. Scegli un formato e una cartella di destinazione. Per tenere solo una parte del video, attiva "Keep only a clip" e indica inizio e fine.
+3. Clicca su Download. Oppure clicca su "Add to queue" per aggiungere più link e scaricarli uno dopo l'altro.
 4. Alla fine, clicca su "Open folder", o su "Send to phone" per ottenere un codice QR.
 
 ![Download completato](docs/screenshots/02_download_done.png)
@@ -46,11 +50,12 @@ Le altre schede:
 |---|---|
 | ![Scheda History](docs/screenshots/04_history.png) | ![Scheda Settings](docs/screenshots/05_settings.png) |
 
-| Converti | Modalità chiara |
+| Converti | Modalità scura |
 |---|---|
-| ![Scheda Convert](docs/screenshots/03_convert.png) | ![Modalità chiara](docs/screenshots/06_light_mode.png) |
+| ![Scheda Convert](docs/screenshots/03_convert.png) | ![Modalità scura](docs/screenshots/06_dark_mode.png) |
 
 L'interfaccia dell'app è disponibile in inglese e francese.
+I video mostrati nelle schermate sono esempi inventati.
 
 ## Avvio dal codice sorgente
 
@@ -75,16 +80,18 @@ La chiave Spotify è salvata cifrata sul tuo computer (Windows DPAPI), mai nella
 
 ## Test
 
-Avvia `lancer_tests.bat`. Controlla l'interfaccia, la coda di download, la cifratura, l'aggiornamento automatico di yt-dlp e veri download da YouTube (140 controlli). Usa una configurazione temporanea, quindi le tue impostazioni e la tua cronologia reali non vengono toccate. Serve una connessione a internet.
+Avvia `lancer_tests.bat`. Controlla l'interfaccia, la coda di download, la cifratura, l'aggiornamento automatico di yt-dlp e veri download da YouTube (oltre 300 controlli). Usa una configurazione temporanea, quindi le tue impostazioni e la tua cronologia reali non vengono toccate. Serve una connessione a internet.
 
 ## Struttura del progetto
 
 ```
-mediagrabber.py        punto di ingresso
-mediagrabber_app/      codice dell'app (download, Deezer, salvataggio, traduzioni)
-mediagrabber_app/ui/   interfaccia (un file per scheda, download)
-tests/                 test automatici
-docs/screenshots/      immagini di questo README
+mediagrabber.py            punto di ingresso
+mediagrabber_app/          codice dell'app (Deezer, salvataggio, traduzioni)
+mediagrabber_app/engine/   download, conversione, cronologia, impostazioni
+mediagrabber_app/window/   la finestra di Windows
+mediagrabber_app/web/      l'interfaccia (HTML, CSS, JavaScript)
+tests/                     test automatici
+docs/screenshots/          immagini di questo README
 ```
 
 ## Avvertenza

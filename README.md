@@ -1,3 +1,5 @@
+<img src="docs/logo.png" alt="MediaGrabber logo" width="96">
+
 # MediaGrabber
 
 **English** | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [Português](README.pt.md)
@@ -10,9 +12,11 @@ It works with YouTube, Spotify, Deezer, TikTok, Twitch and the 1000+ other sites
 ## Download
 
 Get the Windows installer from the [Releases page](https://github.com/TGGSIO/MediaGrabber/releases/latest).
-Run `MediaGrabber_Setup_v2.3.exe` and follow the steps. No admin rights needed.
+Run `MediaGrabber_Setup_v2.4.exe` and follow the steps. No admin rights needed.
 
 The installer is not signed, so Windows may show a warning the first time. Click "More info", then "Run anyway".
+
+The app uses WebView2, a free Microsoft component already present on Windows 11 and most Windows 10 PCs. If it is missing, the app opens its download page.
 
 ## Features
 
@@ -30,8 +34,8 @@ The installer is not signed, so Windows may show a warning the first time. Click
 ## How to use
 
 1. Copy a video link and paste it in the Download tab. The app shows the title, the length and the available qualities.
-2. Pick a format and a destination folder. To keep only part of the video, fill in the Clip start and end times.
-3. Click Download. Click "+ Queue" instead to add several links and download them one after another.
+2. Pick a format and a destination folder. To keep only part of the video, turn on "Keep only a clip" and type the start and end times.
+3. Click Download. Click "Add to queue" instead to add several links and download them one after another.
 4. When it is done, click "Open folder", or "Send to phone" to get a QR code.
 
 ![Download finished](docs/screenshots/02_download_done.png)
@@ -46,9 +50,11 @@ The other tabs:
 |---|---|
 | ![History tab](docs/screenshots/04_history.png) | ![Settings tab](docs/screenshots/05_settings.png) |
 
-| Convert | Light mode |
+| Convert | Dark mode |
 |---|---|
-| ![Convert tab](docs/screenshots/03_convert.png) | ![Light mode](docs/screenshots/06_light_mode.png) |
+| ![Convert tab](docs/screenshots/03_convert.png) | ![Dark mode](docs/screenshots/06_dark_mode.png) |
+
+The videos shown in the screenshots are made-up examples.
 
 ## Run from source
 
@@ -73,16 +79,18 @@ The Spotify key is stored encrypted on your computer (Windows DPAPI), never in t
 
 ## Tests
 
-Run `lancer_tests.bat`. It checks the interface, the download queue, encryption, the yt-dlp auto-update and real YouTube downloads (140 checks). It uses a temporary config, so your real settings and history are not touched. An internet connection is needed.
+Run `lancer_tests.bat`. It checks the interface, the download queue, encryption, the yt-dlp auto-update and real YouTube downloads (over 300 checks). It uses a temporary config, so your real settings and history are not touched. An internet connection is needed.
 
 ## Project layout
 
 ```
-mediagrabber.py        entry point
-mediagrabber_app/      app code (downloads, Deezer, storage, translations)
-mediagrabber_app/ui/   interface (one file per tab, download workers)
-tests/                 automated tests
-docs/screenshots/      images used in this README
+mediagrabber.py            entry point
+mediagrabber_app/          app code (Deezer, storage, translations)
+mediagrabber_app/engine/   downloads, conversion, history, settings
+mediagrabber_app/window/   the Windows window
+mediagrabber_app/web/      the interface (HTML, CSS, JavaScript)
+tests/                     automated tests
+docs/screenshots/          images used in this README
 ```
 
 ## Disclaimer

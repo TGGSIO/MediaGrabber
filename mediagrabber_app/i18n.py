@@ -1,500 +1,373 @@
-"""Textes de l'interface (FR / EN) et tables de formats."""
+"""Textes de l'interface (français, anglais) et tables de formats.
 
-STRINGS = {
-"FR": {
-    "url_lbl":"URL de la vidéo","url_ph":"https://www.youtube.com/watch?v=...",
-    "paste":"Coller","fmt_lbl":"Format","folder_lbl":"Destination",
-    "choose":"Choisir","dl_btn":"Telecharger","cancel_btn":"Annuler",
-    "log_lbl":"Journal","clr_log":"Effacer","ready":"Pret",
-    "fetching":"Recuperation...","fetching_cached":"Depuis le cache...",
-    "done":"Termine !","cancelled":"Annule","error":"Erreur",
-    "no_url":"Colle une URL d abord.","no_ffmpeg":"ffmpeg manquant.",
-    "speed_lbl":"Vitesse temps reel","qr_btn":"Envoyer sur telephone","qr_title":"Partage local",
-    "qr_scan":"Scanne ce QR code avec ton telephone",
-    "qr_stop":"Arreter le partage","qr_no_lib":"pip install qrcode[pil]",
-    "queue_add":"Ajouter","queue_add_ph":"Colle une URL ici...",
-    "queue_start":"Tout telecharger","queue_clear":"Vider",
-    "queue_sim":"Simultanes :","queue_empty":"File d attente vide.",
-    "queue_fmt":"Format :","queue_waiting":"En attente",
-    "conv_src_lbl":"Fichier source","conv_browse":"Parcourir",
-    "conv_fmt_lbl":"Format de sortie","conv_dir_lbl":"Dossier de sortie",
-    "conv_btn":"Convertir","conv_ing":"Conversion...",
-    "conv_done":"Conversion terminee !","conv_err":"Erreur de conversion",
-    "no_file":"Aucun fichier selectionne",
-    "hist_empty":"Aucun telechargement pour l instant.",
-    "hist_clr":"Effacer l historique","redl":"Re-DL",
-    "stats_total":"Telechargements","stats_week":"Cette semaine",
-    "stats_top_sites":"Top sites","stats_top_fmts":"Top formats",
-    "stats_activity":"Activite - 7 derniers jours","stats_empty":"Pas encore de donnees.",
-    "warn_ffmpeg":"ffmpeg non detecte - conversion audio desactivee. ffmpeg.org",
-    "notif_done":"Telechargement termine !",
-    "lang_btn":"EN","theme_d":"Mode clair","theme_l":"Mode sombre",
-    "pl_videos":"videos","assembling":"Assemblage...","saved_to":"Sauvegarde","playlist_lbl":"Playlist",
-    "settings_update":"Mettre a jour yt-dlp","settings_updating":"Mise a jour...",
-    "settings_update_frozen":"Pour mettre a jour, recompile avec build.bat",
-    "settings_cache_clr":"Vider le cache","settings_cache_cleared":"Cache vide !",
-    "settings_shortcut":"Recreer le raccourci bureau","settings_shortcut_ok":"Raccourci cree !",
-    "settings_theme":"Theme de couleur","settings_theme_note":"Redemarre pour appliquer.",
-    "spot_saved":"Cle Spotify configuree","spot_no_key":"Cle Spotify manquante - va dans Parametres",
-    "spot_dl_start":"Telechargement via spotdl...","spot_no_spotdl":"spotdl introuvable. Recompile avec build.bat",
-    "deezer_fetching":"Recuperation playlist Deezer...","deezer_dl_start":"Telechargement Deezer en cours...",
-    "deezer_not_found":"Aucune piste trouvee sur Deezer.","deezer_search":"Recherche YouTube pour :",
-    "open_folder":"Ouvrir le dossier","settings_update_err":"Erreur de mise a jour",
-    "subtitle_lbl":"Sous-titres","subtitle_auto":"Automatiques","subtitle_none":"Aucun",
-    "speed_limit_lbl":"Limite de vitesse","speed_limit_none":"Illimitee",
-    "queue_duplicate":"Deja dans la file !",
-    "hist_export":"Exporter CSV","hist_exported":"Historique exporte !",
-    # Onglets
-    "tab_dl":"  ⬇  Télécharger  ","tab_queue":"  📥  File d'attente  ","tab_conv":"  🔄  Convertir  ",
-    "tab_hist":"  📂  Historique  ","tab_stats":"  📊  Statistiques  ","tab_settings":"  ⚙  Paramètres  ",
-    # Formats
-    "fmt_mp4_best":"🎬 MP4 — Meilleure qualité","fmt_mp4_1440":"🎬 MP4 — 2K (1440p)","fmt_mp4_1080":"🎬 MP4 — 1080p","fmt_mp4_720":"🎬 MP4 — 720p",
-    "fmt_mp4_480":"🎬 MP4 — 480p","fmt_mp3_320":"🎵 MP3 — 320 kbps","fmt_mp3_192":"🎵 MP3 — 192 kbps",
-    "fmt_wav":"🎵 WAV — Sans perte","fmt_m4a":"🎵 M4A — AAC",
-    # Thèmes
-    "theme_blue":"Bleu","theme_green":"Vert","theme_darkblue":"Bleu fonce",
-    # Settings — Spotify / Deezer
-    "sp_title":"Spotify & YouTube Music",
-    "sp_hint":"YouTube Music : aucune clé requise.\nSpotify : clé API gratuite (2 min).",
-    "sp_open_dev":"Ouvrir Spotify Developer",
-    "sp_client_id":"Client ID :","sp_client_secret":"Client Secret :",
-    "sp_save":"Sauvegarder","sp_status_ok":"Clé Spotify configurée ✓","sp_status_empty":"Champ vide — mode YouTube Music",
-    "dz_title":"🎵 Deezer",
-    "dz_info":"Colle un lien Deezer (titre, album ou playlist) : chaque piste est\nretrouvée et téléchargée depuis YouTube Music. Aucun compte requis.",
+Chaque texte est écrit une seule fois, avec ses deux langues côte à côte :
+impossible d'en oublier une.
+"""
 
+import re
 
+_T = {
+    # ── Cadre ────────────────────────────────────────────────────────────────
+    "nav_dl": ("Télécharger", "Download"),
+    "nav_conv": ("Convertir", "Convert"),
+    "nav_hist": ("Historique", "History"),
+    "nav_set": ("Réglages", "Settings"),
+    "to_dark": ("Passer en sombre", "Switch to dark"),
+    "to_light": ("Passer en clair", "Switch to light"),
+    "to_lang": ("Switch to English", "Passer en français"),
+    "win_min": ("Réduire", "Minimize"),
+    "win_max": ("Agrandir", "Maximize"),
+    "win_close": ("Fermer", "Close"),
+    "ok": ("OK", "OK"),
+    "cancel": ("Annuler", "Cancel"),
+    "close": ("Fermer", "Close"),
+    "modify": ("Modifier", "Change"),
+    "remove": ("Retirer", "Remove"),
+    "error": ("Erreur", "Error"),
+    "error_title": ("Une erreur s'est produite", "Something went wrong"),
+    "error_unexpected": ("Elle a été enregistrée. Tu peux copier le rapport dans Réglages, partie Aide.",
+                         "It was logged. You can copy the report in Settings, under Help."),
+    "quit_title": ("Quitter pendant le téléchargement ?", "Quit while downloading?"),
+    "quit_text": ("Le téléchargement en cours sera arrêté.", "The current download will be stopped."),
+    "quit_conv_title": ("Quitter pendant la conversion ?", "Quit while converting?"),
+    "quit_conv_text": ("La conversion en cours sera arrêtée.", "The current conversion will be stopped."),
+    "quit_go": ("Quitter", "Quit"),
+    "drop_here": ("Dépose ici tes liens ou tes fichiers", "Drop your links or files here"),
+    "warn_ffmpeg": ("ffmpeg est introuvable : la conversion et les formats audio ne marcheront pas. "
+                    "Réinstalle MediaGrabber pour le remettre.",
+                    "ffmpeg is missing: conversion and audio formats will not work. "
+                    "Reinstall MediaGrabber to restore it."),
 
+    # ── Télécharger ──────────────────────────────────────────────────────────
+    "dl_title": ("Que veux-tu télécharger ?", "What do you want to download?"),
+    "dl_ph": ("Colle un lien", "Paste a link"),
+    "dl_ph_more": ("Colle un autre lien", "Paste another link"),
+    "dl_under": ("Une vidéo, une musique ou une playlist, depuis plus de 1 000 sites.",
+                 "A video, a song or a playlist, from more than 1,000 sites."),
+    "dl_import": ("Importer une liste de liens", "Import a list of links"),
+    "paste": ("Coller", "Paste"),
+    "clear_link": ("Effacer le lien", "Clear the link"),
+    "link_label": ("Lien", "Link"),
+    "reading": ("Lecture du lien", "Reading the link"),
+    "bad_link": ("Ce n'est pas un lien. Il doit commencer par https://", "This is not a link. It must start with https://"),
+    "clip_empty": ("Aucun lien n'est copié pour le moment.", "No link has been copied yet."),
+    "no_preview": ("Aperçu indisponible, tu peux quand même essayer de le télécharger.",
+                   "No preview available, you can still try to download it."),
+    "sp_preview": ("Musique Spotify, téléchargée en MP3.", "Spotify music, downloaded as MP3."),
+    "dz_preview": ("Musique Deezer, retrouvée sur YouTube Music.", "Deezer music, found on YouTube Music."),
+    "up_to": ("jusqu'à {res}", "up to {res}"),
+    "pl_count": ("{n} éléments", "{n} items"),
+    "fmt": ("Format", "Format"),
+    "video": ("Vidéo", "Video"),
+    "audio": ("Audio", "Audio"),
+    "quality": ("Qualité", "Quality"),
+    "clip": ("Garder seulement un extrait", "Keep only a clip"),
+    "clip_from": ("Début de l'extrait", "Clip start"),
+    "clip_to": ("Fin de l'extrait", "Clip end"),
+    "clip_to_word": ("à", "to"),
+    "save_in": ("Enregistrer dans", "Save in"),
+    "about_size": ("Environ {size}", "About {size}"),
+    "q_lower": ("{want} indisponible, tu auras {res}", "{want} unavailable, you will get {res}"),
+    "queue_add": ("Ajouter à la file", "Add to queue"),
+    "dl_go": ("Télécharger", "Download"),
+    "next": ("Ensuite", "Up next"),
+    "queue": ("File d'attente", "Queue"),
+    "queue_start": ("Tout télécharger", "Download all"),
+    "queue_clear_done": ("Retirer les terminés", "Remove finished"),
+    "queue_dup": ("Ce lien est déjà dans la file.", "This link is already in the queue."),
+    "queue_added": ("Ajouté à la file", "Added to the queue"),
+    "st_done": ("Téléchargé", "Downloaded"),
+    "st_error": ("Échec", "Failed"),
+    "st_cancelled": ("Annulé", "Cancelled"),
+    "retry": ("Réessayer", "Try again"),
+    "log": ("Journal", "Log"),
+    "log_clear": ("Effacer le journal", "Clear the log"),
+    "of_size": ("{done} sur {total}", "{done} of {total}"),
+    "eta": ("{speed}, encore {time}", "{speed}, {time} left"),
+    "track_n": ("Élément {i} sur {n}", "Item {i} of {n}"),
+    "done_one": ("Téléchargé, {size}", "Downloaded, {size}"),
+    "done_n": ("{n} fichiers téléchargés, {size}", "{n} files downloaded, {size}"),
+    "done_some": ("{ok} réussis, {bad} en échec", "{ok} succeeded, {bad} failed"),
+    "done_sync": ("Tout est déjà à jour", "Everything is already up to date"),
+    "failed": ("Le téléchargement a échoué", "The download failed"),
+    "cancelled": ("Téléchargement annulé", "Download cancelled"),
+    "open_folder": ("Ouvrir le dossier", "Open folder"),
+    "qr_btn": ("Envoyer vers le téléphone", "Send to phone"),
+    "qr_scan": ("Scanne ce code avec ton téléphone", "Scan this code with your phone"),
+    "qr_wifi": ("Les deux appareils doivent être sur le même Wi-Fi.", "Both devices must be on the same Wi-Fi."),
+    "qr_stop": ("Arrêter le partage", "Stop sharing"),
+    "qr_none": ("Il n'y a aucun fichier à partager.", "There is no file to share."),
+    "clip_seen": ("Lien copié", "Link copied"),
+    "imported": ("Liens ajoutés à la file : {n}", "Links added to the queue: {n}"),
+    "import_empty": ("Ce fichier ne contient aucun nouveau lien. Il faut un lien par ligne.",
+                     "This file has no new link. It needs one link per line."),
+    "import_dialog": ("Liste de liens", "List of links"),
+    "no_ffmpeg": ("ffmpeg est introuvable, ce format est impossible pour le moment.",
+                  "ffmpeg is missing, this format is not possible for now."),
+    "clip_invalid": ("Temps invalide. Écris par exemple 80, 1:20 ou 1:02:03, avec la fin après le début.",
+                     "Invalid time. Write for example 80, 1:20 or 1:02:03, with the end after the start."),
+    "spot_no_key": ("Il faut une clé Spotify gratuite. Ajoute-la dans Réglages, partie Spotify.",
+                    "You need a free Spotify key. Add it in Settings, under Spotify."),
+    "go_settings": ("Ouvrir les réglages", "Open settings"),
 
+    # ── Convertir ────────────────────────────────────────────────────────────
+    "conv_title": ("Que veux-tu convertir ?", "What do you want to convert?"),
+    "conv_drop": ("Dépose tes vidéos ou tes musiques ici", "Drop your videos or music here"),
+    "conv_files": ("Choisir des fichiers", "Choose files"),
+    "conv_folder": ("Choisir un dossier", "Choose a folder"),
+    "conv_add": ("Ajouter", "Add"),
+    "conv_to": ("Convertir en", "Convert to"),
+    "conv_go": ("Convertir", "Convert"),
+    "conv_n": ("{n} fichiers", "{n} files"),
+    "conv_1": ("1 fichier", "1 file"),
+    "conv_running": ("Conversion {i} sur {n}", "Converting {i} of {n}"),
+    "conv_done_1": ("Conversion terminée", "Conversion complete"),
+    "conv_done_n": ("{ok} fichiers convertis sur {n}", "{ok} of {n} files converted"),
+    "conv_failed": ("La conversion a échoué", "The conversion failed"),
+    "conv_cancelled": ("Conversion annulée", "Conversion cancelled"),
+    "conv_none": ("Aucun fichier vidéo ou audio ici.", "No video or audio file here."),
+    "conv_new": ("Convertir autre chose", "Convert something else"),
+    "conv_types": ("Vidéos et musiques", "Videos and music"),
+    "all_files": ("Tous les fichiers", "All files"),
 
+    # ── Historique ───────────────────────────────────────────────────────────
+    "hist_search": ("Rechercher", "Search"),
+    "hist_all": ("Tout", "All"),
+    "hist_src_all": ("Tous les sites", "All sites"),
+    "hist_sum": ("{total} téléchargements, dont {week} cette semaine", "{total} downloads, {week} this week"),
+    "hist_sum_1": ("1 téléchargement", "1 download"),
+    "hist_top": ("Site préféré : {site}", "Favorite site: {site}"),
+    "hist_found": ("{n} résultats sur {total}", "{n} results out of {total}"),
+    "hist_empty": ("Rien pour le moment", "Nothing yet"),
+    "hist_empty_t": ("Tes téléchargements apparaîtront ici.", "Your downloads will appear here."),
+    "hist_none": ("Aucun résultat", "No results"),
+    "hist_none_t": ("Essaie un autre mot ou un autre filtre.", "Try another word or another filter."),
+    "hist_more": ("Afficher {n} de plus", "Show {n} more"),
+    "today": ("Aujourd'hui", "Today"),
+    "yesterday": ("Hier", "Yesterday"),
+    "no_date": ("Sans date", "No date"),
+    "redl": ("Télécharger à nouveau", "Download again"),
+    "hist_del": ("Retirer de l'historique", "Remove from history"),
+    "hist_export": ("Exporter", "Export"),
+    "hist_exported": ("Historique exporté", "History exported"),
+    "hist_clear": ("Tout effacer", "Clear all"),
+    "hist_clear_q": ("Effacer tout l'historique ?", "Clear the whole history?"),
+    "hist_clear_t": ("Les fichiers téléchargés restent sur ton PC. Seule cette liste est effacée.",
+                     "Downloaded files stay on your PC. Only this list is cleared."),
+    "csv_header": ("Date;Titre;Format;Dossier;URL", "Date;Title;Format;Folder;URL"),
+    "text_file": ("Texte", "Text"),
 
+    # ── Réglages ─────────────────────────────────────────────────────────────
+    "g_look": ("Apparence", "Appearance"),
+    "s_theme": ("Thème", "Theme"),
+    "light": ("Clair", "Light"),
+    "dark": ("Sombre", "Dark"),
+    "s_color": ("Couleur", "Color"),
+    "c_blue": ("Bleu", "Blue"),
+    "c_green": ("Vert", "Green"),
+    "c_dark-blue": ("Bleu foncé", "Dark blue"),
+    "s_lang": ("Langue", "Language"),
+    "g_dl": ("Téléchargement", "Downloads"),
+    "s_subs": ("Sous-titres", "Subtitles"),
+    "sub_none": ("Aucun", "None"),
+    "sub_auto": ("Tous, même automatiques", "All, including automatic"),
+    "sub_all": ("Officiels seulement", "Official only"),
+    "s_limit": ("Vitesse maximale", "Maximum speed"),
+    "unlimited": ("Illimitée", "Unlimited"),
+    "s_sync": ("Playlists : ne prendre que les nouveautés", "Playlists: only get what is new"),
+    "s_sync_t": ("Si tu retélécharges une playlist, les titres déjà présents sont passés.",
+                 "When you download a playlist again, tracks you already have are skipped."),
+    "s_lyrics": ("Ajouter les paroles aux musiques", "Add lyrics to music"),
+    "s_lyrics_t": ("Dans le MP3 et dans un fichier .lrc synchronisé, grâce à LRCLIB.",
+                   "In the MP3 and in a synced .lrc file, thanks to LRCLIB."),
+    "s_watch": ("Proposer les liens copiés", "Offer copied links"),
+    "s_watch_t": ("Quand tu copies un lien YouTube, TikTok, Spotify et autres.",
+                  "When you copy a YouTube, TikTok, Spotify or similar link."),
+    "g_yt": ("YouTube", "YouTube"),
+    "s_cookies": ("Utiliser la connexion du navigateur", "Use the browser's sign-in"),
+    "s_cookies_t": ("Utile si YouTube demande de prouver que tu n'es pas un robot, ou pour les vidéos avec limite "
+                    "d'âge. Firefox est le plus fiable. Pour les autres, ferme d'abord le navigateur.",
+                    "Useful if YouTube asks you to prove you are not a bot, or for age-restricted videos. "
+                    "Firefox is the most reliable. For the others, close the browser first."),
+    "ck_none": ("Aucun", "None"),
+    "ck_file": ("Fichier cookies.txt", "cookies.txt file"),
+    "ck_choose": ("Choisir le fichier", "Choose the file"),
+    "ck_missing": ("Aucun fichier choisi", "No file chosen"),
+    "g_sp": ("Spotify", "Spotify"),
+    "sp_intro": ("Spotify demande une clé gratuite, à créer une seule fois en 2 minutes. "
+                 "YouTube Music marche sans clé.",
+                 "Spotify needs a free key, created once in 2 minutes. YouTube Music works without a key."),
+    "sp_s1": ("Ouvre la page Spotify pour développeurs et connecte-toi.", "Open the Spotify developer page and sign in."),
+    "sp_s2": ("Clique sur « Create app » et donne un nom, par exemple MediaGrabber.",
+              "Click “Create app” and give it a name, for example MediaGrabber."),
+    "sp_s3": ("Dans « Redirect URI », écris http://localhost:8888/callback",
+              "In “Redirect URI”, write http://localhost:8888/callback"),
+    "sp_s4": ("Copie ici le Client ID et le Client Secret.", "Copy the Client ID and Client Secret here."),
+    "sp_open": ("Ouvrir la page Spotify", "Open the Spotify page"),
+    "sp_id": ("Client ID", "Client ID"),
+    "sp_secret": ("Client Secret", "Client Secret"),
+    "sp_secret_t": ("Gardé chiffré sur ce PC.", "Kept encrypted on this PC."),
+    "save": ("Enregistrer", "Save"),
+    "sp_ok": ("Clé enregistrée", "Key saved"),
+    "sp_none": ("Pas de clé", "No key"),
+    "sp_partial": ("Il manque le Client ID ou le Client Secret.", "The Client ID or the Client Secret is missing."),
+    "sp_how": ("Comment créer la clé", "How to create the key"),
+    "g_dz": ("Deezer", "Deezer"),
+    "dz_intro": ("Colle un lien Deezer : chaque titre est retrouvé sur YouTube Music. Aucun compte n'est nécessaire.",
+                 "Paste a Deezer link: each track is found on YouTube Music. No account needed."),
+    "s_parallel": ("Titres téléchargés en même temps", "Tracks downloaded at once"),
+    "s_parallel_t": ("Entre 3 et 6, c'est l'idéal. Au-delà de 8, Deezer peut ralentir les demandes.",
+                     "3 to 6 is ideal. Above 8, Deezer may slow requests down."),
+    "g_upd": ("Mises à jour", "Updates"),
+    "u_app": ("MediaGrabber", "MediaGrabber"),
+    "u_engine": ("Moteur de téléchargement (yt-dlp)", "Download engine (yt-dlp)"),
+    "u_bundled": ("version d'origine", "original version"),
+    "u_updated": ("mis à jour", "updated"),
+    "u_auto": ("Vérifier automatiquement", "Check automatically"),
+    "u_check": ("Vérifier maintenant", "Check now"),
+    "u_checking": ("Vérification", "Checking"),
+    "u_ok": ("Tout est à jour", "Everything is up to date"),
+    "u_engine_ready": ("yt-dlp {v} est prêt, il servira au prochain démarrage.",
+                       "yt-dlp {v} is ready, it will be used at the next start."),
+    "u_failed": ("La vérification a échoué : {msg}", "The check failed: {msg}"),
+    "u_busy": ("La mise à jour sera proposée après le téléchargement.", "The update will be offered after the download."),
+    "u_new": ("MediaGrabber {v} est disponible", "MediaGrabber {v} is available"),
+    "u_new_t": ("L'application va se fermer, s'installer, puis se rouvrir.",
+                "The app will close, install, then reopen."),
+    "u_new_src": ("La page de téléchargement va s'ouvrir dans ton navigateur.",
+                  "The download page will open in your browser."),
+    "u_install": ("Installer", "Install"),
+    "u_page": ("Ouvrir la page", "Open the page"),
+    "u_later": ("Plus tard", "Later"),
+    "u_downloading": ("Mise à jour, {pct} %", "Updating, {pct}%"),
+    "g_help": ("Aide", "Help"),
+    "h_guide": ("Revoir le guide de bienvenue", "See the welcome guide again"),
+    "h_open": ("Ouvrir", "Open"),
+    "h_report": ("Rapport d'erreur", "Error report"),
+    "h_report_t": ("En cas de problème, copie-le et envoie-le au développeur.",
+                   "If something goes wrong, copy it and send it to the developer."),
+    "h_copy": ("Copier", "Copy"),
+    "h_copied": ("Rapport copié", "Report copied"),
+    "h_logs": ("Dossier des journaux", "Logs folder"),
+    "h_shortcut": ("Raccourci sur le bureau", "Desktop shortcut"),
+    "h_shortcut_go": ("Recréer", "Recreate"),
+    "h_shortcut_ok": ("Raccourci créé", "Shortcut created"),
+    "h_shortcut_no": ("Possible seulement avec l'application installée.", "Only possible with the installed app."),
+    "h_cache": ("Aperçus gardés en mémoire", "Saved previews"),
+    "h_cache_go": ("Vider", "Clear"),
+    "h_cache_ok": ("Aperçus effacés", "Previews cleared"),
+    "made_by": ("Créé par {name}", "Created by {name}"),
 
+    # ── Guide de bienvenue ───────────────────────────────────────────────────
+    "gd_skip": ("Ne plus afficher", "Don't show again"),
+    "gd_prev": ("Précédent", "Back"),
+    "gd_next": ("Suivant", "Next"),
+    "gd_end": ("Commencer", "Get started"),
+    "gd0_t": ("Bienvenue dans MediaGrabber", "Welcome to MediaGrabber"),
+    "gd0_b": ("Télécharge des vidéos et des musiques depuis YouTube, Spotify, Deezer, TikTok, Twitch "
+              "et plus de 1 000 autres sites.\nTu pourras revoir ce guide dans Réglages, partie Aide.",
+              "Download videos and music from YouTube, Spotify, Deezer, TikTok, Twitch and more than 1,000 "
+              "other sites.\nYou can see this guide again in Settings, under Help."),
+    "gd1_t": ("Un lien suffit", "All you need is a link"),
+    "gd1_b": ("Copie le lien d'une vidéo dans ton navigateur, puis colle-le ici. "
+              "Choisis vidéo ou audio, et télécharge.\n"
+              "Une playlist entière marche aussi : elle est rangée dans son propre dossier.",
+              "Copy a video's link in your browser, then paste it here. Choose video or audio, and download.\n"
+              "A whole playlist works too: it gets its own folder."),
+    "gd2_t": ("Spotify, avec une clé gratuite", "Spotify, with a free key"),
+    "gd2_b": ("Spotify demande une clé, à créer une seule fois en 2 minutes. "
+              "Les étapes sont expliquées dans Réglages, partie Spotify.\n"
+              "Sans clé, les liens Spotify ne marchent pas. YouTube Music, lui, n'a besoin de rien.",
+              "Spotify needs a key, created once in 2 minutes. The steps are explained in Settings, under Spotify.\n"
+              "Without a key, Spotify links do not work. YouTube Music needs nothing."),
+    "gd3_t": ("Deezer, sans rien régler", "Deezer, nothing to set up"),
+    "gd3_b": ("Colle un lien Deezer : titre, album ou playlist. Chaque morceau est retrouvé sur YouTube Music, "
+              "avec son titre, son artiste et sa pochette.\nAucun compte n'est nécessaire.",
+              "Paste a Deezer link: track, album or playlist. Each song is found on YouTube Music, "
+              "with its title, artist and cover.\nNo account needed."),
 
+    # ── Formats ──────────────────────────────────────────────────────────────
+    "fmt_mp4_best": ("MP4, meilleure qualité", "MP4, best quality"),
+    "fmt_mp4_1440": ("MP4, 1440p", "MP4, 1440p"),
+    "fmt_mp4_1080": ("MP4, 1080p", "MP4, 1080p"),
+    "fmt_mp4_720": ("MP4, 720p", "MP4, 720p"),
+    "fmt_mp4_480": ("MP4, 480p", "MP4, 480p"),
+    "fmt_mp3_320": ("MP3, 320 kbit/s", "MP3, 320 kbps"),
+    "fmt_mp3_192": ("MP3, 192 kbit/s", "MP3, 192 kbps"),
+    "fmt_wav": ("WAV, sans perte", "WAV, lossless"),
+    "fmt_m4a": ("M4A, AAC", "M4A, AAC"),
+    # Noms courts du menu Qualité
+    "q_mp4_best": ("Meilleure", "Best"),
+    "q_mp4_1440": ("1440p (2K)", "1440p (2K)"),
+    "q_mp4_1080": ("1080p", "1080p"),
+    "q_mp4_720": ("720p", "720p"),
+    "q_mp4_480": ("480p", "480p"),
+    "q_mp3_320": ("MP3, 320 kbit/s", "MP3, 320 kbps"),
+    "q_mp3_192": ("MP3, 192 kbit/s", "MP3, 192 kbps"),
+    "q_wav": ("WAV, sans perte", "WAV, lossless"),
+    "q_m4a": ("M4A", "M4A"),
 
-    "dz_parallel_title":"⚡ Connexions simultanées",
-    "dz_parallel_hint":"Plus élevé = playlist plus rapide. Recommandé : 3–6.\nAu-delà de 8, Deezer peut limiter temporairement les requêtes.",
-    # Settings — Cache / Raccourci
-    "cache_title":"Cache","shortcut_fail":"Fonctionne uniquement avec le .exe compilé.",
-
-
-
-    "sp_step1":"1. developer.spotify.com/dashboard",
-    "sp_step2":"2. Create app  →  nom (ex: MediaGrabber)",
-    "sp_step3":"3. Redirect URI : http://localhost:8888/callback",
-    "sp_step4":"4. Copie Client ID et Client Secret",
-    # Stats
-    "stats_refresh":"↺ Rafraîchir",
-    # Historique
-    "hist_search_ph":"🔍  Rechercher un titre, format, site…",
-    "hist_today":"Aujourd'hui","hist_yesterday":"Hier",
-    "hist_results":"{shown} résultat(s) sur {total}","hist_count":"{total} téléchargement(s)",
-    "hist_load_more":"Charger {n} de plus  ({rem} restants)","hist_no_results":"Aucun résultat.",
-    "hist_open_folder":"📂","hist_redl_btn":"↩ Re-DL","hist_del_btn":"🗑",
-    "hist_filter_all":"Tous","hist_filter_video":"🎬 Vidéo","hist_filter_audio":"🎵 Audio",
-    # File d'attente — placeholder
-    "queue_ph_entry":"Colle une URL ici...",
-    # Log runtime
-    "log_folder":"📁 Dossier : {name}","log_skip_audio":"SKIP (audio only, no video) : {title}",
-    "log_no_video":"ERREUR: no video stream available for this content (audio only)",
-    "log_skip":"SKIP : {msg}","log_error":"ERREUR: {msg}","log_cancelled":"[Annulé]",
-    "log_skipped_n":"{n} vidéo(s) ignorée(s) sur {total} (non disponible(s))",
-    "log_deezer_resolve":"Resolution du lien court Deezer...",
-    "log_deezer_resolve_fail":"ERREUR: Lien court Deezer non résolu.",
-    "log_deezer_resolve_hint":"  --> Ouvre le lien dans ton navigateur et colle l'URL complète (ex: deezer.com/fr/playlist/...)",
-    "log_deezer_resolved":"URL résolue : {url}",
-    "log_deezer_pagination":"Deezer annonce {total} pistes - pagination en cours...",
-    "log_deezer_pagination2":"...{done}/{total} pistes récupérées",
-    "log_deezer_tracks":"{n} piste(s) trouvée(s) sur Deezer",
-
-
-
-
-
-    "log_deezer_done":"✓ {query}",
-
-    "log_deezer_skip_yt":"Piste ignorée (fallback YT désactivé)",
-    "log_deezer_skip_ytm":"SKIP (introuvable sur YT Music) — {query}",
-    "log_deezer_cover_ok":"[cover OK]","log_deezer_cover_skip":"[cover SKIP: {msg}]",
-    "log_deezer_parallel":"⚡ {n} pistes en parallèle",
-    "log_deezer_done_final":"TERMINÉ — {ok}/{total} piste(s) téléchargée(s)",
-    "log_deezer_missing":"{n} piste(s) manquante(s) → pistes_manquantes.txt",
-    "log_deezer_cancel":"[Annulé]","log_deezer_unexpected":"ERREUR inattendue: {msg}",
-
-
-    "log_spotdl_cancel":"[Annulé]","log_spotdl_error":"ERREUR spotdl",
-    "missing_tracks_header":"Pistes introuvables ({n}/{total}) :\n\n",
-    "missing_tracks_file":"pistes_manquantes.txt",
-    "conv_log_title":"Log",
-    "export_text_filetype":"Texte",
-    "hist_csv_header":"Date;Titre;Format;Dossier;URL\n",
-    "import_txt_btn":"📄 Importer une liste .txt","import_txt_title":"Import liste d'URLs",
-    "import_txt_msg":"Sélectionne un fichier .txt avec une URL par ligne.",
-    "import_txt_loaded":"{n} URL(s) chargée(s)","import_txt_empty":"Fichier vide ou aucune URL valide.",
-    "import_txt_progress":"[{i}/{n}] Téléchargement en cours…",
-    "mini_total":"Total","mini_week":"Cette semaine","mini_top":"Top site",
-    # Onboarding / tutoriel
-    "onb_window_title":"Bienvenue sur MediaGrabber 👋",
-    "onb_p0_icon":"🎉","onb_p0_title":"Bienvenue sur MediaGrabber !",
-    "onb_p0_body":(
-        "MediaGrabber te permet de télécharger des vidéos et musiques "
-        "depuis YouTube, Spotify, Deezer, TikTok, Twitch et plus de 1000 autres sites.\n\n"
-        "Ce guide rapide (4 étapes) t'explique comment tout configurer.\n"
-        "Tu peux le relancer à tout moment depuis ⚙ Paramètres → Aide."
-    ),
-    "onb_p1_icon":"▶","onb_p1_title":"YouTube, TikTok, Twitch… et +1000 sites",
-    "onb_p1_body":(
-        "Pour télécharger une vidéo ou un audio :\n\n"
-        "  1. Copie l'URL de la vidéo depuis ton navigateur\n"
-        "  2. Colle-la dans le champ URL (onglet ⬇ Télécharger)\n"
-        "  3. Choisis le format (MP4, MP3, WAV…)\n"
-        "  4. Clique sur Télécharger !\n\n"
-        "Ça marche aussi avec des playlists entières — "
-        "MediaGrabber crée automatiquement un sous-dossier."
-    ),
-    "onb_p2_icon":"🎵","onb_p2_title":"Spotify — configuration rapide",
-    "onb_p2_body":(
-        "Pour Spotify, tu as besoin d'une clé API gratuite (2 min) :\n\n"
-        "  1. Va sur developer.spotify.com/dashboard\n"
-        "  2. Crée une app (nom au choix)\n"
-        "  3. Redirect URI : http://localhost:8888/callback\n"
-        "  4. Copie le Client ID et Client Secret\n"
-        "  5. Colle-les dans ⚙ Paramètres → Spotify\n\n"
-        "Sans clé, Spotify ne fonctionnera pas.\n"
-        "YouTube Music fonctionne sans aucune configuration !"
-    ),
-    "onb_p3_icon":"🎧","onb_p3_title":"Deezer — sans configuration",
-    "onb_p3_body":(
-        "Colle un lien Deezer (titre, album ou playlist) dans l'onglet "
-        "Télécharger, comme pour YouTube.\n\n"
-        "MediaGrabber lit la liste des pistes sur Deezer, puis retrouve "
-        "et télécharge chaque piste depuis YouTube Music, avec le titre, "
-        "l'artiste et la pochette.\n\n"
-        "Aucun compte ni aucune clé n'est nécessaire."
-    ),
-    "onb_btn_skip":"Ne plus afficher",
-    "onb_btn_prev":"← Précédent",
-    "onb_btn_next":"Suivant →",
-    "onb_btn_finish":"Terminer ✓",
-    # Settings — Help section
-    "help_section_title":"❓  Aide",
-    "help_section_desc":"Revoir le guide de démarrage (YouTube, Spotify, Deezer…)",
-    "help_btn":"🎓  Revoir le tutoriel",
-    # Hardcoded log messages
-    "log_ffmpeg_fail":"ffmpeg n'a pas pu assembler la vidéo. Vérifiez que ffmpeg.exe est bien présent.",
-    "log_deezer_paste_full":"Colle l'URL complète Deezer",
-    "busy_lang":"Attends la fin du téléchargement pour changer de langue.",
-    "log_no_file":"ERREUR: aucun fichier n'a été créé (vidéo indisponible ou échec ffmpeg).",
-    "qr_nothing":"Aucun fichier à partager pour ce téléchargement.",
-    "log_batch_item_error":"ERREUR sur {url} : {msg}",
-    # File d'attente
-    "queue_title":"File d'attente  ({n})","queue_running":"En cours","queue_done":"Terminé",
-    "queue_error":"Erreur","queue_cancelled":"Annulé","queue_added":"Ajouté à la file ({n} en attente)",
-    "queue_clear_done":"Retirer les terminés","queue_add_btn":"＋ File",
-    # Cookies navigateur
-    "cookies_title":"🍪 Cookies du navigateur (YouTube)",
-    "cookies_hint":("Utile si YouTube affiche « Sign in to confirm you're not a bot »,\n"
-                    "ou pour les vidéos avec limite d'âge / réservées aux membres.\n"
-                    "Firefox est le plus fiable. Chrome / Edge : ferme complètement le navigateur avant."),
-    "cookies_none":"Aucun","cookies_file":"Fichier cookies.txt","cookies_choose":"Choisir…",
-    "cookies_file_missing":"Aucun fichier choisi",
-    "log_hint_cookies":"  💡 YouTube demande une connexion : active les cookies du navigateur dans ⚙ Paramètres.",
-    "log_hint_cookie_fail":"  💡 Cookies illisibles : ferme complètement le navigateur, ou choisis Firefox / un fichier cookies.txt.",
-    # Diagnostic / logs
-    "diag_title":"🩺 Diagnostic",
-    "diag_desc":"En cas de problème, copie le rapport et envoie-le au développeur.",
-    "diag_copy":"📋 Copier le rapport d'erreur","diag_copied":"Rapport copié dans le presse-papier ✓",
-    "diag_open":"📂 Ouvrir le dossier des logs",
-    "error_unexpected":"Une erreur inattendue s'est produite.\nElle a été enregistrée (⚙ Paramètres → Diagnostic).",
-    # Mises à jour
-    "upd_title":"🔄 Mises à jour",
-    "upd_versions":"Application : {app}      Moteur yt-dlp : {ytdlp} ({src})",
-    "upd_src_bundled":"intégré","upd_src_updated":"mis à jour",
-    "upd_auto":"Vérifier automatiquement au démarrage",
-    "upd_check_btn":"Vérifier maintenant","upd_checking":"Vérification…",
-    "upd_uptodate":"Tout est à jour ✓",
-    "upd_ytdlp_ready":"yt-dlp {v} téléchargé ✓ — redémarre l'application pour l'utiliser.",
-    "upd_app_available":"Nouvelle version {v} disponible !\n\n{notes}\n\nL'installer maintenant ?\n(l'application va se fermer puis se relancer)",
-    "upd_app_available_src":"Nouvelle version {v} disponible. Ouvrir la page de téléchargement ?",
-    "upd_downloading":"Téléchargement de la mise à jour… {pct}%",
-    "upd_failed":"Échec de la vérification : {msg}",
-    "upd_no_repo":"(mises à jour de l'application non configurées)",
-    "upd_busy":"Un téléchargement est en cours : la mise à jour sera proposée plus tard.",
-    # Qualités réelles
-    "q_avail":"Dispo : {list}",
-    "q_est":"Avec ce format : {res} · ~{size}",
-    "q_est_lower":"⚠ {want} indisponible → {res} · ~{size}",
-    "q_audio":"audio",
-    # Extrait
-    "clip_lbl":"Extrait (facultatif)","clip_start":"début 1:20","clip_end":"fin 2:45",
-    "clip_invalid":"Temps invalide. Exemples : 80, 1:20, 1:02:03 (et la fin après le début).",
-    "clip_unsupported":"Extrait ignoré : seulement possible pour une vidéo seule (pas Spotify / Deezer / playlist).",
-    "log_clip":"✂ Extrait {start} → {end}",
-    # Presse-papier
-    "clip_toast":"🔗 Lien copié : {url}","clip_toast_add":"＋ File","clip_toast_dl":"⬇ Télécharger",
-    "clipwatch_title":"📋 Presse-papier",
-    "clipwatch_lbl":"Proposer de télécharger les liens copiés (YouTube, TikTok, Spotify…)",
-    # Synchro playlists
-    "sync_title":"🔁 Synchro des playlists",
-    "sync_lbl":"Retélécharger une playlist ne récupère que les nouveaux titres",
-    "log_sync_uptodate":"Playlist déjà à jour ✓ (aucun nouveau titre)",
-    "log_sync_skipped":"{n} titre(s) déjà présent(s), ignoré(s)",
-    # Paroles
-    "lyrics_title":"🎤 Paroles",
-    "lyrics_lbl":"Ajouter les paroles aux musiques (.lrc synchronisé + dans le MP3, via LRCLIB)",
-    "log_lyrics_ok":"    [paroles OK]","log_lyrics_none":"    [pas de paroles trouvées]",
-    # Conversion par lot / glisser-déposer
-    "conv_n_files":"{n} fichiers sélectionnés","conv_folder_btn":"Dossier…",
-    "conv_progress":"[{i}/{n}] {name}","conv_done_n":"Conversion terminée : {ok}/{n} fichier(s)",
-    "dnd_added":"{n} lien(s) ajouté(s) à la file","dnd_conv":"{n} fichier(s) ajouté(s) à Convertir",
-},
-"EN": {
-    "url_lbl":"Video URL","url_ph":"https://www.youtube.com/watch?v=...",
-    "paste":"Paste","fmt_lbl":"Format","folder_lbl":"Destination",
-    "choose":"Choose","dl_btn":"Download","cancel_btn":"Cancel",
-    "log_lbl":"Log","clr_log":"Clear","ready":"Ready",
-    "fetching":"Fetching...","fetching_cached":"From cache...",
-    "done":"Done!","cancelled":"Cancelled","error":"Error",
-    "no_url":"Paste a URL first.","no_ffmpeg":"ffmpeg missing.",
-    "speed_lbl":"Real-time speed","qr_btn":"Send to phone","qr_title":"Local share",
-    "qr_scan":"Scan this QR code with your phone",
-    "qr_stop":"Stop sharing","qr_no_lib":"pip install qrcode[pil]",
-    "queue_add":"Add URL","queue_add_ph":"Paste a URL here...",
-    "queue_start":"Download all","queue_clear":"Clear",
-    "queue_sim":"Simultaneous:","queue_empty":"Queue is empty.",
-    "queue_fmt":"Format:","queue_waiting":"Waiting",
-    "conv_src_lbl":"Source file","conv_browse":"Browse",
-    "conv_fmt_lbl":"Output format","conv_dir_lbl":"Output folder",
-    "conv_btn":"Convert","conv_ing":"Converting...",
-    "conv_done":"Conversion complete!","conv_err":"Conversion error",
-    "no_file":"No file selected",
-    "hist_empty":"No downloads yet.",
-    "hist_clr":"Clear history","redl":"Re-DL",
-    "stats_total":"Downloads","stats_week":"This week",
-    "stats_top_sites":"Top sites","stats_top_fmts":"Top formats",
-    "stats_activity":"Activity - last 7 days","stats_empty":"No data yet.",
-    "warn_ffmpeg":"ffmpeg not found - audio conversion disabled. ffmpeg.org",
-    "notif_done":"Download complete!",
-    "lang_btn":"FR","theme_d":"Light mode","theme_l":"Dark mode",
-    "pl_videos":"videos","assembling":"Assembling...","saved_to":"Saved","playlist_lbl":"Playlist",
-    "settings_update":"Update yt-dlp","settings_updating":"Updating...",
-    "settings_update_frozen":"To update, rebuild the app with build.bat",
-    "settings_cache_clr":"Clear cache","settings_cache_cleared":"Cache cleared!",
-    "settings_shortcut":"Recreate desktop shortcut","settings_shortcut_ok":"Shortcut created!",
-    "settings_theme":"Color theme","settings_theme_note":"Restart to apply.",
-    "spot_saved":"Spotify key saved","spot_no_key":"Spotify key missing - go to Settings",
-    "spot_dl_start":"Downloading via spotdl...","spot_no_spotdl":"spotdl not found. Rebuild with build.bat",
-    "deezer_fetching":"Fetching Deezer playlist...","deezer_dl_start":"Downloading from Deezer...",
-    "deezer_not_found":"No tracks found on Deezer.","deezer_search":"Searching YouTube for:",
-    "open_folder":"Open folder","settings_update_err":"Update failed",
-    "subtitle_lbl":"Subtitles","subtitle_auto":"Auto-generated","subtitle_none":"None",
-    "speed_limit_lbl":"Speed limit","speed_limit_none":"Unlimited",
-    "queue_duplicate":"Already in queue!",
-    "hist_export":"Export CSV","hist_exported":"History exported!",
-    # Tabs
-    "tab_dl":"  ⬇  Download  ","tab_queue":"  📥  Queue  ","tab_conv":"  🔄  Convert  ",
-    "tab_hist":"  📂  History  ","tab_stats":"  📊  Stats  ","tab_settings":"  ⚙  Settings  ",
-    # Formats
-    "fmt_mp4_best":"🎬 MP4 — Best quality","fmt_mp4_1440":"🎬 MP4 — 2K (1440p)","fmt_mp4_1080":"🎬 MP4 — 1080p","fmt_mp4_720":"🎬 MP4 — 720p",
-    "fmt_mp4_480":"🎬 MP4 — 480p","fmt_mp3_320":"🎵 MP3 — 320 kbps","fmt_mp3_192":"🎵 MP3 — 192 kbps",
-    "fmt_wav":"🎵 WAV — Lossless","fmt_m4a":"🎵 M4A — AAC",
-    # Themes
-    "theme_blue":"Blue","theme_green":"Green","theme_darkblue":"Dark blue",
-    # Settings — Spotify / Deezer
-    "sp_title":"Spotify & YouTube Music",
-    "sp_hint":"YouTube Music: no key required.\nSpotify: free API key (2 min).",
-    "sp_open_dev":"Open Spotify Developer",
-    "sp_client_id":"Client ID:","sp_client_secret":"Client Secret:",
-    "sp_save":"Save","sp_status_ok":"Spotify key configured ✓","sp_status_empty":"Empty field — YouTube Music mode",
-    "dz_title":"🎵 Deezer",
-    "dz_info":"Paste a Deezer link (track, album or playlist): each track is\nfound and downloaded from YouTube Music. No account needed.",
-
-
-
-
-
-
-
-
-
-    "dz_parallel_title":"⚡ Simultaneous connections",
-    "dz_parallel_hint":"Higher = faster playlist. Recommended: 3–6.\nAbove 8, Deezer may temporarily throttle requests.",
-    # Settings — Cache / Shortcut
-    "cache_title":"Cache","shortcut_fail":"Only works with the compiled .exe.",
-
-
-
-    "sp_step1":"1. developer.spotify.com/dashboard",
-    "sp_step2":"2. Create app  →  name (e.g. MediaGrabber)",
-    "sp_step3":"3. Redirect URI: http://localhost:8888/callback",
-    "sp_step4":"4. Copy Client ID and Client Secret",
-    # Stats
-    "stats_refresh":"↺ Refresh",
-    # History
-    "hist_search_ph":"🔍  Search by title, format, site…",
-    "hist_today":"Today","hist_yesterday":"Yesterday",
-    "hist_results":"{shown} result(s) out of {total}","hist_count":"{total} download(s)",
-    "hist_load_more":"Load {n} more  ({rem} remaining)","hist_no_results":"No results.",
-    "hist_open_folder":"📂","hist_redl_btn":"↩ Re-DL","hist_del_btn":"🗑",
-    "hist_filter_all":"All","hist_filter_video":"🎬 Video","hist_filter_audio":"🎵 Audio",
-    # Queue placeholder
-    "queue_ph_entry":"Paste a URL here...",
-    # Log runtime
-    "log_folder":"📁 Folder: {name}","log_skip_audio":"SKIP (audio only, no video): {title}",
-    "log_no_video":"ERROR: no video stream available for this content (audio only)",
-    "log_skip":"SKIP: {msg}","log_error":"ERROR: {msg}","log_cancelled":"[Cancelled]",
-    "log_skipped_n":"{n} video(s) skipped out of {total} (unavailable)",
-    "log_deezer_resolve":"Resolving short Deezer link...",
-    "log_deezer_resolve_fail":"ERROR: Short Deezer link could not be resolved.",
-    "log_deezer_resolve_hint":"  --> Open the link in your browser and paste the full URL (e.g. deezer.com/playlist/...)",
-    "log_deezer_resolved":"Resolved URL: {url}",
-    "log_deezer_pagination":"Deezer reports {total} tracks - paginating...",
-    "log_deezer_pagination2":"...{done}/{total} tracks fetched",
-    "log_deezer_tracks":"{n} track(s) found on Deezer",
-
-
-
-
-
-    "log_deezer_done":"✓ {query}",
-
-    "log_deezer_skip_yt":"Track skipped (YT fallback disabled)",
-    "log_deezer_skip_ytm":"SKIP (not found on YT Music) — {query}",
-    "log_deezer_cover_ok":"[cover OK]","log_deezer_cover_skip":"[cover SKIP: {msg}]",
-    "log_deezer_parallel":"⚡ {n} tracks in parallel",
-    "log_deezer_done_final":"DONE — {ok}/{total} track(s) downloaded",
-    "log_deezer_missing":"{n} missing track(s) → missing_tracks.txt",
-    "log_deezer_cancel":"[Cancelled]","log_deezer_unexpected":"Unexpected ERROR: {msg}",
-
-
-    "log_spotdl_cancel":"[Cancelled]","log_spotdl_error":"ERROR spotdl",
-    "missing_tracks_header":"Missing tracks ({n}/{total}):\n\n",
-    "missing_tracks_file":"missing_tracks.txt",
-    "conv_log_title":"Log",
-    "export_text_filetype":"Text",
-    "hist_csv_header":"Date;Title;Format;Folder;URL\n",
-    "import_txt_btn":"📄 Import URL list (.txt)","import_txt_title":"Import URL list",
-    "import_txt_msg":"Select a .txt file with one URL per line.",
-    "import_txt_loaded":"{n} URL(s) loaded","import_txt_empty":"Empty file or no valid URLs.",
-    "import_txt_progress":"[{i}/{n}] Downloading…",
-    "mini_total":"Total","mini_week":"This week","mini_top":"Top site",
-    # Onboarding / tutorial
-    "onb_window_title":"Welcome to MediaGrabber 👋",
-    "onb_p0_icon":"🎉","onb_p0_title":"Welcome to MediaGrabber!",
-    "onb_p0_body":(
-        "MediaGrabber lets you download videos and music "
-        "from YouTube, Spotify, Deezer, TikTok, Twitch, and over 1,000 other sites.\n\n"
-        "This quick guide (4 steps) walks you through the setup.\n"
-        "You can reopen it at any time from ⚙ Settings → Help."
-    ),
-    "onb_p1_icon":"▶","onb_p1_title":"YouTube, TikTok, Twitch… and 1,000+ sites",
-    "onb_p1_body":(
-        "To download a video or audio track:\n\n"
-        "  1. Copy the video URL from your browser\n"
-        "  2. Paste it into the URL field (⬇ Download tab)\n"
-        "  3. Choose a format (MP4, MP3, WAV…)\n"
-        "  4. Click Download!\n\n"
-        "It also works with entire playlists — "
-        "MediaGrabber automatically creates a subfolder."
-    ),
-    "onb_p2_icon":"🎵","onb_p2_title":"Spotify — quick setup",
-    "onb_p2_body":(
-        "For Spotify, you need a free API key (takes 2 min):\n\n"
-        "  1. Go to developer.spotify.com/dashboard\n"
-        "  2. Create an app (any name)\n"
-        "  3. Redirect URI: http://localhost:8888/callback\n"
-        "  4. Copy the Client ID and Client Secret\n"
-        "  5. Paste them in ⚙ Settings → Spotify\n\n"
-        "Without a key, Spotify will not work.\n"
-        "YouTube Music works with no configuration at all!"
-    ),
-    "onb_p3_icon":"🎧","onb_p3_title":"Deezer — no setup needed",
-    "onb_p3_body":(
-        "Paste a Deezer link (track, album or playlist) in the "
-        "Download tab, just like a YouTube link.\n\n"
-        "MediaGrabber reads the track list from Deezer, then finds "
-        "and downloads each track from YouTube Music, with the title, "
-        "artist and cover art.\n\n"
-        "No account or key needed."
-    ),
-    "onb_btn_skip":"Don't show again",
-    "onb_btn_prev":"← Previous",
-    "onb_btn_next":"Next →",
-    "onb_btn_finish":"Finish ✓",
-    # Settings — Help section
-    "help_section_title":"❓  Help",
-    "help_section_desc":"View the getting started guide (YouTube, Spotify, Deezer…)",
-    "help_btn":"🎓  Open tutorial",
-    # Hardcoded log messages
-    "log_ffmpeg_fail":"ffmpeg could not assemble the video. Make sure ffmpeg.exe is present.",
-    "log_deezer_paste_full":"Paste the full Deezer URL",
-    "busy_lang":"Wait for the download to finish before switching language.",
-    "log_no_file":"ERROR: no file was created (video unavailable or ffmpeg failure).",
-    "qr_nothing":"No file to share for this download.",
-    "log_batch_item_error":"ERROR on {url}: {msg}",
-    # Queue
-    "queue_title":"Queue  ({n})","queue_running":"Running","queue_done":"Done",
-    "queue_error":"Error","queue_cancelled":"Cancelled","queue_added":"Added to queue ({n} waiting)",
-    "queue_clear_done":"Remove finished","queue_add_btn":"＋ Queue",
-    # Browser cookies
-    "cookies_title":"🍪 Browser cookies (YouTube)",
-    "cookies_hint":("Useful when YouTube says \"Sign in to confirm you're not a bot\",\n"
-                    "or for age-restricted / members-only videos.\n"
-                    "Firefox is the most reliable. Chrome / Edge: fully close the browser first."),
-    "cookies_none":"None","cookies_file":"cookies.txt file","cookies_choose":"Choose…",
-    "cookies_file_missing":"No file selected",
-    "log_hint_cookies":"  💡 YouTube requires sign-in: enable browser cookies in ⚙ Settings.",
-    "log_hint_cookie_fail":"  💡 Cookies unreadable: fully close the browser, or pick Firefox / a cookies.txt file.",
-    # Diagnostics / logs
-    "diag_title":"🩺 Diagnostics",
-    "diag_desc":"If something goes wrong, copy the report and send it to the developer.",
-    "diag_copy":"📋 Copy error report","diag_copied":"Report copied to clipboard ✓",
-    "diag_open":"📂 Open log folder",
-    "error_unexpected":"An unexpected error occurred.\nIt has been logged (⚙ Settings → Diagnostics).",
-    # Updates
-    "upd_title":"🔄 Updates",
-    "upd_versions":"App: {app}      yt-dlp engine: {ytdlp} ({src})",
-    "upd_src_bundled":"bundled","upd_src_updated":"updated",
-    "upd_auto":"Check automatically at startup",
-    "upd_check_btn":"Check now","upd_checking":"Checking…",
-    "upd_uptodate":"Everything is up to date ✓",
-    "upd_ytdlp_ready":"yt-dlp {v} downloaded ✓ — restart the app to use it.",
-    "upd_app_available":"New version {v} available!\n\n{notes}\n\nInstall it now?\n(the app will close and restart)",
-    "upd_app_available_src":"New version {v} available. Open the download page?",
-    "upd_downloading":"Downloading update… {pct}%",
-    "upd_failed":"Update check failed: {msg}",
-    "upd_no_repo":"(app updates not configured)",
-    "upd_busy":"A download is in progress: the update will be offered later.",
-    # Real qualities
-    "q_avail":"Available: {list}",
-    "q_est":"With this format: {res} · ~{size}",
-    "q_est_lower":"⚠ {want} unavailable → {res} · ~{size}",
-    "q_audio":"audio",
-    # Clip
-    "clip_lbl":"Clip (optional)","clip_start":"start 1:20","clip_end":"end 2:45",
-    "clip_invalid":"Invalid time. Examples: 80, 1:20, 1:02:03 (and the end after the start).",
-    "clip_unsupported":"Clip ignored: only possible for a single video (not Spotify / Deezer / playlist).",
-    "log_clip":"✂ Clip {start} → {end}",
-    # Clipboard
-    "clip_toast":"🔗 Link copied: {url}","clip_toast_add":"＋ Queue","clip_toast_dl":"⬇ Download",
-    "clipwatch_title":"📋 Clipboard",
-    "clipwatch_lbl":"Offer to download copied links (YouTube, TikTok, Spotify…)",
-    # Playlist sync
-    "sync_title":"🔁 Playlist sync",
-    "sync_lbl":"Downloading a playlist again only fetches the new tracks",
-    "log_sync_uptodate":"Playlist already up to date ✓ (no new track)",
-    "log_sync_skipped":"{n} track(s) already present, skipped",
-    # Lyrics
-    "lyrics_title":"🎤 Lyrics",
-    "lyrics_lbl":"Add lyrics to music (synced .lrc + inside the MP3, via LRCLIB)",
-    "log_lyrics_ok":"    [lyrics OK]","log_lyrics_none":"    [no lyrics found]",
-    # Batch convert / drag & drop
-    "conv_n_files":"{n} files selected","conv_folder_btn":"Folder…",
-    "conv_progress":"[{i}/{n}] {name}","conv_done_n":"Conversion done: {ok}/{n} file(s)",
-    "dnd_added":"{n} link(s) added to the queue","dnd_conv":"{n} file(s) added to Convert",
-},
+    # ── Journal et états, écrits par le moteur ───────────────────────────────
+    "notif_done": ("Téléchargement terminé", "Download complete"),
+    "w_prepare": ("Préparation", "Getting ready"),
+    "w_download": ("Téléchargement", "Downloading"),
+    "w_assemble": ("Assemblage de l'image et du son", "Joining picture and sound"),
+    "w_audio": ("Conversion en audio", "Converting to audio"),
+    "w_finish": ("Finitions", "Finishing up"),
+    "w_lyrics": ("Recherche des paroles", "Looking for lyrics"),
+    "w_spotify": ("Recherche des titres Spotify", "Finding the Spotify tracks"),
+    "w_deezer": ("Lecture de la liste Deezer", "Reading the Deezer list"),
+    "log_start": ("Lien : {url}", "Link: {url}"),
+    "log_saved": ("Enregistré dans {folder}", "Saved in {folder}"),
+    "log_folder": ("Dossier : {name}", "Folder: {name}"),
+    "log_playlist": ("Playlist de {n} éléments", "Playlist of {n} items"),
+    "log_skip": ("Passé : {msg}", "Skipped: {msg}"),
+    "log_error": ("Erreur : {msg}", "Error: {msg}"),
+    "log_item_error": ("Erreur sur {url} : {msg}", "Error on {url}: {msg}"),
+    "log_cancelled": ("Annulé", "Cancelled"),
+    "log_skipped_n": ("{n} éléments sur {total} n'étaient pas disponibles",
+                      "{n} of {total} items were not available"),
+    "log_no_file": ("Aucun fichier n'a été créé : la vidéo est indisponible ou l'assemblage a échoué.",
+                    "No file was created: the video is unavailable or joining failed."),
+    "log_import": ("Liens ajoutés depuis {name} : {n}", "Links added from {name}: {n}"),
+    "log_clip": ("Extrait de {start} à {end}", "Clip from {start} to {end}"),
+    "log_clip_end": ("la fin", "the end"),
+    "log_clip_no": ("Extrait ignoré : possible seulement pour une vidéo seule.",
+                    "Clip ignored: only possible for a single video."),
+    "log_uptodate": ("La playlist est déjà à jour, aucun nouveau titre.", "The playlist is up to date, no new track."),
+    "log_already": ("Titres déjà présents, passés : {n}", "Tracks already there, skipped: {n}"),
+    "log_lyrics_ok": ("Paroles ajoutées", "Lyrics added"),
+    "log_lyrics_none": ("Pas de paroles trouvées", "No lyrics found"),
+    "hint_cookies": ("YouTube demande une connexion. Active la connexion du navigateur dans Réglages, partie YouTube.",
+                     "YouTube asks for a sign-in. Turn on the browser's sign-in in Settings, under YouTube."),
+    "hint_cookie_fail": ("Impossible de lire la connexion du navigateur. Ferme-le complètement, "
+                         "ou choisis Firefox ou un fichier cookies.txt.",
+                         "The browser's sign-in can't be read. Close it completely, "
+                         "or choose Firefox or a cookies.txt file."),
+    "dz_resolve": ("Lecture du lien court Deezer", "Reading the short Deezer link"),
+    "dz_resolved": ("Lien complet : {url}", "Full link: {url}"),
+    "dz_resolve_fail": ("Le lien court Deezer n'a pas pu être lu. Ouvre-le dans ton navigateur et colle le lien complet.",
+                        "The short Deezer link could not be read. Open it in your browser and paste the full link."),
+    "dz_page": ("{done} titres lus sur {total}", "{done} of {total} tracks read"),
+    "dz_none": ("Aucun titre trouvé sur Deezer.", "No track found on Deezer."),
+    "dz_tracks": ("Titres trouvés sur Deezer : {n}", "Tracks found on Deezer: {n}"),
+    "dz_parallel": ("Titres à la fois : {n}", "Tracks at once: {n}"),
+    "dz_search": ("Recherche de {name}", "Searching for {name}"),
+    "dz_notfound": ("Introuvable sur YouTube Music : {name}", "Not found on YouTube Music: {name}"),
+    "dz_ok": ("Téléchargé : {name}", "Downloaded: {name}"),
+    "dz_cover_no": ("Pochette impossible à ajouter : {msg}", "Cover could not be added: {msg}"),
+    "dz_final": ("Titres téléchargés : {ok} sur {total}", "Tracks downloaded: {ok} of {total}"),
+    "dz_missing": ("Titres manquants : {n}, listés dans {file}", "Missing tracks: {n}, listed in {file}"),
+    "missing_file": ("pistes_manquantes.txt", "missing_tracks.txt"),
+    "missing_header": ("Titres introuvables ({n} sur {total}) :", "Tracks not found ({n} of {total}):"),
+    "sp_missing_tool": ("spotDL est introuvable. Réinstalle MediaGrabber.", "spotDL is missing. Reinstall MediaGrabber."),
+    "sp_failed": ("spotDL n'a pas réussi à télécharger ce lien.", "spotDL could not download this link."),
 }
 
+STRINGS = {"FR": {k: v[0] for k, v in _T.items()}, "EN": {k: v[1] for k, v in _T.items()}}
+
 # ── Formats de téléchargement ────────────────────────────────────────────────
-# La config stocke la CLÉ (ex: "fmt_mp4_720"), jamais le libellé traduit :
+# La config garde la CLÉ (ex. "fmt_mp4_720"), jamais le libellé traduit :
 # sinon changer de langue rendait le format enregistré introuvable.
 
 FORMAT_KEYS = ["fmt_mp4_best", "fmt_mp4_1440", "fmt_mp4_1080", "fmt_mp4_720", "fmt_mp4_480",
@@ -514,22 +387,34 @@ FORMATS_DATA = {
 }
 
 CONV_FMTS = ["MP3", "MP4", "WAV", "M4A", "AVI", "MKV", "WEBM", "OGG", "FLAC"]
+THEMES = ["blue", "green", "dark-blue"]
+
+# Libellés des versions 2.x (sans leur emoji) : encore présents dans les anciens réglages
+_OLD_LABELS = {
+    "MP4 — Meilleure qualité": "fmt_mp4_best", "MP4 — Best quality": "fmt_mp4_best",
+    "MP4 — 2K (1440p)": "fmt_mp4_1440", "MP4 — 1080p": "fmt_mp4_1080", "MP4 — 720p": "fmt_mp4_720",
+    "MP4 — 480p": "fmt_mp4_480", "MP3 — 320 kbps": "fmt_mp3_320", "MP3 — 192 kbps": "fmt_mp3_192",
+    "WAV — Sans perte": "fmt_wav", "WAV — Lossless": "fmt_wav", "M4A — AAC": "fmt_m4a",
+}
 
 
-def format_labels(lang):
-    return [STRINGS[lang][k] for k in FORMAT_KEYS]
+def _strip_icon(label):
+    return re.sub(r"^\W+", "", str(label or ""))
 
 
 def format_key_from_label(label):
-    """Retrouve la clé d'un libellé, quelle que soit la langue (migre aussi les anciennes configs)."""
+    """Retrouve la clé d'un libellé, ancien ou nouveau, quelle que soit la langue."""
+    s = _strip_icon(label)
+    if s in _OLD_LABELS:
+        return _OLD_LABELS[s]
     for lang in STRINGS:
         for k in FORMAT_KEYS:
-            if STRINGS[lang][k] == label:
+            if STRINGS[lang][k] == s:
                 return k
     return None
 
 
-def get_themes(lang):
-    return {STRINGS[lang]["theme_blue"]: "blue",
-            STRINGS[lang]["theme_green"]: "green",
-            STRINGS[lang]["theme_darkblue"]: "dark-blue"}
+def format_display(label, lang):
+    """Libellé d'une ligne d'historique, traduit s'il est connu et toujours sans emoji."""
+    key = format_key_from_label(label)
+    return STRINGS[lang][key] if key else _strip_icon(label).replace(" — ", ", ")

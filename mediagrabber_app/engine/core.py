@@ -1,0 +1,196 @@
+"""Moteur : réglages, événements envoyés à l'écran, démarrage et arrêt."""
+
+import itertools
+import os
+import re
+import threading
+import time
+from collections import deque
+
+from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA, STRINGS, format_key_from_label
+from ..paths import CONFIG_FILE, HISTORY_FILE, INFO_CACHE, ONBOARDING_FLAG
+from ..storage import is_protected, load_json, protect, save_json, unprotect
+from ..utils import check_ffmpeg, first_run_setup
+from ..version import APP_NAME, AUTHOR, VERSION
+from .convert import ConvertMixin
+from .downloads import DownloadsMixin
+from .history import HistoryMixin
+from .settings import SettingsMixin
+from .updates import UpdatesMixin
+from .worker_deezer import DeezerWorkerMixin
+from .worker_spotdl import SpotdlWorkerMixin
+from .worker_ytdlp import YtdlpWorkerMixin
+
+# Identifiants gardés chiffrés dans config.json
+SECRET_KEYS = ("spotify_client_secret",)
+# Réglages de l'ancien mode "Deezer Direct" (retiré en 2.3.2) : effacés au démarrage
+OBSOLETE_KEYS = ("deezer_arl", "deezer_yt_fallback")
+
+# Événements d'état : seul le dernier compte, inutile d'envoyer les intermédiaires
+_LATEST_ONLY = {"progress", "queue", "status", "convert", "busy", "update", "history"}
+
+
+class Host:
+    """Services de Windows dont le moteur a besoin. La fenêtre les fournit, les tests en donnent des faux."""
+
+    def pick_files(self, title, types, multiple=False): return []
+    def pick_folder(self, start=""): return ""
+    def save_file(self, name, types): return ""
+    def clipboard_text(self): return ""
+    def clipboard_seq(self): return 0
+    def set_clipboard(self, text): pass
+    def close(self): pass
+
+
+class Engine(DownloadsMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, DeezerWorkerMixin,
+             ConvertMixin, HistoryMixin, SettingsMixin, UpdatesMixin):
+
+    def __init__(self, host=None):
+        self.host = host or Host()
+        self.closing = threading.Event()
+        self._events = deque(maxlen=3000)
+        self._seq = itertools.count(1)
+        self._last_seq = 0
+        self._cond = threading.Condition()
+        self._config_lock = threading.RLock()
+
+        self._config = load_json(CONFIG_FILE, {})
+        if not isinstance(self._config, dict): self._config = {}
+        self._migrate_config()
+        self._lang = self._config.get("lang", "FR")
+        if self._lang not in STRINGS: self._lang = "FR"
+        self._ffmpeg = check_ffmpeg()
+
+        self._history_lock = threading.Lock()
+        self._history = load_json(HISTORY_FILE, [])
+        if not isinstance(self._history, list): self._history = []
+        self._info_cache = load_json(INFO_CACHE, {})
+        if not isinstance(self._info_cache, dict): self._info_cache = {}
+
+        self._out_folder = self._config.get("out_folder", os.path.expanduser("~/Downloads"))
+        self._conv_folder = self._config.get("conv_folder", os.path.expanduser("~/Downloads"))
+        self._speed_limit = self._config.get("speed_limit", 0)           # 0 = illimité, sinon octets/s
+        self._subtitle_mode = self._config.get("subtitle_mode", "none")  # none / auto / all
+
+        self._init_downloads()
+        self._init_convert()
+        self._init_updates()
+
+    # ── Démarrage / arrêt ────────────────────────────────────────────────────
+
+    def start(self):
+        """Tâches de fond, lancées une fois la fenêtre ouverte."""
+        first_run_setup()
+        threading.Thread(target=self._clip_watch, daemon=True, name="clipboard").start()
+        if self._config.get("auto_update", True) and time.time() - self._config.get("last_update_check", 0) > 12 * 3600:
+            t = threading.Timer(5, self.check_updates); t.daemon = True; t.start()
+
+    def close(self):
+        """Arrête proprement : sans ça spotDL et ffmpeg continueraient en arrière-plan."""
+        self.closing.set()
+        self._stop_queue = True
+        self._cancel_event.set()
+        self._kill_spotdl()
+        self.conv_cancel()
+        self.share_stop()
+        with self._cond:
+            self._cond.notify_all()
+
+    def busy(self):
+        """'dl', 'conv' ou '' : ce qui serait interrompu en fermant."""
+        return "dl" if self._is_downloading else "conv" if self._conv_running else ""
+
+    # ── Événements vers l'écran ──────────────────────────────────────────────
+
+    def emit(self, kind, data=None):
+        with self._cond:
+            self._last_seq = next(self._seq)
+            self._events.append((self._last_seq, kind, data))
+            self._cond.notify_all()
+
+    def events(self, after=0, timeout=20):
+        """Attend puis renvoie les événements postérieurs à `after` (attente longue)."""
+        with self._cond:
+            self._cond.wait_for(lambda: self._last_seq > after or self.closing.is_set(), timeout)
+            if self._last_seq <= after:
+                return {"seq": after, "events": [], "closing": self.closing.is_set()}
+        time.sleep(0.05)   # regroupe les rafales (progression, journal)
+        with self._cond:
+            new = [e for e in self._events if e[0] > after]
+            seq = self._last_seq
+        last = {kind: s for s, kind, _ in new if kind in _LATEST_ONLY}
+        return {"seq": seq, "closing": self.closing.is_set(),
+                "events": [{"type": k, "data": d} for s, k, d in new if last.get(k, s) == s]}
+
+    def message(self, title, text="", kind="error"):
+        """Message affiché dans la fenêtre (feuille si erreur, petite pastille sinon)."""
+        self.emit("message", {"title": title, "text": text, "kind": kind})
+
+    def boot(self):
+        """Tout ce qu'il faut à la page pour s'afficher la première fois."""
+        with self._cond:
+            seq = self._last_seq
+        return {
+            "seq": seq, "name": APP_NAME, "author": AUTHOR, "version": VERSION,
+            "strings": STRINGS[self._lang], "ffmpeg": self._ffmpeg,
+            "guide": not os.path.exists(ONBOARDING_FLAG),
+            "formats": [{"key": k, "audio": bool(FORMATS_DATA[k].get("audio_only"))} for k in FORMAT_KEYS],
+            "settings": self.settings(), "download": self._download_state(), "convert": self._convert_state(),
+        }
+
+    def guide_done(self):
+        from ..utils import now_str
+        save_json(ONBOARDING_FLAG, {"seen": now_str()})
+        return True
+
+    # ── Cookies du navigateur (yt-dlp) ───────────────────────────────────────
+
+    def _ytdlp_cookie_opts(self):
+        src = self._config.get("cookies_source", "none")
+        if src == "file":
+            path = self._config.get("cookies_file", "")
+            return {"cookiefile": path} if path and os.path.isfile(path) else {}
+        if src in ("firefox", "chrome", "edge", "brave", "opera", "vivaldi"):
+            return {"cookiesfrombrowser": (src,)}
+        return {}
+
+    def _hint_for_error(self, msg):
+        """Conseil à afficher sous une erreur yt-dlp, ou None."""
+        m = (msg or "").lower()
+        if re.search(r"cookie|dpapi|could not copy|failed to decrypt", m):
+            return self.t("hint_cookie_fail")
+        if re.search(r"sign in|confirm you.re not a bot|age-restricted|age restricted|members-only|login required", m):
+            return self.t("hint_cookies")
+        return None
+
+    # ── Config ───────────────────────────────────────────────────────────────
+
+    def _migrate_config(self):
+        changed = False
+        # Ancien format : libellé traduit -> clé stable
+        if self._config.get("format_key") not in FORMAT_KEYS:
+            self._config["format_key"] = format_key_from_label(self._config.pop("format", "")) or DEFAULT_FORMAT_KEY
+            changed = True
+        for k in OBSOLETE_KEYS:
+            if k in self._config:
+                del self._config[k]; changed = True
+        # Anciens identifiants en clair -> chiffrés
+        for k in SECRET_KEYS:
+            v = self._config.get(k, "")
+            if v and not is_protected(v):
+                self._config[k] = protect(v); changed = True
+        if changed:
+            self._save_config()
+
+    def _get_secret(self, key):
+        return unprotect(self._config.get(key, ""))
+
+    def _save_config(self, **values):
+        with self._config_lock:
+            self._config.update(values)
+            save_json(CONFIG_FILE, dict(self._config))
+
+    def _current_format_key(self):
+        return self._config.get("format_key", DEFAULT_FORMAT_KEY)
+
+    def t(self, k): return STRINGS[self._lang].get(k, k)

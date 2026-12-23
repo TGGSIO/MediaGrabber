@@ -48,18 +48,19 @@ def is_installed_copy():
     return any(f.lower().startswith("unins") and f.lower().endswith(".exe") for f in os.listdir(d))
 
 
-def create_desktop_shortcut():
+def create_desktop_shortcut(replace=True):
     if not getattr(sys, "frozen", False): return False
     try:
         exe = sys.executable
         # SpecialFolders("Desktop") suit la redirection OneDrive, contrairement à ~/Desktop
         vbs = ('Set oWS=CreateObject("WScript.Shell")\n'
                'sLink=oWS.SpecialFolders("Desktop") & "\\MediaGrabber.lnk"\n'
+               + ("" if replace else 'If CreateObject("Scripting.FileSystemObject").FileExists(sLink) Then WScript.Quit\n') +
                'Set oLink=oWS.CreateShortcut(sLink)\n'
                f'oLink.TargetPath="{exe}"\noLink.WorkingDirectory="{os.path.dirname(exe)}"\n'
                f'oLink.IconLocation="{exe}, 0"\noLink.Save\n')
         vp = os.path.join(tempfile.gettempdir(), "mg_sc.vbs")
-        with open(vp, "w", encoding="utf-8") as f: f.write(vbs)
+        with open(vp, "w", encoding="utf-16") as f: f.write(vbs)      # seul Unicode lu par cscript (accents)
         r = subprocess.run(["cscript", "//nologo", vp], capture_output=True, **NO_WINDOW)
         try: os.remove(vp)
         except OSError: pass
@@ -71,8 +72,9 @@ def create_desktop_shortcut():
 def first_run_setup():
     if not getattr(sys, "frozen", False) or os.path.exists(FIRST_RUN): return
     # L'installateur crée déjà le raccourci : on ne le fait que pour l'exe "portable"
+    # (sans remplacer celui d'une version installée)
     if not is_installed_copy():
-        create_desktop_shortcut()
+        create_desktop_shortcut(replace=False)
     save_json(FIRST_RUN, {"installed": datetime.now().isoformat()})
 
 
@@ -137,23 +139,23 @@ def cache_key(url):
     """
     Clé de cache stable pour un lien : les liens de partage YouTube ont un
     "?si=…" différent à chaque partage, le même contenu était donc re-analysé.
-    "v2|" : ignore les anciennes entrées (tailles mal estimées avant la v2.3).
+    "v3|" : ignore les anciennes entrées (miniatures trop petites avant la refonte).
     """
     u = (url or "").strip()
     try:
         p = urllib.parse.urlparse(u)
     except ValueError:
-        return "v2|" + u
+        return "v3|" + u
     host = p.netloc.lower()
     q = urllib.parse.parse_qs(p.query)
     if "youtu" in host:
         if "/playlist" in p.path and q.get("list"):
-            return "v2|ytpl:" + q["list"][0]
+            return "v3|ytpl:" + q["list"][0]
         m = _YT_ID.search(u)
         if m:
-            return "v2|yt:" + m.group(1)
+            return "v3|yt:" + m.group(1)
     kept = [(k, v) for k, v in urllib.parse.parse_qsl(p.query) if k not in _TRACKING and not k.startswith("utm_")]
-    return "v2|" + urllib.parse.urlunparse(p._replace(query=urllib.parse.urlencode(kept), fragment=""))
+    return "v3|" + urllib.parse.urlunparse(p._replace(query=urllib.parse.urlencode(kept), fragment=""))
 
 
 def set_hidden(path):

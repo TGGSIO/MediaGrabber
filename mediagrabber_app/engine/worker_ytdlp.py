@@ -8,7 +8,8 @@ from yt_dlp.utils import DownloadCancelled
 
 from .. import lyrics
 from ..logs import log
-from ..media_info import fmt_time
+from ..i18n import FORMATS_DATA
+from ..media_info import estimate, fmt_time
 from ..paths import ffmpeg_location
 from ..utils import safe_name, send_notification, set_hidden
 
@@ -33,7 +34,7 @@ class _SkipLogger:
             return
         self._skip_count[0] += 1
         short = msg_str.splitlines()[-1][:90] if msg_str else "?"
-        self._app.after(0, self._app._log, self._app.t("log_skip").format(msg=short))
+        self._app._log(self._app.t("log_skip").format(msg=short))
         self.last_error = msg_str
 
 
@@ -76,7 +77,7 @@ class YtdlpWorkerMixin:
                 continue
             try:
                 ok = lyrics.add_to_file(fp, artist, track, e.get("album") or "", e.get("duration") or 0)
-                self.after(0, self._log, self.t("log_lyrics_ok" if ok else "log_lyrics_none"))
+                self._log(self.t("log_lyrics_ok" if ok else "log_lyrics_none"))
             except Exception as ex:
                 log.warning("Paroles : %s", ex)
 
@@ -93,35 +94,48 @@ class YtdlpWorkerMixin:
         if pl_name:
             out_folder = os.path.join(self._out_folder, pl_name)
             os.makedirs(out_folder, exist_ok=True)
-            self.after(0, self._log, self.t("log_folder").format(name=pl_name))
+            self._log(self.t("log_folder").format(name=pl_name))
         is_playlist = url_is_playlist
+
+        expected = 0 if clip or is_playlist else self._expected_size(url, fmt)
+        cur = {"id": None, "before": 0, "best": 0.0}    # flux déjà reçus de l'élément en cours
 
         def hook(d):
             if self._cancel_event.is_set(): raise DownloadCancelled("__CANCEL__")
             now = time.monotonic()
             # Taille de la playlist connue dès la 1re piste (avant : seulement à la fin,
             # la barre de progression d'une playlist dépassait donc 100%)
-            n = (d.get("info_dict") or {}).get("n_entries") or (d.get("info_dict") or {}).get("playlist_count")
+            inf = d.get("info_dict") or {}
+            n = inf.get("n_entries") or inf.get("playlist_count")
             if n: ctr["total"] = max(ctr["total"], int(n))
-            if d["status"] == "downloading":
-                spd = d.get("speed") or 0
-                dl = d.get("downloaded_bytes", 0); tot = d.get("total_bytes") or d.get("total_bytes_estimate") or 0
-                if tot > 0:
-                    pct = dl/tot; overall = (ctr["i"]+pct)/ctr["total"]
-                    label = f"{pct*100:.1f}%"
-                else:
-                    overall = ctr["i"] / max(ctr["total"], 1)
-                    label = f"{dl/1048576:.1f} MB" if dl else "..."
-                if ctr["total"] > 1: label = f"[{ctr['i']+1}/{ctr['total']}] {label}"
-                spd_str = (d.get("_speed_str") or "").strip(); eta = (d.get("_eta_str") or "").strip()
-                if spd_str: label += f"  —  {spd_str}"
-                if eta: label += f"  —  ETA {eta}"
-                # Throttle : max 4 updates UI par seconde
-                if now - last_ui[0] >= 0.25:
-                    last_ui[0] = now
-                    self.after(0, self._speed_tick, spd)
-                    self.after(0, self._progress.set, min(overall, 1.0))
-                    self.after(0, self._set_status, label, "#f0a500")
+            if inf.get("id") != cur["id"]:
+                cur.update(id=inf.get("id"), before=0, best=0.0)
+                if is_playlist and inf.get("title"): self._set_status(inf["title"])
+            dl = d.get("downloaded_bytes") or 0
+            tot = d.get("total_bytes") or d.get("total_bytes_estimate") or 0
+            if d["status"] == "finished":
+                cur["before"] += tot or dl      # image reçue, le son suit
+                return
+            if d["status"] != "downloading" or now - last_ui[0] < 0.25:
+                return
+            last_ui[0] = now
+            done = cur["before"] + dl
+            # Taille totale connue d'avance (image + son) : la barre ne recule plus
+            total = max(expected, cur["before"] + tot) if tot else 0
+            if total: cur["best"] = max(cur["best"], min(done / total, 1.0))
+            value = (ctr["i"] + cur["best"]) / max(ctr["total"], 1) if total or is_playlist else None
+            spd = d.get("speed") or 0
+            eta = (total - done) / spd if spd and total and not is_playlist else None
+            if not is_playlist: self._set_status(self.t("w_download"))
+            self._set_progress(value=None if value is None else min(value, 1.0), done=done, total=total,
+                               speed=spd, eta=eta, index=ctr["i"] + 1 if is_playlist else 0,
+                               count=ctr["total"] if is_playlist else 0)
+
+        def pp_hook(d):
+            if self._cancel_event.is_set(): raise DownloadCancelled("__CANCEL__")
+            if d.get("status") == "started" and not is_playlist:
+                key = {"Merger": "w_assemble", "ExtractAudio": "w_audio"}.get(d.get("postprocessor"), "w_finish")
+                self._set_status(self.t(key)); self._set_progress(value=None if is_audio else 1.0, speed=0, eta=None)
 
         def post_hook(filepath):
             # Appelé une fois par élément terminé (fusion / conversion comprises)
@@ -136,11 +150,11 @@ class YtdlpWorkerMixin:
                 self._history_add(song_title, url, fmt_label, out_folder, save=save)
                 n = len(produced)
                 if n == 1 or n % 10 == 0:
-                    self.after(0, self._log, f"  [{n}] {song_title[:50]}")
+                    self._log(f"{n}. {song_title[:70]}")
 
         logger = _SkipLogger(self, skip_count)
         opts = {"format": fmt["format"], "outtmpl": os.path.join(out_folder, "%(title)s.%(ext)s"),
-                "progress_hooks": [hook], "post_hooks": [post_hook],
+                "progress_hooks": [hook], "post_hooks": [post_hook], "postprocessor_hooks": [pp_hook],
                 "quiet": True, "no_warnings": True, "logger": logger,
                 # Empêche yt-dlp de télécharger tout un Mix quand l'URL est "watch?v=...&list=..."
                 "noplaylist": not url_is_playlist,
@@ -188,8 +202,8 @@ class YtdlpWorkerMixin:
             opts["force_keyframes_at_cuts"] = True   # coupe précise (sinon décalée à l'image-clé)
             tag = f"{fmt_time(start, '.')}-{fmt_time(end, '.') if end is not None else 'fin'}"
             opts["outtmpl"] = os.path.join(out_folder, f"%(title)s [{tag}].%(ext)s")
-            self.after(0, self._log, "  " + self.t("log_clip").format(
-                start=fmt_time(start), end=fmt_time(end) if end is not None else "…"))
+            self._log(self.t("log_clip").format(
+                start=fmt_time(start), end=fmt_time(end) if end is not None else self.t("log_clip_end")))
 
         logger.enabled = "ignoreerrors" in opts
         try:
@@ -204,10 +218,10 @@ class YtdlpWorkerMixin:
             if info and "entries" in info:
                 ctr["total"] = max(ctr["total"], len([e for e in (info.get("entries") or []) if e]))
                 title = info.get("title", "Playlist")
-                self.after(0, self._log, f"  [{self.t('playlist_lbl')}] {ctr['total']} {self.t('pl_videos')}")
+                self._log(self.t("log_playlist").format(n=ctr["total"]))
             elif info:
                 title = info.get("title", "?")
-                self.after(0, self._log, f"  {title}")
+                self._log(title)
 
             # Miniatures résiduelles (.webp/.jpg) laissées à côté des vidéos
             if not is_audio:
@@ -220,29 +234,24 @@ class YtdlpWorkerMixin:
 
             # Synchro : playlist lue correctement mais rien de nouveau -> pas une erreur
             if not produced and archive and info and "entries" in info and not skip_count[0]:
-                self.after(0, self._log, "  " + self.t("log_sync_uptodate"))
-                self.after(0, self._set_status, self.t("log_sync_uptodate"), "#2ecc71")
-                self.after(0, self._progress.set, 1.0)
+                self._log(self.t("log_uptodate"))
+                self._set_status(self.t("log_uptodate"), "ok"); self._set_progress(value=1.0)
                 self._finish_ok(out_folder, [])
                 return
 
-            # Avant : il suffisait qu'une AUTRE vidéo existe dans le dossier
-            # pour afficher "Terminé !" alors que rien n'avait été téléchargé.
+            # Un autre fichier présent dans le dossier ne suffit pas : il faut un fichier produit
             if not produced:
-                self.after(0, self._log, self.t("log_no_file"))
-                if (hint := self._hint_for_error(logger.last_error)):
-                    self.after(0, self._log, hint)
-                self.after(0, self._set_status, self.t("error"), "#e74c3c")
-                self.after(0, self._progress.set, 0)
+                self._fail(self.t("log_no_file"), self._hint_for_error(logger.last_error))
                 return
 
             if is_audio and self._config.get("lyrics", True):
+                self._set_status(self.t("w_lyrics"))
                 self._add_lyrics_ytdlp(info, produced)
 
-            self.after(0, self._log, f"  OK  {self.t('saved_to')} {out_folder}")
+            self._log(self.t("log_saved").format(folder=out_folder))
             if skip_count[0] > 0 and is_playlist:
-                self.after(0, self._log, self.t("log_skipped_n").format(n=skip_count[0], total=ctr["total"]))
-            self.after(0, self._set_status, self.t("done"), "#2ecc71"); self.after(0, self._progress.set, 1.0)
+                self._log(self.t("log_skipped_n").format(n=skip_count[0], total=ctr["total"]))
+            self._set_status(self.t("st_done"), "ok"); self._set_progress(value=1.0)
             self._finish_ok(out_folder, produced)
             if not is_playlist:
                 self._history_add(title, url, fmt_label, out_folder, save=False)
@@ -250,18 +259,19 @@ class YtdlpWorkerMixin:
             send_notification("MediaGrabber", f"{self.t('notif_done')}\n{title[:60]}")
         except Exception as e:
             msg = str(e)
-            if "__CANCEL__" in msg or isinstance(e, DownloadCancelled):
-                self.after(0, self._log, "  " + self.t("log_cancelled"))
-                self.after(0, self._set_status, self.t("cancelled"), "#888"); self.after(0, self._progress.set, 0)
+            if "__CANCEL__" in msg or isinstance(e, DownloadCancelled) or self._cancel_event.is_set():
+                self._log(self.t("log_cancelled")); self._set_status(self.t("cancelled"), "idle")
             else:
-                short = msg.splitlines()[-1] if msg else self.t("error")
-                self.after(0, self._log, self.t("log_error").format(msg=short))
-                if (hint := self._hint_for_error(msg)):
-                    self.after(0, self._log, hint)
-                self.after(0, self._set_status, self.t("error"), "#e74c3c")
+                self._fail(msg.splitlines()[-1] if msg else self.t("error"), self._hint_for_error(msg))
                 if not isinstance(e, yt_dlp.utils.DownloadError):
                     log.exception("Erreur inattendue (yt-dlp) sur %s", url)   # bug probable : trace complète
             if produced:
                 self._history_save()   # garde les pistes déjà terminées d'une playlist
-        finally:
-            self.after(0, self._end_dl)
+
+    def _expected_size(self, url, fmt):
+        """Taille totale annoncée par l'aperçu (image + son), 0 si inconnue ou format converti."""
+        q = self._cached_info(url).get("q")
+        key = next((k for k, v in FORMATS_DATA.items() if v is fmt), None)
+        if not q or not key or fmt.get("audio_only"):
+            return 0
+        return estimate(q, key)[1]

@@ -1,0 +1,288 @@
+"use strict";
+// Page Télécharger.
+
+pages.dl = (() => {
+  const P = $("#p-dl"), url = $("#url");
+  let link = null;          // fiche affichée : {url, state: "wait"|"ok", ...aperçu}
+  let Q = {items: [], busy: false, current: null, result: null};
+  let status = {text: "", kind: "idle"}, prog = {}, dismissed = null;
+  let speeds = [], cardId = null, sharing = false, lastKind = {audio: "fmt_mp3_320", video: "fmt_mp4_720"};
+  let seg, qual, timer;
+
+  const isAudio = k => BOOT.formats.find(f => f.key === k)?.audio;
+  const block = (id, yes) => $(id).classList.toggle("in", yes);
+  const clean = s => {
+    s = s.trim();
+    return /^(?!https?:)([\w-]+\.)+[a-z]{2,}\/\S+$/i.test(s) ? "https://" + s : s;
+  };
+
+  /* ── Champ du lien ── */
+
+  function typed() {
+    clearTimeout(timer);
+    $("#clear").hidden = !url.value;
+    if (!url.value.trim()) return setLink(null);
+    timer = setTimeout(() => { const u = clean(url.value); if (/^https?:\/\/\S+\.\S+$/.test(u)) read(u); }, 400);
+  }
+  function submit() {
+    clearTimeout(timer);
+    const u = clean(url.value);
+    if (!u) return;
+    if (!/^https?:\/\/\S+$/.test(u)) return note(t("bad_link"));
+    if (link?.url === u && link.state === "ok") return send(true);
+    read(u);
+  }
+  function clearLink() { url.value = ""; $("#clear").hidden = true; setLink(null); url.focus(); }
+
+  async function read(u) {
+    if (link?.url === u) return;
+    hideCopied(u);
+    setLink({url: u, state: "wait"});
+    let p;
+    try { p = await call("preview", u); } catch (e) { p = {url: u, found: false, clip: true, formats: {}}; }
+    if (link?.url === u) { if (p.thumb) big.set(u, p.thumb); setLink({...p, url: u, state: "ok"}); }
+  }
+  function open(u) { go("dl"); url.value = u; $("#clear").hidden = false; read(u); }
+
+  /* ── Fiche avant de lancer ── */
+
+  function setLink(l) {
+    const fresh = !link || !l || link.url !== l.url;
+    link = l;
+    if (l && !Q.busy && Q.result) dismissed = Q.current;       // un nouveau lien remplace le bilan précédent
+    if (l && fresh) { clip(false); $("#c-from").value = $("#c-to").value = ""; }
+    render();
+  }
+  function clip(yes) {
+    $("#clip").setAttribute("aria-checked", yes); $("#cut").classList.toggle("o", yes); $("#cut").inert = !yes;
+  }
+  function renderReady() {
+    block("#ready", !!link);
+    if (!link) return;
+    const l = link, wait = l.state === "wait", audioOnly = l.source === "spotify", key = SET.format_key;
+    $("#ready .media").classList.toggle("wait", wait);
+    picture($("#r-pic"), l.thumb, audioOnly || l.source === "deezer" || isAudio(key));
+    $("#r-title").textContent = l.title || (wait ? t("reading") : bare(l.url));
+    $("#r-sub").textContent = wait ? bare(l.url).slice(0, 60)
+      : l.source === "spotify" ? t("sp_preview") : l.source === "deezer" ? t("dz_preview") : l.found ? l.author : t("no_preview");
+    $("#r-sub2").textContent = !l.found ? "" : l.count != null ? t("pl_count", {n: num(l.count)})
+      : [fmtLength(l.duration), l.best && t("up_to", {res: l.best})].filter(Boolean).join(", ");
+    $("#row-fmt").hidden = $("#row-q").hidden = audioOnly;
+    $("#row-clip").hidden = !wait && !l.clip;
+    seg.set(isAudio(key) ? "audio" : "video"); qual.set(key);
+    const f = l.formats?.[key], size = $("#r-size");
+    size.replaceChildren(...[f?.wanted && h("b", null, t("q_lower", {want: f.wanted, res: f.res})), f?.size ? t("about_size", {size: fmtSize(f.size)}) : ""].filter(Boolean));
+    $("#r-go").textContent = Q.busy ? t("queue_add") : t("dl_go");
+    $("#r-queue").hidden = Q.busy;
+  }
+  const qualities = () => BOOT.formats.filter(f => f.audio === !!isAudio(SET.format_key)).map(f => {
+    const i = link?.formats?.[f.key];
+    return [f.key, t(f.key.replace("fmt_", "q_")), i?.wanted ? "" : i?.size ? fmtSize(i.size) : ""];
+  });
+  async function setFormat(key) {
+    SET.format_key = key; lastKind[isAudio(key) ? "audio" : "video"] = key; renderReady();
+    await call("set_format", key);
+  }
+  async function send(start) {
+    if (!link) return;
+    const cut = $("#clip").getAttribute("aria-checked") === "true" && link.clip !== false;
+    const sent = link, busy = Q.busy;
+    if (!await answer(call("add", link.url, cut ? $("#c-from").value : "", cut ? $("#c-to").value : "", start || busy))) return;
+    if (link === sent) { url.value = ""; $("#clear").hidden = true; setLink(null); }
+    if (busy || !start) note(t("queue_added"));
+    $("#main").scrollTo({top: 0, behavior: "smooth"});
+  }
+
+  /* ── Carte en cours / terminée ── */
+
+  const current = () => {
+    const it = Q.items.find(i => i.id === Q.current);
+    return it && (Q.busy || Q.result) && dismissed !== it.id ? it : null;
+  };
+
+  function renderCard() {
+    const it = current(), over = !!it && !Q.busy, card = $("#card");
+    block("#now", !!it);
+    working("dl", Q.busy);
+    if (!it) { cardId = null; return; }
+    if (cardId !== it.id) { cardId = it.id; speeds = []; drawSpeed(); }
+    if (!over) speedsOf = it.id;
+    card.toggleAttribute("data-over", over);
+    const src = big.get(it.url) || "";
+    picture($("#n-pic"), src, it.audio);
+    $("#n-amb").style.backgroundImage = src ? `url("${src}")` : "";
+    if (!src && !big.has(it.url)) { big.set(it.url, ""); loadThumbs([it.url], big).then(renderCard); }
+    $("#n-title").textContent = it.title || bare(it.url);
+    const name = t(over ? "close" : "cancel"); $("#n-x").title = name; $("#n-x").setAttribute("aria-label", name);
+    if (over) renderOutcome(it); else { $("#n-sub").textContent = it.author || it.format; renderProgress(); }
+  }
+  let speedsOf = null;
+
+  function renderProgress() {
+    if (!Q.busy || !current()) return;
+    const p = prog, bar = $("#n-bar"), known = p.value != null;
+    bar.classList.toggle("indef", !known);
+    if (known) { bar.firstElementChild.style.transform = `scaleX(${p.value})`; bar.setAttribute("aria-valuenow", Math.round(p.value * 100)); }
+    else { bar.firstElementChild.style.transform = ""; bar.removeAttribute("aria-valuenow"); }
+    const it = current(), many = p.count > 1;
+    if (many) $("#n-sub").textContent = status.text;
+    const receiving = p.speed > 0 || (p.done > 0 && p.value < 1);
+    $("#n-left").textContent = many ? t("track_n", {i: p.index, n: p.count})
+      : receiving && p.total ? t("of_size", {done: fmtSize(p.done), total: fmtSize(p.total)})
+      : receiving && p.done ? fmtSize(p.done) : status.text;
+    $("#n-right").textContent = !p.speed ? "" : p.eta ? t("eta", {speed: fmtSpeed(p.speed), time: fmtEta(p.eta)}) : fmtSpeed(p.speed);
+  }
+  function drawSpeed() {
+    const W = 620, H = 46, N = 60, k = W / (N - 1), pts = speeds.slice(-N), max = Math.max(...pts, 1) * 1.12;
+    let d = "", a = "";
+    if (pts.length > 1) {
+      const xy = pts.map((v, i) => [W - (pts.length - 1 - i) * k, H - 2 - v / max * (H - 5)].map(n => n.toFixed(1)));
+      d = "M" + xy.map(p => p.join(" ")).join("L"); a = `${d}L${W} ${H}L${xy[0][0]} ${H}Z`;
+    }
+    $("#sl").setAttribute("d", d); $("#sa").setAttribute("d", a);
+  }
+
+  function renderOutcome(it) {
+    const r = Q.result, acts = [], stopped = it.status === "cancelled", bad = !stopped && !r.ok;
+    $("#n-sub").textContent = it.author || it.format;
+    $("#n-icon").setAttribute("href", bad ? "#i-warn" : stopped ? "#i-stop" : "#i-okc");
+    $("#n-text").textContent = bad ? t("failed") : stopped ? t("cancelled")
+      : r.bad ? t("done_some", {ok: r.ok, bad: r.bad}) : !r.files ? t("done_sync")
+      : r.files === 1 ? t("done_one", {size: fmtSize(r.bytes)}) : t("done_n", {n: num(r.files), size: fmtSize(r.bytes)});
+    $("#n-why").textContent = it.status === "error" && it.error ? [it.error.text, it.error.hint].filter(Boolean).join("\n") : "";
+    if (it.status === "error" || stopped) acts.push(btn(t("retry"), () => call("queue_retry", it.id)));
+    if (it.status === "error" && it.error?.hint) acts.push(btn(t("go_settings"), () => go("set", "youtube")));
+    if (r.files) acts.push(btn(t("qr_btn"), share));
+    if (r.ok) acts.push(btn(t("open_folder"), () => call("open_result")));
+    $("#n-acts").replaceChildren(...acts);
+    if (!sharing) $("#qr").classList.remove("o");
+  }
+  async function share() {
+    if (sharing) return unshare();
+    const r = await call("share_start");
+    if (!await answer(r)) return;
+    sharing = true; $("#qr-img").src = r.image; $("#qr").classList.add("o");
+  }
+  function unshare() { sharing = false; $("#qr").classList.remove("o"); return call("share_stop"); }
+
+  function closeCard() {
+    if (Q.busy) return call("cancel");
+    dismissed = Q.current; unshare(); call("queue_clear_finished"); url.focus();
+  }
+
+  /* ── File, journal ── */
+
+  function renderList() {
+    const cur = current(), items = Q.items.filter(i => i !== cur), pend = items.filter(i => i.status === "pending");
+    const ended = items.length > pend.length;
+    block("#list", items.length > 0);
+    $("#l-title").textContent = t(Q.busy && !ended ? "next" : "queue");
+    $("#l-clear").hidden = !ended;
+    $("#l-go").hidden = Q.busy || !pend.length;
+    $("#l-items").replaceChildren(...items.map(i => {
+      const pic = picture(h("div", {class: "pic"}), small.get(i.url), i.audio);
+      const cut = i.clip ? `, ${fmtLength(i.clip[0]) || "0:00"} ${t("clip_to_word")} ${i.clip[1] ? fmtLength(i.clip[1]) : t("log_clip_end")}` : "";
+      const st = i.status === "done" ? h("span", {class: "s ok"}, icon("i-okc"), t("st_done"))
+        : i.status === "error" ? h("span", {class: "s bad"}, t("st_error"))
+        : i.status === "cancelled" ? h("span", {class: "s"}, t("st_cancelled")) : null;
+      const again = (i.status === "error" || i.status === "cancelled") && h("button", {class: "btn small", onclick: () => call("queue_retry", i.id)}, t("retry"));
+      return h("div", {class: "li", title: i.error ? i.error.text : i.url}, pic, h("div", {class: "b"},
+        h("div", null, h("div", {class: "n"}, i.title || bare(i.url)),
+          h("div", {class: "d"}, i.error ? i.error.text : (i.title ? `${i.site}, ` : "") + i.format + cut)),
+        st, again, iconBtn("i-x", t("remove"), () => call("queue_remove", i.id))));
+    }));
+    const need = items.map(i => i.url).filter(u => !small.has(u));
+    if (need.length) { need.forEach(u => small.set(u, "")); loadThumbs(need).then(() => need.some(u => small.get(u)) && renderList()); }
+  }
+  function addLog(lines) {
+    const box = $("#log-lines"), end = box.scrollHeight - box.scrollTop - box.clientHeight < 30;
+    box.append(...lines.map(s => h("div", null, s)));
+    while (box.childElementCount > 350) box.firstChild.remove();
+    if (end) box.scrollTop = box.scrollHeight;
+    if (lines.length) renderLog();
+  }
+  function renderLog() { block("#logbox", $("#log-lines").childElementCount > 0 && (!!current() || Q.items.length > 0)); }
+
+  function render() {
+    renderReady(); renderCard(); renderList(); renderLog();
+    P.toggleAttribute("data-empty", !link && !current() && !Q.items.length);
+    url.placeholder = t(link || Q.items.length ? "dl_ph_more" : "dl_ph");
+  }
+  function fold(b, box) {
+    b.onclick = () => { const o = box.classList.toggle("o"); b.setAttribute("aria-expanded", o); if (b.id === "log-t") $("#log-c").hidden = !o; };
+  }
+
+  /* ── Lien copié ── */
+
+  let copied = null, copiedTimer;
+  function hideCopied(u) {
+    if (u && u !== copied) return;
+    $("#copied").hidden = true; copied = null; clearTimeout(copiedTimer);
+  }
+  function showCopied({url: u}) {
+    if (!SET.clipboard_watch || u === link?.url || u === clean(url.value)) return;
+    copied = u; $("#copied").hidden = true; paintCopied();
+    requestAnimationFrame(() => { $("#copied").hidden = false; });
+    clearTimeout(copiedTimer); copiedTimer = setTimeout(hideCopied, 20000);
+  }
+  function paintCopied() {
+    const u = copied, take = async start => {
+      hideCopied(); go("dl");
+      const busy = Q.busy;
+      if (await answer(call("add", u, "", "", start)) && (!start || busy)) note(t("queue_added"));
+    };
+    $("#copied").replaceChildren(h("div", {class: "top"}, h("div", null, h("b", null, t("clip_seen")), h("p", null, bare(u))), iconBtn("i-x", t("close"), () => hideCopied())),
+      h("div", {class: "acts"}, btn(t("queue_add"), () => take(false)), btn(t("dl_go"), () => take(true), "go")));
+  }
+
+  /* ── Mise en place ── */
+
+  function texts() {
+    seg = segmented([["video", t("video")], ["audio", t("audio")]], "video", v => setFormat(lastKind[v]), t("fmt"));
+    qual = popup(qualities, SET.format_key, setFormat, t("quality"));
+    $("#r-seg").replaceChildren(seg); $("#r-qual").replaceChildren(qual);
+    folder(); render();
+    if (copied) paintCopied();
+  }
+  function folder() { $("#r-folder").textContent = SET.out_folder.name; $("#r-folder").title = SET.out_folder.path; }
+
+  function start(d) {
+    lastKind[isAudio(SET.format_key) ? "audio" : "video"] = SET.format_key;
+    Q = d.queue; status = d.status; prog = d.progress;
+    $("#noffmpeg").hidden = BOOT.ffmpeg;
+    url.oninput = typed; url.onkeydown = e => { if (e.key === "Enter") submit(); else if (e.key === "Escape" && url.value) clearLink(); };
+    $("#clear").onclick = clearLink;
+    $("#paste").onclick = async () => {
+      const s = await call("paste"); if (!s) return note(t("clip_empty"));
+      const u = clean(s.split(/\s/)[0]);
+      if (!/^https?:\/\/\S+$/.test(u)) return note(t("bad_link"));
+      url.value = u; $("#clear").hidden = false; read(u);
+    };
+    $("#import").onclick = () => answer(call("import_list"));
+    $("#clip").onclick = () => { const o = $("#clip").getAttribute("aria-checked") !== "true"; clip(o); if (o) $("#c-from").focus(); };
+    $("#r-choose").onclick = async () => { SET.out_folder = await call("choose_folder"); folder(); };
+    $("#r-go").onclick = () => send(true); $("#r-queue").onclick = () => send(false);
+    for (const i of [$("#c-from"), $("#c-to")]) i.onkeydown = e => { if (e.key === "Enter") send(true); };
+    $("#n-x").onclick = closeCard; $("#qr-stop").onclick = unshare;
+    $("#l-go").onclick = () => { dismissed = null; call("queue_start"); };
+    $("#l-clear").onclick = () => { if (!Q.busy) dismissed = Q.current; call("queue_clear_finished"); };
+    fold($("#log-t"), $("#log")); $("#log-c").onclick = () => { $("#log-lines").replaceChildren(); $("#log-t").click(); renderLog(); call("log_clear"); };
+    texts(); addLog(d.log);
+    url.focus();
+  }
+
+  on("queue", q => {
+    if (q.busy && !Q.busy) { dismissed = null; sharing = false; }
+    Q = q; if (q.busy) prog = q.current !== cardId ? {} : prog; render();
+  });
+  on("status", s => { status = s; renderProgress(); });
+  on("progress", p => {
+    prog = p; if (p.speed > 0) { speeds.push(p.speed); if (speeds.length > 120) speeds.shift(); drawSpeed(); }
+    renderProgress();
+  });
+  on("log", s => addLog([s]));
+  on("clip", showCopied);
+  on("dropped", r => { if (r.text) note(r.text); if (r.files) go("conv"); else if (r.links) go("dl"); });
+
+  return {start, texts, open, render, show() { folder(); renderReady(); url.focus(); }, hideCopied};
+})();

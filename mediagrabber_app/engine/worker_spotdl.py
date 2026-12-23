@@ -49,26 +49,24 @@ class SpotdlWorkerMixin:
             self._spotdl_run(url)
         except Exception as e:
             log.exception("Erreur inattendue (spotdl) sur %s", url)
-            self.after(0, self._log, self.t("log_error").format(msg=e))
-            self.after(0, self._set_status, self.t("error"), "#e74c3c")
+            self._fail(str(e))
         finally:
             self._spotdl_proc = None
-            self.after(0, self._end_dl)
 
     def _spotdl_run(self, url):
+        self._set_status(self.t("w_spotify"))
         cid = self._config.get("spotify_client_id", ""); sec = self._get_secret("spotify_client_secret")
         try:
             subprocess.run([SPOTDL_EXE, "--version"], capture_output=True, check=True, **NO_WINDOW)
         except (OSError, subprocess.CalledProcessError):
-            self.after(0, self._log, self.t('log_error').format(msg=self.t('spot_no_spotdl')))
-            self.after(0, self._set_status, self.t("error"), "#e74c3c"); return
+            self._fail(self.t("sp_missing_tool")); return
 
         out_folder = self._out_folder
         pl_name = safe_name(self._spotify_collection_name(url, cid, sec))
         if pl_name:
             out_folder = os.path.join(self._out_folder, pl_name)
             os.makedirs(out_folder, exist_ok=True)
-            self.after(0, self._log, self.t("log_folder").format(name=pl_name))
+            self._log(self.t("log_folder").format(name=pl_name))
         before = list_media(out_folder)
 
         cmd = [SPOTDL_EXE, "download", url,
@@ -84,7 +82,7 @@ class SpotdlWorkerMixin:
             popen_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
         proc = subprocess.Popen(cmd, **popen_kwargs)
         self._spotdl_proc = proc
-        log_lines = []
+        log_lines = []; found = [0]; got = [0]
         last_bytes = [0]; last_time = [time.monotonic()]
 
         # Thread lecteur : la boucle principale peut ainsi vérifier l'annulation
@@ -114,10 +112,15 @@ class SpotdlWorkerMixin:
                 continue
             log_lines.append(l)
             if not re.search(r'^\s*\d+%\|', l):
-                self.after(0, self._log, f"  {l}")
+                self._log(l)
+                if (m := re.match(r'Found (\d+) songs?', l)): found[0] = int(m.group(1))
+                if (m := re.search(r'Downloaded "(.+?)"', l)):
+                    got[0] += 1; self._set_status(m.group(1))
+                    self._set_progress(value=min(got[0] / found[0], 1.0) if found[0] > 1 else None,
+                                       index=got[0], count=found[0] if found[0] > 1 else 0)
             m = re.search(r'(\d+(?:\.\d+)?)([kKMG])B/s', l)
             if m:
-                self.after(0, self._speed_tick, float(m.group(1)) * _UNITS[m.group(2).upper()])
+                self._set_progress(speed=float(m.group(1)) * _UNITS[m.group(2).upper()])
                 continue
             m2 = re.search(r'(\d+(?:\.\d+)?)([kKMG])B/', l)
             if m2:
@@ -125,21 +128,19 @@ class SpotdlWorkerMixin:
                 now = time.monotonic(); dt = now - last_time[0]
                 if dt > 0.5:
                     bps = (total_b - last_bytes[0]) / dt
-                    if bps > 0: self.after(0, self._speed_tick, bps)
+                    if bps > 0: self._set_progress(speed=bps)
                     last_bytes[0] = total_b; last_time[0] = now
 
         try: proc.wait(timeout=5)
         except subprocess.TimeoutExpired: self._kill_spotdl()
 
         if self._cancel_event.is_set():
-            self.after(0, self._log, "  " + self.t("log_spotdl_cancel")); self.after(0, self._set_status, self.t("cancelled"), "#888")
-            return
+            self._log(self.t("log_cancelled")); self._set_status(self.t("cancelled"), "idle"); return
         if proc.returncode != 0:
-            self.after(0, self._log, "  " + self.t("log_spotdl_error")); self.after(0, self._set_status, self.t("error"), "#e74c3c")
-            return
+            self._fail(self.t("sp_failed")); return
 
-        self.after(0, self._log, f"  OK  {self.t('saved_to')} {out_folder}")
-        self.after(0, self._set_status, self.t("done"), "#2ecc71"); self.after(0, self._progress.set, 1.0)
+        self._log(self.t("log_saved").format(folder=out_folder))
+        self._set_status(self.t("st_done"), "ok"); self._set_progress(value=1.0)
         self._finish_ok(out_folder, sorted(list_media(out_folder) - before))
         send_notification("MediaGrabber", self.t("notif_done"))
 
@@ -148,7 +149,7 @@ class SpotdlWorkerMixin:
         # finissait dans l'historique comme un titre)
         titles = [m.group(1) for l in log_lines if (m := re.search(r'Downloaded "(.+?)"', l))]
         for title in titles:
-            self._history_add(title, url, "MP3 (spotdl)", out_folder, save=False)
+            self._history_add(title, url, "MP3 (Spotify)", out_folder, save=False)
         if not titles:
-            self._history_add(pl_name or url.rstrip("/").split("/")[-1][:60], url, "MP3 (spotdl)", out_folder, save=False)
+            self._history_add(pl_name or url.rstrip("/").split("/")[-1][:60], url, "MP3 (Spotify)", out_folder, save=False)
         self._history_save()

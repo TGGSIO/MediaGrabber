@@ -1,3 +1,5 @@
+<img src="docs/logo.png" alt="Logo de MediaGrabber" width="96">
+
 # MediaGrabber
 
 [English](README.md) | **Français** | [Español](README.es.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [Português](README.pt.md)
@@ -10,9 +12,11 @@ Elle fonctionne avec YouTube, Spotify, Deezer, TikTok, Twitch et plus de 1000 au
 ## Télécharger l'application
 
 Récupère l'installateur Windows sur la [page Releases](https://github.com/TGGSIO/MediaGrabber/releases/latest).
-Lance `MediaGrabber_Setup_v2.3.exe` et suis les étapes. Pas besoin des droits administrateur.
+Lance `MediaGrabber_Setup_v2.4.exe` et suis les étapes. Pas besoin des droits administrateur.
 
 L'installateur n'est pas signé, Windows peut donc afficher un avertissement la première fois. Clique sur « Informations complémentaires », puis « Exécuter quand même ».
+
+L'app utilise WebView2, un composant gratuit de Microsoft déjà présent sur Windows 11 et presque tous les PC sous Windows 10. S'il manque, l'app ouvre sa page de téléchargement.
 
 ## Fonctionnalités
 
@@ -30,9 +34,9 @@ L'installateur n'est pas signé, Windows peut donc afficher un avertissement la 
 ## Utilisation
 
 1. Copie un lien de vidéo et colle-le dans l'onglet Télécharger. L'app affiche le titre, la durée et les qualités disponibles.
-2. Choisis un format et un dossier de destination. Pour ne garder qu'une partie de la vidéo, remplis le début et la fin de l'extrait.
-3. Clique sur Télécharger. Ou clique sur « + File » pour ajouter plusieurs liens et les télécharger les uns après les autres.
-4. À la fin, clique sur « Ouvrir le dossier », ou sur « Envoyer sur téléphone » pour obtenir un QR code.
+2. Choisis un format et un dossier de destination. Pour ne garder qu'une partie de la vidéo, active « Garder seulement un extrait » et indique le début et la fin.
+3. Clique sur Télécharger. Ou clique sur « Ajouter à la file » pour ajouter plusieurs liens et les télécharger les uns après les autres.
+4. À la fin, clique sur « Ouvrir le dossier », ou sur « Envoyer vers le téléphone » pour obtenir un QR code.
 
 ![Téléchargement terminé](docs/screenshots/02_download_done.png)
 
@@ -40,17 +44,18 @@ Les autres onglets :
 
 - **Convertir** : choisis un fichier ou un dossier entier, le format de sortie, puis clique sur Convertir.
 - **Historique** : retrouve tes téléchargements, relance-les ou exporte la liste en CSV.
-- **Paramètres** : clé Spotify, cookies du navigateur pour YouTube, limite de vitesse, thème, etc.
+- **Réglages** : clé Spotify, cookies du navigateur pour YouTube, limite de vitesse, thème, etc.
 
-| Historique | Paramètres |
+| Historique | Réglages |
 |---|---|
-| ![Onglet Historique](docs/screenshots/04_history.png) | ![Onglet Paramètres](docs/screenshots/05_settings.png) |
+| ![Onglet Historique](docs/screenshots/04_history.png) | ![Onglet Réglages](docs/screenshots/05_settings.png) |
 
-| Convertir | Mode clair |
+| Convertir | Mode sombre |
 |---|---|
-| ![Onglet Convertir](docs/screenshots/03_convert.png) | ![Mode clair](docs/screenshots/06_light_mode.png) |
+| ![Onglet Convertir](docs/screenshots/03_convert.png) | ![Mode sombre](docs/screenshots/06_dark_mode.png) |
 
-Les captures sont en anglais. L'app se met en français avec le bouton drapeau en haut à droite.
+Les captures sont en anglais. L'app se met en français avec le bouton EN en bas à gauche.
+Les vidéos montrées dans les captures sont des exemples inventés.
 
 ## Lancer depuis le code source
 
@@ -75,16 +80,18 @@ La clé Spotify est enregistrée chiffrée sur ton ordinateur (Windows DPAPI), j
 
 ## Tests
 
-Lance `lancer_tests.bat`. Il vérifie l'interface, la file d'attente, le chiffrement, la mise à jour automatique de yt-dlp et de vrais téléchargements YouTube (140 vérifications). Il utilise une config temporaire : tes vrais réglages et ton historique ne sont pas touchés. Une connexion internet est nécessaire.
+Lance `lancer_tests.bat`. Il vérifie l'interface, la file d'attente, le chiffrement, la mise à jour automatique de yt-dlp et de vrais téléchargements YouTube (plus de 300 vérifications). Il utilise une config temporaire : tes vrais réglages et ton historique ne sont pas touchés. Une connexion internet est nécessaire.
 
 ## Organisation du projet
 
 ```
-mediagrabber.py        point d'entrée
-mediagrabber_app/      code de l'app (téléchargements, Deezer, stockage, traductions)
-mediagrabber_app/ui/   interface (un fichier par onglet, téléchargements)
-tests/                 tests automatiques
-docs/screenshots/      images de ce README
+mediagrabber.py            point d'entrée
+mediagrabber_app/          code de l'app (Deezer, stockage, traductions)
+mediagrabber_app/engine/   téléchargements, conversion, historique, réglages
+mediagrabber_app/window/   la fenêtre Windows
+mediagrabber_app/web/      l'interface (HTML, CSS, JavaScript)
+tests/                     tests automatiques
+docs/screenshots/          images de ce README
 ```
 
 ## Avertissement

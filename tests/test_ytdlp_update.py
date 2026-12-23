@@ -24,6 +24,8 @@ st = json.load(open(state_file))
 check("zip enregistré", os.path.isfile(st["file"]) and not st["bad"], st)
 
 # 2. Même version que l'intégrée -> pas activé (évite les retours en arrière)
+bundled = run("from mediagrabber_app import ytdlp_update as u; print(u.bundled_version())").split()[-1]
+json.dump({**st, "version": bundled}, open(state_file, "w"))
 out = run("from mediagrabber_app import ytdlp_update as u; print('ACT', u.activate())")
 check("pas activé si pas plus récent", "ACT None" in out, out)
 

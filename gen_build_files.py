@@ -58,7 +58,7 @@ with open(os.path.join(HERE, "version_info.txt"), "w", encoding="utf-8") as f:
     f.write(version_info)
 
 # ── installer.iss (Inno Setup, fins de ligne CRLF) ──────────────────────────
-icon = next((i for i in ("icon (2).ico", "mediagrabber.ico") if os.path.exists(os.path.join(HERE, i))), "")
+icon = next((i for i in ("mediagrabber.ico",) if os.path.exists(os.path.join(HERE, i))), "")
 
 iss = [
     "; Généré par gen_build_files.py — ne pas modifier à la main",
