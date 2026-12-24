@@ -166,8 +166,8 @@ class ConvertMixin:
                 self._conv_emit()
         finally:
             with self._conv_lock:
-                self._conv_running = False; self._conv_proc = None
                 self._conv_result = {"ok": ok, "n": len(jobs), "cancelled": self._conv_cancel.is_set()}
+                self._conv_running = False; self._conv_proc = None
             self._conv_emit()
 
     def _conv_one(self, f, dst):

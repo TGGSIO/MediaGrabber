@@ -12,7 +12,7 @@ Sie funktioniert mit YouTube, Spotify, Deezer, TikTok, Twitch und über 1000 wei
 ## Herunterladen
 
 Lade den Windows-Installer von der [Releases-Seite](https://github.com/TGGSIO/MediaGrabber/releases/latest) herunter.
-Starte `MediaGrabber_Setup_v2.4.exe` und folge den Schritten. Administratorrechte sind nicht nötig.
+Starte `MediaGrabber_Setup_v2.5.exe` und folge den Schritten. Administratorrechte sind nicht nötig.
 
 Der Installer ist nicht signiert. Windows kann beim ersten Start eine Warnung zeigen. Klicke auf "Weitere Informationen" und dann auf "Trotzdem ausführen".
 
@@ -21,11 +21,14 @@ Die App nutzt WebView2, eine kostenlose Microsoft-Komponente, die in Windows 11 
 ## Funktionen
 
 - Videos (MP4, bis 2K) oder Audio (MP3, WAV, M4A) herunterladen.
-- Playlists und Alben herunterladen, mit einer Warteschlange.
-- Einen kurzen Ausschnitt aus einem Video schneiden.
+- YouTube nach Namen durchsuchen oder einen Link einfügen.
+- Playlists und Alben herunterladen. Bei einer YouTube-Playlist kannst du nur die gewünschten Titel ankreuzen.
+- Warteschlange, die beim Schließen der App erhalten bleibt.
+- Einen oder mehrere Ausschnitte aus einem Video schneiden: durch Ziehen über die Bilder, nach Kapitel oder durch Eingabe der Zeiten.
 - Spotify- und Deezer-Links: Jeder Titel wird auf YouTube Music gesucht und von dort heruntergeladen.
 - Lokale Dateien konvertieren, einzeln oder im Stapel.
 - Download-Verlauf mit Suche und Filtern.
+- Gesponserte Stellen aus YouTube-Videos herausschneiden (optional, mit [SponsorBlock](https://sponsor.ajay.app)).
 - Synchronisierte Songtexte, Drag and Drop, Erkennung der Zwischenablage.
 - Eine heruntergeladene Datei per QR-Code aufs Handy schicken (gleiches WLAN).
 - Oberfläche auf Französisch und Englisch, dunkler und heller Modus.
@@ -33,10 +36,12 @@ Die App nutzt WebView2, eine kostenlose Microsoft-Komponente, die in Windows 11 
 
 ## Bedienung
 
-1. Kopiere einen Videolink und füge ihn im Tab Download ein. Die App zeigt Titel, Länge und verfügbare Qualitäten.
+1. Kopiere einen Videolink und füge ihn im Tab Download ein, oder gib einen Titel ein und drücke Enter. Die App zeigt Titel, Länge und verfügbare Qualitäten.
 2. Wähle ein Format und einen Zielordner. Um nur einen Teil des Videos zu behalten, schalte "Keep only a clip" ein und gib Start und Ende an.
 3. Klicke auf Download. Oder klicke auf "Add to queue", um mehrere Links hinzuzufügen und nacheinander herunterzuladen.
 4. Danach klicke auf "Open folder" oder auf "Send to phone", um einen QR-Code zu erhalten.
+
+![Ausschnitt wählen](docs/screenshots/07_clip.png)
 
 ![Download fertig](docs/screenshots/02_download_done.png)
 
@@ -80,7 +85,7 @@ Der Spotify-Schlüssel wird verschlüsselt auf deinem Computer gespeichert (Wind
 
 ## Tests
 
-Starte `lancer_tests.bat`. Es prüft die Oberfläche, die Warteschlange, die Verschlüsselung, das automatische Update von yt-dlp und echte YouTube-Downloads (über 300 Prüfungen). Es nutzt eine temporäre Konfiguration, deine echten Einstellungen und dein Verlauf bleiben unberührt. Eine Internetverbindung ist nötig.
+Starte `lancer_tests.bat`. Es prüft die Oberfläche, die Warteschlange, die Verschlüsselung, das automatische Update von yt-dlp und echte YouTube-Downloads (über 400 Prüfungen). Es nutzt eine temporäre Konfiguration, deine echten Einstellungen und dein Verlauf bleiben unberührt. Eine Internetverbindung ist nötig.
 
 ## Projektstruktur
 

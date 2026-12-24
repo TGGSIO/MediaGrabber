@@ -16,33 +16,48 @@ pages.dl = (() => {
     return /^(?!https?:)([\w-]+\.)+[a-z]{2,}\/\S+$/i.test(s) ? "https://" + s : s;
   };
 
-  /* ── Champ du lien ── */
+  /* ── Champ : un lien, ou un titre à chercher ── */
 
+  const isLink = s => /^https?:\/\/\S+\.\S+$/.test(s);
+  /** Le texte à chercher, ou "" si le champ est vide, contient un lien ou une recherche déjà faite. */
+  function wanted() {
+    const s = url.value.trim();
+    return !s || /^https?:/i.test(clean(s)) || s === finder.text ? "" : s;
+  }
+  function paintField() {
+    const s = url.value.trim(), words = !!s && !/^https?:/i.test(clean(s));
+    $("#clear").hidden = !url.value; $("#paste").textContent = t(wanted() ? "search_go" : "paste");
+    $("#url-icon").setAttribute("href", words ? "#i-search" : "#i-link");
+  }
   function typed() {
-    clearTimeout(timer);
-    $("#clear").hidden = !url.value;
-    if (!url.value.trim()) return setLink(null);
-    timer = setTimeout(() => { const u = clean(url.value); if (/^https?:\/\/\S+\.\S+$/.test(u)) read(u); }, 400);
+    clearTimeout(timer); paintField();
+    if (!url.value.trim()) { finder.close(); return setLink(null); }
+    timer = setTimeout(() => { const u = clean(url.value); if (isLink(u)) read(u); }, 400);
   }
   function submit() {
     clearTimeout(timer);
     const u = clean(url.value);
     if (!u) return;
+    if (wanted()) return find(wanted());
+    if (!/^https?:/i.test(u)) return;
     if (!/^https?:\/\/\S+$/.test(u)) return note(t("bad_link"));
     if (link?.url === u && link.state === "ok") return send(true);
     read(u);
   }
-  function clearLink() { url.value = ""; $("#clear").hidden = true; setLink(null); url.focus(); }
+  function find(text) { hideCopied(); setLink(null); finder.search(text, () => { paintField(); render(); }); }
+  function clearLink() { url.value = ""; finder.close(); paintField(); setLink(null); url.focus(); }
+  function back() { url.value = finder.text; setLink(null); paintField(); }
 
   async function read(u) {
     if (link?.url === u) return;
-    hideCopied(u);
+    hideCopied(u); paintField();
+    if (!finder.has(u)) finder.close();
     setLink({url: u, state: "wait"});
     let p;
     try { p = await call("preview", u); } catch (e) { p = {url: u, found: false, clip: true, formats: {}}; }
     if (link?.url === u) { if (p.thumb) big.set(u, p.thumb); setLink({...p, url: u, state: "ok"}); }
   }
-  function open(u) { go("dl"); url.value = u; $("#clear").hidden = false; read(u); }
+  function open(u) { go("dl"); url.value = u; paintField(); read(u); }
 
   /* ── Fiche avant de lancer ── */
 
@@ -50,11 +65,8 @@ pages.dl = (() => {
     const fresh = !link || !l || link.url !== l.url;
     link = l;
     if (l && !Q.busy && Q.result) dismissed = Q.current;       // un nouveau lien remplace le bilan précédent
-    if (l && fresh) { clip(false); $("#c-from").value = $("#c-to").value = ""; }
+    if (l) { l.fresh = fresh; clipper.reset(l); picker.reset(l); }
     render();
-  }
-  function clip(yes) {
-    $("#clip").setAttribute("aria-checked", yes); $("#cut").classList.toggle("o", yes); $("#cut").inert = !yes;
   }
   function renderReady() {
     block("#ready", !!link);
@@ -69,10 +81,17 @@ pages.dl = (() => {
       : [fmtLength(l.duration), l.best && t("up_to", {res: l.best})].filter(Boolean).join(", ");
     $("#row-fmt").hidden = $("#row-q").hidden = audioOnly;
     $("#row-clip").hidden = !wait && !l.clip;
+    if (!wait && !l.clip) $("#c-fold").classList.remove("o");
+    $("#back").hidden = !finder.has(l.url);
+    $("#row-had").hidden = !l.had;
+    if (l.had) { $("#had-t").textContent = t("had", {date: l.had.date}); $("#had-t").title = l.had.format; $("#had-b").hidden = !l.had.folder; }
     seg.set(isAudio(key) ? "audio" : "video"); qual.set(key);
     const f = l.formats?.[key], size = $("#r-size");
-    size.replaceChildren(...[f?.wanted && h("b", null, t("q_lower", {want: f.wanted, res: f.res})), f?.size ? t("about_size", {size: fmtSize(f.size)}) : ""].filter(Boolean));
-    $("#r-go").textContent = Q.busy ? t("queue_add") : t("dl_go");
+    size.replaceChildren(...[f?.wanted && h("b", null, t("q_lower", {want: f.wanted, res: f.res})), f?.size ? t("about_size", {size: fmtSize(f.size * clipper.share)}) : ""].filter(Boolean));
+    const clips = clipper.count, some = picker.value;
+    $("#r-go").textContent = clips > 1 ? t(Q.busy ? "clip_add_n" : "clip_go_n", {n: clips}) : Q.busy ? t("queue_add")
+      : some ? t(some.length === 1 ? "pl_go_1" : "pl_go_n", {n: num(some.length)}) : t("dl_go");
+    $("#r-go").disabled = $("#r-queue").disabled = some?.length === 0;
     $("#r-queue").hidden = Q.busy;
   }
   const qualities = () => BOOT.formats.filter(f => f.audio === !!isAudio(SET.format_key)).map(f => {
@@ -85,10 +104,9 @@ pages.dl = (() => {
   }
   async function send(start) {
     if (!link) return;
-    const cut = $("#clip").getAttribute("aria-checked") === "true" && link.clip !== false;
-    const sent = link, busy = Q.busy;
-    if (!await answer(call("add", link.url, cut ? $("#c-from").value : "", cut ? $("#c-to").value : "", start || busy))) return;
-    if (link === sent) { url.value = ""; $("#clear").hidden = true; setLink(null); }
+    const sent = link, busy = Q.busy, cut = clipper.value;
+    if ($("#r-go").disabled || !await answer(call("add", link.url, cut.from, cut.to, start || busy, cut.more, picker.value))) return;
+    if (link === sent) { url.value = ""; finder.close(); paintField(); setLink(null); }
     if (busy || !start) note(t("queue_added"));
     $("#main").scrollTo({top: 0, behavior: "smooth"});
   }
@@ -177,7 +195,7 @@ pages.dl = (() => {
     const ended = items.length > pend.length;
     block("#list", items.length > 0);
     $("#l-title").textContent = t(Q.busy && !ended ? "next" : "queue");
-    $("#l-clear").hidden = !ended;
+    $("#l-clear").hidden = !ended; $("#l-retry").hidden = !items.some(i => i.status === "error");
     $("#l-go").hidden = Q.busy || !pend.length;
     $("#l-items").replaceChildren(...items.map(i => {
       const pic = picture(h("div", {class: "pic"}), small.get(i.url), i.audio);
@@ -188,7 +206,7 @@ pages.dl = (() => {
       const again = (i.status === "error" || i.status === "cancelled") && h("button", {class: "btn small", onclick: () => call("queue_retry", i.id)}, t("retry"));
       return h("div", {class: "li", title: i.error ? i.error.text : i.url}, pic, h("div", {class: "b"},
         h("div", null, h("div", {class: "n"}, i.title || bare(i.url)),
-          h("div", {class: "d"}, i.error ? i.error.text : (i.title ? `${i.site}, ` : "") + i.format + cut)),
+          h("div", {class: "d"}, i.error ? i.error.text : (i.title ? `${i.site}, ` : "") + i.format + cut + (i.picked ? `, ${t("pl_picked", {n: num(i.picked)})}` : ""))),
         st, again, iconBtn("i-x", t("remove"), () => call("queue_remove", i.id))));
     }));
     const need = items.map(i => i.url).filter(u => !small.has(u));
@@ -204,8 +222,8 @@ pages.dl = (() => {
   function renderLog() { block("#logbox", $("#log-lines").childElementCount > 0 && (!!current() || Q.items.length > 0)); }
 
   function render() {
-    renderReady(); renderCard(); renderList(); renderLog();
-    P.toggleAttribute("data-empty", !link && !current() && !Q.items.length);
+    finder.render(!link); renderReady(); renderCard(); renderList(); renderLog();
+    P.toggleAttribute("data-empty", !link && !finder.open && !current() && !Q.items.length);
     url.placeholder = t(link || Q.items.length ? "dl_ph_more" : "dl_ph");
   }
   function fold(b, box) {
@@ -214,14 +232,14 @@ pages.dl = (() => {
 
   /* ── Lien copié ── */
 
-  let copied = null, copiedTimer;
+  let copied = null, copiedHad = null, copiedTimer;
   function hideCopied(u) {
     if (u && u !== copied) return;
     $("#copied").hidden = true; copied = null; clearTimeout(copiedTimer);
   }
-  function showCopied({url: u}) {
+  function showCopied({url: u, had}) {
     if (!SET.clipboard_watch || u === link?.url || u === clean(url.value)) return;
-    copied = u; $("#copied").hidden = true; paintCopied();
+    copied = u; copiedHad = had; $("#copied").hidden = true; paintCopied();
     requestAnimationFrame(() => { $("#copied").hidden = false; });
     clearTimeout(copiedTimer); copiedTimer = setTimeout(hideCopied, 20000);
   }
@@ -231,7 +249,7 @@ pages.dl = (() => {
       const busy = Q.busy;
       if (await answer(call("add", u, "", "", start)) && (!start || busy)) note(t("queue_added"));
     };
-    $("#copied").replaceChildren(h("div", {class: "top"}, h("div", null, h("b", null, t("clip_seen")), h("p", null, bare(u))), iconBtn("i-x", t("close"), () => hideCopied())),
+    $("#copied").replaceChildren(h("div", {class: "top"}, h("div", null, h("b", null, t("clip_seen")), h("p", null, bare(u)), copiedHad && h("p", null, t("had", {date: copiedHad.date}))), iconBtn("i-x", t("close"), () => hideCopied())),
       h("div", {class: "acts"}, btn(t("queue_add"), () => take(false)), btn(t("dl_go"), () => take(true), "go")));
   }
 
@@ -241,7 +259,7 @@ pages.dl = (() => {
     seg = segmented([["video", t("video")], ["audio", t("audio")]], "video", v => setFormat(lastKind[v]), t("fmt"));
     qual = popup(qualities, SET.format_key, setFormat, t("quality"));
     $("#r-seg").replaceChildren(seg); $("#r-qual").replaceChildren(qual);
-    folder(); render();
+    folder(); clipper.texts(); picker.texts(); paintField(); render();
     if (copied) paintCopied();
   }
   function folder() { $("#r-folder").textContent = SET.out_folder.name; $("#r-folder").title = SET.out_folder.path; }
@@ -253,13 +271,18 @@ pages.dl = (() => {
     url.oninput = typed; url.onkeydown = e => { if (e.key === "Enter") submit(); else if (e.key === "Escape" && url.value) clearLink(); };
     $("#clear").onclick = clearLink;
     $("#paste").onclick = async () => {
+      if (wanted()) return submit();
       const s = await call("paste"); if (!s) return note(t("clip_empty"));
       const u = clean(s.split(/\s/)[0]);
-      if (!/^https?:\/\/\S+$/.test(u)) return note(t("bad_link"));
-      url.value = u; $("#clear").hidden = false; read(u);
+      if (/^https?:\/\/\S+$/.test(u)) { url.value = u; paintField(); return read(u); }
+      if (s.length > 120 || /[\r\n]/.test(s)) return note(t("bad_link"));      // sûrement pas un titre
+      url.value = s; paintField(); submit();
     };
+    finder.onpick(u => { url.value = u; paintField(); read(u); }); $("#back").onclick = back;
+    clipper.onchange(() => link && renderReady()); picker.onchange(renderReady);
+    $("#had-b").onclick = () => call("history_open", link.had.folder);
+    $("#l-retry").onclick = () => { dismissed = null; call("queue_retry_all"); };
     $("#import").onclick = () => answer(call("import_list"));
-    $("#clip").onclick = () => { const o = $("#clip").getAttribute("aria-checked") !== "true"; clip(o); if (o) $("#c-from").focus(); };
     $("#r-choose").onclick = async () => { SET.out_folder = await call("choose_folder"); folder(); };
     $("#r-go").onclick = () => send(true); $("#r-queue").onclick = () => send(false);
     for (const i of [$("#c-from"), $("#c-to")]) i.onkeydown = e => { if (e.key === "Enter") send(true); };

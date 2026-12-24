@@ -12,7 +12,7 @@ Elle fonctionne avec YouTube, Spotify, Deezer, TikTok, Twitch et plus de 1000 au
 ## Télécharger l'application
 
 Récupère l'installateur Windows sur la [page Releases](https://github.com/TGGSIO/MediaGrabber/releases/latest).
-Lance `MediaGrabber_Setup_v2.4.exe` et suis les étapes. Pas besoin des droits administrateur.
+Lance `MediaGrabber_Setup_v2.5.exe` et suis les étapes. Pas besoin des droits administrateur.
 
 L'installateur n'est pas signé, Windows peut donc afficher un avertissement la première fois. Clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
@@ -21,11 +21,14 @@ L'app utilise WebView2, un composant gratuit de Microsoft déjà présent sur Wi
 ## Fonctionnalités
 
 - Télécharger une vidéo (MP4, jusqu'en 2K) ou de l'audio (MP3, WAV, M4A).
-- Télécharger des playlists et des albums, avec une file d'attente.
-- Découper un extrait d'une vidéo.
+- Chercher sur YouTube par nom, ou coller un lien.
+- Télécharger des playlists et des albums. Pour une playlist YouTube, tu peux cocher seulement les titres voulus.
+- File d'attente, gardée quand tu fermes l'app.
+- Découper un ou plusieurs extraits d'une vidéo : en glissant sur ses images, par chapitre, ou en tapant les temps.
 - Liens Spotify et Deezer : chaque piste est retrouvée et téléchargée depuis YouTube Music.
 - Convertir des fichiers locaux, un par un ou par lot.
 - Historique des téléchargements avec recherche et filtres.
+- Couper les passages sponsorisés des vidéos YouTube (en option, grâce à [SponsorBlock](https://sponsor.ajay.app)).
 - Paroles synchronisées, glisser-déposer, détection du presse-papier.
 - Envoyer un fichier téléchargé sur ton téléphone (même Wi-Fi) avec un QR code.
 - Interface en français et en anglais, mode sombre et mode clair.
@@ -33,10 +36,12 @@ L'app utilise WebView2, un composant gratuit de Microsoft déjà présent sur Wi
 
 ## Utilisation
 
-1. Copie un lien de vidéo et colle-le dans l'onglet Télécharger. L'app affiche le titre, la durée et les qualités disponibles.
-2. Choisis un format et un dossier de destination. Pour ne garder qu'une partie de la vidéo, active « Garder seulement un extrait » et indique le début et la fin.
+1. Copie un lien de vidéo et colle-le dans l'onglet Télécharger, ou tape un titre puis Entrée. L'app affiche le titre, la durée et les qualités disponibles.
+2. Choisis un format et un dossier de destination. Pour ne garder qu'une partie de la vidéo, active « Garder seulement un extrait » et indique le début et la fin, ou clique sur « Images » pour les choisir en glissant.
 3. Clique sur Télécharger. Ou clique sur « Ajouter à la file » pour ajouter plusieurs liens et les télécharger les uns après les autres.
 4. À la fin, clique sur « Ouvrir le dossier », ou sur « Envoyer vers le téléphone » pour obtenir un QR code.
+
+![Choix d'un extrait](docs/screenshots/07_clip.png)
 
 ![Téléchargement terminé](docs/screenshots/02_download_done.png)
 
@@ -80,7 +85,7 @@ La clé Spotify est enregistrée chiffrée sur ton ordinateur (Windows DPAPI), j
 
 ## Tests
 
-Lance `lancer_tests.bat`. Il vérifie l'interface, la file d'attente, le chiffrement, la mise à jour automatique de yt-dlp et de vrais téléchargements YouTube (plus de 300 vérifications). Il utilise une config temporaire : tes vrais réglages et ton historique ne sont pas touchés. Une connexion internet est nécessaire.
+Lance `lancer_tests.bat`. Il vérifie l'interface, la file d'attente, le chiffrement, la mise à jour automatique de yt-dlp et de vrais téléchargements YouTube (plus de 400 vérifications). Il utilise une config temporaire : tes vrais réglages et ton historique ne sont pas touchés. Une connexion internet est nécessaire.
 
 ## Organisation du projet
 

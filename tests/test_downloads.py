@@ -41,8 +41,13 @@ for name, url, key, clip in [
 ]:
     app._queue.clear(); app.set_format(key); t0 = time.monotonic(); seen = bars[name] = []
     app.add(url, *clip)
-    while app._is_downloading and time.monotonic() - t0 < 240:
+    tries = 1
+    while time.monotonic() - t0 < 60:
         seen.append(app._progress["value"]); time.sleep(0.05)
+        if app._is_downloading: continue
+        if "403" not in str(app._queue[0].get("error")) or tries > 5: break
+        tries += 1; seen.clear(); app.queue_retry_all()      # YouTube refuse au hasard certains fichiers directs
+    if tries > 1: print(f"  {name} : {tries} essais (refus 403 de YouTube)")
     results[name] = (app._queue[0]["status"], list(app._last_dl_files))
 check("la barre ne recule jamais", all(v == sorted(v) for v in ([x for x in b if x is not None] for b in bars.values())), bars)
 
@@ -70,6 +75,13 @@ if results["mp4"][1]:
     est = estimate(q, "fmt_mp4_480")[1]
     print(f"  taille estimée {est // 1024} Ko / réelle {real // 1024} Ko")
     check("estimation de taille fiable (±25 %)", abs(est - real) <= 0.25 * real, (est, real))
+found = app.search("me at the zoo jawed")
+check("recherche réelle", found["ok"] and any(ZOO == v["url"] for v in found["items"]), found)
+pics = app.search_pics(); check("miniatures de la recherche", sum(bool(p) for p in pics.values()) >= len(pics) - 1, len(pics))
+BUNNY = "https://www.youtube.com/watch?v=aqz-KE-bpKQ"; film = app.preview(BUNNY)["film"]
+check("images le long de la vidéo", film and film["n"] > 100 and app.film_sheet(BUNNY, film["sheets"] - 1).startswith("data:image"), film)
+check("vidéo trop courte : pas d'images, sans erreur", pv["film"] is None)
+check("déjà téléchargé", (app.preview("https://youtu.be/jNQXAC9IVRw")["had"] or {}).get("folder") == out)
 hist = json.load(open(HISTORY_FILE, encoding="utf-8"))
 check("historique : 3 entrées", len(hist) == 3, [(e["title"], e["format"]) for e in hist])
 app.close()

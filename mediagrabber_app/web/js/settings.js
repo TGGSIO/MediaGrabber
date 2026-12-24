@@ -20,7 +20,7 @@ pages.set = (() => {
   let updBox, howOpen = false;
 
   const group = (id, title, intro, ...rows) => h("section", {class: "group", id: `g-${id}`}, h("h3", null, title), intro && h("p", null, intro), h("div", {class: "card"}, rows));
-  const sw = (key, small) => { const label = t({clipboard_watch: "s_watch", playlist_sync: "s_sync", lyrics: "s_lyrics", auto_update: "u_auto"}[key]);
+  const sw = (key, small) => { const label = t({clipboard_watch: "s_watch", playlist_sync: "s_sync", lyrics: "s_lyrics", auto_update: "u_auto", skip_sponsors: "s_sponsor"}[key]);
     return row(label, toggle(SET[key], v => { setOption(key, v); if (key === "clipboard_watch" && !v) pages.dl.hideCopied(); }, label), small && t(small)); };
 
   function spotify() {
@@ -76,7 +76,7 @@ pages.set = (() => {
       group("dl", t("g_dl"), null,
         row(t("s_subs"), popup(() => ["none", "auto", "all"].map(k => [k, t("sub_" + k)]), SET.subtitle_mode, v => setOption("subtitle_mode", v), t("s_subs"))),
         row(t("s_limit"), slider(0, 20, SET.speed_limit, v => v ? `${v} ${LANG === "FR" ? "Mo/s" : "MB/s"}` : t("unlimited"), v => setOption("speed_limit", v), t("s_limit"))),
-        sw("playlist_sync", "s_sync_t"), sw("lyrics", "s_lyrics_t"), sw("clipboard_watch", "s_watch_t")),
+        sw("playlist_sync", "s_sync_t"), sw("lyrics", "s_lyrics_t"), sw("clipboard_watch", "s_watch_t"), sw("skip_sponsors", "s_sponsor_t")),
       cookies(), spotify(),
       group("deezer", t("g_dz"), t("dz_intro"), row(t("s_parallel"), slider(1, 10, SET.deezer_parallel, v => String(v), v => setOption("deezer_parallel", v), t("s_parallel")), t("s_parallel_t"))),
       updates(),

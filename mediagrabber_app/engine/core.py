@@ -14,6 +14,7 @@ from ..utils import check_ffmpeg, first_run_setup
 from ..version import APP_NAME, AUTHOR, VERSION
 from .convert import ConvertMixin
 from .downloads import DownloadsMixin
+from .explore import ExploreMixin
 from .history import HistoryMixin
 from .settings import SettingsMixin
 from .updates import UpdatesMixin
@@ -39,10 +40,11 @@ class Host:
     def clipboard_text(self): return ""
     def clipboard_seq(self): return 0
     def set_clipboard(self, text): pass
+    def taskbar(self, value): pass      # 0 à 1, -1 si inconnu, None pour effacer
     def close(self): pass
 
 
-class Engine(DownloadsMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, DeezerWorkerMixin,
+class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, DeezerWorkerMixin,
              ConvertMixin, HistoryMixin, SettingsMixin, UpdatesMixin):
 
     def __init__(self, host=None):
@@ -72,6 +74,7 @@ class Engine(DownloadsMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, DeezerWorkerMi
         self._speed_limit = self._config.get("speed_limit", 0)           # 0 = illimité, sinon octets/s
         self._subtitle_mode = self._config.get("subtitle_mode", "none")  # none / auto / all
 
+        self._init_explore()
         self._init_downloads()
         self._init_convert()
         self._init_updates()
@@ -82,6 +85,8 @@ class Engine(DownloadsMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, DeezerWorkerMi
         """Tâches de fond, lancées une fois la fenêtre ouverte."""
         first_run_setup()
         threading.Thread(target=self._clip_watch, daemon=True, name="clipboard").start()
+        # File retrouvée : titres qui n'étaient pas encore connus en fermant
+        self._fill_titles([q["url"] for q in self._queue if q["status"] == "pending" and not q.get("title")])
         if self._config.get("auto_update", True) and time.time() - self._config.get("last_update_check", 0) > 12 * 3600:
             t = threading.Timer(5, self.check_updates); t.daemon = True; t.start()
 
@@ -90,7 +95,7 @@ class Engine(DownloadsMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, DeezerWorkerMi
         self.closing.set()
         self._stop_queue = True
         self._cancel_event.set()
-        self._kill_spotdl()
+        self._kill_spotdl(); self._kill_clip()
         self.conv_cancel()
         self.share_stop()
         with self._cond:

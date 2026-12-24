@@ -12,7 +12,7 @@ Funciona com YouTube, Spotify, Deezer, TikTok, Twitch e mais de 1000 outros site
 ## Baixar
 
 Baixe o instalador para Windows na [página de Releases](https://github.com/TGGSIO/MediaGrabber/releases/latest).
-Execute `MediaGrabber_Setup_v2.4.exe` e siga os passos. Não precisa de direitos de administrador.
+Execute `MediaGrabber_Setup_v2.5.exe` e siga os passos. Não precisa de direitos de administrador.
 
 O instalador não é assinado, então o Windows pode mostrar um aviso na primeira vez. Clique em "Mais informações" e depois em "Executar assim mesmo".
 
@@ -21,11 +21,14 @@ O app usa o WebView2, um componente gratuito da Microsoft já presente no Window
 ## Funcionalidades
 
 - Baixar vídeo (MP4, até 2K) ou áudio (MP3, WAV, M4A).
-- Baixar playlists e álbuns, com uma fila de downloads.
-- Cortar um trecho curto de um vídeo.
+- Buscar no YouTube pelo nome, ou colar um link.
+- Baixar playlists e álbuns. Em uma playlist do YouTube, você pode marcar só as faixas que quiser.
+- Fila de downloads, mantida quando você fecha o app.
+- Cortar um ou vários trechos de um vídeo: arrastando sobre as imagens, por capítulo ou digitando os tempos.
 - Links do Spotify e do Deezer: cada faixa é encontrada e baixada do YouTube Music.
 - Converter arquivos locais, um por vez ou em lote.
 - Histórico de downloads com busca e filtros.
+- Remover as partes patrocinadas dos vídeos do YouTube (opcional, com [SponsorBlock](https://sponsor.ajay.app)).
 - Letras sincronizadas, arrastar e soltar, detecção da área de transferência.
 - Enviar um arquivo baixado para o celular (mesma rede Wi-Fi) com um QR code.
 - Interface em francês e inglês, modo escuro e modo claro.
@@ -33,10 +36,12 @@ O app usa o WebView2, um componente gratuito da Microsoft já presente no Window
 
 ## Como usar
 
-1. Copie o link de um vídeo e cole na aba Download. O app mostra o título, a duração e as qualidades disponíveis.
+1. Copie o link de um vídeo e cole na aba Download, ou digite um título e pressione Enter. O app mostra o título, a duração e as qualidades disponíveis.
 2. Escolha um formato e uma pasta de destino. Para guardar só uma parte do vídeo, ative "Keep only a clip" e indique o início e o fim.
 3. Clique em Download. Ou clique em "Add to queue" para adicionar vários links e baixá-los um após o outro.
 4. No fim, clique em "Open folder", ou em "Send to phone" para obter um QR code.
+
+![Escolha de um trecho](docs/screenshots/07_clip.png)
 
 ![Download concluído](docs/screenshots/02_download_done.png)
 
@@ -80,7 +85,7 @@ A chave do Spotify é guardada criptografada no seu computador (Windows DPAPI), 
 
 ## Testes
 
-Execute `lancer_tests.bat`. Ele verifica a interface, a fila de downloads, a criptografia, a atualização automática do yt-dlp e downloads reais do YouTube (mais de 300 verificações). Ele usa uma configuração temporária, então suas configurações e seu histórico reais não são alterados. É preciso conexão com a internet.
+Execute `lancer_tests.bat`. Ele verifica a interface, a fila de downloads, a criptografia, a atualização automática do yt-dlp e downloads reais do YouTube (mais de 400 verificações). Ele usa uma configuração temporária, então suas configurações e seu histórico reais não são alterados. É preciso conexão com a internet.
 
 ## Estrutura do projeto
 

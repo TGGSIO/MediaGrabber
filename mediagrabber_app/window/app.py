@@ -12,6 +12,7 @@ from ..logs import log
 from ..version import APP_NAME
 from . import frame, winclip
 from .api import Api
+from .taskbar import Taskbar
 
 WEB_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web")
 SIZE, MIN_SIZE = (1056, 728), (896, 620)          # 8 px de bords invisibles compris
@@ -42,7 +43,7 @@ class WindowHost(Host):
 
     def __init__(self):
         self.window = None; self.engine = None
-        self._ready = threading.Event(); self._quit_ok = False
+        self._ready = threading.Event(); self._quit_ok = False; self._taskbar = None
 
     @property
     def _hwnd(self): return self.window.native.Handle.ToInt64()
@@ -73,6 +74,9 @@ class WindowHost(Host):
     clipboard_text = staticmethod(winclip.get_text)
     clipboard_seq = staticmethod(winclip.sequence)
     set_clipboard = staticmethod(winclip.set_text)
+
+    def taskbar(self, value):
+        if self._taskbar: self._taskbar.show(value)
 
     def close(self):
         self._quit_ok = True
@@ -117,6 +121,7 @@ class WindowHost(Host):
         self.window.native.Invoke(Action(lambda: frame.install(self._hwnd)))
         self.win_theme(self.engine.settings()["appearance"] == "dark")
         self.window.show()
+        self._taskbar = Taskbar(self._hwnd)
         try:
             self.window.dom.document.events.drop += DOMEventHandler(self._on_drop, prevent_default=True)
         except Exception:

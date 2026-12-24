@@ -14,7 +14,8 @@ from ..utils import create_desktop_shortcut, is_installed_copy, open_in_explorer
 from ..version import APP_NAME, VERSION
 
 COOKIE_SOURCES = ("none", "firefox", "chrome", "edge", "brave", "opera", "vivaldi", "file")
-SWITCHES = {"clipboard_watch": True, "playlist_sync": True, "lyrics": True, "auto_update": True}
+SWITCHES = {"clipboard_watch": True, "playlist_sync": True, "lyrics": True, "auto_update": True,
+            "skip_sponsors": False, "clip_view": False}
 # Seules pages que l'écran peut ouvrir dans le navigateur
 LINKS = {"spotify": "https://developer.spotify.com/dashboard"}
 MB = 1_048_576

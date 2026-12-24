@@ -13,6 +13,7 @@ from .. import lyrics
 from ..logs import log
 from ..paths import MEDIA_EXTS, ffmpeg_location
 from ..utils import safe_name, send_notification
+from .worker_ytdlp import retry_refused
 
 
 def _tag_mp3(path, artist, title, album, cover_bytes):
@@ -135,6 +136,7 @@ class DeezerWorkerMixin:
             else:
                 opts["merge_output_format"] = "mp4"
             with yt_dlp.YoutubeDL(opts) as ydl:
+                retry_refused(ydl, self._cancel_event)
                 ydl.download([best_url])
             if not files:
                 raise ValueError(self.t("log_no_file"))

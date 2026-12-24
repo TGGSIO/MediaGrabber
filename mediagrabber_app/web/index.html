@@ -57,23 +57,34 @@
       <div class="ask">
         <h1 data-t="dl_title"></h1>
         <div class="field" id="field">
-          <svg><use href="#i-link"/></svg>
+          <svg><use id="url-icon" href="#i-link"/></svg>
           <input id="url" spellcheck="false" autocomplete="off" data-t-label="link_label">
           <button class="ic" id="clear" data-t-label="clear_link" hidden><svg><use href="#i-x"/></svg></button>
-          <button class="btn" id="paste" data-t="paste"></button>
+          <button class="btn" id="paste"></button>
         </div>
         <div class="under"><p data-t="dl_under"></p><button class="link" id="import" data-t="dl_import"></button></div>
       </div>
 
+      <section class="block" id="found">
+        <div class="lhead"><h3 id="f-title" role="status"></h3></div>
+        <div class="card" id="f-items"></div>
+      </section>
+
       <section class="block" id="ready">
+        <button class="disc back" id="back" hidden><svg><use href="#i-chev"/></svg><span data-t="search_back"></span></button>
         <div class="card">
           <div class="media"><div class="pic" id="r-pic"></div><div><h2 id="r-title"></h2><p id="r-sub"></p><p id="r-sub2"></p></div></div>
           <div class="rows">
+            <div class="row had" id="row-had" hidden><span><svg><use href="#i-okc"/></svg><span id="had-t"></span></span><span><button class="btn small" id="had-b" data-t="open_folder"></button></span></div>
             <div class="row" id="row-fmt"><span data-t="fmt"></span><span id="r-seg"></span></div>
             <div class="row" id="row-q"><span data-t="quality"></span><span id="r-qual"></span></div>
             <div class="row" id="row-clip"><span id="clip-l" data-t="clip"></span><span>
               <span class="cut" id="cut" inert><input id="c-from" placeholder="1:20" data-t-label="clip_from"><span class="val" data-t="clip_to_word"></span><input id="c-to" placeholder="2:45" data-t-label="clip_to"></span>
-              <button class="sw" id="clip" role="switch" aria-checked="false" aria-labelledby="clip-l"></button></span></div>
+              <button class="tog" id="c-view" hidden></button><button class="sw" id="clip" role="switch" aria-checked="false" aria-labelledby="clip-l"></button></span></div>
+            <div class="fold" id="c-fold"><div><div class="trim" id="trim"></div></div></div>
+            <div class="chips" id="c-chips" hidden></div>
+            <div class="row" id="row-pick" hidden><span data-t="pl_titles"></span><span><span class="val" id="pk-val"></span><button class="btn small" id="pk-btn" data-t="pl_pick" aria-controls="pk-fold"></button></span></div>
+            <div class="fold" id="pk-fold"><div><div class="pks"><button class="link" id="pk-all"></button><div class="pkl" id="pk-list"></div></div></div></div>
             <div class="row"><span data-t="save_in"></span><span><span class="val cutword" id="r-folder"></span><button class="btn small" id="r-choose" data-t="modify"></button></span></div>
           </div>
         </div>
@@ -100,7 +111,7 @@
       </section>
 
       <section class="block" id="list">
-        <div class="lhead"><h3 id="l-title"></h3><button class="link" id="l-clear" data-t="queue_clear_done"></button><button class="btn go small" id="l-go" data-t="queue_start"></button></div>
+        <div class="lhead"><h3 id="l-title"></h3><button class="link" id="l-retry" data-t="queue_retry_all"></button><button class="link" id="l-clear" data-t="queue_clear_done"></button><button class="btn go small" id="l-go" data-t="queue_start"></button></div>
         <div class="card" id="l-items"></div>
       </section>
 
@@ -129,6 +140,8 @@
 <dialog id="sheet" aria-modal="true"></dialog>
 
 <script src="js/base.js"></script>
+<script src="js/clip.js"></script>
+<script src="js/find.js"></script>
 <script src="js/download.js"></script>
 <script src="js/convert.js"></script>
 <script src="js/history.js"></script>

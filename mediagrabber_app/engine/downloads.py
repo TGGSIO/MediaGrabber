@@ -1,6 +1,5 @@
 """Télécharger : aperçu, file d'attente, journal, progression, presse-papier, dépôt, partage."""
 
-import base64
 import hashlib
 import itertools
 import os
@@ -15,26 +14,32 @@ from io import BytesIO
 import yt_dlp
 from PIL import Image, ImageOps
 
-from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA
+from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA, format_display
 from ..logs import log
 from ..media_info import estimate, parse_time, quality_summary
-from ..paths import HISTORY_FILE, INFO_CACHE, MEDIA_EXTS, NO_WINDOW, THUMB_DIR
-from ..storage import save_json
+from ..paths import HISTORY_FILE, INFO_CACHE, MEDIA_EXTS, NO_WINDOW, QUEUE_FILE, THUMB_DIR
+from ..storage import load_json, save_json
 from ..utils import cache_key, extract_domain, is_media_url, now_str, open_in_explorer
+from .explore import chapters_of, data_uri as _data_uri, film_of
 
 HISTORY_MAX = 5000
 LOG_MAX = 350
 THUMB_SIZE = (640, 360)
 
 
-def _data_uri(raw, mime="image/jpeg"):
-    return f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")
-
-
 def is_playlist_url(url):
     # "watch?v=...&list=..." n'est PAS une playlist : YouTube attache un list= à presque toutes les vidéos
     u = url.lower()
     return "/playlist" in u or "/browse/" in u
+
+
+def ranges(numbers):
+    """[1, 2, 3, 7] -> "1-3,7" (écriture attendue par yt-dlp)."""
+    out = []
+    for n in sorted(set(numbers)):
+        if out and out[-1][1] == n - 1: out[-1][1] = n
+        else: out.append([n, n])
+    return ",".join(f"{a}-{b}" if b > a else str(a) for a, b in out)
 
 
 class DownloadsMixin:
@@ -55,6 +60,9 @@ class DownloadsMixin:
         self._share = None; self._share_info = None
         self._thumb_small = {}
         self._clip_last = ""
+        self._queue_saved = None
+        self._run_done = 0                # éléments déjà passés depuis le lancement de la file
+        self._queue_restore()
 
     # ── Aperçu d'un lien ─────────────────────────────────────────────────────
 
@@ -72,21 +80,25 @@ class DownloadsMixin:
         """Titre, miniature, durée, qualités d'un lien. `found` est faux si le site ne répond pas."""
         url = (url or "").strip()
         base = {"url": url, "site": extract_domain(url), "source": self._source(url), "found": False,
-                "playlist": is_playlist_url(url), "clip": not is_playlist_url(url) and not self._source(url)}
+                "playlist": is_playlist_url(url), "clip": not is_playlist_url(url) and not self._source(url),
+                "had": self._already(url)}
         if base["source"]:
             return base          # yt-dlp ne sait pas lire Spotify / Deezer : inutile d'attendre un échec
-        info = self._info_cache.get(cache_key(url)) or self._fetch_info(url)
+        info = self._info_cache.get(cache_key(url))
+        if not info or "film" not in info:       # aperçu gardé par la 2.4 : sans chapitres ni images
+            info = self._fetch_info(url) or info
         if not info:
             return base
         q = info.get("q") if (info.get("q") or {}).get("h") else None
-        formats = {}
+        film = info.get("film"); formats = {}
         if q:
             for key in FORMAT_KEYS:
                 res, size, wanted = estimate(q, key)
                 formats[key] = {"res": res, "size": size, "wanted": wanted}
         return {**base, "found": True, "title": info["title"], "author": info.get("author", ""),
                 "duration": info.get("duration", 0), "count": info.get("count"),
-                "clip": base["clip"] and not info.get("count"),
+                "clip": base["clip"] and not info.get("count"), "chapters": info.get("chapters") or [],
+                "film": {k: v for k, v in film.items() if k != "sheets"} | {"sheets": len(film["sheets"])} if film else None,
                 "best": f"{q['h'][0][0]}p" if q else "", "formats": formats, "thumb": self._thumb_big(url)}
 
     def _fetch_info(self, url):
@@ -101,13 +113,16 @@ class DownloadsMixin:
         if not info:
             return None
         if "entries" in info:
-            entries = [e for e in (info.get("entries") or []) if e]
+            raw = list(info.get("entries") or []); entries = [e for e in raw if e]
+            self._remember_list(url, raw)
             first = entries[0] if entries else {}
             thumb_url = first.get("thumbnail") or ((first.get("thumbnails") or [{}])[-1].get("url", ""))
             data = {"title": info.get("title") or "Playlist", "count": len(entries)}
         else:
             thumb_url = info.get("thumbnail", "")
-            data = {"title": info.get("title") or "?", "duration": int(info.get("duration") or 0)}
+            data = {"title": info.get("title") or "?", "duration": int(info.get("duration") or 0),
+                    "chapters": chapters_of(info)}
+        data["film"] = film_of(info) if "entries" not in info else None
         data["author"] = info.get("uploader") or info.get("channel") or ""
         return self._remember(url, data, thumb_url, q)
 
@@ -190,10 +205,21 @@ class DownloadsMixin:
         """value : 0 à 1, ou None si on ne peut pas savoir. done/total en octets, speed en octets/s, eta en s."""
         self._progress = {**self._progress, **values}
         self.emit("progress", self._progress)
+        self._show_taskbar()
+
+    def _show_taskbar(self):
+        """Avancement de toute la file sur l'icône de la barre Windows."""
+        if not self._is_downloading:
+            return self.host.taskbar(None)
+        value, left = self._progress.get("value"), len(self._queue_pending()) + 1
+        if value is None and not self._run_done:
+            return self.host.taskbar(-1)
+        self.host.taskbar(min(1.0, (self._run_done + (value or 0)) / (self._run_done + left)))
 
     def _progress_reset(self):
         self._progress = {"value": None, "done": 0, "total": 0, "speed": 0, "eta": None, "index": 0, "count": 0}
         self.emit("progress", self._progress)
+        self._show_taskbar()
 
     def _fail(self, text, hint=None):
         """Note l'échec de l'élément en cours : journal, conseil, carte."""
@@ -212,6 +238,18 @@ class DownloadsMixin:
             if save: save_json(HISTORY_FILE, list(self._history))
         if save: self.emit("history")
 
+    def _already(self, url):
+        """Dernier téléchargement de ce lien d'après l'historique, ou None. Une playlist a déjà sa synchro."""
+        if not url or is_playlist_url(url):
+            return None
+        key = cache_key(url)
+        for e in self._history_copy():
+            if cache_key(str(e.get("url", ""))) == key:
+                folder = str(e.get("folder", ""))
+                return {"date": str(e.get("date", ""))[:10], "format": format_display(e.get("format"), self._lang),
+                        "folder": folder if os.path.isdir(folder) else ""}
+        return None
+
     def _history_save(self):
         with self._history_lock:
             save_json(HISTORY_FILE, list(self._history))
@@ -224,20 +262,55 @@ class DownloadsMixin:
     def _queue_pending(self):
         return [q for q in self._queue if q["status"] == "pending"]
 
-    def _queue_has(self, url):
-        return any(q["url"] == url and q["status"] in ("pending", "running") for q in self._queue)
+    def _queue_has(self, url, clip=None, items=None):
+        """Déjà en attente ? Un autre extrait ou d'autres titres du même lien ne sont pas des doublons."""
+        return any((q["url"], q["clip"], q["items"]) == (url, clip, items) and q["status"] in ("pending", "running")
+                   for q in self._queue)
 
     def _queue_item_public(self, q):
         info = self._cached_info(q["url"])
         return {"id": q["id"], "url": q["url"], "title": q.get("title") or info.get("title") or "",
                 "author": info.get("author", ""), "site": extract_domain(q["url"]), "format": self._item_label(q),
-                "audio": q["audio"], "clip": q["clip"], "status": q["status"], "error": q.get("error")}
+                "audio": q["audio"], "clip": q["clip"], "picked": len(q["items"] or ()), "status": q["status"], "error": q.get("error")}
 
     def _item_label(self, q):
         return q["fmt_label"] if not q["fmt_key"] else self.t(q["fmt_key"])
 
     def _emit_queue(self):
         self.emit("queue", self._queue_state())
+        self._queue_save()
+
+    # La file est gardée sur le disque : ce qui n'est pas terminé revient à la prochaine ouverture.
+
+    def _queue_save(self):
+        with self._queue_lock:
+            if self.closing.is_set():       # en fermant, l'élément en cours passe à « annulé » : on garde la file d'avant
+                return
+            keep = [{"url": q["url"], "fmt_key": q["fmt_key"], "clip": q["clip"], "items": q["items"],
+                     "title": q.get("title") or self._cached_info(q["url"]).get("title") or "",
+                     "error": q.get("error") if q["status"] == "error" else None}
+                    for q in self._queue if q["status"] in ("pending", "running", "error")]
+            if keep != self._queue_saved:
+                save_json(QUEUE_FILE, keep); self._queue_saved = keep
+
+    def _queue_restore(self):
+        """Remet la file en attente, sans rien lancer. Une ligne illisible est ignorée."""
+        saved = load_json(QUEUE_FILE, [])
+        for s in saved if isinstance(saved, list) else []:
+            try:
+                clip, items = s.get("clip"), s.get("items")
+                clip = (float(clip[0]), None if clip[1] is None else float(clip[1])) if clip else None
+                key = s.get("fmt_key") if s.get("fmt_key") in FORMAT_KEYS else self._current_format_key()
+                if not re.match(r"https?://\S+$", s["url"]): continue
+                item, err = self._make_item(s["url"], key, clip, [int(i) for i in items] if items else None)
+                if err: continue
+                item["title"] = str(s.get("title") or "")
+                if s.get("error"):
+                    item["status"] = "error"
+                    item["error"] = {"text": str(s["error"].get("text", "")), "hint": str(s["error"].get("hint", ""))}
+                self._queue.append(item)
+            except (AttributeError, KeyError, IndexError, TypeError, ValueError):
+                log.warning("File d'attente : ligne ignorée")
 
     def _queue_state(self):
         with self._queue_lock:
@@ -250,7 +323,7 @@ class DownloadsMixin:
         return {"queue": self._queue_state(), "status": self._status, "progress": self._progress,
                 "log": lines, "share": self._share_info}
 
-    def _make_item(self, url, fmt_key, clip):
+    def _make_item(self, url, fmt_key, clip, items=None):
         """(élément, None) ou (None, code d'erreur)."""
         fmt = FORMATS_DATA[fmt_key]; label = self.t(fmt_key)
         if self._is_spotdl_url(url):
@@ -260,16 +333,16 @@ class DownloadsMixin:
         elif fmt.get("audio_only") and not self._ffmpeg:
             return None, "no_ffmpeg"
         return {"id": next(self._queue_ids), "url": url, "fmt_key": fmt_key, "fmt_label": label, "fmt": fmt,
-                "audio": bool(fmt.get("audio_only")), "clip": clip, "status": "pending"}, None
+                "audio": bool(fmt.get("audio_only")), "clip": clip, "items": items, "status": "pending"}, None
 
-    def _queue_add(self, urls, clip=None, fmt_key=None):
+    def _queue_add(self, urls, clip=None, fmt_key=None, items=None):
         """Ajoute des liens (doublons ignorés). Renvoie (nombre ajouté, dernier code d'erreur)."""
         added, error = 0, None
         with self._queue_lock:
             for url in urls:
-                if self._queue_has(url):
+                if self._queue_has(url, clip, items):
                     error = error or "queue_dup"; continue
-                item, err = self._make_item(url, fmt_key or self._current_format_key(), clip)
+                item, err = self._make_item(url, fmt_key or self._current_format_key(), clip, items)
                 if err:
                     error = err; continue
                 self._queue.append(item); added += 1
@@ -290,18 +363,25 @@ class DownloadsMixin:
     def _refused(self, code):
         return {"ok": False, "code": code, "text": self.t(code)}
 
-    def add(self, url, clip_start="", clip_end="", start=True):
-        """Boutons « Télécharger » (start) et « Ajouter à la file »."""
+    def add(self, url, clip_start="", clip_end="", start=True, more=None, items=None):
+        """
+        Boutons « Télécharger » (start) et « Ajouter à la file ».
+        more : autres extraits [[début, fin], …], un fichier chacun. items : numéros choisis dans une playlist.
+        """
         url = (url or "").strip()
         if not re.match(r"https?://\S+$", url):
             return self._refused("bad_link")
         try:
-            clip = self._read_clip(clip_start, clip_end)
+            clips = [self._read_clip(s, e) for s, e in [*(more or []), (clip_start, clip_end)]]
         except ValueError:
             return self._refused("clip_invalid")
-        if clip and (self._source(url) or is_playlist_url(url)):
-            self._log(self.t("log_clip_no")); clip = None
-        added, err = self._queue_add([url], clip=clip)
+        if any(clips) and (self._source(url) or is_playlist_url(url)):
+            self._log(self.t("log_clip_no")); clips = [None]
+        items = sorted({int(i) for i in items if int(i) > 0}) or None if items else None
+        added, err = 0, None
+        for clip in dict.fromkeys(clips):
+            n, e = self._queue_add([url], clip=clip, items=items)
+            added += n; err = e or err
         if not added and not (start and err == "queue_dup"):
             return self._refused(err)
         if start:
@@ -337,13 +417,21 @@ class DownloadsMixin:
                     q["status"] = "pending"; q["error"] = None
         self.queue_start(); return True
 
+    def queue_retry_all(self):
+        """Relance tout ce qui a échoué."""
+        with self._queue_lock:
+            for q in self._queue:
+                if q["status"] == "error":
+                    q["status"] = "pending"; q["error"] = None
+        self._emit_queue(); self.queue_start(); return True
+
     def queue_start(self):
         with self._queue_lock:
             if self._is_downloading or not self._queue_pending():
                 return False
             self._is_downloading = True; self._stop_queue = False
             self._cancel_event.clear()
-            self._last_dl_files = []; self._result = None
+            self._last_dl_files = []; self._result = None; self._run_done = 0
         self.share_stop()
         self._emit_queue()
         threading.Thread(target=self._queue_runner, daemon=True, name="queue").start()
@@ -354,7 +442,7 @@ class DownloadsMixin:
         if self._is_downloading:
             self._stop_queue = True
             self._cancel_event.set()
-            self._kill_spotdl()
+            self._kill_spotdl(); self._kill_clip()
         return True
 
     def _run_item(self, item):
@@ -365,7 +453,8 @@ class DownloadsMixin:
         elif self._is_spotdl_url(url):
             self._spotdl_worker(url)
         else:
-            self._dl_worker(url, item["fmt_label"], item["fmt"], item["clip"])
+            self._dl_worker(url, item["fmt_label"], item["fmt"], item["clip"],
+                            **({"items": item["items"]} if item["items"] else {}))
 
     def _queue_runner(self):
         files, tally = [], {"ok": 0, "bad": 0, "cancelled": 0}
@@ -395,11 +484,13 @@ class DownloadsMixin:
             else:
                 item["status"] = "error"; tally["bad"] += 1
                 item["error"] = self._item_error or {"text": self.t("log_no_file"), "hint": ""}
+            self._run_done += 1
             log.info("→ %s : %s", item["url"], item["status"])
             files.extend(self._last_dl_files)
         self._last_dl_files = [f for f in files if os.path.isfile(f)]
         self._result = {**tally, "files": len(self._last_dl_files),
                         "bytes": sum(os.path.getsize(f) for f in self._last_dl_files)}
+        self._show_taskbar()
         self._emit_queue()
 
     def _finish_ok(self, out_folder, files):
@@ -549,4 +640,4 @@ class DownloadsMixin:
             return
         self._clip_last = txt
         if is_media_url(txt) and not self._queue_has(txt):
-            self.emit("clip", {"url": txt, "site": extract_domain(txt)})
+            self.emit("clip", {"url": txt, "site": extract_domain(txt), "had": self._already(txt)})

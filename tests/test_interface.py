@@ -118,7 +118,7 @@ def scenario(host):
     shot("accueil")
 
     # ── Fiche, extrait, format ──
-    e._info_cache[utils.cache_key(URL)] = {"title": "Vidéo <b>d'essai</b> & accents", "author": "Auteur", "duration": 754,
+    e._info_cache[utils.cache_key(URL)] = {"title": "Vidéo <b>d'essai</b> & accents", "author": "Auteur", "duration": 754, "film": None,
         "q": {"h": [[1080, 9 * 10**7], [720, 5 * 10**7]], "a": 10**7, "d": 754}}
     calls = []
     def fake(url, label, fmt, clip=None):

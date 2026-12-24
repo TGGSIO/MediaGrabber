@@ -159,7 +159,7 @@ function closeMenu(focus) {
 /** options() renvoie [[valeur, texte, note], …] au moment de l'ouverture */
 function popup(options, current, pick, label) {
   const text = h("span"), el = h("button", {class: "pop", "aria-haspopup": "menu", "aria-expanded": "false"}, text, icon("i-ud"));
-  const set = v => { el.value = v; const o = options().find(o => o[0] === v); text.textContent = o ? o[1] : ""; el.setAttribute("aria-label", `${label} : ${text.textContent}`); };
+  const set = v => { el.value = v; const o = options().find(o => o[0] === v); text.textContent = o ? o[1] : label; el.setAttribute("aria-label", `${label} : ${text.textContent}`); };
   el.addEventListener("click", e => {
     e.stopPropagation();
     if (openMenu?.from === el) return closeMenu();

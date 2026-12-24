@@ -5,7 +5,7 @@ et installer.iss (installateur) : change la version ici et nulle part ailleurs.
 """
 
 APP_NAME = "MediaGrabber"
-VERSION  = "2.4.0"
+VERSION  = "2.5.0"
 AUTHOR   = "Thomas Joao"
 DESCRIPTION = "MediaGrabber - Téléchargeur et Convertisseur de Médias"
 
