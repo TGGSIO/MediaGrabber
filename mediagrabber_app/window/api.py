@@ -14,7 +14,7 @@ ENGINE_ACTIONS = frozenset({
     "cache_clear", "shortcut", "report_copy", "logs_open", "page_error",
     "check_updates", "update_accept",
 })
-WINDOW_ACTIONS = frozenset({"page_ready", "win_min", "win_max", "win_close", "win_theme"})
+WINDOW_ACTIONS = frozenset({"page_ready", "win_min", "win_max", "win_close", "win_theme", "win_drop"})
 
 
 class Api:

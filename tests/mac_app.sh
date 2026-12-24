@@ -16,7 +16,8 @@ if [ "$(uname -m)" = arm64 ]; then "$IN/spotdl" --version; ok $? "spotDL"; fi
 "$APP/Contents/MacOS/MediaGrabber" & PID=$!
 for i in $(seq 40); do grep -q "Démarrage" "$MEDIAGRABBER_HOME"/MediaGrabber/logs/*.log 2>/dev/null && break; sleep .5; done
 sleep 9; kill -0 $PID; ok $? "application ouverte"
-screencapture -x "$OUT/5-application.png"
+grep -q "Page prête" "$MEDIAGRABBER_HOME"/MediaGrabber/logs/*.log; ok $? "la page et le moteur se parlent"
+screencapture -x "$OUT/6-application.png"
 # Le message d'un navigateur, envoyé au programme fabriqué
 python3 - "$APP/Contents/MacOS/MediaGrabber" <<'P'
 import json, struct, subprocess, sys
@@ -25,7 +26,7 @@ r = subprocess.run([sys.argv[1], "chrome-extension://mchiifoadaijbpabjdpohboimmg
 sys.exit(r.stdout[4:] != b'{"ok": true}')
 P
 ok $? "répond à l'extension du navigateur"
-sleep 3; screencapture -x "$OUT/6-lien-recu.png"
+sleep 3; screencapture -x "$OUT/7-lien-recu.png"
 kill $PID; wait $PID 2>/dev/null
-grep -iE "Exception|Traceback|Error" "$MEDIAGRABBER_HOME"/MediaGrabber/logs/*.log && echo "(à lire)"
+! grep -E -A8 "ERROR|CRITICAL|WARNING" "$MEDIAGRABBER_HOME"/MediaGrabber/logs/*.log; ok $? "journal sans erreur"
 exit $bad

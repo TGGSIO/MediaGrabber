@@ -62,12 +62,30 @@ class MacHost(PageHost):
             w.setBackgroundColor_(AppKit.NSColor.colorWithSRGBRed_green_blue_alpha_(*c, 1))
         AppHelper.callAfter(work); return True
 
+    def win_drop(self):
+        """La page signale un dépôt ; elle ne connaît pas les chemins des fichiers, que la fenêtre a notés juste avant."""
+        from webview.dom import _dnd_state
+        paths = [p.rstrip("/") for _, p in _dnd_state["paths"]]; _dnd_state["paths"].clear()
+        if paths: self.engine.drop(paths)
+        return True
+
     # ── Vie de la fenêtre ────────────────────────────────────────────────────
+
+    def _accept_drops(self):
+        from webview.dom import _dnd_state
+        _dnd_state["num_listeners"] = 1
+
+    def answer_directly(self):
+        """pywebview répond à la page avec eval(), que notre page interdit. WebKit sait exécuter sans passer par là."""
+        self.window.evaluate_js = lambda script, callback=None: self.window.run_js(script)
 
     def _merge_title_bar(self):
         """Les trois boutons de couleur se posent sur la barre latérale, comme dans les applications d'Apple."""
         w = self.window.native
         w.setStyleMask_(w.styleMask() | AppKit.NSWindowStyleMaskFullSizeContentView)
+        for v in w.contentView().superview().subviews():        # pywebview la peint en gris
+            if "Titlebar" in v.className() and v.respondsToSelector_("setBackgroundColor:"):
+                v.setBackgroundColor_(AppKit.NSColor.clearColor())
         w.setTitlebarAppearsTransparent_(True); w.setTitleVisibility_(AppKit.NSWindowTitleHidden)
 
     def run_ready(self, extra=None):
@@ -92,6 +110,7 @@ def run(extra=None):
     host.window = webview.create_window(
         APP_NAME, page_url(theme, "mac"), js_api=Api(engine, host), width=SIZE[0], height=SIZE[1], min_size=MIN_SIZE,
         background_color=BACKGROUND[theme], hidden=True, text_select=True, localization=_MENUS if engine._lang == "FR" else None)
+    host.answer_directly()
     host.window.events.closing += host._on_closing
     webview.start(host.run_ready, (extra,), private_mode=False)
     engine.close()

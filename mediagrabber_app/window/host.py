@@ -53,7 +53,7 @@ class PageHost(Host):
     # ── Pour la page ─────────────────────────────────────────────────────────
 
     def page_ready(self):
-        self._ready.set(); return True
+        self._ready.set(); log.info("Page prête"); return True
 
     def win_close(self, force=False):
         self._quit_ok = bool(force)

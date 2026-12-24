@@ -30,7 +30,10 @@
   addEventListener("dragover", e => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = "copy"; });
   addEventListener("drop", e => {
     e.preventDefault(); depth = 0; over(false);
-    if (e.dataTransfer.files.length) return;
+    if (e.dataTransfer.files.length) {
+      if (document.documentElement.dataset.os === "mac") call("win_drop");
+      return;
+    }
     const text = e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain");
     if (/https?:\/\//.test(text)) call("drop", [], text.split(/\r?\n/).filter(l => !l.startsWith("#")).join("\n"));
   });

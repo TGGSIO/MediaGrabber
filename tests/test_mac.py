@@ -1,10 +1,10 @@
 """La vraie fenêtre, sur Mac : page, boutons, presse-papier, Dock, fermeture. Avec un argument : dossier des captures."""
-import os, subprocess, sys, tempfile, threading, time
+import json, os, subprocess, sys, tempfile, threading, time
 SANDBOX = tempfile.mkdtemp(prefix="mg_mac_"); os.environ["MEDIAGRABBER_HOME"] = SANDBOX
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, PROJECT); os.chdir(PROJECT)
 SHOTS = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else SANDBOX; os.makedirs(SHOTS, exist_ok=True)
 from mediagrabber_app.logs import setup_logging; setup_logging()
-from mediagrabber_app import browser, instance
+from mediagrabber_app import browser, instance, paths
 from mediagrabber_app.window import mac
 import AppKit
 
@@ -16,7 +16,7 @@ threading.Timer(110, lambda: (print("FAIL délai", flush=True), os._exit(2))).st
 
 def drive(host):
     e, w = host.engine, host.window
-    js = lambda s: w.evaluate_js(f"(()=>{{{s}}})()")
+    js = lambda s: json.loads(w.run_js(f"JSON.stringify((() => {{ {s} }})() ?? null)"))
     def wait(expr, sec=10):
         end = time.monotonic() + sec
         while time.monotonic() < end:
@@ -40,9 +40,15 @@ def drive(host):
         host.taskbar(.42); time.sleep(.4); check("avancement sur le Dock", AppKit.NSApp.dockTile().badgeLabel() == "42 %"); host.taskbar(None)
         browser.drop("https://www.youtube.com/watch?v=test0000001"); check("lien venu du navigateur", wait("page==='dl' && document.querySelector('#url').value.includes('test0000001')", 5))
         check("une seule fenêtre", instance.acquire() is None and instance.running())
+        # Fichier lâché sur la fenêtre : WebKit note le chemin, la page prévient
+        from webview.dom import _dnd_state
+        wav = os.path.join(SANDBOX, "Été 1.wav"); subprocess.run([paths.FFMPEG_EXE, "-v", "error", "-f", "lavfi", "-i", "sine=d=1", wav])
+        _dnd_state["paths"].append(("Été 1.wav", wav)); js("const d=new DataTransfer(); d.items.add(new File(['x'],'x.wav')); dispatchEvent(new DragEvent('drop',{dataTransfer:d,cancelable:true}))")
+        check("fichier déposé dans Convertir", wait("page==='conv' && document.querySelectorAll('#p-conv .li').length===1", 5)); shot("4-convertir")
+        js("document.querySelector('#p-conv .end .go').click()"); check("conversion", wait("!!document.querySelector('#p-conv .s.ok')", 15))
         # Quitter pendant un travail : la question est posée dans la fenêtre
         busy = e.busy; e.busy = lambda: "dl"; mac.AppHelper.callAfter(lambda: w.native.performClose_(None))
-        check("fermer pendant un travail : question", wait("document.querySelector('#sheet').open", 5)); shot("4-quitter"); e.busy = busy
+        check("fermer pendant un travail : question", wait("document.querySelector('#sheet').open", 5)); shot("5-quitter"); e.busy = busy
         js("document.querySelector('#sheet .btn').click()"); time.sleep(.3); check("fenêtre toujours là", w.native.isVisible())
     except Exception as ex:
         import traceback; traceback.print_exc(); check("script", False, ex)
