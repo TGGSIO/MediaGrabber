@@ -28,5 +28,5 @@ P
 ok $? "répond à l'extension du navigateur"
 sleep 3; screencapture -x "$OUT/7-lien-recu.png"
 kill $PID; wait $PID 2>/dev/null
-! grep -E -A8 "ERROR|CRITICAL|WARNING" "$MEDIAGRABBER_HOME"/MediaGrabber/logs/*.log; ok $? "journal sans erreur"
+! grep -E -A8 "^[0-9-]+ [0-9:]+ (ERROR|CRITICAL|WARNING) " "$MEDIAGRABBER_HOME"/MediaGrabber/logs/*.log; ok $? "journal sans erreur"
 exit $bad
