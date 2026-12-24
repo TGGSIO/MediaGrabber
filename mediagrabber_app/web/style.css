@@ -60,6 +60,7 @@ nav button i{width:7px;height:7px;margin-left:auto;border-radius:50%;background:
 .low button{height:32px;min-width:36px;padding:0 9px;border-radius:8px;display:grid;place-items:center;color:var(--tx2);font-weight:500;font-size:13px}
 .low button:hover,.ic:hover{background:var(--fill)}
 .low svg{width:18px;height:18px}
+.low .pop svg{display:none}
 .ctl{position:fixed;top:0;right:0;z-index:43;display:flex}
 .ctl button{width:46px;height:34px;display:grid;place-items:center}
 .ctl button:hover{background:var(--fill)}

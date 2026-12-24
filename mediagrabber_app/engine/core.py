@@ -7,7 +7,7 @@ import threading
 import time
 from collections import deque
 
-from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA, STRINGS, format_key_from_label
+from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA, LANGUAGES, STRINGS, format_key_from_label, start_language
 from ..logs import log
 from ..paths import CONFIG_FILE, HISTORY_FILE, INFO_CACHE, ONBOARDING_FLAG
 from ..storage import is_protected, load_json, protect, save_json, unprotect
@@ -60,8 +60,8 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
         self._config = load_json(CONFIG_FILE, {})
         if not isinstance(self._config, dict): self._config = {}
         self._migrate_config()
-        self._lang = self._config.get("lang", "FR")
-        if self._lang not in STRINGS: self._lang = "FR"
+        self._lang, chosen = start_language(self._config)
+        if chosen: self._save_config(lang=self._lang, install_lang=chosen)
         self._ffmpeg_test = threading.Thread(target=self._test_ffmpeg, daemon=True, name="ffmpeg"); self._ffmpeg_test.start()
 
         self._history_lock = threading.Lock()
@@ -160,7 +160,7 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
             seq = self._last_seq
         return {
             "seq": seq, "name": APP_NAME, "author": AUTHOR, "version": VERSION,
-            "strings": STRINGS[self._lang], "ffmpeg": self._ffmpeg,
+            "strings": STRINGS[self._lang], "languages": LANGUAGES, "ffmpeg": self._ffmpeg,
             "guide": not os.path.exists(ONBOARDING_FLAG),
             "formats": [{"key": k, "audio": bool(FORMATS_DATA[k].get("audio_only"))} for k in FORMAT_KEYS],
             "settings": self.settings(), "download": self._download_state(), "convert": self._convert_state(),

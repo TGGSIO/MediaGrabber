@@ -60,6 +60,11 @@ with open(os.path.join(HERE, "version_info.txt"), "w", encoding="utf-8") as f:
 # ── installer.iss (Inno Setup, fins de ligne CRLF) ──────────────────────────
 icon = next((i for i in ("mediagrabber.ico",) if os.path.exists(os.path.join(HERE, i))), "")
 
+# Langues de l'installateur : nom, fichier d'Inno Setup, code de la langue dans l'application
+LANGUAGES = [("french", "Languages\\French.isl", "FR"), ("english", "Default.isl", "EN"), ("spanish", "Languages\\Spanish.isl", "ES"),
+             ("german", "Languages\\German.isl", "DE"), ("italian", "Languages\\Italian.isl", "IT"),
+             ("portuguese", "Languages\\BrazilianPortuguese.isl", "PT")]
+
 iss = [
     "; Généré par gen_build_files.py — ne pas modifier à la main",
     "[Setup]",
@@ -98,16 +103,21 @@ iss += [
     f"VersionInfoOriginalFileName={setup_name}.exe",
     "",
     "[Languages]",
-    'Name: "french";  MessagesFile: "compiler:Languages\\French.isl"',
-    'Name: "english"; MessagesFile: "compiler:Default.isl"',
+    *(f'Name: "{n}"; MessagesFile: "compiler:{f}"' for n, f, _ in LANGUAGES),
+    "",
+    "[CustomMessages]",
+    *(f"{n}.AppLang={code}" for n, _, code in LANGUAGES),
     "",
     "[Tasks]",
     'Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"',
-    f'Name: "startup"; Description: "Lancer {name} au démarrage de Windows"; GroupDescription: "Options :"; Flags: unchecked',
+    f'Name: "startup"; Description: "{{cm:AutoStartProgram,{name}}}"; GroupDescription: "{{cm:AutoStartProgramGroupDescription}}"; Flags: unchecked',
     "",
     # Ancienne version (exe unique) ou anciennes bibliothèques : on repart propre
     "[InstallDelete]",
     'Type: filesandordirs; Name: "{app}\\_internal"',
+    # Ce raccourci porte un nom traduit : ceux des autres langues (et l'ancien) partent
+    *(f'Type: files; Name: "{{group}}\\{old % name}.lnk"' for old in
+      ("Desinstaller %s", "Désinstaller %s", "Uninstall %s", "Desinstalar %s", "Desinstalar o %s", "%s entfernen", "Disinstalla %s")),
     "",
     "[Files]",
     # Build --onedir : MediaGrabber.exe + dossier _internal (démarrage ~2x plus rapide)
@@ -115,7 +125,7 @@ iss += [
     "",
     "[Icons]",
     f'Name: "{{group}}\\{name}";              Filename: "{{app}}\\{name}.exe"',
-    f'Name: "{{group}}\\Desinstaller {name}"; Filename: "{{uninstallexe}}"',
+    f'Name: "{{group}}\\{{cm:UninstallProgram,{name}}}"; Filename: "{{uninstallexe}}"',
     # {autodesktop} : bureau de l'utilisateur en install sans admin, bureau commun sinon
     # (avant : {commondesktop}, inadapté à PrivilegesRequired=lowest)
     f'Name: "{{autodesktop}}\\{name}";        Filename: "{{app}}\\{name}.exe"; Tasks: desktopicon',
@@ -127,7 +137,7 @@ iss += [
       for k in ("Google\\Chrome", "Microsoft\\Edge", "BraveSoftware\\Brave-Browser", "Chromium", "Vivaldi", "Mozilla")),
     "",
     "[Run]",
-    f'Filename: "{{app}}\\{name}.exe"; Description: "Lancer {name} maintenant"; Flags: nowait postinstall skipifsilent',
+    f'Filename: "{{app}}\\{name}.exe"; Description: "{{cm:LaunchProgram,{name}}}"; Flags: nowait postinstall skipifsilent',
     # Mise à jour automatique (installation silencieuse) : relance l'app à la fin
     f'Filename: "{{app}}\\{name}.exe"; Flags: nowait runasoriginaluser; Check: WizardSilent',
     "",
@@ -135,13 +145,12 @@ iss += [
     'Type: filesandordirs; Name: "{app}"',
     "",
     "[Code]",
-    "procedure InitializeWizard();",
+    # La langue choisie ici devient celle de l'application (lue par i18n.start_language). La date fait compter
+    # chaque nouveau choix une seule fois. Une mise à jour automatique ne demande rien : elle ne touche pas à la langue.
+    "procedure CurStepChanged(CurStep: TSetupStep);",
     "begin",
-    "  WizardForm.WelcomeLabel2.Caption :=",
-    f"    '{name} v{short} va etre installe sur votre ordinateur.' + #13#10 + #13#10 +",
-    "    'Telecharge des videos et musiques depuis YouTube,' + #13#10 +",
-    "    'Spotify, TikTok, Twitch et +1000 sites.' + #13#10 + #13#10 +",
-    "    'Cliquez sur Suivant pour continuer.';",
+    "  if (CurStep = ssPostInstall) and ((not WizardSilent) or (ExpandConstant('{param:LANG|}') <> '')) then",
+    "    SaveStringToFile(ExpandConstant('{app}\\langue.txt'), CustomMessage('AppLang') + ' ' + GetDateTimeString('yyyy-mm-dd hh:nn:ss', '-', ':'), False);",
     "end;",
 ]
 with open(os.path.join(HERE, "installer.iss"), "w", encoding="utf-8-sig", newline="") as f:

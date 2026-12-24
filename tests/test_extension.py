@@ -36,8 +36,8 @@ ident = "".join(chr(97 + int(c, 16)) for c in hashlib.sha256(base64.b64decode(ma
 check("identifiant de l'extension", ident == browser.CHROME_ID, ident)
 check("pas d'accès à tous les sites", man["permissions"] == ["nativeMessaging", "contextMenus", "activeTab", "storage"] and "host_permissions" not in man
       and all(m.startswith("*://*.") and m.endswith("/*") and m.count(".") >= 2 for m in man["content_scripts"][0]["matches"]))
-texts = {l: json.load(open(f"extension/_locales/{l}/messages.json", encoding="utf-8")) for l in ("fr", "en")}
-check("mêmes textes en français et en anglais", texts["fr"].keys() == texts["en"].keys())
+texts = {l: json.load(open(f"extension/_locales/{l}/messages.json", encoding="utf-8")) for l in os.listdir("extension/_locales")}
+check("mêmes textes dans les 6 langues", len(texts) == 6 and all(t.keys() == texts["en"].keys() and all(v["message"].strip() for v in t.values()) for t in texts.values()))
 code = "".join(open(f"extension/{f}", encoding="utf-8").read() for f in ("background.js", "video.js", "popup.js"))
 check("rien ne part sur internet", not any(w in code for w in ("fetch(", "XMLHttpRequest", "WebSocket", "sendBeacon", "innerHTML", "eval(")))
 

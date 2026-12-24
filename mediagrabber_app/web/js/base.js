@@ -49,7 +49,7 @@ addEventListener("unhandledrejection", e => report(e.reason));
 
 let T = {}, LANG = "FR", BOOT = null, SET = null;
 const t = (k, v) => { let s = T[k] ?? k; for (const n in v) s = s.replace(`{${n}}`, () => v[n]); return s; };
-const locale = () => LANG === "FR" ? "fr-FR" : "en-US";
+const locale = () => ({FR: "fr-FR", EN: "en-US", ES: "es-ES", DE: "de-DE", IT: "it-IT", PT: "pt-BR"})[LANG];
 const num = (n, d = 0) => n.toLocaleString(locale(), {minimumFractionDigits: d, maximumFractionDigits: d});
 
 function fmtSize(b) {
@@ -156,10 +156,10 @@ function closeMenu(focus) {
   if (focus) openMenu.from.focus();
   openMenu = null;
 }
-/** options() renvoie [[valeur, texte, note], …] au moment de l'ouverture */
-function popup(options, current, pick, label) {
+/** options() renvoie [[valeur, texte, note], …] au moment de l'ouverture ; short(valeur) : ce que montre le bouton, si ce n'est pas le texte */
+function popup(options, current, pick, label, short) {
   const text = h("span"), el = h("button", {class: "pop", "aria-haspopup": "menu", "aria-expanded": "false"}, text, icon("i-ud"));
-  const set = v => { el.value = v; const o = options().find(o => o[0] === v); text.textContent = o ? o[1] : label; el.setAttribute("aria-label", `${label} : ${text.textContent}`); };
+  const set = v => { el.value = v; const o = options().find(o => o[0] === v); text.textContent = short ? short(v) : o ? o[1] : label; el.setAttribute("aria-label", `${label} : ${o ? o[1] : ""}`); };
   el.addEventListener("click", e => {
     e.stopPropagation();
     if (openMenu?.from === el) return closeMenu();

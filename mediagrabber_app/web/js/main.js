@@ -8,7 +8,6 @@
   for (const b of document.querySelectorAll("#nav button")) b.onclick = () => go(b.dataset.page);
   go("dl");
   $("#theme").onclick = () => setLook(SET.appearance === "dark" ? "light" : "dark");
-  $("#lang").onclick = () => setLang(LANG === "FR" ? "EN" : "FR");
   $("#main").addEventListener("scroll", e => { $("#bartop").classList.toggle("on", e.target.scrollTop > 8); closeMenu(); });
 
   for (const b of document.querySelectorAll("#ctl button")) b.onclick = () => call(b.dataset.win).catch(() => {});

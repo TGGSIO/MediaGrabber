@@ -8,7 +8,10 @@ import winreg
 
 from .. import instance
 from ..engine import Engine
+from ..i18n import STRINGS, start_language
 from ..logs import log
+from ..paths import CONFIG_FILE
+from ..storage import load_json
 from ..version import APP_NAME
 from . import frame, winclip
 from .api import Api
@@ -100,9 +103,8 @@ def run(extra=None):
     """Ouvre l'application. `extra(host)` : utilisé par les tests pour piloter la vraie fenêtre."""
     if not webview2_present():
         log.error("WebView2 absent")
-        ctypes.windll.user32.MessageBoxW(
-            None, "Il manque WebView2, un composant gratuit de Microsoft.\n\nSa page de téléchargement va s'ouvrir. "
-            "Installe-le, puis relance MediaGrabber.", APP_NAME, 0x40)
+        config = load_json(CONFIG_FILE, {}); lang, _ = start_language(config if isinstance(config, dict) else {})
+        ctypes.windll.user32.MessageBoxW(None, STRINGS[lang]["no_webview"], APP_NAME, 0x40)
         webbrowser.open(_WEBVIEW2_PAGE); return 1
     lock = instance.acquire()
     if lock is None:

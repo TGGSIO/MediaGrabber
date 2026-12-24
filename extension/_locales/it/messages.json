@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "Invia il video della pagina a MediaGrabber, l'app gratuita installata sul tuo computer."
+  },
+  "button": {
+    "message": "Scarica"
+  },
+  "menu": {
+    "message": "Scarica con MediaGrabber"
+  },
+  "open": {
+    "message": "Apri in MediaGrabber"
+  },
+  "open_hint": {
+    "message": "Poi scegli il formato e la qualità."
+  },
+  "now": {
+    "message": "Scarica subito"
+  },
+  "now_hint": {
+    "message": "Con l'ultimo formato scelto nell'app."
+  },
+  "show": {
+    "message": "Pulsante sui video"
+  },
+  "sent": {
+    "message": "Inviato a MediaGrabber"
+  },
+  "no_page": {
+    "message": "Apri la pagina di un video per inviarlo."
+  },
+  "missing": {
+    "message": "MediaGrabber non risponde. Apri l'app, poi Impostazioni, Estensione per il browser, e fai clic su Installa."
+  },
+  "reload": {
+    "message": "Ricarica la pagina e riprova."
+  }
+}

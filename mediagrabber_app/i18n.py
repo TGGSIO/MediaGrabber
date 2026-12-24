@@ -1,10 +1,16 @@
-"""Textes de l'interface (français, anglais) et tables de formats.
+"""Textes de l'interface et tables de formats.
 
-Chaque texte est écrit une seule fois, avec ses deux langues côte à côte :
-impossible d'en oublier une.
+Ici, le français et l'anglais côte à côte. Les autres langues : un fichier chacune dans langues/.
+Ajouter une langue = son fichier, une ligne dans LANGUAGES et _MORE, une ligne dans gen_build_files.py (installateur).
 """
 
 import re
+
+from .langues import de, es, it, pt
+from .paths import INSTALL_LANG
+
+LANGUAGES = [("FR", "Français"), ("EN", "English"), ("ES", "Español"), ("DE", "Deutsch"), ("IT", "Italiano"), ("PT", "Português")]
+_MORE = {"ES": es, "DE": de, "IT": it, "PT": pt}
 
 _T = {
     # ── Cadre ────────────────────────────────────────────────────────────────
@@ -14,7 +20,6 @@ _T = {
     "nav_set": ("Réglages", "Settings"),
     "to_dark": ("Passer en sombre", "Switch to dark"),
     "to_light": ("Passer en clair", "Switch to light"),
-    "to_lang": ("Switch to English", "Passer en français"),
     "win_min": ("Réduire", "Minimize"),
     "win_max": ("Agrandir", "Maximize"),
     "win_close": ("Fermer", "Close"),
@@ -316,6 +321,10 @@ _T = {
     "h_cache_go": ("Vider", "Clear"),
     "h_cache_ok": ("Aperçus effacés", "Previews cleared"),
     "made_by": ("Créé par {name}", "Created by {name}"),
+    "no_webview": ("Il manque WebView2, un composant gratuit de Microsoft.\n\nSa page de téléchargement va s'ouvrir. "
+                   "Installe-le, puis relance MediaGrabber.",
+                   "WebView2 is missing, a free Microsoft component.\n\nIts download page will open. "
+                   "Install it, then open MediaGrabber again."),
 
     # ── Guide de bienvenue ───────────────────────────────────────────────────
     "gd_skip": ("Ne plus afficher", "Don't show again"),
@@ -431,6 +440,17 @@ _T = {
 }
 
 STRINGS = {"FR": {k: v[0] for k, v in _T.items()}, "EN": {k: v[1] for k, v in _T.items()}}
+for _code, _mod in _MORE.items(): STRINGS[_code] = {**STRINGS["EN"], **_mod.TEXTS}
+
+
+def start_language(config):
+    """(langue, marque). Un choix fait dans l'installateur compte une fois, marque à retenir ; ensuite les Réglages décident."""
+    try:
+        with open(INSTALL_LANG, encoding="ascii") as f: mark = f.read(60).strip()
+    except (OSError, ValueError): mark = ""
+    if mark[:2] in STRINGS and mark != config.get("install_lang"): return mark[:2], mark
+    return (config["lang"] if config.get("lang") in STRINGS else "FR"), None
+
 
 # ── Formats de téléchargement ────────────────────────────────────────────────
 # La config garde la CLÉ (ex. "fmt_mp4_720"), jamais le libellé traduit :

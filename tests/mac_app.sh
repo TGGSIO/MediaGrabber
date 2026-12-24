@@ -13,6 +13,8 @@ for c in libx264 libmp3lame aac flac libopus libvorbis; do echo "$FF" | grep -qw
 "$IN/ffmpeg" -hide_banner -protocols 2>/dev/null | grep -qw https; ok $? "ffmpeg lit les liens sécurisés"
 "$IN/deno" --version | head -1; ok $? "deno"
 if [ "$(uname -m)" = arm64 ]; then "$IN/spotdl" --version; ok $? "spotDL"; fi
+# Sans recherche de mise à jour : GitHub la refuse souvent à ses propres machines
+mkdir -p "$MEDIAGRABBER_HOME/MediaGrabber"; echo '{"auto_update": false}' > "$MEDIAGRABBER_HOME/MediaGrabber/config.json"
 "$APP/Contents/MacOS/MediaGrabber" & PID=$!
 for i in $(seq 40); do grep -q "Démarrage" "$MEDIAGRABBER_HOME"/MediaGrabber/logs/*.log 2>/dev/null && break; sleep .5; done
 sleep 9; kill -0 $PID; ok $? "application ouverte"

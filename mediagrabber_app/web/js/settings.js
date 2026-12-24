@@ -5,8 +5,10 @@ function applyLook() {
   root.dataset.theme = SET.appearance; root.dataset.accent = SET.theme;
   const dark = SET.appearance === "dark", b = $("#theme"), s = t(dark ? "to_light" : "to_dark");
   b.querySelector("use").setAttribute("href", dark ? "#i-sun" : "#i-moon"); b.title = s; b.setAttribute("aria-label", s);
-  $("#lang").textContent = LANG; $("#lang").title = t("to_lang"); $("#lang").setAttribute("aria-label", t("to_lang"));
+  const old = $("#lang"), had = old === document.activeElement, menu = langMenu(v => v);
+  menu.id = "lang"; menu.title = t("s_lang"); old.replaceWith(menu); if (had) menu.focus();
 }
+const langMenu = short => popup(() => BOOT.languages, LANG, setLang, t("s_lang"), short);
 let changes = 0;       // une lecture partie avant un changement ne doit pas l'écraser
 async function setOption(key, value) { changes++; SET = await call("set_option", key, value); return SET; }
 async function setLook(v) { await setOption("appearance", v); applyLook(); call("win_theme", v === "dark").catch(() => {}); pages.set.build(); }
@@ -79,7 +81,7 @@ pages.set = (() => {
       group("look", t("g_look"), null,
         row(t("s_theme"), segmented([["light", t("light")], ["dark", t("dark")]], SET.appearance, setLook, t("s_theme"))),
         row(t("s_color"), colors),
-        row(t("s_lang"), segmented([["FR", "Français"], ["EN", "English"]], LANG, setLang, t("s_lang")))),
+        row(t("s_lang"), langMenu())),
       group("dl", t("g_dl"), null,
         row(t("s_subs"), popup(() => ["none", "auto", "all"].map(k => [k, t("sub_" + k)]), SET.subtitle_mode, v => setOption("subtitle_mode", v), t("s_subs"))),
         row(t("s_limit"), slider(0, 20, SET.speed_limit, v => v ? `${v} ${LANG === "FR" ? "Mo/s" : "MB/s"}` : t("unlimited"), v => setOption("speed_limit", v), t("s_limit"))),

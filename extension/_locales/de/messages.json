@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "Schickt das Video der Seite an MediaGrabber, die kostenlose App auf deinem Computer."
+  },
+  "button": {
+    "message": "Herunterladen"
+  },
+  "menu": {
+    "message": "Mit MediaGrabber herunterladen"
+  },
+  "open": {
+    "message": "In MediaGrabber öffnen"
+  },
+  "open_hint": {
+    "message": "Danach wählst du Format und Qualität."
+  },
+  "now": {
+    "message": "Sofort herunterladen"
+  },
+  "now_hint": {
+    "message": "Mit dem zuletzt in der App gewählten Format."
+  },
+  "show": {
+    "message": "Schaltfläche auf Videos"
+  },
+  "sent": {
+    "message": "An MediaGrabber geschickt"
+  },
+  "no_page": {
+    "message": "Öffne die Seite eines Videos, um es zu schicken."
+  },
+  "missing": {
+    "message": "MediaGrabber antwortet nicht. Öffne die App, dann Einstellungen, Browser-Erweiterung, und klicke auf Installieren."
+  },
+  "reload": {
+    "message": "Lade die Seite neu und versuche es erneut."
+  }
+}

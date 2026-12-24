@@ -81,7 +81,7 @@ def scene(host):
     click(".more-row .link"); check("deuxième extrait", js("return document.querySelectorAll('.chip').length") == 2 and vals() == ["3:00", "5:00"] and text("#r-go") == "Télécharger 2 extraits", (vals(), text("#r-go")))
     click(".chips .chip button"); check("revenir au premier", vals() == ["1:00", "3:00"]); click("#c-view"); check("panneau refermé, extraits visibles", js("return !$('#c-fold').classList.contains('o')&&!$('#c-chips').hidden"))
     click(".more-row .link"); js("document.querySelectorAll('.chip')[2].querySelectorAll('button')[1].click()"); time.sleep(.1); check("retirer un extrait", js("return document.querySelectorAll('.chip').length") == 2)
-    click("#lang"); wait("document.documentElement.lang==='en'"); check("langue changée : extraits gardés", js("return document.querySelectorAll('.chip').length") == 2 and text("#r-go") == "Download 2 clips" and text("#c-view") == "Pictures"); click("#lang"); wait("document.documentElement.lang==='fr'")
+    click("#lang"); js("[...document.querySelectorAll('.menu button')].find(b => b.textContent.includes('English')).click()"); wait("document.documentElement.lang==='en'"); check("langue changée : extraits gardés", js("return document.querySelectorAll('.chip').length") == 2 and text("#r-go") == "Download 2 clips" and text("#c-view") == "Pictures"); click("#lang"); js("[...document.querySelectorAll('.menu button')].find(b => b.textContent.includes('Français')).click()"); wait("document.documentElement.lang==='fr'")
     click("#r-go"); check("un téléchargement par extrait", wait("!$('#ready').classList.contains('in')") and sorted(r[1] for r in ran) == [(60, 180), (180, 300)], ran); ran.clear()
 
     # ── Barre, images en panne, durée inconnue ──

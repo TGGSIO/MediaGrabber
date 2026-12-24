@@ -11,6 +11,7 @@ PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT); os.chdir(PROJECT)
 
 from mediagrabber_app import paths, storage, utils
+from mediagrabber_app import i18n
 from mediagrabber_app.logs import setup_logging; setup_logging()
 from mediagrabber_app.window import app, winclip
 
@@ -216,9 +217,22 @@ def scenario(host):
     js("document.querySelector('.dot.green').click()"); check("couleur appliquée tout de suite", wait("document.documentElement.dataset.accent==='green'") and e.settings()["theme"] == "green")
     js("document.querySelector('.dot.blue').click()"); time.sleep(.3)
     click("#theme"); check("thème sombre", wait("document.documentElement.dataset.theme==='dark'") and e.settings()["appearance"] == "dark"); shot("reglages-sombre")
-    click("#lang"); check("anglais", wait("document.documentElement.lang==='en'") and text("#nav button") == "Download", text("#nav button"))
+    choose_lang = lambda code: (click("#lang"), js("[...document.querySelectorAll('.menu button')].find(b => b.textContent.includes('" + dict(i18n.LANGUAGES)[code] + "')).click()"))
+    choose_lang("EN"); check("anglais", wait("document.documentElement.lang==='en'") and text("#nav button") == "Download", text("#nav button"))
     left = js("return [...document.querySelectorAll('[data-t]')].filter(x=>x.textContent===x.dataset.t).map(x=>x.dataset.t)"); check("tous les textes traduits", not left, left)
-    click("#lang"); wait("document.documentElement.lang==='fr'"); page("set")
+    # Chaque langue, dans la plus petite fenêtre : rien d'oublié, rien de coupé, rien qui dépasse
+    size = (host.window.width, host.window.height); host.window.resize(*app.MIN_SIZE); time.sleep(.4)
+    for code, _ in i18n.LANGUAGES[2:]:
+        choose_lang(code); ok = wait(f"document.documentElement.lang==='{code.lower()}'"); T = i18n.STRINGS[code]; bad = []
+        for p in ("dl", "conv", "hist", "set"):
+            js(f"go('{p}')"); time.sleep(.15); shot(f"langue-{code}-{p}")
+            bad += js("""const vis=e=>e.offsetParent&&getComputedStyle(e).visibility!=='hidden', M=document.querySelector('#main').getBoundingClientRect().right;
+                return [...document.querySelectorAll('#nav button span,.page:not([hidden]) :is(.btn,.pop,.seg button,h1,h3,.lab,.val)')].filter(vis)
+                  .filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'||e.getBoundingClientRect().right>M||(e.matches('.btn,.pop,.seg button')&&e.getBoundingClientRect().height>44)).map(e=>e.textContent)""")
+        js("openGuide()"); time.sleep(.3); shot(f"langue-{code}-guide"); bad += js("const s=document.querySelector('#sheet'); return [...s.querySelectorAll('.btn,button')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().height>44).map(e=>e.textContent)"); js("closeSheet(null)")
+        check(f"{code} : affichée, rien de coupé", ok and text("#nav button") == T["nav_dl"] and js("return document.querySelector('#lang').textContent") == code and not bad, bad)
+    host.window.resize(*size); time.sleep(.3)
+    choose_lang("FR"); wait("document.documentElement.lang==='fr'"); page("set")
     for i, key in enumerate(js("return ['playlist_sync','lyrics','clipboard_watch']")):
         before = e.settings()[key]; js(f"document.querySelectorAll('#g-dl .sw')[{i}].click()"); time.sleep(.25); check(f"réglage {key}", e.settings()[key] != before)
     js("const r=document.querySelector('#g-dl input[type=range]'); r.value=5; r.dispatchEvent(new Event('input')); r.dispatchEvent(new Event('change'))"); time.sleep(.3); check("vitesse maximale", e.settings()["speed_limit"] == 5)
@@ -267,9 +281,9 @@ def scenario(host):
     for q in list(e._queue): e.queue_remove(q["id"])
     time.sleep(.3); host.pick_files = lambda *a, **k: [liste]; click("#import"); check("importer une liste (elle démarre)", wait("document.querySelector('#pill').textContent.includes('2')") and len(e._queue) == 2, ([q["url"] for q in e._queue], js("return document.querySelectorAll('#l-items .li').length"), js("return document.querySelector('#pill').textContent")))
     wait("!document.querySelector('nav button i')"); click("#l-clear"); time.sleep(.2)
-    add("https://exemple.com/lent2", "#r-go"); wait("!!document.querySelector('nav button i')"); click("#lang")
+    add("https://exemple.com/lent2", "#r-go"); wait("!!document.querySelector('nav button i')"); choose_lang("EN")
     check("langue changée pendant un téléchargement", wait("document.documentElement.lang==='en'") and e.busy() == "dl")
-    check("courbe de vitesse dessinée", wait("document.querySelector('#sl').getAttribute('d').length>20")); click("#lang"); wait("document.documentElement.lang==='fr'")
+    check("courbe de vitesse dessinée", wait("document.querySelector('#sl').getAttribute('d').length>20")); choose_lang("FR"); wait("document.documentElement.lang==='fr'")
     n = len(e._queue); add("https://exemple.com/apres"); check("ajouter pendant un téléchargement", len(e._queue) == n + 1 and js("return !!document.querySelector('nav button i')"))
     click("#n-x"); wait("!document.querySelector('nav button i')"); page("set"); time.sleep(.3)
 

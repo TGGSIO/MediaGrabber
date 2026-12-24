@@ -17,7 +17,7 @@ def info():
     d.update({
         "CFBundleShortVersionString": VERSION, "CFBundleVersion": VERSION, "CFBundleDisplayName": "MediaGrabber",
         "LSMinimumSystemVersion": "13.0" if platform.machine() == "arm64" else "12.0", "NSHighResolutionCapable": True, "LSApplicationCategoryType": "public.app-category.utilities",
-        "CFBundleDevelopmentRegion": "fr", "CFBundleLocalizations": ["fr", "en"], "NSHumanReadableCopyright": "© 2026 Thomas Joao, licence MIT",
+        "CFBundleDevelopmentRegion": "fr", "CFBundleLocalizations": ["fr", "en", "es", "de", "it", "pt-BR"], "NSHumanReadableCopyright": "© 2026 Thomas Joao, licence MIT",
         "NSLocalNetworkUsageDescription": "Pour envoyer un fichier à ton téléphone avec le QR code.",
     })
     with open(path, "wb") as f: plistlib.dump(d, f)

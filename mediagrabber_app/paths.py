@@ -52,6 +52,7 @@ INFO_CACHE      = os.path.join(CACHE_DIR, "info.json")
 QUEUE_FILE      = os.path.join(CONFIG_DIR, "queue.json")
 FIRST_RUN       = os.path.join(CONFIG_DIR, "installed.flag")
 ONBOARDING_FLAG = os.path.join(CONFIG_DIR, "onboarding_done.flag")
+INSTALL_LANG    = os.path.join(os.path.dirname(sys.executable) if getattr(sys, "frozen", False) else _PROJECT_DIR, "langue.txt")   # écrit par l'installateur
 os.makedirs(THUMB_DIR, exist_ok=True)
 
 MEDIA_EXTS = (".mp4", ".mkv", ".webm", ".avi", ".mov", ".mp3", ".m4a", ".wav", ".flac", ".ogg", ".opus")

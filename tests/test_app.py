@@ -16,14 +16,26 @@ def check(name, cond, extra=""):
 from mediagrabber_app import i18n, storage, utils, deezer, share, paths
 from mediagrabber_app.logs import setup_logging; setup_logging()   # comme mediagrabber.py
 check("APPDATA sandbox", paths.CONFIG_DIR.startswith(SANDBOX))
-check("FR/EN mêmes clés", set(i18n.STRINGS["FR"]) == set(i18n.STRINGS["EN"]),
-      str(set(i18n.STRINGS["FR"]) ^ set(i18n.STRINGS["EN"])))
+L = i18n.STRINGS; CODES = [c for c, _ in i18n.LANGUAGES]
+check("6 langues, toutes proposées", CODES == ["FR", "EN", "ES", "DE", "IT", "PT"] and set(CODES) == set(L))
+for c, m in i18n._MORE.items(): check(f"{c} : aucun texte oublié ni en trop", set(m.TEXTS) == set(L["FR"]), str(set(m.TEXTS) ^ set(L["FR"])))
 check("format FR->clé", i18n.format_key_from_label("🎬 MP4 — Meilleure qualité") == "fmt_mp4_best")
 check("format EN->clé", i18n.format_key_from_label("🎵 WAV — Lossless") == "fmt_wav")
-check("nouveaux libellés -> clé", all(i18n.format_key_from_label(i18n.STRINGS[l][k]) == k for l in ("FR", "EN") for k in i18n.FORMAT_KEYS))
+check("nouveaux libellés -> clé", all(i18n.format_key_from_label(i18n.STRINGS[l][k]) == k for l in CODES for k in i18n.FORMAT_KEYS))
 import re
-check("FR/EN mêmes variables", all(set(re.findall(r"{(\w+)}", a)) == set(re.findall(r"{(\w+)}", b)) for a, b in i18n._T.values()))
-check("aucun emoji dans les textes", not [k for k, v in i18n._T.items() if re.search(r"[\u2190-\u2bff\U0001f000-\U0001ffff\ufe0f]", "".join(v))])
+names = lambda s: sorted(re.findall(r"{(\w+)}", s))
+for c in CODES[1:]:
+    bad = [k for k, v in L[c].items() if names(v) != names(L["FR"][k]) or v.count("\n") != L["FR"][k].count("\n") or v != v.strip()]; check(f"{c} : mêmes variables et mêmes lignes", not bad, str(bad))
+check("aucun emoji dans les textes", not [k for c in CODES for k, v in L[c].items() if re.search(r"[\u2190-\u2bff\U0001f000-\U0001ffff\ufe0f]", v)])
+# Langue choisie dans l'installateur : elle compte une fois, ensuite les Réglages décident
+i18n.INSTALL_LANG = os.path.join(SANDBOX, "langue.txt"); start = i18n.start_language
+check("sans installateur : français, ou la langue gardée", start({}) == ("FR", None) and start({"lang": "IT"}) == ("IT", None) and start({"lang": "XX"}) == ("FR", None))
+open(i18n.INSTALL_LANG, "w").write("ES 2026-12-24 10:00:00")
+check("langue de l'installateur", start({}) == ("ES", "ES 2026-12-24 10:00:00") and start({"lang": "EN", "install_lang": "FR 2026-01-01 00:00:00"})[0] == "ES")
+check("déjà prise en compte : les Réglages décident", start({"lang": "DE", "install_lang": "ES 2026-12-24 10:00:00"}) == ("DE", None))
+open(i18n.INSTALL_LANG, "wb").write(b"\xff\xfe??"); check("fichier de langue abîmé", start({"lang": "PT"}) == ("PT", None)); os.remove(i18n.INSTALL_LANG)
+iss = open(os.path.join(PROJECT, "installer.iss"), encoding="utf-8-sig").read()
+check("installateur : mêmes langues que l'application", re.findall(r"^\w+\.AppLang=(\w+)", iss, re.M) == CODES and len(re.findall(r'^Name: "\w+"; MessagesFile', iss, re.M)) == len(CODES))
 check("ancien libellé affiché proprement", i18n.format_display("🎬 MP4 — 720p", "EN") == "MP4, 720p" and i18n.format_display("🎵 FLAC — Deezer", "FR") == "FLAC, Deezer")
 check("toutes les clés de format ont des données", all(k in i18n.FORMATS_DATA for k in i18n.FORMAT_KEYS))
 

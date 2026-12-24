@@ -1,78 +1,133 @@
-<img src="docs/logo.png" alt="Logo do MediaGrabber" width="96">
+<p align="center"><img src="docs/logo.png" width="120" alt=""></p>
 
-# MediaGrabber
+<h1 align="center">MediaGrabber</h1>
 
-[English](README.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | **Português**
+<p align="center">Baixe vídeos e músicas do YouTube, Spotify, TikTok, Twitch e de mais de 1.000 outros sites.<br>Um app gratuito para Windows e Mac. Sem anúncios e sem conta.</p>
 
-MediaGrabber é um aplicativo para Windows que baixa e converte vídeo e áudio.
-Funciona com YouTube, Spotify, Deezer, TikTok, Twitch e mais de 1000 outros sites suportados pelo yt-dlp.
+<p align="center">
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="docs/images/pt/button-windows.svg" height="46" alt="Baixar para Windows"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="docs/images/pt/button-mac.svg" height="46" alt="Baixar para Mac"></a>
+</p>
 
-![Aba Download](docs/screenshots/01_download.png)
+<p align="center">
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="https://img.shields.io/github/v/release/TGGSIO/MediaGrabber?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=versão" alt="versão"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/_-MIT-0071e3?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=licença" alt="licença MIT"></a>
+</p>
 
-## Baixar
+<p align="center"><a href="README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <b>Português</b></p>
 
-Baixe o instalador para Windows na [página de Releases](https://github.com/TGGSIO/MediaGrabber/releases/latest).
-Execute `MediaGrabber_Setup_v2.6.exe` e siga os passos. Não precisa de direitos de administrador.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/pt/demo-dark.webp">
+    <img src="docs/images/pt/demo-light.webp" width="820" alt="Um link é colado e o vídeo é baixado">
+  </picture>
+</p>
 
-O instalador não é assinado, então o Windows pode mostrar um aviso na primeira vez. Clique em "Mais informações" e depois em "Executar assim mesmo".
+## Cole um link, ou digite só um título
 
-O app usa o WebView2, um componente gratuito da Microsoft já presente no Windows 11 e em quase todos os PCs com Windows 10. Se faltar, o app abre a página para baixá-lo.
+Cole um link e o app mostra o título, a duração e as qualidades disponíveis. Não tem o link? Digite um título e escolha o vídeo nos resultados. Depois escolha vídeo (MP4, até 2K) ou áudio (MP3, WAV, M4A) e clique em Baixar.
 
-## Funcionalidades
+## Guarde só a parte que você quer
 
-- Baixar vídeo (MP4, até 2K) ou áudio (MP3, WAV, M4A).
-- Buscar no YouTube pelo nome, ou colar um link.
-- Baixar playlists e álbuns. Em uma playlist do YouTube, você pode marcar só as faixas que quiser.
-- Fila de downloads, mantida quando você fecha o app.
-- Cortar um ou vários trechos de um vídeo: arrastando sobre as imagens, por capítulo ou digitando os tempos.
-- Links do Spotify e do Deezer: cada faixa é encontrada e baixada do YouTube Music.
-- Converter arquivos locais, um por vez ou em lote.
-- Histórico de downloads com busca e filtros.
-- Remover as partes patrocinadas dos vídeos do YouTube (opcional, com [SponsorBlock](https://sponsor.ajay.app)).
-- Pausar um download e retomá-lo mais tarde, mesmo depois de fechar a app.
-- Escolher o idioma do som quando um vídeo tem vários.
-- Gravar uma transmissão em direto e parar quando quiseres: o vídeo fica guardado.
-- Extensão para o navegador: um botão nos vídeos envia-os para a app.
-- Letras sincronizadas, arrastar e soltar, detecção da área de transferência.
-- Enviar um arquivo baixado para o celular (mesma rede Wi-Fi) com um QR code.
-- Interface em francês e inglês, modo escuro e modo claro.
-- O app e o yt-dlp se atualizam sozinhos.
+Ative "Manter só um trecho" e arraste sobre as imagens do vídeo, escolha um capítulo ou digite os tempos. Dá para tirar vários trechos do mesmo vídeo: cada um vira um arquivo.
 
-## Como usar
+<p align="center"><img src="docs/images/pt/clip.webp" width="820" alt="Escolha de um trecho arrastando sobre as imagens do vídeo"></p>
 
-1. Copie o link de um vídeo e cole na aba Download, ou digite um título e pressione Enter. O app mostra o título, a duração e as qualidades disponíveis.
-2. Escolha um formato e uma pasta de destino. Para guardar só uma parte do vídeo, ative "Keep only a clip" e indique o início e o fim.
-3. Clique em Download. Ou clique em "Add to queue" para adicionar vários links e baixá-los um após o outro.
-4. No fim, clique em "Open folder", ou em "Send to phone" para obter um QR code.
+## Coloque na fila quantos quiser
 
-![Escolha de um trecho](docs/screenshots/07_clip.png)
+Adicione links um depois do outro ou importe uma lista inteira. Pause um download e continue mais tarde, mesmo depois de fechar o app: a fila é mantida. Se algum falhar, um clique tenta de novo.
 
-![Download concluído](docs/screenshots/02_download_done.png)
+<p align="center"><img src="docs/images/pt/queue.webp" width="820" alt="A fila de downloads, no tema escuro"></p>
 
-As outras abas:
+## Envie vídeos direto do navegador
 
-- **Convert**: escolha um arquivo ou uma pasta inteira, o formato de saída e clique em Convert.
-- **History**: encontre downloads anteriores, baixe de novo ou exporte a lista em CSV.
-- **Settings**: chave do Spotify, cookies do navegador para o YouTube, limite de velocidade, tema e mais.
+Com a extensão para Chrome, Edge e Brave, um botão aparece quando você passa o mouse sobre um vídeo do YouTube, Twitch, TikTok, X, Instagram, Vimeo e outros. Um clique e o vídeo está no app. O clique direito em um link também funciona.
 
-| Histórico | Configurações |
+<p align="center"><img src="docs/images/pt/extension.webp" width="820" alt="O botão Baixar da extensão sobre um vídeo"></p>
+
+## Converta seus arquivos, encontre seus downloads
+
+| Converter | Histórico |
 |---|---|
-| ![Aba History](docs/screenshots/04_history.png) | ![Aba Settings](docs/screenshots/05_settings.png) |
+| Solte arquivos ou uma pasta inteira e escolha o formato. | Pesquise, filtre, abra a pasta ou baixe de novo. |
+| ![Converter](docs/images/pt/convert.webp) | ![Histórico](docs/images/pt/history.webp) |
 
-| Converter | Modo escuro |
-|---|---|
-| ![Aba Convert](docs/screenshots/03_convert.png) | ![Modo escuro](docs/screenshots/06_dark_mode.png) |
+## E mais
 
-A interface do app está disponível em inglês e francês.
-Os vídeos mostrados nas capturas são exemplos inventados.
+- **Playlists e álbuns**: baixe tudo ou marque só as faixas que você quer. Na próxima vez, só as novidades são baixadas.
+- **Spotify e Deezer**: cada faixa é encontrada e baixada do YouTube Music, com a capa.
+- **Letras**: adicionadas às suas músicas e salvas em um arquivo sincronizado, graças ao [LRCLIB](https://lrclib.net).
+- **Transmissões ao vivo**: grave e pare quando quiser. O vídeo é mantido.
+- **Legendas e idioma do som**: escolha quando um vídeo oferece vários.
+- **Partes patrocinadas**: corte-as dos vídeos do YouTube, graças ao [SponsorBlock](https://sponsor.ajay.app) (opcional).
+- **Celular**: escaneie um QR code para receber o arquivo no celular, no mesmo Wi-Fi.
+- **Seis idiomas**: português, inglês, francês, espanhol, alemão e italiano. Tema claro ou escuro, com várias cores.
+- **Sempre atualizado**: no Windows, o app se atualiza sozinho. No Mac, ele avisa quando sai uma versão nova.
 
-## Extensão para o navegador
+## Instalar
 
-Para Chrome, Edge e Brave. Na app, abre Settings, "Browser extension", clica em Install e segue os quatro passos.
-Depois aparece um botão de download ao passares o rato por um vídeo do YouTube, Twitch, TikTok, X, Instagram, Vimeo e outros. O clique direito num link também funciona.
-A extensão só passa o link à app no teu computador. Não envia nada pela internet e não abre nenhuma porta.
+Tudo está na [página de versões](https://github.com/TGGSIO/MediaGrabber/releases/latest). Escolha o arquivo certo para o seu computador:
 
-## Executar a partir do código-fonte
+| Computador | Arquivo | Você precisa de |
+|---|---|---|
+| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 ou 11 |
+| Mac com chip da Apple (M1 ou mais recente) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 ou mais recente |
+| Mac com processador Intel | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 ou mais recente |
+
+**Windows**: execute o arquivo, escolha seu idioma e siga os passos. Não é preciso ser administrador.
+
+**Mac**: abra o arquivo, arraste o MediaGrabber para Aplicativos e abra-o a partir dessa pasta. Para saber qual é o seu Mac: menu Apple, "Sobre Este Mac".
+
+> **Um aviso na primeira vez?** É normal: o app não é assinado, porque um certificado é pago todo ano.
+> - No Windows, clique em "Mais informações" e depois em "Executar assim mesmo".
+> - No Mac, abra Ajustes do Sistema, "Privacidade e Segurança", role para baixo e clique em "Abrir Mesmo Assim".
+
+**Extensão para o navegador**: no app, abra Configurações, "Extensão para o navegador", clique em Instalar e siga os quatro passos.
+
+## Perguntas
+
+<details>
+<summary>Para onde vão meus arquivos?</summary>
+
+Para a sua pasta Downloads. Você pode escolher outra antes de cada download, na linha "Salvar em".
+
+</details>
+
+<details>
+<summary>O YouTube pede login. O que eu faço?</summary>
+
+Em Configurações, seção YouTube, ative "Usar o login do navegador" e escolha o navegador em que você está conectado ao YouTube.
+
+</details>
+
+<details>
+<summary>O que é preciso para o Spotify?</summary>
+
+Uma chave gratuita do Spotify, criada uma única vez em 2 minutos: o app explica como nas Configurações. No Mac, os links do Spotify precisam de um chip da Apple. O YouTube Music e o Deezer funcionam sem chave.
+
+</details>
+
+<details>
+<summary>O que o app envia pela internet?</summary>
+
+O MediaGrabber não coleta nada sobre você: sem conta, sem estatísticas. Ele só acessa os sites de onde você baixa, o GitHub para procurar atualizações, o [LRCLIB](https://lrclib.net) para as letras e o [SponsorBlock](https://sponsor.ajay.app) se você ativar essa opção. A extensão só passa os links para o app no seu computador.
+
+Sua chave do Spotify fica no seu computador. No Windows ela é criptografada, no Mac não.
+
+</details>
+
+<details>
+<summary>O Windows diz que falta o WebView2</summary>
+
+É um componente gratuito da Microsoft, já presente no Windows 11 e na maioria dos PCs com Windows 10. Se faltar, o app abre a página para baixá-lo.
+
+</details>
+
+## Para desenvolvedores
+
+<details>
+<summary>Executar a partir do código-fonte</summary>
 
 Você precisa do Windows 10 ou 11 e do Python 3.10 ou mais recente.
 
@@ -86,34 +141,51 @@ python download_deno.py
 python mediagrabber.py
 ```
 
-A chave do Spotify é guardada criptografada no seu computador (Windows DPAPI), nunca na pasta do projeto.
+No Mac, use `python3` e execute `download_mac.py` no lugar dos três scripts `download_`.
 
-## Criar o instalador
+</details>
+
+<details>
+<summary>Criar os instaladores</summary>
 
 - `build.bat` cria o app em `dist\MediaGrabber\`.
 - `build_installer.bat` cria o instalador em `installer_output\` (usa o Inno Setup).
+- No Mac, `bash build_mac.sh` cria o app e o arquivo `.dmg` em `installer_output/`.
+- `python build_extension.py` cria os arquivos da extensão.
 
-## Testes
+</details>
 
-Execute `lancer_tests.bat`. Ele verifica a interface, a fila de downloads, a criptografia, a atualização automática do yt-dlp e downloads reais do YouTube (mais de 400 verificações). Ele usa uma configuração temporária, então suas configurações e seu histórico reais não são alterados. É preciso conexão com a internet.
+<details>
+<summary>Executar os testes</summary>
 
-## Estrutura do projeto
+Execute `lancer_tests.bat`: mais de 500 verificações da interface, da fila, dos idiomas, das atualizações e de downloads reais do YouTube. Ele usa uma configuração temporária: suas configurações e seu histórico não são alterados. É preciso ter conexão com a internet.
+
+</details>
+
+<details>
+<summary>Estrutura do projeto</summary>
 
 ```
 mediagrabber.py            ponto de entrada
-mediagrabber_app/          código do app (Deezer, armazenamento, traduções)
+mediagrabber_app/          código do app (dados, atualizações, textos)
+mediagrabber_app/langues/  traduções
 mediagrabber_app/engine/   downloads, conversão, histórico, configurações
-mediagrabber_app/window/   a janela do Windows
+mediagrabber_app/window/   a janela do app (Windows e Mac)
 mediagrabber_app/web/      a interface (HTML, CSS, JavaScript)
 extension/                 a extensão para o navegador
 tests/                     testes automáticos
-docs/screenshots/          imagens deste README
 ```
 
-## Aviso
+</details>
 
-Baixe apenas conteúdo que você tem o direito de baixar. Respeite os termos de uso de cada site e os direitos autorais.
+## Obrigado
 
-## Licença
+O MediaGrabber se apoia em [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org), [spotDL](https://github.com/spotDL/spotify-downloader), [Deno](https://deno.com) e [pywebview](https://pywebview.flowrl.com). Obrigado a quem os desenvolve.
 
-MIT. Veja [LICENSE](LICENSE).
+## Bom uso
+
+Baixe apenas conteúdo que você tem o direito de baixar. Respeite os direitos autorais e os termos de uso de cada site.
+
+Os vídeos mostrados nas imagens são exemplos inventados. O MediaGrabber não tem vínculo com os sites e marcas citados aqui.
+
+Distribuído sob a [licença MIT](LICENSE).
