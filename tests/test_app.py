@@ -337,7 +337,7 @@ check("clé de cache : autres sites sans pistage",
 # ── Aperçu ──────────────────────────────────────────────────────────────────
 from PIL import Image
 thumb = os.path.join(SANDBOX, "th.jpg"); Image.new("RGB", (640, 360), "red").save(thumb)
-app._info_cache[utils.cache_key("https://youtu.be/abcdefghijk")] = {"title": "<b>Titre</b>", "author": "A", "duration": 100, "q": q, "thumb_path": thumb, "film": None}
+app._info_cache[utils.cache_key("https://youtu.be/abcdefghijk")] = {"title": "<b>Titre</b>", "author": "A", "duration": 100, "q": q, "thumb_path": thumb, "film": None, "langs": []}
 t0 = time.monotonic(); pv = app.preview("https://www.youtube.com/watch?v=abcdefghijk&si=autre")
 check("aperçu depuis le cache", pv["found"] and pv["title"] == "<b>Titre</b>" and pv["best"] == "720p" and pv["thumb"].startswith("data:image/jpeg") and time.monotonic() - t0 < 0.5)
 check("aperçu : 1080p indisponible signalé", pv["formats"]["fmt_mp4_1080"] == {"res": "720p", "size": 52_000_000, "wanted": "1080p"})

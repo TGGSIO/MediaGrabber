@@ -104,6 +104,7 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
     def start(self):
         """Tâches de fond, lancées une fois la fenêtre ouverte."""
         first_run_setup()
+        threading.Thread(target=self._extension_refresh, daemon=True, name="extension").start()
         threading.Thread(target=self._warm_up, daemon=True, name="yt-dlp").start()
         threading.Thread(target=self._clip_watch, daemon=True, name="clipboard").start()
         # File retrouvée : titres qui n'étaient pas encore connus en fermant
@@ -115,6 +116,7 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
         """Arrête proprement : sans ça spotDL et ffmpeg continueraient en arrière-plan."""
         self.closing.set()
         self._stop_queue = True
+        self._live_rescue()
         self._cancel_event.set()
         self._kill_spotdl(); self._kill_clip()
         self.conv_cancel()
@@ -176,7 +178,7 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
         if src == "file":
             path = self._config.get("cookies_file", "")
             return {"cookiefile": path} if path and os.path.isfile(path) else {}
-        if src in ("firefox", "chrome", "edge", "brave", "opera", "vivaldi"):
+        if src in ("firefox", "chrome", "edge", "brave", "opera", "vivaldi", "safari"):
             return {"cookiesfrombrowser": (src,)}
         return {}
 

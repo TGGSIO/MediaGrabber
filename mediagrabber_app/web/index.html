@@ -15,11 +15,13 @@
   <symbol id="i-slid" viewBox="0 0 20 20"><path d="M3 6.2h7.6M15.4 6.2H17M3 13.8h1.6M9.4 13.8H17"/><circle cx="13" cy="6.2" r="2.3"/><circle cx="7" cy="13.8" r="2.3"/></symbol>
   <symbol id="i-link" viewBox="0 0 20 20"><path d="M8.4 11.6a3.4 3.4 0 0 0 4.8 0l2.7-2.7a3.4 3.4 0 0 0-4.8-4.8l-1 1M11.6 8.4a3.4 3.4 0 0 0-4.8 0l-2.7 2.7a3.4 3.4 0 0 0 4.8 4.8l1-1"/></symbol>
   <symbol id="i-x" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 12 12"><path d="M3.8 2v8M8.2 2v8"/></symbol>
   <symbol id="i-ud" viewBox="0 0 12 16"><path d="M3 6l3-3 3 3M3 10l3 3 3-3"/></symbol>
   <symbol id="i-ok" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></symbol>
   <symbol id="i-okc" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.6"/><path d="M6.8 10.3l2.2 2.2 4.2-4.8"/></symbol>
   <symbol id="i-warn" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.6"/><path d="M10 6v4.8M10 13.6v.1"/></symbol>
   <symbol id="i-stop" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.6"/><path d="M7 10h6"/></symbol>
+  <symbol id="i-pausec" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.6"/><path d="M8.2 7.4v5.2M11.8 7.4v5.2"/></symbol>
   <symbol id="i-chev" viewBox="0 0 11 11"><path d="M3.5 1.5l4 4-4 4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></symbol>
@@ -78,6 +80,7 @@
             <div class="row had" id="row-had" hidden><span><svg><use href="#i-okc"/></svg><span id="had-t"></span></span><span><button class="btn small" id="had-b" data-t="open_folder"></button></span></div>
             <div class="row" id="row-fmt"><span data-t="fmt"></span><span id="r-seg"></span></div>
             <div class="row" id="row-q"><span data-t="quality"></span><span id="r-qual"></span></div>
+            <div class="row" id="row-lang" hidden><span data-t="lang"></span><span id="r-lang"></span></div>
             <div class="row" id="row-clip"><span id="clip-l" data-t="clip"></span><span>
               <span class="cut" id="cut" inert><input id="c-from" placeholder="1:20" data-t-label="clip_from"><span class="val" data-t="clip_to_word"></span><input id="c-to" placeholder="2:45" data-t-label="clip_to"></span>
               <button class="tog" id="c-view" hidden></button><button class="sw" id="clip" role="switch" aria-checked="false" aria-labelledby="clip-l"></button></span></div>
@@ -95,11 +98,12 @@
         <div class="now" id="card">
           <div class="amb" id="n-amb"></div>
           <div class="in2">
-            <div class="top"><div class="pic" id="n-pic"></div><div class="t"><h2 id="n-title"></h2><p id="n-sub"></p></div><button class="ic" id="n-x"><svg><use href="#i-x"/></svg></button></div>
+            <div class="top"><div class="pic" id="n-pic"></div><div class="t"><h2 id="n-title"></h2><p id="n-sub"></p></div><button class="ic" id="n-p" data-t-label="pause" hidden><svg><use href="#i-pause"/></svg></button><button class="ic" id="n-x"><svg><use href="#i-x"/></svg></button></div>
             <div class="run">
               <svg id="speed" viewBox="0 0 620 46" preserveAspectRatio="none" aria-hidden="true"><path id="sa"/><path id="sl"/></svg>
               <div class="bar" id="n-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div>
               <div class="nums"><span id="n-left"></span><span id="n-right"></span></div>
+              <div class="acts" id="n-live" hidden><button class="btn" id="n-keep" data-t="live_stop"></button></div>
             </div>
             <div class="outcome" id="n-out">
               <div class="line"><span><svg><use id="n-icon" href="#i-okc"/></svg><b id="n-text"></b></span><div class="acts" id="n-acts"></div></div>

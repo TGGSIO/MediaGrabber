@@ -44,6 +44,16 @@ def chapters_of(info):
     return out if len(out) > 1 else []
 
 
+def langs_of(info):
+    """Langues du son, la version originale en premier. Vide s'il n'y en a qu'une : rien à choisir."""
+    best = {}
+    for f in info.get("formats") or []:
+        code = f.get("language")
+        if code and f.get("acodec") not in (None, "none"):
+            best[code] = max(best.get(code, -99), f.get("language_preference") or -1)
+    return sorted(best, key=lambda c: -best[c]) if len(best) > 1 else []
+
+
 class ExploreMixin:
 
     def _init_explore(self):

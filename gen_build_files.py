@@ -122,6 +122,9 @@ iss += [
     "",
     "[Registry]",
     f'Root: HKCU; Subkey: "Software\\Microsoft\\Windows\\CurrentVersion\\Run"; ValueType: string; ValueName: "{name}"; ValueData: """{{app}}\\{name}.exe"""; Flags: uninsdeletevalue; Tasks: startup',
+    # Extension pour navigateur : MediaGrabber s'y présente (bouton Installer des réglages), la désinstallation l'efface
+    *(f'Root: HKCU; Subkey: "Software\\{k}\\NativeMessagingHosts\\com.tggsio.mediagrabber"; Flags: dontcreatekey uninsdeletekey'
+      for k in ("Google\\Chrome", "Microsoft\\Edge", "BraveSoftware\\Brave-Browser", "Chromium", "Vivaldi", "Mozilla")),
     "",
     "[Run]",
     f'Filename: "{{app}}\\{name}.exe"; Description: "Lancer {name} maintenant"; Flags: nowait postinstall skipifsilent',

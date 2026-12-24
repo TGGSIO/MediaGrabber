@@ -273,13 +273,22 @@ def scenario(host):
     n = len(e._queue); add("https://exemple.com/apres"); check("ajouter pendant un téléchargement", len(e._queue) == n + 1 and js("return !!document.querySelector('nav button i')"))
     click("#n-x"); wait("!document.querySelector('nav button i')"); page("set"); time.sleep(.3)
 
+    # ── Pause, lien envoyé par le navigateur ──
+    page("dl"); add("https://exemple.com/lent3", "#r-go"); wait("!!document.querySelector('nav button i') && !document.querySelector('#n-p').hidden"); click("#n-p")
+    check("pause depuis la fenêtre", wait("!document.querySelector('nav button i') && document.querySelector('#now').textContent.includes(T.resume)") and any(q["status"] == "paused" for q in e._queue), [q["status"] for q in e._queue]); shot("pause")
+    for q in list(e._queue): e.queue_remove(q["id"])
+    from mediagrabber_app import browser
+    page("set"); browser.drop("https://exemple.com/du-navigateur"); check("lien du navigateur : sa fiche s'ouvre", wait("page==='dl' && document.querySelector('#url').value.endsWith('/du-navigateur')", 5)); shot("navigateur"); click("#clear")
+    n = len(e._queue); browser.drop("https://exemple.com/direct-navigateur", True); check("« tout de suite » : dans la file, et c'est dit", wait("document.querySelector('#pill').textContent===T.browser_got", 5) and len(e._queue) == n + 1)
+    wait("!document.querySelector('nav button i')"); page("set"); check("réglage de l'extension", js("return document.querySelector('#g-extension .btn').textContent===T.ext_go")); time.sleep(.3)
+
     # ── Lien copié, fenêtre ──
     if not e.settings()["clipboard_watch"]: js("document.querySelectorAll('#g-dl .sw')[2].click()"); time.sleep(.3)
     winclip.set_text("https://www.youtube.com/watch?v=test0000002"); check("proposition du lien copié", wait("!document.querySelector('#copied').hidden", 6)); shot("lien-copie")
     js("document.querySelector('#copied .ic').click()"); check("proposition refermée", js("return document.querySelector('#copied').hidden"))
     size = js("return [innerWidth,innerHeight]"); click("#ctl [data-win=win_max]"); time.sleep(.6); big = js("return [innerWidth,innerHeight]"); check("agrandir", big[0] > size[0], (size, big)); shot("agrandie")
     click("#ctl [data-win=win_max]"); time.sleep(.8); now = js("return [innerWidth,innerHeight]"); check("restaurer", now == size, (size, now))
-    check("une seule fenêtre à la fois", app._single_instance() is None)
+    check("une seule fenêtre à la fois", app.instance.acquire() is None and app.instance.running())
     check("toujours aucune erreur", js("return reported") == 0)
     e._history = []; check("les vraies données ne sont pas touchées", paths.CONFIG_FILE.startswith(SANDBOX))
     click("#ctl .x"); time.sleep(4); check("la croix ferme", False, "la fenêtre est toujours là")   # sinon, run() est déjà revenu

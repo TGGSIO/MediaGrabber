@@ -5,12 +5,12 @@ from ..logs import log
 ENGINE_ACTIONS = frozenset({
     "boot", "events", "strings", "guide_done",
     "preview", "search", "search_pics", "playlist_items", "film_sheet", "thumbs", "add", "paste", "import_list", "set_format", "choose_folder",
-    "queue_start", "queue_remove", "queue_clear_finished", "queue_retry", "queue_retry_all", "cancel", "log_clear",
+    "queue_start", "queue_remove", "queue_clear_finished", "queue_retry", "queue_retry_all", "cancel", "pause", "live_stop", "log_clear",
     "open_result", "share_start", "share_stop", "drop",
     "conv_pick", "conv_pick_folder", "conv_remove", "conv_clear", "conv_set_format", "conv_choose_folder",
     "conv_start", "conv_cancel", "conv_open",
     "history", "history_delete", "history_clear", "history_open", "history_export",
-    "settings", "set_option", "cookies_choose", "spotify_save", "open_link",
+    "settings", "set_option", "cookies_choose", "extension_install", "spotify_save", "open_link",
     "cache_clear", "shortcut", "report_copy", "logs_open", "page_error",
     "check_updates", "update_accept",
 })

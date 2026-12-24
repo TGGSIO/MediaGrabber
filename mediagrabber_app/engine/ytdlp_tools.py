@@ -2,6 +2,8 @@
 
 import re
 import subprocess
+import threading
+import time
 
 from ..logs import log
 from ..paths import NO_WINDOW
@@ -15,20 +17,31 @@ from yt_dlp.postprocessor import ModifyChaptersPP, SponsorBlockPP, get_postproce
 from yt_dlp.utils import DownloadCancelled, DownloadError, ReExtractInfo
 
 
-def _clip_stream(fmt):
+def in_language(fmt, lang):
+    """Même choix de qualité, avec le son dans cette langue. Si elle manque, on garde le choix habituel."""
+    own, limit = f"[language={lang}]", "".join(re.findall(r"\[height<=\d+\]", fmt["format"])[:1])
+    if fmt.get("audio_only"):
+        first = f"ba[ext=m4a]{own}/" if "m4a" in fmt["format"] else ""
+        return f"{first}ba{own}/b{own}/{fmt['format']}"
+    # « bv » (image seule) : une image qui a déjà un son empêcherait d'ajouter celui qu'on veut
+    return f"bv{limit}+ba{own}/b{limit}{own}/bv+ba{own}/{fmt['format']}"
+
+
+def _clip_stream(fmt, lang=None):
     """
     Extrait YouTube : (format, réglages ffmpeg). C'est ffmpeg qui lit la portion voulue, et YouTube lui refuse
     ou lui bloque au hasard les fichiers directs ; le flux de lecture (m3u8) passe toujours.
     S'il manque à la hauteur demandée, on prend celle du dessus, réduite.
     """
-    hls = "[protocol*=m3u8]"
+    hls = "[protocol*=m3u8]"; own = f"[language={lang}]" if lang else ""
+    rest, bv, wv = (in_language(fmt, lang), "bv", "wv") if lang else (fmt["format"], "bv*", "wv*")
     if fmt.get("audio_only"):
-        return f"ba{hls}/{fmt['format']}", {}
+        return f"ba{hls}{own}/{rest}", {}
     m = re.search(r"height<=(\d+)", fmt["format"])
     if not m:
-        return f"bv*{hls}+ba{hls}/{fmt['format']}", {}
-    h = m[1]; video = [f"bv*{hls}[height={h}]", f"wv*{hls}[height>{h}]", f"bv*{hls}[height<{h}]"]
-    return "/".join([f"{v}+ba{hls}" for v in video] + [fmt["format"]]), {"ffmpeg_o": ["-vf", f"scale=-2:'min({h},ih)'"]}
+        return f"{bv}{hls}+ba{hls}{own}/{rest}", {}
+    h = m[1]; video = [f"{bv}{hls}[height={h}]", f"{wv}{hls}[height>{h}]", f"{bv}{hls}[height<{h}]"]
+    return "/".join([f"{v}+ba{hls}{own}" for v in video] + [rest]), {"ffmpeg_o": ["-vf", f"scale=-2:'min({h},ih)'"]}
 
 
 def retry_refused(ydl, stop, again=lambda: None, tries=5):
@@ -58,11 +71,33 @@ def retry_refused(ydl, stop, again=lambda: None, tries=5):
 
 
 class _Tracked(external.Popen):
-    """Le ffmpeg qui reçoit un extrait : yt-dlp l'attend sans regarder si on a annulé, il faut donc l'arrêter nous-mêmes."""
+    """
+    Le ffmpeg qui reçoit un extrait ou un direct : yt-dlp l'attend sans regarder si on a annulé, il faut donc
+    l'arrêter nous-mêmes.
+    """
     running = None
 
-    def __init__(self, *a, **k):
-        super().__init__(*a, **k); _Tracked.running = self
+    def __init__(self, args, *a, **k):
+        super().__init__(args, *a, **k)
+        self.path = str(args[-1]).removeprefix("file:"); self.since = time.monotonic(); self.kept = False
+        _Tracked.running = self
+
+    def keep(self):
+        """Fin demandée : ffmpeg termine proprement son fichier. S'il attend le réseau, on le coupe : le fichier reste lisible."""
+        if self.kept or self.poll() is not None: return
+        self.kept = True
+        try: self.stdin.write(b"q"); self.stdin.flush()
+        except (OSError, ValueError, AttributeError): pass
+        t = threading.Timer(12, self._cut); t.daemon = True; t.start()
+
+    def _cut(self):
+        if self.poll() is None:
+            try: self.kill()
+            except OSError: pass
+
+    def wait(self, *a, **k):
+        code = super().wait(*a, **k)
+        return 0 if self.kept else code
 
 
 external.Popen = _Tracked

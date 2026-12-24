@@ -131,8 +131,7 @@ p = w.external.Popen([paths.FFMPEG_EXE, "-v", "quiet", "-re", "-f", "lavfi", "-i
 e._is_downloading = True; e.cancel(); check("annuler arrête l'extrait en cours", p.wait(3) is not None); e._is_downloading = False; e._cancel_event.clear()
 
 arch = os.path.join(SANDBOX, ".mediagrabber_archive.txt"); open(arch, "w").write("youtube a\n"); utils.set_hidden(arch)
-entry = lambda i: {"id": i, "extractor_key": "Youtube", "requested_downloads": [{"filepath": os.path.join(SANDBOX, i)}]}
-e._archive_add(arch, {"entries": [entry("a"), entry("b"), entry("c"), None]}, [os.path.join(SANDBOX, "a"), os.path.join(SANDBOX, "b")])
+e._archive_add(arch, [({"id": i, "extractor_key": "Youtube"}, os.path.join(SANDBOX, i)) for i in "ab"])
 check("synchro : titres choisis notés", open(arch).read().split("\n") == ["youtube a", "youtube b", ""], open(arch).read())
 
 # ── Déjà téléchargé ─────────────────────────────────────────────────────────

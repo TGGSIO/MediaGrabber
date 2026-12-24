@@ -7,7 +7,7 @@ pages.dl = (() => {
   let Q = {items: [], busy: false, current: null, result: null};
   let status = {text: "", kind: "idle"}, prog = {}, dismissed = null;
   let speeds = [], cardId = null, sharing = false, lastKind = {audio: "fmt_mp3_320", video: "fmt_mp4_720"};
-  let seg, qual, timer;
+  let seg, qual, sound, timer;
 
   const isAudio = k => BOOT.formats.find(f => f.key === k)?.audio;
   const block = (id, yes) => $(id).classList.toggle("in", yes);
@@ -65,7 +65,7 @@ pages.dl = (() => {
     const fresh = !link || !l || link.url !== l.url;
     link = l;
     if (l && !Q.busy && Q.result) dismissed = Q.current;       // un nouveau lien remplace le bilan précédent
-    if (l) { l.fresh = fresh; clipper.reset(l); picker.reset(l); }
+    if (l) { l.fresh = fresh; l.lang ??= l.langs?.[0]; clipper.reset(l); picker.reset(l); }
     render();
   }
   function renderReady() {
@@ -78,8 +78,10 @@ pages.dl = (() => {
     $("#r-sub").textContent = wait ? bare(l.url).slice(0, 60)
       : l.source === "spotify" ? t("sp_preview") : l.source === "deezer" ? t("dz_preview") : l.found ? l.author : t("no_preview");
     $("#r-sub2").textContent = !l.found ? "" : l.count != null ? t("pl_count", {n: num(l.count)})
-      : [fmtLength(l.duration), l.best && t("up_to", {res: l.best})].filter(Boolean).join(", ");
+      : l.live ? t("live") : [fmtLength(l.duration), l.best && t("up_to", {res: l.best})].filter(Boolean).join(", ");
     $("#row-fmt").hidden = $("#row-q").hidden = audioOnly;
+    $("#row-lang").hidden = !(l.langs?.length > 1);
+    if (l.langs?.length > 1) sound.set(l.lang);
     $("#row-clip").hidden = !wait && !l.clip;
     if (!wait && !l.clip) $("#c-fold").classList.remove("o");
     $("#back").hidden = !finder.has(l.url);
@@ -89,7 +91,7 @@ pages.dl = (() => {
     const f = l.formats?.[key], size = $("#r-size");
     size.replaceChildren(...[f?.wanted && h("b", null, t("q_lower", {want: f.wanted, res: f.res})), f?.size ? t("about_size", {size: fmtSize(f.size * clipper.share)}) : ""].filter(Boolean));
     const clips = clipper.count, some = picker.value;
-    $("#r-go").textContent = clips > 1 ? t(Q.busy ? "clip_add_n" : "clip_go_n", {n: clips}) : Q.busy ? t("queue_add")
+    $("#r-go").textContent = clips > 1 ? t(Q.busy ? "clip_add_n" : "clip_go_n", {n: clips}) : Q.busy ? t("queue_add") : l.live ? t("live_go")
       : some ? t(some.length === 1 ? "pl_go_1" : "pl_go_n", {n: num(some.length)}) : t("dl_go");
     $("#r-go").disabled = $("#r-queue").disabled = some?.length === 0;
     $("#r-queue").hidden = Q.busy;
@@ -98,6 +100,15 @@ pages.dl = (() => {
     const i = link?.formats?.[f.key];
     return [f.key, t(f.key.replace("fmt_", "q_")), i?.wanted ? "" : i?.size ? fmtSize(i.size) : ""];
   });
+  /** « fr-CA » → « Français (Canada) ». La langue d'origine vient en premier. */
+  function langName(code) {
+    const base = code.replace(/-desc$/, "");
+    let s = base;
+    try { s = new Intl.DisplayNames([locale()], {type: "language"}).of(base) || base; } catch {}
+    s = s[0].toUpperCase() + s.slice(1);
+    return base === code ? s : t("lang_desc", {name: s});
+  }
+  const langs = () => (link?.langs || []).map((c, i) => [c, langName(c), i ? "" : t("lang_first")]);
   async function setFormat(key) {
     SET.format_key = key; lastKind[isAudio(key) ? "audio" : "video"] = key; renderReady();
     await call("set_format", key);
@@ -105,7 +116,7 @@ pages.dl = (() => {
   async function send(start) {
     if (!link) return;
     const sent = link, busy = Q.busy, cut = clipper.value;
-    if ($("#r-go").disabled || !await answer(call("add", link.url, cut.from, cut.to, start || busy, cut.more, picker.value))) return;
+    if ($("#r-go").disabled || !await answer(call("add", link.url, cut.from, cut.to, start || busy, cut.more, picker.value, link.langs?.[0] === link.lang ? null : link.lang))) return;
     if (link === sent) { url.value = ""; finder.close(); paintField(); setLink(null); }
     if (busy || !start) note(t("queue_added"));
     $("#main").scrollTo({top: 0, behavior: "smooth"});
@@ -131,6 +142,7 @@ pages.dl = (() => {
     $("#n-amb").style.backgroundImage = src ? `url("${src}")` : "";
     if (!src && !big.has(it.url)) { big.set(it.url, ""); loadThumbs([it.url], big).then(renderCard); }
     $("#n-title").textContent = it.title || bare(it.url);
+    $("#n-p").hidden = over || !it.pause;
     const name = t(over ? "close" : "cancel"); $("#n-x").title = name; $("#n-x").setAttribute("aria-label", name);
     if (over) renderOutcome(it); else { $("#n-sub").textContent = it.author || it.format; renderProgress(); }
   }
@@ -142,7 +154,13 @@ pages.dl = (() => {
     bar.classList.toggle("indef", !known);
     if (known) { bar.firstElementChild.style.transform = `scaleX(${p.value})`; bar.setAttribute("aria-valuenow", Math.round(p.value * 100)); }
     else { bar.firstElementChild.style.transform = ""; bar.removeAttribute("aria-valuenow"); }
-    const it = current(), many = p.count > 1;
+    const it = current(), many = p.count > 1, live = !!p.live;
+    $("#n-live").hidden = !live; $("#n-x").hidden = live; $("#n-p").hidden = live || !it.pause;
+    if (live) {
+      $("#n-left").textContent = p.elapsed >= 1 ? t("live_since", {time: fmtLength(p.elapsed), size: fmtSize(p.done)}) : status.text;
+      $("#n-right").textContent = "";
+      return;
+    }
     if (many) $("#n-sub").textContent = status.text;
     const receiving = p.speed > 0 || (p.done > 0 && p.value < 1);
     $("#n-left").textContent = many ? t("track_n", {i: p.index, n: p.count})
@@ -161,14 +179,15 @@ pages.dl = (() => {
   }
 
   function renderOutcome(it) {
-    const r = Q.result, acts = [], stopped = it.status === "cancelled", bad = !stopped && !r.ok;
+    const r = Q.result, acts = [], paused = it.status === "paused", stopped = paused || it.status === "cancelled", bad = !stopped && !r.ok;
+    $("#n-x").hidden = false;
     $("#n-sub").textContent = it.author || it.format;
-    $("#n-icon").setAttribute("href", bad ? "#i-warn" : stopped ? "#i-stop" : "#i-okc");
-    $("#n-text").textContent = bad ? t("failed") : stopped ? t("cancelled")
+    $("#n-icon").setAttribute("href", bad ? "#i-warn" : paused ? "#i-pausec" : stopped ? "#i-stop" : "#i-okc");
+    $("#n-text").textContent = bad ? t("failed") : paused ? (it.at ? t("paused_at", {pct: Math.floor(it.at * 100)}) : t("paused")) : stopped ? t("cancelled")
       : r.bad ? t("done_some", {ok: r.ok, bad: r.bad}) : !r.files ? t("done_sync")
       : r.files === 1 ? t("done_one", {size: fmtSize(r.bytes)}) : t("done_n", {n: num(r.files), size: fmtSize(r.bytes)});
     $("#n-why").textContent = it.status === "error" && it.error ? [it.error.text, it.error.hint].filter(Boolean).join("\n") : "";
-    if (it.status === "error" || stopped) acts.push(btn(t("retry"), () => call("queue_retry", it.id)));
+    if (it.status === "error" || stopped) acts.push(btn(t(paused ? "resume" : "retry"), () => { dismissed = null; call("queue_retry", it.id); }));
     if (it.status === "error" && it.error?.hint) acts.push(btn(t("go_settings"), () => go("set", "youtube")));
     if (r.files) acts.push(btn(t("qr_btn"), share));
     if (r.ok) acts.push(btn(t("open_folder"), () => call("open_result")));
@@ -192,9 +211,9 @@ pages.dl = (() => {
 
   function renderList() {
     const cur = current(), items = Q.items.filter(i => i !== cur), pend = items.filter(i => i.status === "pending");
-    const ended = items.length > pend.length;
+    const ended = items.some(i => i.status !== "pending" && i.status !== "paused");
     block("#list", items.length > 0);
-    $("#l-title").textContent = t(Q.busy && !ended ? "next" : "queue");
+    $("#l-title").textContent = t(Q.busy && pend.length === items.length ? "next" : "queue");
     $("#l-clear").hidden = !ended; $("#l-retry").hidden = !items.some(i => i.status === "error");
     $("#l-go").hidden = Q.busy || !pend.length;
     $("#l-items").replaceChildren(...items.map(i => {
@@ -202,11 +221,12 @@ pages.dl = (() => {
       const cut = i.clip ? `, ${fmtLength(i.clip[0]) || "0:00"} ${t("clip_to_word")} ${i.clip[1] ? fmtLength(i.clip[1]) : t("log_clip_end")}` : "";
       const st = i.status === "done" ? h("span", {class: "s ok"}, icon("i-okc"), t("st_done"))
         : i.status === "error" ? h("span", {class: "s bad"}, t("st_error"))
-        : i.status === "cancelled" ? h("span", {class: "s"}, t("st_cancelled")) : null;
-      const again = (i.status === "error" || i.status === "cancelled") && h("button", {class: "btn small", onclick: () => call("queue_retry", i.id)}, t("retry"));
+        : i.status === "cancelled" ? h("span", {class: "s"}, t("st_cancelled"))
+        : i.status === "paused" ? h("span", {class: "s"}, t("st_paused")) : null;
+      const again = ["error", "cancelled", "paused"].includes(i.status) && h("button", {class: "btn small", onclick: () => { if (!Q.busy) dismissed = null; call("queue_retry", i.id); }}, t(i.status === "paused" ? "resume" : "retry"));
       return h("div", {class: "li", title: i.error ? i.error.text : i.url}, pic, h("div", {class: "b"},
         h("div", null, h("div", {class: "n"}, i.title || bare(i.url)),
-          h("div", {class: "d"}, i.error ? i.error.text : (i.title ? `${i.site}, ` : "") + i.format + cut + (i.picked ? `, ${t("pl_picked", {n: num(i.picked)})}` : ""))),
+          h("div", {class: "d"}, i.error ? i.error.text : (i.title ? `${i.site}, ` : "") + i.format + (i.lang ? `, ${langName(i.lang)}` : "") + cut + (i.picked ? `, ${t("pl_picked", {n: num(i.picked)})}` : ""))),
         st, again, iconBtn("i-x", t("remove"), () => call("queue_remove", i.id))));
     }));
     const need = items.map(i => i.url).filter(u => !small.has(u));
@@ -258,6 +278,7 @@ pages.dl = (() => {
   function texts() {
     seg = segmented([["video", t("video")], ["audio", t("audio")]], "video", v => setFormat(lastKind[v]), t("fmt"));
     qual = popup(qualities, SET.format_key, setFormat, t("quality"));
+    sound = popup(langs, link?.lang, v => { link.lang = v; }, t("lang")); $("#r-lang").replaceChildren(sound);
     $("#r-seg").replaceChildren(seg); $("#r-qual").replaceChildren(qual);
     folder(); clipper.texts(); picker.texts(); paintField(); render();
     if (copied) paintCopied();
@@ -286,6 +307,7 @@ pages.dl = (() => {
     $("#r-choose").onclick = async () => { SET.out_folder = await call("choose_folder"); folder(); };
     $("#r-go").onclick = () => send(true); $("#r-queue").onclick = () => send(false);
     for (const i of [$("#c-from"), $("#c-to")]) i.onkeydown = e => { if (e.key === "Enter") send(true); };
+    $("#n-p").onclick = () => call("pause"); $("#n-keep").onclick = () => call("live_stop");
     $("#n-x").onclick = closeCard; $("#qr-stop").onclick = unshare;
     $("#l-go").onclick = () => { dismissed = null; call("queue_start"); };
     $("#l-clear").onclick = () => { if (!Q.busy) dismissed = Q.current; call("queue_clear_finished"); };
@@ -305,6 +327,8 @@ pages.dl = (() => {
   });
   on("log", s => addLog([s]));
   on("clip", showCopied);
+  on("browser", u => { closeSheet(null); dismissed = Q.busy ? dismissed : Q.current; open(u); });
+  on("browser_added", r => { go("dl"); answer(r); });
   on("dropped", r => { if (r.text) note(r.text); if (r.files) go("conv"); else if (r.links) go("dl"); });
 
   return {start, texts, open, render, show() { folder(); renderReady(); url.focus(); }, hideCopied};

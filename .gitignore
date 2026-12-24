@@ -54,3 +54,9 @@ Downloads/
 .vscode/
 .idea/
 .claude/
+
+# Binaires pour Mac (retelecharges par download_mac.py)
+/ffmpeg
+/spotdl
+/deno
+*.dmg

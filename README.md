@@ -12,7 +12,7 @@ It works with YouTube, Spotify, Deezer, TikTok, Twitch and the 1000+ other sites
 ## Download
 
 Get the Windows installer from the [Releases page](https://github.com/TGGSIO/MediaGrabber/releases/latest).
-Run `MediaGrabber_Setup_v2.5.1.exe` and follow the steps. No admin rights needed.
+Run `MediaGrabber_Setup_v2.6.exe` and follow the steps. No admin rights needed.
 
 The installer is not signed, so Windows may show a warning the first time. Click "More info", then "Run anyway".
 
@@ -29,6 +29,10 @@ The app uses WebView2, a free Microsoft component already present on Windows 11 
 - Convert local files, one at a time or in batch.
 - Download history with search and filters.
 - Cut the sponsored parts out of YouTube videos (optional, uses [SponsorBlock](https://sponsor.ajay.app)).
+- Pause a download and resume it later, even after closing the app.
+- Choose the sound language when a video has several.
+- Record a live stream and stop it whenever you want: the video is kept.
+- Browser extension: a button on videos sends them to the app.
 - Synced lyrics, drag and drop, clipboard detection.
 - Send a downloaded file to your phone on the same Wi-Fi with a QR code.
 - French and English interface, dark and light mode.
@@ -60,6 +64,12 @@ The other tabs:
 | ![Convert tab](docs/screenshots/03_convert.png) | ![Dark mode](docs/screenshots/06_dark_mode.png) |
 
 The videos shown in the screenshots are made-up examples.
+
+## Browser extension
+
+For Chrome, Edge and Brave. In the app, open Settings, "Browser extension", click Install and follow the four steps shown.
+A Download button then appears when you move the mouse over a video on YouTube, Twitch, TikTok, X, Instagram, Vimeo and others. Right-clicking a link works too.
+The extension only hands the link to the app on your computer. It sends nothing over the internet and opens no port.
 
 ## Run from source
 
@@ -94,6 +104,7 @@ mediagrabber_app/          app code (Deezer, storage, translations)
 mediagrabber_app/engine/   downloads, conversion, history, settings
 mediagrabber_app/window/   the Windows window
 mediagrabber_app/web/      the interface (HTML, CSS, JavaScript)
+extension/                 the browser extension
 tests/                     automated tests
 docs/screenshots/          images used in this README
 ```

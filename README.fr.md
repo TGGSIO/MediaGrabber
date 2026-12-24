@@ -12,7 +12,7 @@ Elle fonctionne avec YouTube, Spotify, Deezer, TikTok, Twitch et plus de 1000 au
 ## Télécharger l'application
 
 Récupère l'installateur Windows sur la [page Releases](https://github.com/TGGSIO/MediaGrabber/releases/latest).
-Lance `MediaGrabber_Setup_v2.5.1.exe` et suis les étapes. Pas besoin des droits administrateur.
+Lance `MediaGrabber_Setup_v2.6.exe` et suis les étapes. Pas besoin des droits administrateur.
 
 L'installateur n'est pas signé, Windows peut donc afficher un avertissement la première fois. Clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
@@ -29,6 +29,10 @@ L'app utilise WebView2, un composant gratuit de Microsoft déjà présent sur Wi
 - Convertir des fichiers locaux, un par un ou par lot.
 - Historique des téléchargements avec recherche et filtres.
 - Couper les passages sponsorisés des vidéos YouTube (en option, grâce à [SponsorBlock](https://sponsor.ajay.app)).
+- Mettre un téléchargement en pause et le reprendre plus tard, même après avoir fermé l'app.
+- Choisir la langue du son quand une vidéo en a plusieurs.
+- Enregistrer un direct et l'arrêter quand tu veux : la vidéo est gardée.
+- Extension pour navigateur : un bouton sur les vidéos les envoie à l'app.
 - Paroles synchronisées, glisser-déposer, détection du presse-papier.
 - Envoyer un fichier téléchargé sur ton téléphone (même Wi-Fi) avec un QR code.
 - Interface en français et en anglais, mode sombre et mode clair.
@@ -61,6 +65,12 @@ Les autres onglets :
 
 Les captures sont en anglais. L'app se met en français avec le bouton EN en bas à gauche.
 Les vidéos montrées dans les captures sont des exemples inventés.
+
+## Extension pour navigateur
+
+Pour Chrome, Edge et Brave. Dans l'app, ouvre Réglages, « Extension pour navigateur », clique sur Installer et suis les quatre étapes affichées.
+Un bouton Télécharger apparaît ensuite quand tu passes la souris sur une vidéo de YouTube, Twitch, TikTok, X, Instagram, Vimeo et d'autres. Le clic droit sur un lien marche aussi.
+L'extension donne seulement le lien à l'app de ton ordinateur. Elle n'envoie rien sur internet et n'ouvre aucun port.
 
 ## Lancer depuis le code source
 
@@ -95,6 +105,7 @@ mediagrabber_app/          code de l'app (Deezer, stockage, traductions)
 mediagrabber_app/engine/   téléchargements, conversion, historique, réglages
 mediagrabber_app/window/   la fenêtre Windows
 mediagrabber_app/web/      l'interface (HTML, CSS, JavaScript)
+extension/                 l'extension pour navigateur
 tests/                     tests automatiques
 docs/screenshots/          images de ce README
 ```

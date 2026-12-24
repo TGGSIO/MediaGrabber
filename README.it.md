@@ -12,7 +12,7 @@ Funziona con YouTube, Spotify, Deezer, TikTok, Twitch e oltre 1000 altri siti su
 ## Download
 
 Scarica l'installer per Windows dalla [pagina Releases](https://github.com/TGGSIO/MediaGrabber/releases/latest).
-Avvia `MediaGrabber_Setup_v2.5.1.exe` e segui i passaggi. Non servono i diritti di amministratore.
+Avvia `MediaGrabber_Setup_v2.6.exe` e segui i passaggi. Non servono i diritti di amministratore.
 
 L'installer non è firmato, quindi Windows può mostrare un avviso la prima volta. Clicca su "Ulteriori informazioni" e poi su "Esegui comunque".
 
@@ -29,6 +29,10 @@ L'app usa WebView2, un componente gratuito di Microsoft già presente in Windows
 - Convertire file locali, uno alla volta o in blocco.
 - Cronologia dei download con ricerca e filtri.
 - Togliere le parti sponsorizzate dai video di YouTube (facoltativo, con [SponsorBlock](https://sponsor.ajay.app)).
+- Mettere in pausa un download e riprenderlo più tardi, anche dopo aver chiuso l'app.
+- Scegliere la lingua dell'audio quando un video ne ha più di una.
+- Registrare una diretta e fermarla quando vuoi: il video resta salvato.
+- Estensione per il browser: un pulsante sui video li invia all'app.
 - Testi sincronizzati, trascinamento, rilevamento degli appunti.
 - Inviare un file scaricato al telefono (stessa rete Wi-Fi) con un codice QR.
 - Interfaccia in francese e inglese, modalità scura e chiara.
@@ -61,6 +65,12 @@ Le altre schede:
 
 L'interfaccia dell'app è disponibile in inglese e francese.
 I video mostrati nelle schermate sono esempi inventati.
+
+## Estensione per il browser
+
+Per Chrome, Edge e Brave. Nell'app apri Settings, "Browser extension", fai clic su Install e segui i quattro passaggi.
+Poi compare un pulsante di download quando passi il mouse su un video di YouTube, Twitch, TikTok, X, Instagram, Vimeo e altri. Funziona anche il clic destro su un link.
+L'estensione passa solo il link all'app sul tuo computer. Non invia nulla su internet e non apre nessuna porta.
 
 ## Avvio dal codice sorgente
 
@@ -95,6 +105,7 @@ mediagrabber_app/          codice dell'app (Deezer, salvataggio, traduzioni)
 mediagrabber_app/engine/   download, conversione, cronologia, impostazioni
 mediagrabber_app/window/   la finestra di Windows
 mediagrabber_app/web/      l'interfaccia (HTML, CSS, JavaScript)
+extension/                 l'estensione per il browser
 tests/                     test automatici
 docs/screenshots/          immagini di questo README
 ```

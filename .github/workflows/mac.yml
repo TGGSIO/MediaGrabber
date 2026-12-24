@@ -1,0 +1,44 @@
+# Fabrique et essaie l'application Mac sur les Mac de GitHub. À la demande seulement : onglet Actions, « Mac », Run workflow.
+name: Mac
+on:
+  workflow_dispatch:
+  push:
+    branches: [mac]
+permissions:
+  contents: read
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {nom: Apple, os: macos-15}
+          - {nom: Intel, os: macos-15-intel}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - name: Fabriquer l'application et l'image disque
+        run: bash build_mac.sh
+      - name: Tests du moteur
+        run: |
+          mkdir -p captures; code=0
+          for t in test_direct test_extension; do python tests/$t.py > $t.txt 2>&1 & done
+          wait
+          for t in test_direct test_extension; do cat $t.txt; grep -q "TOUT OK" $t.txt || code=1; done
+          python tests/test_mac.py captures || code=1
+          exit $code
+      - name: L'application fabriquée s'ouvre
+        if: always()
+        run: bash tests/mac_app.sh captures
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: Mac-${{ matrix.nom }}
+          path: |
+            installer_output/*.dmg
+            captures/

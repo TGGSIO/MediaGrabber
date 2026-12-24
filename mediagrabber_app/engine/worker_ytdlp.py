@@ -3,7 +3,9 @@
 import glob
 import os
 import re
+import subprocess
 import sys
+import threading
 import time
 
 from .. import lyrics
@@ -14,6 +16,10 @@ from ..paths import ffmpeg_location
 from ..utils import cache_key, safe_name, send_notification, set_hidden
 from ..ytdlp_update import load as yt_dlp
 from .downloads import ranges
+
+
+# Ce qu'on retient d'une vidéo reçue : de quoi trouver ses paroles et la reconnaître
+_KEPT = ("id", "extractor_key", "artist", "artists", "creator", "track", "album", "duration")
 
 
 class _SkipLogger:
@@ -65,20 +71,18 @@ class YtdlpWorkerMixin:
         name = safe_name(title.strip())
         return name or None
 
-    def _add_lyrics_ytdlp(self, info, produced):
+    def _add_lyrics_ytdlp(self, tracks):
         """
         Paroles pour les pistes dont YouTube connaît l'artiste et le titre
         (YouTube Music, chaînes "- Topic"). Les vidéos ordinaires sont ignorées.
+        tracks : [(infos de yt-dlp, fichier)], pistes reçues avant une pause comprises.
         """
-        items = (info.get("entries") or []) if "entries" in info else [info]
-        done = {os.path.normcase(p) for p in produced}
-        for e in items:
-            if not e or self._cancel_event.is_set():
-                continue
+        for e, fp in tracks:
+            if self._cancel_event.is_set():
+                return
             artist = e.get("artist") or (e.get("artists") or [None])[0] or e.get("creator")
             track = e.get("track")
-            fp = ((e.get("requested_downloads") or [{}])[-1]).get("filepath")
-            if not (artist and track and fp and os.path.normcase(fp) in done):
+            if not (artist and track):
                 continue
             try:
                 ok = lyrics.add_to_file(fp, artist, track, e.get("album") or "", e.get("duration") or 0)
@@ -86,14 +90,19 @@ class YtdlpWorkerMixin:
             except Exception as ex:
                 log.warning("Paroles : %s", ex)
 
-    def _dl_worker(self, url, fmt_label, fmt, clip=None, items=None):
+    def _dl_worker(self, url, fmt_label, fmt, clip=None, items=None, lang=None):
         from .ytdlp_tools import (DownloadCancelled, DownloadError, _CutSponsors, _Sponsors, _clip_stream,
-                                  get_postprocessor, retry_refused, yt_dlp)
+                                  get_postprocessor, in_language, retry_refused, yt_dlp)
         ext = fmt["ext"]; is_audio = fmt.get("audio_only", False)
         ctr = {"i": 0, "total": 1}
         last_ui = [0.0]; last_save = [0.0]
         skip_count = [0]
-        produced = []   # chemins finaux (après conversion), remplis par post_hooks
+        tracks = self._item.setdefault("tracks", [])    # (infos, fichier) déjà reçus : gardés pendant une pause
+        produced = [f for _, f in tracks]               # chemins finaux (après conversion), remplis par post_hooks
+        got = {e.get("id") for e, _ in tracks}
+        ctr["i"] = len(produced)
+        seen = {}                                       # vidéo en cours, telle que yt-dlp la voit
+        live = threading.Event()
 
         url_is_playlist = ("/playlist" in url.lower()) or ("/browse/" in url.lower()) or bool(items)
         out_folder = self._out_folder
@@ -107,8 +116,21 @@ class YtdlpWorkerMixin:
         expected = 0 if clip or is_playlist else self._expected_size(url, fmt)
         cur = {"id": None, "before": 0, "best": 0.0}    # flux déjà reçus de l'élément en cours
 
+        def look(info, *, incomplete=False):
+            """Juste avant chaque vidéo. Rendre un texte la fait passer."""
+            if info.get("id") in got: return "déjà reçue avant la pause"
+            if incomplete: return None
+            seen.clear(); seen.update({k: info.get(k) for k in _KEPT})
+            if lang and lang not in [f.get("language") for f in info.get("requested_formats") or [info]]:
+                self._log(self.t("log_lang_no"))
+            if info.get("is_live") and not live.is_set():
+                info["title"] += time.strftime(":%S")     # relancé dans la même minute : un autre fichier
+                live.set(); threading.Thread(target=self._live_watch, args=(live,), daemon=True, name="live").start()
+            return None
+
         def hook(d):
             if self._cancel_event.is_set(): raise DownloadCancelled("__CANCEL__")
+            if live.is_set(): return                    # un direct a son propre affichage
             now = time.monotonic()
             # Taille de la playlist connue dès la 1re piste (avant : seulement à la fin,
             # la barre de progression d'une playlist dépassait donc 100%)
@@ -140,13 +162,14 @@ class YtdlpWorkerMixin:
 
         def pp_hook(d):
             if self._cancel_event.is_set(): raise DownloadCancelled("__CANCEL__")
+            live.clear()
             if d.get("status") == "started" and not is_playlist:
                 key = {"Merger": "w_assemble", "ExtractAudio": "w_audio"}.get(d.get("postprocessor"), "w_finish")
                 self._set_status(self.t(key)); self._set_progress(value=None if is_audio else 1.0, speed=0, eta=None)
 
         def post_hook(filepath):
             # Appelé une fois par élément terminé (fusion / conversion comprises)
-            produced.append(filepath)
+            produced.append(filepath); tracks.append((dict(seen), filepath))
             ctr["i"] = len(produced)
             if is_playlist:
                 # Une entrée d'historique par piste, sauvegarde JSON max toutes les 10 s
@@ -160,7 +183,9 @@ class YtdlpWorkerMixin:
                     self._log(f"{n}. {song_title[:70]}")
 
         logger = _SkipLogger(self, skip_count)
-        opts = {"format": fmt["format"], "outtmpl": os.path.join(out_folder, "%(title)s.%(ext)s"),
+        named = f"%(title)s [{lang}]" if lang else "%(title)s"      # deux langues d'une même vidéo : deux fichiers
+        opts = {"format": in_language(fmt, lang) if lang else fmt["format"], "outtmpl": os.path.join(out_folder, f"{named}.%(ext)s"),
+                "match_filter": look,
                 "progress_hooks": [hook], "post_hooks": [post_hook], "postprocessor_hooks": [pp_hook],
                 "quiet": True, "no_warnings": True, "logger": logger,
                 # Empêche yt-dlp de télécharger tout un Mix quand l'URL est "watch?v=...&list=..."
@@ -213,9 +238,9 @@ class YtdlpWorkerMixin:
             opts["download_ranges"] = _ranges
             opts["force_keyframes_at_cuts"] = True   # coupe précise (sinon décalée à l'image-clé)
             if re.match(r"https?://([\w-]+\.)*(youtube\.com|youtu\.be)/", url, re.I):
-                opts["format"], opts["external_downloader_args"] = _clip_stream(fmt)
+                opts["format"], opts["external_downloader_args"] = _clip_stream(fmt, lang)
             tag = f"{fmt_time(start, '.')}-{fmt_time(end, '.') if end is not None else 'fin'}"
-            opts["outtmpl"] = os.path.join(out_folder, f"%(title)s [{tag}].%(ext)s")
+            opts["outtmpl"] = os.path.join(out_folder, f"{named} [{tag}].%(ext)s")
             self._log(self.t("log_clip").format(
                 start=fmt_time(start), end=fmt_time(end) if end is not None else self.t("log_clip_end")))
 
@@ -238,7 +263,7 @@ class YtdlpWorkerMixin:
             if self._cancel_event.is_set():
                 raise DownloadCancelled("__CANCEL__")
             if archive:
-                if items: self._archive_add(archive, info, produced)
+                if items: self._archive_add(archive, tracks)
                 set_hidden(archive)
 
             title = "?"
@@ -273,7 +298,7 @@ class YtdlpWorkerMixin:
 
             if is_audio and self._config.get("lyrics", True):
                 self._set_status(self.t("w_lyrics"))
-                self._add_lyrics_ytdlp(info, produced)
+                self._add_lyrics_ytdlp(tracks)
 
             self._log(self.t("log_saved").format(folder=out_folder))
             if skip_count[0] > 0 and is_playlist:
@@ -287,7 +312,7 @@ class YtdlpWorkerMixin:
         except Exception as e:
             msg = str(e)
             if "__CANCEL__" in msg or isinstance(e, DownloadCancelled) or self._cancel_event.is_set():
-                self._log(self.t("log_cancelled")); self._set_status(self.t("cancelled"), "idle")
+                self._say_stopped()
                 if clip and not is_playlist:        # un extrait interrompu ne peut pas être repris
                     for part in glob.glob(os.path.join(glob.escape(out_folder), f"*{glob.escape(f'[{tag}]')}*.part")):
                         try: os.remove(part)
@@ -298,11 +323,58 @@ class YtdlpWorkerMixin:
                     log.exception("Erreur inattendue (yt-dlp) sur %s", url)   # bug probable : trace complète
             if produced:
                 self._history_save()   # garde les pistes déjà terminées d'une playlist
+        finally:
+            live.clear()
+
+    # ── Directs ──────────────────────────────────────────────────────────────
+    # C'est ffmpeg qui enregistre : yt-dlp ne dit rien pendant ce temps, on regarde donc le fichier grossir.
 
     @staticmethod
-    def _kill_clip():
-        tools = sys.modules.get(f"{__package__}.ytdlp_tools")       # pas encore chargé : aucun extrait en cours
-        tracked = getattr(tools, "_Tracked", None)
+    def _tracked():
+        tools = sys.modules.get(f"{__package__}.ytdlp_tools")       # pas encore chargé : ni extrait ni direct en cours
+        return getattr(tools, "_Tracked", None)
+
+    def _live_watch(self, live):
+        self._set_status(self.t("w_live"))
+        proc, before = None, 0
+        while live.is_set() and not self._cancel_event.is_set():
+            proc = self._tracked().running
+            if proc and proc.poll() is None:
+                try: size = os.path.getsize(proc.path)
+                except OSError: size = 0
+                self._set_progress(value=None, live=not proc.kept, done=size, speed=max(0, size - before) if before else 0,
+                                   elapsed=time.monotonic() - proc.since)
+                before = size
+            self._cancel_event.wait(1)
+        self._set_progress(live=False, elapsed=0, speed=0)
+
+    def live_stop(self):
+        """« Arrêter et garder » : le direct devient une vidéo normale."""
+        proc = self._tracked() and self._tracked().running
+        if not (proc and self._progress.get("live") and proc.poll() is None):
+            return False
+        self._set_status(self.t("w_finish")); self._set_progress(live=False, speed=0)
+        proc.keep(); return True
+
+    def _live_rescue(self):
+        """L'app se ferme pendant un direct : ce qui est déjà enregistré reste lisible."""
+        proc = self._tracked() and self._tracked().running
+        if not (proc and self._progress.get("live") and proc.poll() is None): return
+        self._cancel_event.set(); proc.keep()
+        try: proc.wait(4)
+        except subprocess.TimeoutExpired: proc.kill()
+        # yt-dlp retire « .part » au même moment : on le laisse finir, puis on prend le fichier sous le nom qu'il porte
+        end = time.monotonic() + 3
+        while self._is_downloading and time.monotonic() < end: time.sleep(0.05)
+        whole = proc.path.removesuffix(".part")
+        for path in (whole, proc.path):
+            try: os.replace(path, os.path.splitext(whole)[0] + ".ts"); return
+            except OSError: continue
+        log.warning("Direct interrompu : %s introuvable", proc.path)
+
+    @classmethod
+    def _kill_clip(cls):
+        tracked = cls._tracked()
         if not tracked: return
         proc, tracked.running = tracked.running, None
         if proc and proc.poll() is None:
@@ -310,18 +382,13 @@ class YtdlpWorkerMixin:
             except OSError: pass
 
     @staticmethod
-    def _archive_add(archive, info, produced):
+    def _archive_add(archive, tracks):
         """Note les titres choisis à la main, pour que la synchro ne les reprenne pas plus tard."""
-        done = {os.path.normcase(p) for p in produced}
         try:
             with open(archive, encoding="utf-8") as f: known = set(f.read().splitlines())
         except OSError:
             known = set()
-        new = []
-        for e in (info or {}).get("entries") or []:
-            path = ((e or {}).get("requested_downloads") or [{}])[-1].get("filepath")
-            if path and os.path.normcase(path) in done and e.get("extractor_key") and e.get("id"):
-                new.append(f"{e['extractor_key'].lower()} {e['id']}")
+        new = [f"{e['extractor_key'].lower()} {e['id']}" for e, _ in tracks if e.get("extractor_key") and e.get("id")]
         new = [n for n in dict.fromkeys(new) if n not in known]
         if new:
             # Un fichier masqué refuse l'ouverture en écriture simple sous Windows, mais accepte l'ajout

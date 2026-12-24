@@ -4,6 +4,7 @@ import hashlib
 import itertools
 import os
 import re
+import signal
 import subprocess
 import sys
 import threading
@@ -11,6 +12,7 @@ import urllib.request
 from datetime import datetime
 from io import BytesIO
 
+from .. import browser
 from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA, format_display
 from ..logs import log
 from ..media_info import estimate, parse_time, quality_summary
@@ -18,17 +20,24 @@ from ..paths import HISTORY_FILE, INFO_CACHE, MEDIA_EXTS, NO_WINDOW, QUEUE_FILE,
 from ..storage import load_json, save_json
 from ..utils import cache_key, extract_domain, is_media_url, now_str, open_in_explorer
 from ..ytdlp_update import load as yt_dlp
-from .explore import chapters_of, data_uri as _data_uri, film_of
+from .explore import chapters_of, data_uri as _data_uri, film_of, langs_of
 
 HISTORY_MAX = 5000
 LOG_MAX = 350
 THUMB_SIZE = (640, 360)
+CLIP_DEFAULT = sys.platform != "darwin"         # macOS demande une autorisation à chaque lecture du presse-papier : au choix
+WAITING = ("pending", "running", "paused")      # pas encore terminé
 
 
 def is_playlist_url(url):
     # "watch?v=...&list=..." n'est PAS une playlist : YouTube attache un list= à presque toutes les vidéos
     u = url.lower()
     return "/playlist" in u or "/browse/" in u
+
+
+def _lang(code):
+    """Code de langue (fr, en-US, …), ou None s'il ne ressemble pas à un code."""
+    return code if isinstance(code, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{1,19}", code) else None
 
 
 def ranges(numbers):
@@ -46,7 +55,8 @@ class DownloadsMixin:
         self._cancel_event = threading.Event()
         self._is_downloading = False
         self._queue = []; self._queue_lock = threading.RLock(); self._queue_ids = itertools.count(1)
-        self._stop_queue = False
+        self._stop_queue = False; self._pausing = False
+        self._item = {}                  # élément en cours : garde ce qu'il a déjà reçu pendant une pause
         self._last_result = None; self._item_error = None
         self._current = None              # élément affiché sur la carte
         self._result = None               # bilan de la dernière file
@@ -83,11 +93,13 @@ class DownloadsMixin:
         if base["source"]:
             return base          # yt-dlp ne sait pas lire Spotify / Deezer : inutile d'attendre un échec
         info = self._info_cache.get(cache_key(url))
-        if not info or "film" not in info:       # aperçu gardé par la 2.4 : sans chapitres ni images
+        # Aperçu gardé par une ancienne version, ou direct qui s'est peut-être terminé depuis
+        if not info or "langs" not in info or info.get("live"):
             info = self._fetch_info(url) or info
         if not info:
             return base
-        q = info.get("q") if (info.get("q") or {}).get("h") else None
+        live = bool(info.get("live"))
+        q = info.get("q") if (info.get("q") or {}).get("h") and not live else None
         film = info.get("film"); formats = {}
         if q:
             for key in FORMAT_KEYS:
@@ -95,7 +107,8 @@ class DownloadsMixin:
                 formats[key] = {"res": res, "size": size, "wanted": wanted}
         return {**base, "found": True, "title": info["title"], "author": info.get("author", ""),
                 "duration": info.get("duration", 0), "count": info.get("count"),
-                "clip": base["clip"] and not info.get("count"), "chapters": info.get("chapters") or [],
+                "live": live, "langs": info.get("langs") or [],
+                "clip": base["clip"] and not info.get("count") and not live, "chapters": info.get("chapters") or [],
                 "film": {k: v for k, v in film.items() if k != "sheets"} | {"sheets": len(film["sheets"])} if film else None,
                 "best": f"{q['h'][0][0]}p" if q else "", "formats": formats, "thumb": self._thumb_big(url)}
 
@@ -119,8 +132,9 @@ class DownloadsMixin:
         else:
             thumb_url = info.get("thumbnail", "")
             data = {"title": info.get("title") or "?", "duration": int(info.get("duration") or 0),
-                    "chapters": chapters_of(info)}
+                    "chapters": chapters_of(info), "live": bool(info.get("is_live"))}
         data["film"] = film_of(info) if "entries" not in info else None
+        data["langs"] = langs_of(info)
         data["author"] = info.get("uploader") or info.get("channel") or ""
         return self._remember(url, data, thumb_url, q)
 
@@ -218,9 +232,14 @@ class DownloadsMixin:
         self.host.taskbar(min(1.0, (self._run_done + (value or 0)) / (self._run_done + left)))
 
     def _progress_reset(self):
-        self._progress = {"value": None, "done": 0, "total": 0, "speed": 0, "eta": None, "index": 0, "count": 0}
+        self._progress = {"value": None, "done": 0, "total": 0, "speed": 0, "eta": None, "index": 0, "count": 0,
+                          "live": False, "elapsed": 0}
         self.emit("progress", self._progress)
         self._show_taskbar()
+
+    def _say_stopped(self):
+        text = self.t("paused" if self._pausing else "cancelled")
+        self._log(text); self._set_status(text, "idle")
 
     def _fail(self, text, hint=None):
         """Note l'échec de l'élément en cours : journal, conseil, carte."""
@@ -263,16 +282,21 @@ class DownloadsMixin:
     def _queue_pending(self):
         return [q for q in self._queue if q["status"] == "pending"]
 
-    def _queue_has(self, url, clip=None, items=None):
-        """Déjà en attente ? Un autre extrait ou d'autres titres du même lien ne sont pas des doublons."""
-        return any((q["url"], q["clip"], q["items"]) == (url, clip, items) and q["status"] in ("pending", "running")
+    def _queue_has(self, url, clip=None, items=None, lang=None):
+        """Déjà en attente ? Un autre extrait, d'autres titres ou une autre langue du même lien ne sont pas des doublons."""
+        return any((q["url"], q["clip"], q["items"], q["lang"]) == (url, clip, items, lang) and q["status"] in WAITING
                    for q in self._queue)
+
+    def _can_pause(self, q):
+        """Un extrait est découpé pendant qu'il arrive : il ne peut que recommencer."""
+        return not q["clip"]
 
     def _queue_item_public(self, q):
         info = self._cached_info(q["url"])
         return {"id": q["id"], "url": q["url"], "title": q.get("title") or info.get("title") or "",
                 "author": info.get("author", ""), "site": extract_domain(q["url"]), "format": self._item_label(q),
-                "audio": q["audio"], "clip": q["clip"], "picked": len(q["items"] or ()), "status": q["status"], "error": q.get("error")}
+                "audio": q["audio"], "clip": q["clip"], "picked": len(q["items"] or ()), "lang": q["lang"],
+                "pause": self._can_pause(q), "at": q.get("at"), "status": q["status"], "error": q.get("error")}
 
     def _item_label(self, q):
         return q["fmt_label"] if not q["fmt_key"] else self.t(q["fmt_key"])
@@ -287,10 +311,11 @@ class DownloadsMixin:
         with self._queue_lock:
             if self.closing.is_set():       # en fermant, l'élément en cours passe à « annulé » : on garde la file d'avant
                 return
-            keep = [{"url": q["url"], "fmt_key": q["fmt_key"], "clip": q["clip"], "items": q["items"],
+            keep = [{"url": q["url"], "fmt_key": q["fmt_key"], "clip": q["clip"], "items": q["items"], "lang": q["lang"],
+                     "paused": q["status"] == "paused",
                      "title": q.get("title") or self._cached_info(q["url"]).get("title") or "",
                      "error": q.get("error") if q["status"] == "error" else None}
-                    for q in self._queue if q["status"] in ("pending", "running", "error")]
+                    for q in self._queue if q["status"] in (*WAITING, "error")]
             if keep != self._queue_saved:
                 save_json(QUEUE_FILE, keep); self._queue_saved = keep
 
@@ -303,8 +328,9 @@ class DownloadsMixin:
                 clip = (float(clip[0]), None if clip[1] is None else float(clip[1])) if clip else None
                 key = s.get("fmt_key") if s.get("fmt_key") in FORMAT_KEYS else self._current_format_key()
                 if not re.match(r"https?://\S+$", s["url"]): continue
-                item, err = self._make_item(s["url"], key, clip, [int(i) for i in items] if items else None)
+                item, err = self._make_item(s["url"], key, clip, [int(i) for i in items] if items else None, _lang(s.get("lang")))
                 if err: continue
+                if s.get("paused"): item["status"] = "paused"
                 item["title"] = str(s.get("title") or "")
                 if s.get("error"):
                     item["status"] = "error"
@@ -324,7 +350,7 @@ class DownloadsMixin:
         return {"queue": self._queue_state(), "status": self._status, "progress": self._progress,
                 "log": lines, "share": self._share_info}
 
-    def _make_item(self, url, fmt_key, clip, items=None):
+    def _make_item(self, url, fmt_key, clip, items=None, lang=None):
         """(élément, None) ou (None, code d'erreur)."""
         fmt = FORMATS_DATA[fmt_key]; label = self.t(fmt_key)
         if self._is_spotdl_url(url):
@@ -334,20 +360,20 @@ class DownloadsMixin:
         elif fmt.get("audio_only") and not self._ffmpeg:
             return None, "no_ffmpeg"
         return {"id": next(self._queue_ids), "url": url, "fmt_key": fmt_key, "fmt_label": label, "fmt": fmt,
-                "audio": bool(fmt.get("audio_only")), "clip": clip, "items": items, "status": "pending"}, None
+                "audio": bool(fmt.get("audio_only")), "clip": clip, "items": items, "lang": lang, "status": "pending"}, None
 
-    def _queue_add(self, urls, clip=None, fmt_key=None, items=None):
+    def _queue_add(self, urls, clip=None, fmt_key=None, items=None, lang=None):
         """Ajoute des liens (doublons ignorés). Renvoie (nombre ajouté, dernier code d'erreur)."""
         added, error, picked = 0, None, tuple(items or ())
         with self._queue_lock:
-            known = {(q["url"], q["clip"], tuple(q["items"] or ())) for q in self._queue if q["status"] in ("pending", "running")}
+            known = {(q["url"], q["clip"], tuple(q["items"] or ()), q["lang"]) for q in self._queue if q["status"] in WAITING}
             for url in urls:
-                if (url, clip, picked) in known:
+                if (url, clip, picked, lang) in known:
                     error = error or "queue_dup"; continue
-                item, err = self._make_item(url, fmt_key or self._current_format_key(), clip, items)
+                item, err = self._make_item(url, fmt_key or self._current_format_key(), clip, items, lang)
                 if err:
                     error = err; continue
-                self._queue.append(item); known.add((url, clip, picked)); added += 1
+                self._queue.append(item); known.add((url, clip, picked, lang)); added += 1
         if added:
             self._emit_queue()
         return added, error
@@ -365,10 +391,11 @@ class DownloadsMixin:
     def _refused(self, code):
         return {"ok": False, "code": code, "text": self.t(code)}
 
-    def add(self, url, clip_start="", clip_end="", start=True, more=None, items=None):
+    def add(self, url, clip_start="", clip_end="", start=True, more=None, items=None, lang=None):
         """
         Boutons « Télécharger » (start) et « Ajouter à la file ».
         more : autres extraits [[début, fin], …], un fichier chacun. items : numéros choisis dans une playlist.
+        lang : langue du son, si la vidéo en a plusieurs.
         """
         url = (url or "").strip()
         if not re.match(r"https?://\S+$", url):
@@ -382,7 +409,7 @@ class DownloadsMixin:
         items = sorted({int(i) for i in items if int(i) > 0}) or None if items else None
         added, err = 0, None
         for clip in dict.fromkeys(clips):
-            n, e = self._queue_add([url], clip=clip, items=items)
+            n, e = self._queue_add([url], clip=clip, items=items, lang=_lang(lang))
             added += n; err = e or err
         if not added and not (start and err == "queue_dup"):
             return self._refused(err)
@@ -409,22 +436,24 @@ class DownloadsMixin:
 
     def queue_clear_finished(self):
         with self._queue_lock:
-            self._queue[:] = [q for q in self._queue if q["status"] in ("pending", "running")]
+            self._queue[:] = [q for q in self._queue if q["status"] in WAITING]
         self._emit_queue(); return True
 
     def queue_retry(self, item_id):
         with self._queue_lock:
             for q in self._queue:
-                if q["id"] == item_id and q["status"] in ("error", "cancelled"):
+                if q["id"] == item_id and q["status"] in ("error", "cancelled", "paused"):
+                    if q["status"] != "paused": q.pop("tracks", None)
+                    q["resumed"] = q["status"] == "paused"
                     q["status"] = "pending"; q["error"] = None
-        self.queue_start(); return True
+        self.queue_start() or self._emit_queue(); return True
 
     def queue_retry_all(self):
         """Relance tout ce qui a échoué."""
         with self._queue_lock:
             for q in self._queue:
                 if q["status"] == "error":
-                    q["status"] = "pending"; q["error"] = None
+                    q["status"] = "pending"; q["error"] = None; q.pop("tracks", None)
         self._emit_queue(); self.queue_start(); return True
 
     def queue_start(self):
@@ -440,26 +469,35 @@ class DownloadsMixin:
         return True
 
     def cancel(self):
-        """Annule l'élément en cours et met la file en pause (les suivants restent)."""
+        """Annule l'élément en cours et arrête la file (les suivants restent)."""
+        return self._stop(False)
+
+    def pause(self):
+        """Comme annuler, mais l'élément garde sa place : « Reprendre » repart de ce qui est déjà reçu."""
+        q = next((q for q in self._queue if q["status"] == "running"), None)
+        return bool(q and self._can_pause(q) and not self._progress.get("live")) and self._stop(True)
+
+    def _stop(self, pausing):
         if self._is_downloading:
+            self._pausing = pausing
             self._stop_queue = True
             self._cancel_event.set()
             self._kill_spotdl(); self._kill_clip()
         return True
 
     def _run_item(self, item):
-        url = item["url"]
-        self._log(self.t("log_start").format(url=url))
+        url = item["url"]; self._item = item
+        more = {k: item[k] for k in ("items", "lang") if item[k]}
+        self._log(self.t("log_resume" if item.get("resumed") else "log_start").format(url=url))
         if self._is_deezer_url(url):
             self._deezer_worker(url, item["fmt_label"], item["fmt"])
         elif self._is_spotdl_url(url):
             self._spotdl_worker(url)
         else:
-            self._dl_worker(url, item["fmt_label"], item["fmt"], item["clip"],
-                            **({"items": item["items"]} if item["items"] else {}))
+            self._dl_worker(url, item["fmt_label"], item["fmt"], item["clip"], **more)
 
     def _queue_runner(self):
-        files, tally = [], {"ok": 0, "bad": 0, "cancelled": 0}
+        files, tally = [], {"ok": 0, "bad": 0, "cancelled": 0, "paused": 0}
         item = None
         while True:
             with self._queue_lock:
@@ -469,7 +507,7 @@ class DownloadsMixin:
                     self._is_downloading = False
                     break
                 item["status"] = "running"; self._current = item["id"]
-            self._cancel_event.clear()
+            self._cancel_event.clear(); self._pausing = False
             self._last_result = "error"; self._last_dl_files = []; self._item_error = None
             self._progress_reset(); self._set_status(self.t("w_prepare")); self._emit_queue()
             log.info("Téléchargement : %s [%s]", item["url"], item["fmt_label"])
@@ -480,9 +518,10 @@ class DownloadsMixin:
                 log.exception("Erreur sur %s", item["url"])
                 self._fail(self.t("log_item_error").format(url=item["url"], msg=e))
             if self._cancel_event.is_set():
-                item["status"] = "cancelled"; tally["cancelled"] += 1
+                item["status"] = "paused" if self._pausing else "cancelled"; tally[item["status"]] += 1
+                item["at"] = self._progress.get("value") if self._pausing else None
             elif self._last_result == "ok":
-                item["status"] = "done"; tally["ok"] += 1
+                item["status"] = "done"; tally["ok"] += 1; item.pop("tracks", None)
             else:
                 item["status"] = "error"; tally["bad"] += 1
                 item["error"] = self._item_error or {"text": self.t("log_no_file"), "hint": ""}
@@ -506,7 +545,10 @@ class DownloadsMixin:
         proc = self._spotdl_proc
         if not proc or proc.poll() is not None:
             return
-        if sys.platform == "win32":
+        if sys.platform != "win32":
+            try: os.killpg(proc.pid, signal.SIGKILL)
+            except OSError: pass
+        else:
             try:
                 subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)],
                                capture_output=True, timeout=3, **NO_WINDOW)
@@ -624,18 +666,27 @@ class DownloadsMixin:
         return (self.host.clipboard_text() or "").strip()
 
     def _clip_watch(self):
-        """Chaque seconde : un nouveau lien copié ? Ce qui était copié avant le lancement est ignoré."""
-        seq = self.host.clipboard_seq(); self._clip_last = self.paste()
-        while not self.closing.wait(1):
+        """Un nouveau lien copié, ou envoyé par le navigateur ? Ce qui était copié avant le lancement est ignoré."""
+        seq = self.host.clipboard_seq(); self._clip_last = self.paste() if self._config.get("clipboard_watch", CLIP_DEFAULT) else ""
+        while not self.closing.wait(0.4):
             try:
+                self._browser_check()
                 new = self.host.clipboard_seq()
                 if new != seq:
                     seq = new; self._clip_check()
             except Exception:
                 log.exception("Presse-papier")
 
+    def _browser_check(self):
+        """Liens envoyés par l'extension : montrés dans la fenêtre, ou lancés tout de suite si on l'a demandé là-bas."""
+        for url, start in browser.pick_up():
+            if not start:
+                self._clip_last = url; self.emit("browser", url); continue
+            r = self.add(url)
+            self.emit("browser_added", r if not r["ok"] else {"ok": True, "text": self.t("browser_got")})
+
     def _clip_check(self):
-        if not self._config.get("clipboard_watch", True):
+        if not self._config.get("clipboard_watch", CLIP_DEFAULT):
             return
         txt = self.paste()
         if txt == self._clip_last:

@@ -15,6 +15,10 @@ from .storage import save_json
 
 def send_notification(title, msg):
     try:
+        if sys.platform == "darwin":        # textes donnés à part : ils ne peuvent pas être pris pour du code
+            subprocess.run(["osascript", "-e", "on run argv", "-e", "display notification (item 2 of argv) with title (item 1 of argv)",
+                            "-e", "end run", title, msg], capture_output=True, timeout=10)
+            return
         from plyer import notification
         notification.notify(title=title, message=msg, timeout=5)
     except Exception:
@@ -49,7 +53,7 @@ def is_installed_copy():
 
 
 def create_desktop_shortcut(replace=True):
-    if not getattr(sys, "frozen", False): return False
+    if not getattr(sys, "frozen", False) or sys.platform != "win32": return False
     try:
         exe = sys.executable
         # SpecialFolders("Desktop") suit la redirection OneDrive, contrairement à ~/Desktop
@@ -195,7 +199,7 @@ def open_in_explorer(path):
             else:
                 os.startfile(path)
         elif sys.platform == "darwin":
-            subprocess.run(["open", path if os.path.isdir(path) else os.path.dirname(path)])
+            subprocess.run(["open", path] if os.path.isdir(path) else ["open", "-R", path] if os.path.exists(path) else ["open", os.path.dirname(path)])
         else:
             subprocess.run(["xdg-open", path if os.path.isdir(path) else os.path.dirname(path)])
     except OSError:

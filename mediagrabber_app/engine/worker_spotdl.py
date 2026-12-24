@@ -80,6 +80,8 @@ class SpotdlWorkerMixin:
         if sys.platform == "win32":
             # CREATE_NEW_PROCESS_GROUP permet à taskkill /T de tuer ffmpeg et les sous-process
             popen_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
+        else:
+            popen_kwargs["start_new_session"] = True        # pour arrêter aussi ses sous-programmes
         proc = subprocess.Popen(cmd, **popen_kwargs)
         self._spotdl_proc = proc
         log_lines = []; found = [0]; got = [0]
@@ -135,7 +137,7 @@ class SpotdlWorkerMixin:
         except subprocess.TimeoutExpired: self._kill_spotdl()
 
         if self._cancel_event.is_set():
-            self._log(self.t("log_cancelled")); self._set_status(self.t("cancelled"), "idle"); return
+            self._say_stopped(); return
         if proc.returncode != 0:
             self._fail(self.t("sp_failed")); return
 

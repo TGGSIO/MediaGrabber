@@ -17,9 +17,10 @@ def _find_exe(name):
     return name  # laisse le PATH système le trouver (ffmpeg, spotdl installés)
 
 
-FFMPEG_EXE = _find_exe("ffmpeg.exe")
-SPOTDL_EXE = _find_exe("spotdl.exe")
-DENO_EXE   = _find_exe("deno.exe")
+_EXE = ".exe" if sys.platform == "win32" else ""
+FFMPEG_EXE = _find_exe("ffmpeg" + _EXE)
+SPOTDL_EXE = _find_exe("spotdl" + _EXE)
+DENO_EXE   = _find_exe("deno" + _EXE)
 if os.path.dirname(DENO_EXE):
     # yt-dlp cherche "deno" dans le PATH pour resoudre les signatures/n-challenges
     # YouTube (requis depuis yt-dlp >= 2025.11). Sans ca, formats limites ou 403.
@@ -35,7 +36,14 @@ def ffmpeg_location():
 # cscript, taskkill) ouvrait une fenêtre noire furtive. Ce flag la masque.
 NO_WINDOW = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
 
-CONFIG_DIR      = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "MediaGrabber")
+
+def _data_home():
+    if sys.platform == "win32": return os.environ.get("APPDATA", os.path.expanduser("~"))
+    # MEDIAGRABBER_HOME : dossier à part pour les tests
+    return os.environ.get("MEDIAGRABBER_HOME") or os.path.expanduser("~/Library/Application Support" if sys.platform == "darwin" else "~/.config")
+
+
+CONFIG_DIR      = os.path.join(_data_home(), "MediaGrabber")
 CACHE_DIR       = os.path.join(CONFIG_DIR, "cache")
 THUMB_DIR       = os.path.join(CACHE_DIR, "thumbs")
 CONFIG_FILE     = os.path.join(CONFIG_DIR, "config.json")

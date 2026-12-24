@@ -53,17 +53,23 @@ def demo_data(engine):
         p = os.path.join(paths.THUMB_DIR, f"demo{i}.jpg"); im.filter(ImageFilter.GaussianBlur(26)).save(p)
         sizes = {"fmt_mp4_best": [1080, 760 * M], "fmt_mp4_1440": [1080, 760 * M], "fmt_mp4_1080": [1080, 760 * M], "fmt_mp4_720": [720, 410 * M], "fmt_mp4_480": [480, 230 * M]}
         engine._info_cache[utils.cache_key(url)] = {"title": title, "author": author, "duration": dur, "thumb_path": p,
-                                                   "q": {"h": [[1080, 760 * M], [720, 410 * M], [480, 230 * M]], "a": 40 * M, "d": dur, "sel": sizes}}
+                                                   "q": {"h": [[1080, 760 * M], [720, 410 * M], [480, 230 * M]], "a": 40 * M, "d": dur, "sel": sizes},
+                                                   "film": None, "chapters": [], "live": i == 4, "langs": ["en-US", "fr-FR", "es-419", "de-DE", "en-US-desc"] if i == 1 else []}
+    engine._fetch_info = engine._cached_info
     now = datetime.now(); fmts = ["🎬 MP4 — 720p", "MP3, 320 kbit/s", "MP4, 1080p"]
     engine._history = [{"title": names[i % 5][0] + (f", partie {i // 5 + 1}" if i > 4 else ""), "url": f"https://www.youtube.com/watch?v=demo000000{i % 5}" if i % 4 else f"https://www.deezer.com/track/{i}",
                         "format": fmts[i % 3], "folder": out if i % 6 else "C:\\absent", "date": (now - timedelta(hours=9 * i)).strftime("%d/%m/%Y %H:%M")} for i in range(97)]
 
-    def fake(url, label, fmt, clip=None):
+    def fake(url, label, fmt, clip=None, items=None, lang=None):
         title = engine._cached_info(url).get("title") or "Vidéo de démonstration"
         engine._log(title); time.sleep(0.6)
-        total, done, n = 410 * M, 0, 0
+        if engine._cached_info(url).get("live"):
+            engine._set_status(engine.t("w_live")); t0 = time.monotonic(); engine._set_progress(live=True)
+            while engine._progress["live"] and not engine._cancel_event.is_set():
+                sec = time.monotonic() - t0 + 754; engine._set_progress(done=sec * .6 * M, elapsed=sec, speed=.6 * M); time.sleep(.5)
+        total, done, n = 410 * M, (engine._item.get("at") or 0) * 410 * M, 0
         while done < total:
-            if engine._cancel_event.is_set(): engine._set_status(engine.t("cancelled"), "idle"); return
+            if engine._cancel_event.is_set(): return engine._say_stopped()
             speed = 60 * M * (1 + .3 * ((n * 7919 % 13) / 13 - .5)) * min(1, n / 6 + .2); n += 1
             done = min(total, done + speed * .25)
             engine._set_status(engine.t("w_download"))
@@ -79,6 +85,7 @@ def demo_data(engine):
 
 host = WebHost(); engine = Engine(host)
 if DEMO: demo_data(engine)
+if DEMO: engine.live_stop = lambda: engine._set_progress(live=False, elapsed=0) or True
 api = Api(engine)
 threading.Thread(target=engine._clip_watch, daemon=True).start()
 

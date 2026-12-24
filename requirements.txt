@@ -5,3 +5,4 @@ plyer>=2.1
 mutagen>=1.47
 qrcode[pil]>=7.4
 pyinstaller>=6.10
+certifi; sys_platform == "darwin"

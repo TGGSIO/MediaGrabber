@@ -157,7 +157,7 @@ class DeezerWorkerMixin:
 
             try:
                 # Synchro : piste déjà dans le dossier -> on passe (seuls les nouveaux titres)
-                if sync and _existing(name):
+                if (sync or self._item.get("resumed")) and _existing(name):
                     with lock: already[0] += 1
                     return
                 _youtube(i, artist, title, cover_url, duration, isrc, name)
@@ -187,7 +187,7 @@ class DeezerWorkerMixin:
                     self._log(self.t("log_error").format(msg=e))
 
         if self._cancel_event.is_set():
-            self._log(self.t("log_cancelled")); self._set_status(self.t("cancelled"), "idle")
+            self._say_stopped()
             self._history_save()
             return
 
