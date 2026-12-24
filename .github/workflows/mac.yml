@@ -25,6 +25,8 @@ jobs:
         with: {python-version: "3.13"}
       - name: Fabriquer l'application et l'image disque
         run: bash build_mac.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: L'application fabriquée s'ouvre et répond
         run: bash tests/mac_app.sh captures
       - name: La vraie fenêtre

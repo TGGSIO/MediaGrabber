@@ -11,6 +11,7 @@ from .. import instance
 from ..engine import Engine
 from ..logs import log
 from ..version import APP_NAME
+from . import strict
 from .api import Api
 from .host import BACKGROUND, PageHost, page_url
 
@@ -75,14 +76,11 @@ class MacHost(PageHost):
         from webview.dom import _dnd_state
         _dnd_state["num_listeners"] = 1
 
-    def answer_directly(self):
-        """pywebview répond à la page avec eval(), que notre page interdit. WebKit sait exécuter sans passer par là."""
-        self.window.evaluate_js = lambda script, callback=None: self.window.run_js(script)
-
     def _merge_title_bar(self):
         """Les trois boutons de couleur se posent sur la barre latérale, comme dans les applications d'Apple."""
-        w = self.window.native
+        w = self.window.native; size = w.frame()
         w.setStyleMask_(w.styleMask() | AppKit.NSWindowStyleMaskFullSizeContentView)
+        w.setFrame_display_(size, True)         # le changement de style l'avait rapetissée d'une barre de titre
         for v in w.contentView().superview().subviews():        # pywebview la peint en gris
             if "Titlebar" in v.className() and v.respondsToSelector_("setBackgroundColor:"):
                 v.setBackgroundColor_(AppKit.NSColor.clearColor())
@@ -105,12 +103,13 @@ def run(extra=None):
     if lock is None: return 0       # macOS met déjà devant la fenêtre ouverte
 
     import webview
+    strict.prepare()
     host = MacHost(); engine = Engine(host); host.engine = engine
     theme = engine.settings()["appearance"]
     host.window = webview.create_window(
         APP_NAME, page_url(theme, "mac"), js_api=Api(engine, host), width=SIZE[0], height=SIZE[1], min_size=MIN_SIZE,
         background_color=BACKGROUND[theme], hidden=True, text_select=True, localization=_MENUS if engine._lang == "FR" else None)
-    host.answer_directly()
+    strict.answer_directly(host.window)
     host.window.events.closing += host._on_closing
     webview.start(host.run_ready, (extra,), private_mode=False)
     engine.close()

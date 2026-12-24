@@ -28,7 +28,7 @@ def drive(host):
         check("page affichée", wait("document.querySelector('#nav button').textContent.includes('Télécharger')")); shot("1-accueil")
         check("adaptée au Mac", js("return document.documentElement.dataset.os") == "mac" and js("return getComputedStyle(document.querySelector('#ctl')).display") == "none")
         check("fenêtre visible, barre de titre fondue", w.native.isVisible() and w.native.titlebarAppearsTransparent())
-        check("la page remplit la fenêtre", js("return innerHeight") >= mac.SIZE[1] - 2, js("return [innerWidth,innerHeight]"))
+        check("la page remplit la fenêtre", abs(js("return innerHeight") - w.native.frame().size.height) < 2, (js("return [innerWidth,innerHeight]"), str(w.native.frame().size)))
         check("ffmpeg trouvé", js("return document.querySelector('#noffmpeg').hidden"))
         for page in ("conv", "hist", "set"): js(f"go({page!r})"); check(f"page {page}", wait(f"document.querySelector('#p-{page}').offsetHeight>100")); shot("2-" + page)
         check("pas de raccourci Windows", js("return !document.querySelector('#p-set').textContent.includes(T.h_shortcut)"))

@@ -15,7 +15,10 @@ ARM = platform.machine() == "arm64"
 
 
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "MediaGrabber-Build"}), timeout=120) as r:
+    headers = {"User-Agent": "MediaGrabber-Build"}
+    if url.startswith("https://api.github.com/") and os.environ.get("GITHUB_TOKEN"):       # sans lui, GitHub limite vite les demandes
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=120) as r:
         return r.read()
 
 
