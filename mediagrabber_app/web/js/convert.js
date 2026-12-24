@@ -59,11 +59,14 @@ pages.conv = (() => {
   function set(s) {
     const old = S; S = s;
     working("conv", s.running);
-    // Pendant un fichier, seule la barre bouge : on ne redessine pas la page
+    // Pendant la conversion, seules les barres bougent : on ne redessine pas la page
     const now = JSON.stringify([s.running, s.result, s.folder, s.format, s.log.length, s.files.map(f => [f.id, f.status])]);
     if (old && now === shape) {
-      const i = s.files.findIndex(f => f.status === "running"), m = P.querySelectorAll(".li")[i]?.querySelector(".meter i");
-      if (m) m.style.transform = `scaleX(${s.files[i].value})`;
+      const lines = P.querySelectorAll(".li");
+      s.files.forEach((f, i) => {
+        const m = f.status === "running" && lines[i]?.querySelector(".meter i");
+        if (m) m.style.transform = `scaleX(${f.value})`;
+      });
       return;
     }
     shape = now;

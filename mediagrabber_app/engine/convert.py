@@ -5,11 +5,15 @@ import os
 import re
 import subprocess
 import threading
+from concurrent.futures import ThreadPoolExecutor
 
 from ..i18n import CONV_FMTS
 from ..logs import log
 from ..paths import FFMPEG_EXE, MEDIA_EXTS, NO_WINDOW
 from ..utils import list_media, open_in_explorer
+
+
+AUDIO_FMTS = ("mp3", "wav", "m4a", "ogg", "flac")
 
 
 def _seconds(h, m, s):
@@ -20,7 +24,7 @@ class ConvertMixin:
 
     def _init_convert(self):
         self._conv_files = []; self._conv_ids = itertools.count(1); self._conv_lock = threading.RLock()
-        self._conv_running = False; self._conv_cancel = threading.Event(); self._conv_proc = None
+        self._conv_running = False; self._conv_cancel = threading.Event(); self._conv_procs = set()
         self._conv_result = None; self._conv_log_lines = []
 
     def _convert_state(self):
@@ -132,8 +136,8 @@ class ConvertMixin:
 
     def conv_cancel(self):
         self._conv_cancel.set()
-        proc = self._conv_proc
-        if proc and proc.poll() is None:
+        with self._conv_lock: procs = list(self._conv_procs)
+        for proc in procs:
             try: proc.kill()
             except OSError: pass
         return True
@@ -144,41 +148,50 @@ class ConvertMixin:
             self._conv_log_lines.append(msg); del self._conv_log_lines[:-200]
 
     def _conv_worker(self, jobs, ext):
-        ok, taken = 0, set()
+        # Noms choisis d'avance ; un fichier de la liste n'est jamais écrasé par la conversion d'un autre
+        taken = {os.path.normcase(f["path"]) for f in jobs}
+        todo = [(f, self._conv_dest(f["path"], ext, taken)) for f in jobs]
+        # Le son n'occupe qu'un cœur par fichier : on en fait plusieurs à la fois. Une vidéo les prend déjà tous.
+        many = max(1, min(4, (os.cpu_count() or 1) // 2)) if ext in AUDIO_FMTS else 1
         try:
-            for f in jobs:
-                if self._conv_cancel.is_set():
-                    f["status"] = "cancelled"; continue
-                f["status"] = "running"; self._conv_emit()
-                dst = self._conv_dest(f["path"], ext, taken)
-                existed = os.path.exists(dst)
-                err = self._conv_one(f, dst)
-                if self._conv_cancel.is_set():
-                    f["status"] = "cancelled"
-                elif err is None:
-                    ok += 1; f.update(status="done", value=1); self._conv_log(f"{f['name']} → {os.path.basename(dst)}")
-                else:
-                    f.update(status="error", error=err)
-                    self._conv_log(f"{f['name']} : " + self.t("log_error").format(msg=err))
-                if err is not None and not existed and os.path.exists(dst):
-                    try: os.remove(dst)            # fichier incomplet
-                    except OSError: pass
-                self._conv_emit()
+            with ThreadPoolExecutor(many, "convert") as pool:
+                list(pool.map(lambda job: self._conv_job(*job), todo))
         finally:
             with self._conv_lock:
-                self._conv_result = {"ok": ok, "n": len(jobs), "cancelled": self._conv_cancel.is_set()}
-                self._conv_running = False; self._conv_proc = None
+                self._conv_result = {"ok": sum(f["status"] == "done" for f in jobs), "n": len(jobs),
+                                     "cancelled": self._conv_cancel.is_set()}
+                self._conv_running = False; self._conv_procs.clear()
             self._conv_emit()
+
+    def _conv_job(self, f, dst):
+        if self._conv_cancel.is_set():
+            f["status"] = "cancelled"; return
+        f["status"] = "running"; self._conv_emit()
+        existed = os.path.exists(dst)
+        err = self._conv_one(f, dst)
+        if self._conv_cancel.is_set():
+            f["status"] = "cancelled"
+        elif err is None:
+            f.update(status="done", value=1); self._conv_log(f"{f['name']} → {os.path.basename(dst)}")
+        else:
+            f.update(status="error", error=err)
+            self._conv_log(f"{f['name']} : " + self.t("log_error").format(msg=err))
+        if err is not None and not existed and os.path.exists(dst):
+            try: os.remove(dst)            # fichier incomplet
+            except OSError: pass
+        self._conv_emit()
 
     def _conv_one(self, f, dst):
         """Convertit un fichier en suivant l'avancement. Renvoie None si réussi, sinon l'erreur."""
         try:
-            proc = self._conv_proc = subprocess.Popen(
+            proc = subprocess.Popen(
                 [FFMPEG_EXE, "-nostdin", "-nostats", "-progress", "pipe:1", "-i", f["path"], "-y", dst],
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace",
                 **NO_WINDOW)
         except OSError as e:
             return str(e)
+        with self._conv_lock: self._conv_procs.add(proc)
+        if self._conv_cancel.is_set(): proc.kill()          # annulé pendant le lancement
         duration, last = 0, ""
         for line in proc.stdout:
             line = line.strip()
@@ -189,4 +202,6 @@ class ConvertMixin:
                     f["value"] = min(_seconds(*m.groups()) / duration, 1); self._conv_emit()
             elif line and not re.match(r"[\w.]+=\S*", line):
                 last = line
-        return None if proc.wait() == 0 else (last or self.t("error"))
+        code = proc.wait()
+        with self._conv_lock: self._conv_procs.discard(proc)
+        return None if code == 0 else (last or self.t("error"))

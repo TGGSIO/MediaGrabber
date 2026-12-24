@@ -45,7 +45,8 @@ def setup_logging():
 
     from .version import VERSION
     log.info("──── Démarrage MediaGrabber %s | Python %s | %s | exe=%s ────",
-             VERSION, platform.python_version(), platform.platform(), getattr(sys, "frozen", False))
+             VERSION, platform.python_version(), "Windows %d.%d.%d" % sys.getwindowsversion()[:3] if sys.platform == "win32" else sys.platform,
+             getattr(sys, "frozen", False))
 
 
 def _redact(text):

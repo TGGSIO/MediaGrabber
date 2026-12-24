@@ -21,7 +21,7 @@ parts = (version.split(".") + ["0", "0", "0"])[:4]
 v4 = tuple(int(p) for p in parts)
 v4s = ".".join(map(str, v4))
 short = ".".join(parts[:2])
-setup_name = f"{name}_Setup_v{short}"
+setup_name = f"{name}_Setup_v{short if parts[2] == '0' else version}"      # 2.5.0 -> v2.5, 2.5.1 -> v2.5.1
 
 # ── _build_info.py : version de yt-dlp intégrée à l'exe ─────────────────────
 # Permet à l'app de savoir si le yt-dlp téléchargé est plus récent que l'intégré.
@@ -78,7 +78,8 @@ iss = [
 if icon:
     iss.append(f"SetupIconFile={icon}")
 iss += [
-    "Compression=lzma2",
+    "Compression=lzma2/ultra64",
+    "LZMAUseSeparateProcess=yes",
     "SolidCompression=yes",
     "WizardStyle=modern",
     "PrivilegesRequired=lowest",

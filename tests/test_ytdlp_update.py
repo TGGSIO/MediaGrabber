@@ -35,8 +35,17 @@ out = run("from mediagrabber_app import ytdlp_update as u; v=u.activate()\n"
           "import yt_dlp, yt_dlp_ejs; print('ACT', v); print('FROM', yt_dlp.__file__); print('EJS', yt_dlp_ejs.__file__)\n"
           "from yt_dlp import YoutubeDL; YoutubeDL({'quiet':True}); print('OK')")
 check("activé depuis le zip", "ACT 2099.01.01" in out and ".zip" in out.split("FROM")[1].split("\n")[0], out[-500:])
+check("forme déjà compilée utilisée", "__init__.pyc" in out.split("FROM")[1].split("\n")[0], out[-300:])
 check("yt_dlp_ejs aussi depuis le zip", ".zip" in out.split("EJS")[1].split("\n")[0] if "EJS" in out else False, out[-300:])
 check("yt-dlp du zip fonctionne", out.endswith("OK"), out[-300:])
+
+import zipfile
+other = os.path.join(SANDBOX, "MediaGrabber", "ytdlp", "autre.zip")        # préparé par une autre version de Python
+with zipfile.ZipFile(st["file"]) as a, zipfile.ZipFile(other, "w", zipfile.ZIP_DEFLATED) as b:
+    for n in a.namelist(): b.writestr(n, b"\0\0\r\n" + a.read(n)[4:] if n.endswith(".pyc") else a.read(n))
+json.dump({**st, "file": other}, open(state_file, "w"))
+out = run("from mediagrabber_app import ytdlp_update as u; m = u.load(); m.YoutubeDL({'quiet': True}); print('AUTRE', m.__file__)")
+check("autre version de Python : recompilé, pas d'erreur", "autre.zip" in out.split("AUTRE")[-1] and out.rstrip().endswith("__init__.py"), out[-400:])
 
 # 4. Zip corrompu -> repli sur la version intégrée, marqué "bad"
 bad = os.path.join(SANDBOX, "MediaGrabber", "ytdlp", "bad.zip"); open(bad, "wb").write(b"pas un zip")

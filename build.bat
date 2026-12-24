@@ -39,7 +39,7 @@ echo [OK]
 echo [6/6] Compilation...
 REM --onedir : l'exe ne se decompresse plus a chaque lancement (demarrage ~2x plus rapide)
 REM --noupx  : l'exe compresse par UPX est souvent signale a tort par les antivirus
-python -m PyInstaller --noconfirm --onedir --noupx --windowed --icon="mediagrabber.ico" --version-file="version_info.txt" --name=MediaGrabber --clean --add-binary "ffmpeg.exe;." --add-binary "spotdl.exe;." --add-binary "deno.exe;." --add-data "mediagrabber_app/web;mediagrabber_app/web" --exclude-module tkinter --hidden-import mutagen.id3 --hidden-import qrcode.image.pil --hidden-import plyer.platforms.win.notification mediagrabber.py
+python -m PyInstaller --noconfirm --onedir --noupx --windowed --icon="mediagrabber.ico" --version-file="version_info.txt" --name=MediaGrabber --clean --add-binary "ffmpeg.exe;." --add-binary "spotdl.exe;." --add-binary "deno.exe;." --add-data "mediagrabber_app/web;mediagrabber_app/web" --exclude-module tkinter --exclude-module setuptools --exclude-module jinja2 --exclude-module markupsafe --exclude-module Crypto --exclude-module pydoc --hidden-import mutagen.id3 --hidden-import qrcode.image.pil --hidden-import plyer.platforms.win.notification mediagrabber.py
 if errorlevel 1 goto error
 echo [OK]
 

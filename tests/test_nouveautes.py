@@ -8,7 +8,7 @@ sys.path.insert(0, PROJECT); os.chdir(PROJECT)
 
 from mediagrabber_app import paths, storage, utils
 from mediagrabber_app.logs import setup_logging; setup_logging()
-from mediagrabber_app.engine import core, explore, worker_ytdlp as w
+from mediagrabber_app.engine import core, explore, ytdlp_tools as w
 from mediagrabber_app.engine.downloads import ranges
 from mediagrabber_app.engine.settings import SWITCHES
 from mediagrabber_app.i18n import FORMATS_DATA

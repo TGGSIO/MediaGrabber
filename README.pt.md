@@ -12,7 +12,7 @@ Funciona com YouTube, Spotify, Deezer, TikTok, Twitch e mais de 1000 outros site
 ## Baixar
 
 Baixe o instalador para Windows na [página de Releases](https://github.com/TGGSIO/MediaGrabber/releases/latest).
-Execute `MediaGrabber_Setup_v2.5.exe` e siga os passos. Não precisa de direitos de administrador.
+Execute `MediaGrabber_Setup_v2.5.1.exe` e siga os passos. Não precisa de direitos de administrador.
 
 O instalador não é assinado, então o Windows pode mostrar um aviso na primeira vez. Clique em "Mais informações" e depois em "Executar assim mesmo".
 

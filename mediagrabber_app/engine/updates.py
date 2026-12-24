@@ -20,7 +20,7 @@ class UpdatesMixin:
     def _versions(self):
         try: engine = ytdlp_update.current_version()
         except Exception: engine = "?"
-        return {"app": VERSION, "engine": engine, "engine_updated": bool(ytdlp_update.active_zip)}
+        return {"app": VERSION, "engine": engine, "engine_updated": ytdlp_update.is_updated()}
 
     def _set_update(self, text, kind="idle", offer=None):
         self._update_state = {"text": text, "kind": kind, "offer": offer}

@@ -5,15 +5,11 @@ import os
 import threading
 import time
 
-import yt_dlp
-from yt_dlp.utils import DownloadCancelled
-
 from .. import deezer as dz
 from .. import lyrics
 from ..logs import log
 from ..paths import MEDIA_EXTS, ffmpeg_location
 from ..utils import safe_name, send_notification
-from .worker_ytdlp import retry_refused
 
 
 def _tag_mp3(path, artist, title, album, cover_bytes):
@@ -102,6 +98,7 @@ class DeezerWorkerMixin:
 
         def _youtube(i, artist, title, cover_url, duration, isrc, name):
             """Recherche de la piste sur YouTube Music puis téléchargement."""
+            from .ytdlp_tools import DownloadCancelled, retry_refused, yt_dlp
             self._log(self.t("dz_search").format(name=name))
             best_url, source = dz.find_on_youtube(artist, title, duration, isrc)
             if best_url is None:

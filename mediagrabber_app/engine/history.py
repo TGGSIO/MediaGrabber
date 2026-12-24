@@ -4,6 +4,7 @@ import os
 import re
 from collections import Counter
 from datetime import datetime, timedelta
+from functools import lru_cache
 
 from ..i18n import format_display
 from ..paths import HISTORY_FILE
@@ -14,6 +15,7 @@ _VIDEO = ("mp4", "mkv", "avi", "webm")
 _AUDIO = ("mp3", "wav", "m4a", "ogg", "flac")
 
 
+@lru_cache(8192)
 def parse_date(s):
     for fmt in ("%d/%m/%Y %H:%M", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d"):
         try:

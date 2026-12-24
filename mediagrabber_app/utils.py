@@ -8,17 +8,17 @@ import sys
 import tempfile
 import urllib.parse
 from datetime import datetime
+from functools import lru_cache
 
 from .paths import FFMPEG_EXE, FIRST_RUN, MEDIA_EXTS, NO_WINDOW
 from .storage import save_json
 
-try:
-    from plyer import notification as _plyer
-    def send_notification(title, msg):
-        try: _plyer.notify(title=title, message=msg, timeout=5)
-        except Exception: pass
-except ImportError:
-    def send_notification(title, msg): pass
+def send_notification(title, msg):
+    try:
+        from plyer import notification
+        notification.notify(title=title, message=msg, timeout=5)
+    except Exception:
+        pass
 
 
 CLIP_RE = re.compile(
@@ -98,6 +98,7 @@ _DOMAIN_MAP = {
 }
 
 
+@lru_cache(8192)
 def extract_domain(url):
     try:
         host = urllib.parse.urlparse(url).netloc.lower()
@@ -135,6 +136,7 @@ _YT_ID = re.compile(r"(?:v=|youtu\.be/|/shorts/|/live/|/embed/)([A-Za-z0-9_-]{11
 _TRACKING = ("si", "feature", "pp", "fbclid", "igshid", "t")
 
 
+@lru_cache(8192)       # tout l'historique (5000) est relu à chaque lien collé
 def cache_key(url):
     """
     Clé de cache stable pour un lien : les liens de partage YouTube ont un

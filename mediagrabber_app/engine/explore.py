@@ -5,11 +5,9 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 
-import yt_dlp
-from PIL import Image
-
 from ..logs import log
 from ..utils import cache_key
+from ..ytdlp_update import load as yt_dlp
 
 SEARCH_MAX = 12
 
@@ -60,7 +58,7 @@ class ExploreMixin:
         if not text:
             return {"ok": True, "items": []}
         try:
-            with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "extract_flat": True,
+            with yt_dlp().YoutubeDL({"quiet": True, "no_warnings": True, "extract_flat": True,
                                    **self._ytdlp_cookie_opts()}) as ydl:
                 res = ydl.extract_info(f"ytsearch{SEARCH_MAX}:{text}", download=False)
         except Exception as e:
@@ -78,6 +76,7 @@ class ExploreMixin:
 
     def search_pics(self):
         """Miniatures de la dernière recherche : {adresse de la vidéo: image}."""
+        from PIL import Image
         def one(pair):
             try:
                 with Image.open(BytesIO(_download(pair[1], 6))) as im:
@@ -110,6 +109,7 @@ class ExploreMixin:
         film = self._cached_info(url).get("film") or {}
         if not 0 <= int(number) < len(film.get("sheets") or []):
             return ""
+        from PIL import Image
         try:
             raw = _download(film["sheets"][int(number)])
             with Image.open(BytesIO(raw)) as im:

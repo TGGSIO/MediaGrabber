@@ -3,118 +3,17 @@
 import glob
 import os
 import re
-import subprocess
+import sys
 import time
-
-import yt_dlp
-from yt_dlp.downloader import external
-from yt_dlp.networking.exceptions import HTTPError
-from yt_dlp.postprocessor import ModifyChaptersPP, SponsorBlockPP, get_postprocessor
-from yt_dlp.utils import DownloadCancelled, ReExtractInfo
 
 from .. import lyrics
 from ..logs import log
 from ..i18n import FORMATS_DATA
 from ..media_info import estimate, fmt_time
-from ..paths import NO_WINDOW, ffmpeg_location
-from ..utils import safe_name, send_notification, set_hidden
+from ..paths import ffmpeg_location
+from ..utils import cache_key, safe_name, send_notification, set_hidden
+from ..ytdlp_update import load as yt_dlp
 from .downloads import ranges
-
-
-def _clip_stream(fmt):
-    """
-    Extrait YouTube : (format, réglages ffmpeg). C'est ffmpeg qui lit la portion voulue, et YouTube lui refuse
-    ou lui bloque au hasard les fichiers directs ; le flux de lecture (m3u8) passe toujours.
-    S'il manque à la hauteur demandée, on prend celle du dessus, réduite.
-    """
-    hls = "[protocol*=m3u8]"
-    if fmt.get("audio_only"):
-        return f"ba{hls}/{fmt['format']}", {}
-    m = re.search(r"height<=(\d+)", fmt["format"])
-    if not m:
-        return f"bv*{hls}+ba{hls}/{fmt['format']}", {}
-    h = m[1]; video = [f"bv*{hls}[height={h}]", f"wv*{hls}[height>{h}]", f"bv*{hls}[height<{h}]"]
-    return "/".join([f"{v}+ba{hls}" for v in video] + [fmt["format"]]), {"ffmpeg_o": ["-vf", f"scale=-2:'min({h},ih)'"]}
-
-
-def retry_refused(ydl, stop, again=lambda: None, tries=5):
-    """
-    YouTube refuse au hasard certaines visites (erreur 403) : tant qu'on garde les cookies anonymes qu'il vient de
-    poser, tout reste refusé ; avec une visite neuve, ça passe. yt-dlp sait relire la vidéo et garder ce qui est déjà
-    reçu : on le lui demande, sans déranger l'utilisateur. Les cookies venus du navigateur sont conservés.
-    """
-    done, own = {}, list(ydl.cookiejar)
-
-    def dl(name, info, subtitle=False, test=False):
-        try:
-            return type(ydl).dl(ydl, name, info, subtitle, test)
-        except HTTPError as e:
-            key = info.get("id"); n = done.get(key, 0) + 1
-            if e.status != 403 or subtitle or info.get("extractor_key") != "Youtube" or n > tries or stop.is_set():
-                raise
-            done[key] = n
-            log.info("YouTube a refusé %s, nouvel essai %d/%d", key, n, tries)
-            if stop.wait(1): raise DownloadCancelled("__CANCEL__") from e
-            again()
-            ydl.cookiejar.clear()
-            for c in own: ydl.cookiejar.set_cookie(c)
-            raise ReExtractInfo("refus 403", expected=True) from e
-
-    ydl.dl = dl
-
-
-class _Tracked(external.Popen):
-    """Le ffmpeg qui reçoit un extrait : yt-dlp l'attend sans regarder si on a annulé, il faut donc l'arrêter nous-mêmes."""
-    running = None
-
-    def __init__(self, *a, **k):
-        super().__init__(*a, **k); _Tracked.running = self
-
-
-external.Popen = _Tracked
-
-
-class _Sponsors(SponsorBlockPP):
-    """Passages sponsorisés signalés par SponsorBlock. S'il ne répond pas, la vidéo est gardée entière."""
-
-    def __init__(self, app):
-        super().__init__(None, categories=["sponsor"]); self._app = app
-
-    def run(self, info):
-        try:
-            return super().run(info)
-        except Exception as e:
-            log.info("SponsorBlock : %s", e)
-            self._app._log(self._app.t("log_sponsor_no"))
-            info["sponsorblock_chapters"] = []
-            return [], info
-
-
-class _CutSponsors(ModifyChaptersPP):
-    """Retire ces passages. Si la coupe échoue, la vidéo reste entière : ce n'est pas un échec du téléchargement."""
-
-    def __init__(self, app):
-        super().__init__(None, remove_sponsor_segments=["sponsor"]); self._app = app
-
-    def _get_real_video_duration(self, filepath, fatal=True):      # yt-dlp voudrait ffprobe, qui n'est pas fourni
-        r = subprocess.run([self.executable, "-hide_banner", "-i", filepath], capture_output=True,
-                           **NO_WINDOW).stderr.decode("utf-8", "replace")
-        h, m, s = re.search(r"Duration: (\d+):(\d+):([\d.]+)", r).groups()
-        return int(h) * 3600 + int(m) * 60 + float(s)
-
-    def run(self, info):
-        n = len(info.get("sponsorblock_chapters") or [])
-        if not n: return [], info
-        before = info.get("duration"), info.get("chapters")
-        try:
-            files, info = super().run(info)
-            if files: self._app._log(self._app.t("log_sponsor").format(n=n))
-            return files, info
-        except Exception:
-            log.exception("Coupe des passages sponsorisés")
-            info["duration"], info["chapters"] = before
-            self._app._log(self._app.t("log_sponsor_fail"))
-            return [], info
 
 
 class _SkipLogger:
@@ -151,9 +50,12 @@ class YtdlpWorkerMixin:
         """
         if not url_is_playlist:
             return None
+        if cache_key(url) in self._lists:       # nom déjà lu par l'aperçu : inutile de relire toute la liste
+            title = self._cached_info(url).get("title") or ""
+            if title != "Playlist" and (name := safe_name(title.strip())): return name
         title = ""
         try:
-            with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "extract_flat": True,
+            with yt_dlp().YoutubeDL({"quiet": True, "no_warnings": True, "extract_flat": True,
                                    **self._ytdlp_cookie_opts()}) as ydl:
                 info = ydl.extract_info(url, download=False)
             if info and "entries" in info:
@@ -185,6 +87,8 @@ class YtdlpWorkerMixin:
                 log.warning("Paroles : %s", ex)
 
     def _dl_worker(self, url, fmt_label, fmt, clip=None, items=None):
+        from .ytdlp_tools import (DownloadCancelled, DownloadError, _CutSponsors, _Sponsors, _clip_stream,
+                                  get_postprocessor, retry_refused, yt_dlp)
         ext = fmt["ext"]; is_audio = fmt.get("audio_only", False)
         ctr = {"i": 0, "total": 1}
         last_ui = [0.0]; last_save = [0.0]
@@ -269,6 +173,7 @@ class YtdlpWorkerMixin:
             opts["playlist_items"] = ranges(items)
             self._log(self.t("log_picked").format(n=len(items)))
         if self._speed_limit > 0: opts["ratelimit"] = self._speed_limit
+        else: opts["concurrent_fragment_downloads"] = 4     # Twitch et les flux en morceaux : 4 à la fois
         if ffmpeg_location(): opts["ffmpeg_location"] = ffmpeg_location()
         if self._subtitle_mode != "none" and not is_audio:
             opts["writesubtitles"] = True
@@ -389,14 +294,17 @@ class YtdlpWorkerMixin:
                         except OSError: pass
             else:
                 self._fail(msg.splitlines()[-1] if msg else self.t("error"), self._hint_for_error(msg))
-                if not isinstance(e, yt_dlp.utils.DownloadError):
+                if not isinstance(e, DownloadError):
                     log.exception("Erreur inattendue (yt-dlp) sur %s", url)   # bug probable : trace complète
             if produced:
                 self._history_save()   # garde les pistes déjà terminées d'une playlist
 
     @staticmethod
     def _kill_clip():
-        proc, _Tracked.running = _Tracked.running, None
+        tools = sys.modules.get(f"{__package__}.ytdlp_tools")       # pas encore chargé : aucun extrait en cours
+        tracked = getattr(tools, "_Tracked", None)
+        if not tracked: return
+        proc, tracked.running = tracked.running, None
         if proc and proc.poll() is None:
             try: proc.kill()
             except OSError: pass

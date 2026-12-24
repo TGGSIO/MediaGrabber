@@ -11,14 +11,19 @@ et au démarrage suivant on le place en tête de sys.path : PyInstaller 6
 résout les imports dans l'ordre de sys.path, donc le zip passe devant la
 copie intégrée. Si le zip ne s'importe pas, on revient à la copie intégrée.
 
-IMPORTANT : activate() doit être appelé AVANT tout "import yt_dlp".
+IMPORTANT : activate() doit passer AVANT tout "import yt_dlp". Le code de l'app
+ne l'importe donc jamais directement : il demande load().
 """
 
 import hashlib
+import importlib.util
 import json
+import marshal
 import os
 import re
+import shutil
 import sys
+import threading
 import urllib.request
 import zipfile
 
@@ -32,6 +37,7 @@ _API = "https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest"
 _UA  = {"User-Agent": "MediaGrabber-Updater"}
 
 active_zip = None   # chemin du zip actif, ou None = copie intégrée
+_lock = threading.RLock(); _module = None
 
 
 def _vtuple(v):
@@ -58,15 +64,38 @@ def _purge_modules():
             del sys.modules[m]
 
 
+def load():
+    """
+    Le module yt_dlp, importé une seule fois (0,3 à 0,9 s) : la fenêtre s'ouvre
+    sans l'attendre, il est préparé juste après, en arrière-plan.
+    """
+    global _module
+    with _lock:
+        if _module is None:
+            activate()
+            import yt_dlp
+            _module = yt_dlp
+    return _module
+
+
+def _downloaded():
+    """État du yt-dlp téléchargé s'il est utilisable et plus récent que l'intégré, sinon None."""
+    st = load_json(STATE_FILE, {})
+    zp = st.get("file")
+    if not zp or not os.path.isfile(zp) or st.get("bad"):
+        return None
+    if _vtuple(st.get("version")) <= _vtuple(bundled_version()):
+        return None   # l'exe a été mis à jour entre-temps avec un yt-dlp plus récent
+    return st
+
+
 def activate():
     """Met le yt-dlp téléchargé en tête de sys.path s'il est plus récent que l'intégré."""
     global active_zip
-    st = load_json(STATE_FILE, {})
-    zp, ver = st.get("file"), st.get("version")
-    if not zp or not os.path.isfile(zp) or st.get("bad"):
+    st = _downloaded()
+    if not st:
         return None
-    if _vtuple(ver) <= _vtuple(bundled_version()):
-        return None   # l'exe a été mis à jour entre-temps avec un yt-dlp plus récent
+    zp, ver = st["file"], st["version"]
     sys.path.insert(0, zp)
     try:
         import yt_dlp
@@ -85,8 +114,16 @@ def activate():
 
 
 def current_version():
-    import yt_dlp.version
-    return yt_dlp.version.__version__
+    """Version en cours, ou celle qui va être chargée si yt-dlp ne l'est pas encore."""
+    if "yt_dlp.version" in sys.modules:
+        return sys.modules["yt_dlp.version"].__version__
+    st = _downloaded()
+    return st["version"] if st else bundled_version()
+
+
+def is_updated():
+    """Vrai si le yt-dlp utilisé est celui téléchargé, pas celui de l'exe."""
+    return bool(active_zip or (_module is None and _downloaded()))
 
 
 def pending_version():
@@ -96,6 +133,31 @@ def pending_version():
     if v and not st.get("bad") and os.path.isfile(st.get("file") or "") and _vtuple(v) > _vtuple(current_version()):
         return v
     return None
+
+
+def _ready_to_run(path, final):
+    """
+    Ajoute au zip la forme compilée des fichiers utiles à chaque ouverture. Sans elle, Python recompilait
+    yt-dlp à chaque lancement (3 fois plus long). En cas de souci, le zip d'origine sert tel quel.
+    """
+    extra = path + ".pyc"
+    def useful(n):
+        head, _, name = n.rpartition("/")
+        return n.endswith(".py") and (head != "yt_dlp/extractor" or name in (
+            "__init__.py", "common.py", "lazy_extractors.py", "extractors.py", "generic.py", "openload.py"))
+    try:
+        shutil.copyfile(path, extra)
+        with zipfile.ZipFile(extra, "a", zipfile.ZIP_DEFLATED) as z:
+            for n in [n for n in z.namelist() if n.startswith(("yt_dlp/", "yt_dlp_ejs/")) and useful(n)]:
+                src = z.read(n); code = compile(src, os.path.join(final, *n.split("/")), "exec", dont_inherit=True)
+                # Indicateur 1 : fichier lié à sa source, sans la relire. Un autre Python l'ignore et recompile.
+                z.writestr(n + "c", importlib.util.MAGIC_NUMBER + (1).to_bytes(4, "little")
+                           + importlib.util.source_hash(src) + marshal.dumps(code))
+        os.replace(extra, path)
+    except Exception:
+        log.exception("Préparation du yt-dlp téléchargé")
+        try: os.remove(extra)
+        except OSError: pass
 
 
 def check_and_download():
@@ -141,6 +203,7 @@ def check_and_download():
             raise ValueError("archive yt-dlp invalide")
     vm = re.search(r"__version__\s*=\s*['\"]([^'\"]+)", src)
     version = vm.group(1) if vm else tag
+    _ready_to_run(tmp, dest)
     os.replace(tmp, dest)
     save_json(STATE_FILE, {"file": dest, "version": version, "bad": False})
     log.info("yt-dlp %s téléchargé (%s)", version, dest)

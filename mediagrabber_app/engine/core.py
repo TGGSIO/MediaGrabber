@@ -8,6 +8,7 @@ import time
 from collections import deque
 
 from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA, STRINGS, format_key_from_label
+from ..logs import log
 from ..paths import CONFIG_FILE, HISTORY_FILE, INFO_CACHE, ONBOARDING_FLAG
 from ..storage import is_protected, load_json, protect, save_json, unprotect
 from ..utils import check_ffmpeg, first_run_setup
@@ -61,7 +62,7 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
         self._migrate_config()
         self._lang = self._config.get("lang", "FR")
         if self._lang not in STRINGS: self._lang = "FR"
-        self._ffmpeg = check_ffmpeg()
+        self._ffmpeg_test = threading.Thread(target=self._test_ffmpeg, daemon=True, name="ffmpeg"); self._ffmpeg_test.start()
 
         self._history_lock = threading.Lock()
         self._history = load_json(HISTORY_FILE, [])
@@ -81,9 +82,29 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
 
     # ── Démarrage / arrêt ────────────────────────────────────────────────────
 
+    def _test_ffmpeg(self): self._ffmpeg_ok = check_ffmpeg()
+
+    @property
+    def _ffmpeg(self):
+        """ffmpeg répond-il ? Vérifié pendant que la fenêtre s'ouvre."""
+        self._ffmpeg_test.join(); return self._ffmpeg_ok
+
+    @_ffmpeg.setter
+    def _ffmpeg(self, ok): self._ffmpeg_test.join(); self._ffmpeg_ok = ok
+
+    @staticmethod
+    def _warm_up():
+        """Prépare yt-dlp, pour que le premier lien n'attende pas."""
+        try:
+            from .ytdlp_tools import yt_dlp
+            with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True}) as ydl: ydl.get_info_extractor("Youtube")
+        except Exception:
+            log.exception("Préparation de yt-dlp")
+
     def start(self):
         """Tâches de fond, lancées une fois la fenêtre ouverte."""
         first_run_setup()
+        threading.Thread(target=self._warm_up, daemon=True, name="yt-dlp").start()
         threading.Thread(target=self._clip_watch, daemon=True, name="clipboard").start()
         # File retrouvée : titres qui n'étaient pas encore connus en fermant
         self._fill_titles([q["url"] for q in self._queue if q["status"] == "pending" and not q.get("title")])

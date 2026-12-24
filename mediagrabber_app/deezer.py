@@ -11,8 +11,7 @@ import json
 import re
 import urllib.request
 
-import yt_dlp
-
+from . import ytdlp_update
 from .utils import CLIP_RE
 
 _API_UA = {"User-Agent": "MediaGrabber/2.0"}
@@ -134,7 +133,7 @@ def _search(query, extra=None):
     opts = {"quiet": True, "no_warnings": True, "extract_flat": True, "noplaylist": True}
     opts.update(extra or {})
     try:
-        with yt_dlp.YoutubeDL(opts) as ydl:
+        with ytdlp_update.load().YoutubeDL(opts) as ydl:
             info = ydl.extract_info(query, download=False)
         return [e for e in ((info or {}).get("entries") or []) if e]
     except Exception:

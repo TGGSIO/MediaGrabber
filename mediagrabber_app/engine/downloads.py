@@ -11,15 +11,13 @@ import urllib.request
 from datetime import datetime
 from io import BytesIO
 
-import yt_dlp
-from PIL import Image, ImageOps
-
 from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA, format_display
 from ..logs import log
 from ..media_info import estimate, parse_time, quality_summary
 from ..paths import HISTORY_FILE, INFO_CACHE, MEDIA_EXTS, NO_WINDOW, QUEUE_FILE, THUMB_DIR
 from ..storage import load_json, save_json
 from ..utils import cache_key, extract_domain, is_media_url, now_str, open_in_explorer
+from ..ytdlp_update import load as yt_dlp
 from .explore import chapters_of, data_uri as _data_uri, film_of
 
 HISTORY_MAX = 5000
@@ -103,7 +101,7 @@ class DownloadsMixin:
 
     def _fetch_info(self, url):
         try:
-            with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "noplaylist": not is_playlist_url(url),
+            with yt_dlp().YoutubeDL({"quiet": True, "no_warnings": True, "noplaylist": not is_playlist_url(url),
                                    "extract_flat": "in_playlist", **self._ytdlp_cookie_opts()}) as ydl:
                 info = ydl.extract_info(url, download=False)
                 q = quality_summary(info, ydl) if info and "entries" not in info else None
@@ -130,6 +128,7 @@ class DownloadsMixin:
         """Garde un aperçu (200 au plus) et sa miniature sur le disque."""
         data = {**data, "q": q, "thumb_path": None, "cached_at": datetime.now().isoformat()}
         if thumb_url:
+            from PIL import Image, ImageOps
             try:
                 with urllib.request.urlopen(thumb_url, timeout=6) as r:
                     pil = Image.open(BytesIO(r.read())).convert("RGB")
@@ -162,6 +161,7 @@ class DownloadsMixin:
         """Miniatures pour les listes : {adresse: image} (vide si inconnue)."""
         if big:
             return {u: self._thumb_big(str(u)) for u in list(urls)[:3]}
+        from PIL import Image, ImageOps
         out = {}
         for url in list(urls)[:300]:
             path = self._cached_info(str(url)).get("thumb_path") or ""
@@ -171,6 +171,7 @@ class DownloadsMixin:
                     try:
                         buf = BytesIO()
                         with Image.open(path) as im:
+                            im.draft("RGB", (288, 162))      # lue directement en petit : trois fois plus rapide
                             ImageOps.fit(im.convert("RGB"), (144, 81), Image.LANCZOS).save(buf, "JPEG", quality=82)
                         small = _data_uri(buf.getvalue())
                     except (OSError, ValueError):
@@ -337,15 +338,16 @@ class DownloadsMixin:
 
     def _queue_add(self, urls, clip=None, fmt_key=None, items=None):
         """Ajoute des liens (doublons ignorés). Renvoie (nombre ajouté, dernier code d'erreur)."""
-        added, error = 0, None
+        added, error, picked = 0, None, tuple(items or ())
         with self._queue_lock:
+            known = {(q["url"], q["clip"], tuple(q["items"] or ())) for q in self._queue if q["status"] in ("pending", "running")}
             for url in urls:
-                if self._queue_has(url, clip, items):
+                if (url, clip, picked) in known:
                     error = error or "queue_dup"; continue
                 item, err = self._make_item(url, fmt_key or self._current_format_key(), clip, items)
                 if err:
                     error = err; continue
-                self._queue.append(item); added += 1
+                self._queue.append(item); known.add((url, clip, picked)); added += 1
         if added:
             self._emit_queue()
         return added, error

@@ -108,6 +108,15 @@ class WindowHost(Host):
         self.engine.close()
         return True
 
+    def _light(self, yes):
+        """Fenêtre réduite : l'affichage rend sa mémoire à Windows, et la reprend au retour. La page continue de vivre."""
+        from System import Action
+        from Microsoft.Web.WebView2.Core import CoreWebView2MemoryUsageTargetLevel as Level
+        def work():
+            try: self.window.native.browser.webview.CoreWebView2.MemoryUsageTargetLevel = Level.Low if yes else Level.Normal
+            except Exception: log.info("Allègement de l'affichage indisponible")
+        self.window.native.BeginInvoke(Action(work))
+
     def _on_drop(self, event):
         files = (event.get("dataTransfer") or {}).get("files") or []
         paths = [p for f in files if (p := f.get("pywebviewFullPath"))]
@@ -126,6 +135,9 @@ class WindowHost(Host):
             self.window.dom.document.events.drop += DOMEventHandler(self._on_drop, prevent_default=True)
         except Exception:
             log.exception("Glisser-déposer indisponible")
+        events = self.window.events
+        events.minimized += lambda: self._light(True)
+        events.restored += lambda: self._light(False); events.maximized += lambda: self._light(False)
         self.engine.start()
         if extra: extra(self)
 
@@ -185,4 +197,8 @@ def main():
     code = run()
     for h in log.handlers: h.flush()
     sys.stdout and sys.stdout.flush()
-    os._exit(code)      # les tâches de fond (attente d'événements) ne doivent pas retenir l'application
+    # Les tâches de fond ne doivent pas retenir l'application. os._exit laissait .NET patienter 2 s de plus :
+    # rouvrir l'app juste après l'avoir fermée ne faisait rien.
+    k = ctypes.WinDLL("kernel32"); k.GetCurrentProcess.restype = ctypes.c_void_p
+    k.TerminateProcess(ctypes.c_void_p(k.GetCurrentProcess()), code)
+    os._exit(code)
