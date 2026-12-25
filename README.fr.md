@@ -253,7 +253,7 @@ Un bouton apparaît quand tu passes la souris sur une vidéo de YouTube, Twitch,
 2. Dans ton navigateur, écris `chrome://extensions` dans la barre d'adresse.
 3. Active le « Mode développeur » sur cette page.
 4. Glisse le dossier sur la page.
-5. Ouvre une vidéo, sur YouTube par exemple, et passe la souris dessus : le bouton apparaît en haut à gauche. Si la page était déjà ouverte, recharge-la d'abord.
+5. Ouvre une vidéo, sur YouTube par exemple, et passe la souris dessus : le bouton apparaît en haut à gauche.
 
 <p align="center"><img src="docs/images/fr/extension-install.webp" width="760" alt="Installation de l'extension : le bouton Installer dans les Réglages, puis le dossier glissé sur la page du navigateur"></p>
 

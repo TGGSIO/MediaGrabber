@@ -2,6 +2,9 @@
 // Le bouton posé sur la vidéo survolée. Ce fichier n'est chargé que sur les sites listés dans manifest.json.
 
 (() => {
+  const alive = () => !!chrome.runtime?.id;        // faux quand l'extension a été mise à jour ou retirée depuis
+  if (window.mediagrabber?.()) return;             // déjà posé sur cette page
+  window.mediagrabber = alive;
   const at = location.hostname.replace(/^(www|m|mobile|old|new)\./, "");
   const site = s => at === s || at.endsWith("." + s);
   const here = re => re.test(location.pathname) ? location.href : "";
@@ -58,7 +61,8 @@
     return [];
   }
   let last = 0;
-  document.addEventListener("mousemove", e => {
+  document.addEventListener("mousemove", function move(e) {
+    if (!alive()) { box?.remove(); document.removeEventListener("mousemove", move, {capture: true}); return; }      // une version plus récente a pris le relais
     if (busy || !shown || e.timeStamp - last < 80) return;
     last = e.timeStamp;
     if (box && e.composedPath().includes(box)) return clearTimeout(timer);

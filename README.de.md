@@ -253,7 +253,7 @@ Eine Schaltfläche erscheint, wenn du mit der Maus über ein Video auf YouTube, 
 2. Gib in deinem Browser `chrome://extensions` in die Adressleiste ein.
 3. Schalte auf dieser Seite den „Entwicklermodus“ ein.
 4. Ziehe den Ordner auf die Seite.
-5. Öffne ein Video, zum Beispiel auf YouTube, und fahre mit der Maus darüber: Die Schaltfläche erscheint oben links. War die Seite schon offen, lade sie vorher neu.
+5. Öffne ein Video, zum Beispiel auf YouTube, und fahre mit der Maus darüber: Die Schaltfläche erscheint oben links.
 
 <p align="center"><img src="docs/images/de/extension-install.webp" width="760" alt="Installation der Erweiterung: die Schaltfläche Installieren in den Einstellungen, dann der Ordner, der auf die Seite des Browsers gezogen wird"></p>
 

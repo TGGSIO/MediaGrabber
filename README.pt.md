@@ -253,7 +253,7 @@ Um botão aparece quando você passa o mouse sobre um vídeo do YouTube, Twitch,
 2. No seu navegador, digite `chrome://extensions` na barra de endereço.
 3. Ative o "Modo do desenvolvedor" nessa página.
 4. Arraste a pasta para a página.
-5. Abra um vídeo, no YouTube por exemplo, e passe o mouse sobre ele: o botão aparece no canto superior esquerdo. Se a página já estava aberta, recarregue-a antes.
+5. Abra um vídeo, no YouTube por exemplo, e passe o mouse sobre ele: o botão aparece no canto superior esquerdo.
 
 <p align="center"><img src="docs/images/pt/extension-install.webp" width="760" alt="Instalação da extensão: o botão Instalar nas Configurações, depois a pasta arrastada para a página do navegador"></p>
 

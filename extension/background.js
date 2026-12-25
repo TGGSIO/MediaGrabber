@@ -25,5 +25,13 @@ chrome.runtime.onMessage.addListener((m, from, reply) => {
 });
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => chrome.contextMenus.create({id: "send", title: text("menu"), contexts: ["link", "page", "video"]}));
+  fillOpenTabs();
 });
+
+/** Le navigateur ne pose le bouton que sur les pages ouvertes ensuite : ici, on le pose aussi sur celles déjà ouvertes. */
+async function fillOpenTabs() {
+  const {matches, js} = chrome.runtime.getManifest().content_scripts[0];
+  for (const tab of await chrome.tabs.query({url: matches}))
+    chrome.scripting.executeScript({target: {tabId: tab.id, allFrames: true}, files: js}).catch(() => {});      // onglet en veille : il se rechargera de lui-même
+}
 chrome.contextMenus.onClicked.addListener((c, tab) => send(c.linkUrl || c.frameUrl || c.pageUrl || tab?.url));

@@ -253,7 +253,7 @@ Aparece un botón al pasar el ratón por un vídeo de YouTube, Twitch, TikTok, X
 2. En tu navegador, escribe `chrome://extensions` en la barra de direcciones.
 3. Activa el «Modo de desarrollador» en esa página.
 4. Arrastra la carpeta a la página.
-5. Abre un vídeo, por ejemplo en YouTube, y pasa el ratón por encima: el botón aparece arriba a la izquierda. Si la página ya estaba abierta, recárgala antes.
+5. Abre un vídeo, por ejemplo en YouTube, y pasa el ratón por encima: el botón aparece arriba a la izquierda.
 
 <p align="center"><img src="docs/images/es/extension-install.webp" width="760" alt="Instalación de la extensión: el botón Instalar en los Ajustes y luego la carpeta arrastrada a la página del navegador"></p>
 

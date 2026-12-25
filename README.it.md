@@ -253,7 +253,7 @@ Un pulsante compare quando passi il mouse su un video di YouTube, Twitch, TikTok
 2. Nel tuo browser, scrivi `chrome://extensions` nella barra degli indirizzi.
 3. Attiva la "Modalità sviluppatore" in quella pagina.
 4. Trascina la cartella sulla pagina.
-5. Apri un video, per esempio su YouTube, e passaci sopra il mouse: il pulsante compare in alto a sinistra. Se la pagina era già aperta, prima ricaricala.
+5. Apri un video, per esempio su YouTube, e passaci sopra il mouse: il pulsante compare in alto a sinistra.
 
 <p align="center"><img src="docs/images/it/extension-install.webp" width="760" alt="Installazione dell'estensione: il pulsante Installa nelle Impostazioni, poi la cartella trascinata sulla pagina del browser"></p>
 
