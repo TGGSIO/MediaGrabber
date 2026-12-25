@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "Sayfadaki videoyu, bilgisayarınızdaki ücretsiz uygulama MediaGrabber'a gönderir."
+  },
+  "button": {
+    "message": "İndir"
+  },
+  "menu": {
+    "message": "MediaGrabber ile indir"
+  },
+  "open": {
+    "message": "MediaGrabber'da aç"
+  },
+  "open_hint": {
+    "message": "Sonra biçimi ve kaliteyi seçersiniz."
+  },
+  "now": {
+    "message": "Hemen indir"
+  },
+  "now_hint": {
+    "message": "Uygulamada en son seçilen biçimle."
+  },
+  "show": {
+    "message": "Videoların üzerinde düğme"
+  },
+  "sent": {
+    "message": "MediaGrabber'a gönderildi"
+  },
+  "no_page": {
+    "message": "Göndermek için bir video sayfası açın."
+  },
+  "missing": {
+    "message": "MediaGrabber yanıt vermiyor. Uygulamayı açın, Ayarlar'da Tarayıcı uzantısı bölümüne gidin ve Yükle'ye tıklayın."
+  },
+  "reload": {
+    "message": "Sayfayı yenileyip yeniden deneyin."
+  }
+}

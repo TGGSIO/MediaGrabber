@@ -15,7 +15,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/_-MIT-0071e3?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=license" alt="license MIT"></a>
 </p>
 
-<p align="center"><b>English</b> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt.md">Português</a></p>
+<p align="center"><b>English</b> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.it.md">Italiano</a> · <a href="docs/README.pt.md">Português</a> · <a href="docs/README.nl.md">Nederlands</a> · <a href="docs/README.pl.md">Polski</a> · <a href="docs/README.tr.md">Türkçe</a> · <a href="docs/README.ru.md">Русский</a> · <a href="docs/README.uk.md">Українська</a> · <a href="docs/README.ar.md">العربية</a>‎ · <a href="docs/README.fa.md">فارسی</a>‎ · <a href="docs/README.ur.md">اردو</a>‎ · <a href="docs/README.hi.md">हिन्दी</a> · <a href="docs/README.bn.md">বাংলা</a> · <a href="docs/README.ta.md">தமிழ்</a> · <a href="docs/README.zh.md">简体中文</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.ko.md">한국어</a> · <a href="docs/README.vi.md">Tiếng Việt</a> · <a href="docs/README.th.md">ไทย</a> · <a href="docs/README.id.md">Bahasa Indonesia</a> · <a href="docs/README.tl.md">Filipino</a> · <a href="docs/README.sw.md">Kiswahili</a></p>
 
 <p align="center">
   <picture>
@@ -52,7 +52,7 @@ It relies on [yt-dlp](https://github.com/yt-dlp/yt-dlp), the reference tool for 
 - **Simple**: a link, a button, a file. Everything else is optional.
 - **Free and open**: no ads, no account, no paid version. All the code is here.
 - **Private**: nothing is collected. Your history and settings stay on your computer.
-- **Six languages**: English, French, Spanish, German, Italian and Portuguese (Brazil).
+- **25 languages**: from English and Spanish to Arabic, Hindi, Chinese and Japanese. The full list is at the top of this page.
 
 ### New in version 2.6
 
@@ -61,7 +61,7 @@ It relies on [yt-dlp](https://github.com/yt-dlp/yt-dlp), the reference tool for 
 - Downloads can be **paused and resumed**, even after closing the app.
 - You can choose the **sound language** when a video has several.
 - **Live streams** can be recorded.
-- The app is available in **six languages**.
+- The app is available in **25 languages**.
 
 The list of changes for every version is on the [Releases page](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -442,13 +442,14 @@ mediagrabber_app/engine/    downloads, conversion, history, settings
 mediagrabber_app/window/    the window (Windows and Mac)
 mediagrabber_app/web/       the interface
 extension/                  the browser extension
+installateur/               installer texts for the languages Inno Setup lacks
 tests/                      automated tests
 ```
 
 ### Add a language
 
 1. Copy `mediagrabber_app/langues/es.py` and translate its texts.
-2. Add the language to `LANGUAGES` and `_MORE` in `mediagrabber_app/i18n.py`, and to `LANGUAGES` in `gen_build_files.py`.
+2. Add the language to `LANGUAGES` and `_MORE` in `mediagrabber_app/i18n.py`, to `LOCALES` in `mediagrabber_app/web/js/base.js`, and to `LANGUAGES` in `gen_build_files.py`.
 3. Translate `extension/_locales/en/messages.json` in a new folder.
 4. Run `python tests/test_app.py`: it points out missing texts.
 

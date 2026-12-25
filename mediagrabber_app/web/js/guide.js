@@ -16,7 +16,7 @@ async function openGuide() {
     show(0);
     const box = h("div", {class: "guide"}, h("div", {class: "art"}, art), words,
       h("div", {class: "foot2"}, h("div", null, h("button", {class: "link", onclick: () => done(true)}, t("gd_skip"))), dots, h("div", {class: "acts"}, prev, next)));
-    arrows = e => { if (e.key === "ArrowRight" && i < last) show(i + 1); else if (e.key === "ArrowLeft" && i) show(i - 1); };
+    arrows = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key] * (rtl() ? -1 : 1); if (d > 0 && i < last) show(i + 1); else if (d < 0 && i) show(i - 1); };
     sheet.addEventListener("keydown", arrows);
     return box;
   });

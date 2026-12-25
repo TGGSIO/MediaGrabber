@@ -1,16 +1,21 @@
 """Textes de l'interface et tables de formats.
 
 Ici, le français et l'anglais côte à côte. Les autres langues : un fichier chacune dans langues/.
-Ajouter une langue = son fichier, une ligne dans LANGUAGES et _MORE, une ligne dans gen_build_files.py (installateur).
+Ajouter une langue = son fichier, une entrée dans LANGUAGES et _MORE, locale() dans web/js/base.js, une ligne dans gen_build_files.py (installateur).
 """
 
 import re
 
-from .langues import de, es, it, pt
+from .langues import ar, bn, de, es, fa, hi, id as indonesien, it, ja, ko, nl, pl, pt, ru, sw, ta, th, tl, tr, uk, ur, vi, zh
 from .paths import INSTALL_LANG
 
-LANGUAGES = [("FR", "Français"), ("EN", "English"), ("ES", "Español"), ("DE", "Deutsch"), ("IT", "Italiano"), ("PT", "Português")]
-_MORE = {"ES": es, "DE": de, "IT": it, "PT": pt}
+LANGUAGES = [("FR", "Français"), ("EN", "English"), ("ES", "Español"), ("DE", "Deutsch"), ("IT", "Italiano"), ("PT", "Português"),
+             ("NL", "Nederlands"), ("PL", "Polski"), ("TR", "Türkçe"), ("RU", "Русский"), ("UK", "Українська"),
+             ("AR", "العربية"), ("FA", "فارسی"), ("UR", "اردو"), ("HI", "हिन्दी"), ("BN", "বাংলা"),
+             ("TA", "தமிழ்"), ("ZH", "简体中文"), ("JA", "日本語"), ("KO", "한국어"), ("VI", "Tiếng Việt"),
+             ("TH", "ไทย"), ("ID", "Bahasa Indonesia"), ("TL", "Filipino"), ("SW", "Kiswahili")]
+_MORE = {"ES": es, "DE": de, "IT": it, "PT": pt, "NL": nl, "PL": pl, "TR": tr, "RU": ru, "UK": uk, "AR": ar, "FA": fa, "UR": ur, "HI": hi, "BN": bn,
+         "TA": ta, "ZH": zh, "JA": ja, "KO": ko, "VI": vi, "TH": th, "ID": indonesien, "TL": tl, "SW": sw}
 
 _T = {
     # ── Cadre ────────────────────────────────────────────────────────────────

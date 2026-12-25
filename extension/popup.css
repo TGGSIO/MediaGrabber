@@ -8,7 +8,7 @@ header div{min-width:0}
 header b,header span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 header b{font-weight:600}
 header span,small{color:var(--tx2);font-size:12.5px}
-button{display:block;width:100%;margin-top:8px;padding:9px 13px;border:0;border-radius:10px;background:var(--fill);color:inherit;font:inherit;text-align:left;cursor:pointer}
+button{display:block;width:100%;margin-top:8px;padding:9px 13px;border:0;border-radius:10px;background:var(--fill);color:inherit;font:inherit;text-align:start;cursor:pointer}
 button b,button small{display:block}
 button b{font-weight:500}
 button:hover:enabled{filter:brightness(.96)}
@@ -19,6 +19,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #0071e3;outline-offse
 p{margin-top:11px;font-size:13px}
 label{display:flex;align-items:center;justify-content:space-between;margin-top:13px;padding-top:12px;border-top:1px solid var(--line);cursor:pointer}
 input{appearance:none;position:relative;width:38px;height:23px;border-radius:12px;background:var(--fill);cursor:pointer;transition:background .2s;box-shadow:inset 0 0 0 1px var(--line)}
-input::after{content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:translate .2s}
+input::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:translate .2s}
 input:checked{background:#34a853}
 input:checked::after{translate:15px}
+[dir=rtl] input:checked::after{translate:-15px}

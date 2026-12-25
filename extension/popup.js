@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), t = k => chrome.i18n.getMessage(k);
 
 (async () => {
-  document.documentElement.lang = chrome.i18n.getUILanguage();
+  document.documentElement.lang = chrome.i18n.getUILanguage(); document.documentElement.dir = t("@@bidi_dir");
   for (const e of document.querySelectorAll("[data-t]")) e.textContent = t(e.dataset.t);
   const say = s => { $("#state").hidden = !s; $("#state").textContent = s; };
 

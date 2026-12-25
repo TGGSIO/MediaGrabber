@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "Hutuma video iliyo kwenye ukurasa kwa MediaGrabber, programu ya bure kwenye kompyuta yako."
+  },
+  "button": {
+    "message": "Pakua"
+  },
+  "menu": {
+    "message": "Pakua kwa MediaGrabber"
+  },
+  "open": {
+    "message": "Fungua kwenye MediaGrabber"
+  },
+  "open_hint": {
+    "message": "Kisha unachagua muundo na ubora."
+  },
+  "now": {
+    "message": "Pakua mara moja"
+  },
+  "now_hint": {
+    "message": "Kwa muundo wa mwisho uliochaguliwa kwenye programu."
+  },
+  "show": {
+    "message": "Kitufe juu ya video"
+  },
+  "sent": {
+    "message": "Imetumwa kwa MediaGrabber"
+  },
+  "no_page": {
+    "message": "Fungua ukurasa wa video ili kuituma."
+  },
+  "missing": {
+    "message": "MediaGrabber haijibu. Fungua programu, kisha Mipangilio, Kiendelezi cha kivinjari, na ubofye Sakinisha."
+  },
+  "reload": {
+    "message": "Pakia ukurasa upya kisha ujaribu tena."
+  }
+}

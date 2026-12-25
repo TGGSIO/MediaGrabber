@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "Stuurt de video op de pagina naar MediaGrabber, de gratis app op je computer."
+  },
+  "button": {
+    "message": "Downloaden"
+  },
+  "menu": {
+    "message": "Downloaden met MediaGrabber"
+  },
+  "open": {
+    "message": "Openen in MediaGrabber"
+  },
+  "open_hint": {
+    "message": "Daarna kies je het formaat en de kwaliteit."
+  },
+  "now": {
+    "message": "Meteen downloaden"
+  },
+  "now_hint": {
+    "message": "Met het laatste formaat dat in de app is gekozen."
+  },
+  "show": {
+    "message": "Knop op video's"
+  },
+  "sent": {
+    "message": "Naar MediaGrabber gestuurd"
+  },
+  "no_page": {
+    "message": "Open een videopagina om die te sturen."
+  },
+  "missing": {
+    "message": "MediaGrabber antwoordt niet. Open de app, daarna Instellingen, Browserextensie, en klik op Installeren."
+  },
+  "reload": {
+    "message": "Laad de pagina opnieuw en probeer het nog eens."
+  }
+}

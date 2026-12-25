@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "ページの動画を、パソコンの無料アプリ MediaGrabber に送ります。"
+  },
+  "button": {
+    "message": "ダウンロード"
+  },
+  "menu": {
+    "message": "MediaGrabber でダウンロード"
+  },
+  "open": {
+    "message": "MediaGrabber で開く"
+  },
+  "open_hint": {
+    "message": "そのあと、形式と画質を選びます。"
+  },
+  "now": {
+    "message": "すぐにダウンロード"
+  },
+  "now_hint": {
+    "message": "アプリで最後に選んだ形式を使います。"
+  },
+  "show": {
+    "message": "動画にボタンを表示"
+  },
+  "sent": {
+    "message": "MediaGrabber に送りました"
+  },
+  "no_page": {
+    "message": "送るには動画のページを開いてください。"
+  },
+  "missing": {
+    "message": "MediaGrabber が応答しません。アプリの「設定」の「ブラウザ拡張機能」で「インストール」をクリックしてください。"
+  },
+  "reload": {
+    "message": "ページを再読み込みして、もう一度お試しください。"
+  }
+}

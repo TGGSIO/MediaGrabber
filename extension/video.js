@@ -29,7 +29,7 @@
     box.style.cssText = "all:initial;position:fixed;z-index:2147483647;display:none";
     const inner = box.attachShadow({mode: "closed"}), style = document.createElement("style");
     style.textContent = `button{display:flex;align-items:center;gap:7px;max-width:300px;min-height:34px;margin:0;padding:6px 13px 6px 8px;border:0;border-radius:10px;cursor:pointer;
-      background:rgba(28,28,30,.86);color:#fff;font:500 13px/1.35 system-ui,sans-serif;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.35);backdrop-filter:blur(12px)}
+      background:rgba(28,28,30,.86);color:#fff;font:500 13px/1.35 system-ui,sans-serif;text-align:start;box-shadow:0 2px 10px rgba(0,0,0,.35);backdrop-filter:blur(12px)}
       button:hover{background:#0071e3}button:focus-visible{outline:2px solid #fff;outline-offset:2px}img{width:20px;height:20px;flex:none}`;
     button = document.createElement("button"); button.type = "button";
     const logo = document.createElement("img"); logo.alt = "";

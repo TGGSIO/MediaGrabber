@@ -60,10 +60,19 @@ with open(os.path.join(HERE, "version_info.txt"), "w", encoding="utf-8") as f:
 # ── installer.iss (Inno Setup, fins de ligne CRLF) ──────────────────────────
 icon = next((i for i in ("mediagrabber.ico",) if os.path.exists(os.path.join(HERE, i))), "")
 
-# Langues de l'installateur : nom, fichier d'Inno Setup, code de la langue dans l'application
+# Langues de l'installateur : nom, fichier d'Inno Setup, code de la langue dans l'application.
+# Un nom court (« fa ») : Inno Setup n'a pas cette langue, nos textes sont dans installateur/ et le reste vient de l'anglais
 LANGUAGES = [("french", "Languages\\French.isl", "FR"), ("english", "Default.isl", "EN"), ("spanish", "Languages\\Spanish.isl", "ES"),
              ("german", "Languages\\German.isl", "DE"), ("italian", "Languages\\Italian.isl", "IT"),
-             ("portuguese", "Languages\\BrazilianPortuguese.isl", "PT")]
+             ("portuguese", "Languages\\BrazilianPortuguese.isl", "PT"),
+             ("dutch", "Languages\\Dutch.isl", "NL"), ("polish", "Languages\\Polish.isl", "PL"), ("turkish", "Languages\\Turkish.isl", "TR"),
+             ("russian", "Languages\\Russian.isl", "RU"), ("ukrainian", "Languages\\Ukrainian.isl", "UK"), ("arabic", "Languages\\Arabic.isl", "AR"),
+             ("persian", "fa", "FA"), ("urdu", "ur", "UR"), ("hindi", "hi", "HI"),
+             ("bengali", "bn", "BN"), ("tamil", "Languages\\Tamil.isl", "TA"), ("chinese", "zh", "ZH"),
+             ("japanese", "Languages\\Japanese.isl", "JA"), ("korean", "Languages\\Korean.isl", "KO"), ("vietnamese", "vi", "VI"),
+             ("thai", "Languages\\Thai.isl", "TH"), ("indonesian", "id", "ID"), ("filipino", "tl", "TL"),
+             ("swahili", "sw", "SW")]
+isl = lambda f: f"compiler:{f}" if f.endswith(".isl") else f"compiler:Default.isl,installateur\\{f}.isl"
 
 iss = [
     "; Généré par gen_build_files.py — ne pas modifier à la main",
@@ -103,7 +112,7 @@ iss += [
     f"VersionInfoOriginalFileName={setup_name}.exe",
     "",
     "[Languages]",
-    *(f'Name: "{n}"; MessagesFile: "compiler:{f}"' for n, f, _ in LANGUAGES),
+    *(f'Name: "{n}"; MessagesFile: "{isl(f)}"' for n, f, _ in LANGUAGES),
     "",
     "[CustomMessages]",
     *(f"{n}.AppLang={code}" for n, _, code in LANGUAGES),
@@ -117,7 +126,11 @@ iss += [
     'Type: filesandordirs; Name: "{app}\\_internal"',
     # Ce raccourci porte un nom traduit : ceux des autres langues (et l'ancien) partent
     *(f'Type: files; Name: "{{group}}\\{old % name}.lnk"' for old in
-      ("Desinstaller %s", "Désinstaller %s", "Uninstall %s", "Desinstalar %s", "Desinstalar o %s", "%s entfernen", "Disinstalla %s")),
+      ("Desinstaller %s", "Désinstaller %s", "Uninstall %s", "Desinstalar %s", "Desinstalar o %s", "%s entfernen", "Disinstalla %s",
+       "Verwijder %s", "Dezinstalacja aplikacji %s", "%s uygulamasını kaldır", "Деинсталлировать %s", "Видалити %s", "إزالة تثبيت %s",
+       "حذف %s", "%s اَن انسٹال کریں", "%s अनइंस्टॉल करें", "%s আনইনস্টল করুন", "%s நிறுவல் நீக்குதல்", "卸载 %s",
+       "%s をアンインストールする", "%s 제거", "Gỡ cài đặt %s", "ถอนการติดตั้ง %s", "Hapus instalasi %s", "I-uninstall ang %s",
+       "Ondoa %s")),
     "",
     "[Files]",
     # Build --onedir : MediaGrabber.exe + dossier _internal (démarrage ~2x plus rapide)

@@ -17,7 +17,8 @@ from mediagrabber_app import i18n, storage, utils, deezer, share, paths
 from mediagrabber_app.logs import setup_logging; setup_logging()   # comme mediagrabber.py
 check("APPDATA sandbox", paths.CONFIG_DIR.startswith(SANDBOX))
 L = i18n.STRINGS; CODES = [c for c, _ in i18n.LANGUAGES]
-check("6 langues, toutes proposées", CODES == ["FR", "EN", "ES", "DE", "IT", "PT"] and set(CODES) == set(L))
+check("25 langues, toutes proposées", CODES == "FR EN ES DE IT PT NL PL TR RU UK AR FA UR HI BN TA ZH JA KO VI TH ID TL SW".split() and set(CODES) == set(L))
+check("chaque langue a son nom à elle", len({n for _, n in i18n.LANGUAGES}) == 25)
 for c, m in i18n._MORE.items(): check(f"{c} : aucun texte oublié ni en trop", set(m.TEXTS) == set(L["FR"]), str(set(m.TEXTS) ^ set(L["FR"])))
 check("format FR->clé", i18n.format_key_from_label("🎬 MP4 — Meilleure qualité") == "fmt_mp4_best")
 check("format EN->clé", i18n.format_key_from_label("🎵 WAV — Lossless") == "fmt_wav")

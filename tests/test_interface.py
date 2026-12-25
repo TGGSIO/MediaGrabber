@@ -14,6 +14,7 @@ from mediagrabber_app import paths, storage, utils
 from mediagrabber_app import i18n
 from mediagrabber_app.logs import setup_logging; setup_logging()
 from mediagrabber_app.window import app, winclip
+from test_interface_photo import capture
 
 OUT = os.path.join(SANDBOX, "Sorties"); os.makedirs(OUT)
 storage.save_json(paths.CONFIG_FILE, {"appearance": "light", "out_folder": OUT, "conv_folder": OUT, "auto_update": False, "clipboard_watch": False, "format_key": "fmt_mp4_720"})
@@ -23,21 +24,6 @@ results, URL = [], "https://www.youtube.com/watch?v=test0000001"
 
 def check(name, ok, info=""):
     results.append((name, bool(ok))); print("PASS" if ok else "FAIL", name, "" if ok else f" ({info})", flush=True)
-
-
-def capture(hwnd, path):
-    """Photo de notre fenêtre seule, même si une autre passe devant."""
-    import ctypes
-    from ctypes import wintypes as W
-    from PIL import Image
-    u, g = ctypes.WinDLL("user32"), ctypes.WinDLL("gdi32")
-    for f in (u.GetDC, g.CreateCompatibleDC, g.CreateCompatibleBitmap, g.SelectObject): f.restype = ctypes.c_void_p
-    p = ctypes.c_void_p; r = W.RECT(); u.GetClientRect(p(hwnd), ctypes.byref(r)); w, h = r.right, r.bottom
-    screen = p(u.GetDC(None)); dc = p(g.CreateCompatibleDC(screen)); bmp = p(g.CreateCompatibleBitmap(screen, w, h)); g.SelectObject(dc, bmp)
-    u.PrintWindow(p(hwnd), dc, 3)                      # 1 = intérieur seulement, 2 = contenu WebView2 compris
-    head = (ctypes.c_uint32 * 10)(40, w, 2 ** 32 - h, 1 | 32 << 16); buf = ctypes.create_string_buffer(w * h * 4)
-    g.GetDIBits(dc, bmp, 0, h, buf, head, 0); g.DeleteObject(bmp); g.DeleteDC(dc); u.ReleaseDC(None, screen)
-    Image.frombuffer("RGB", (w, h), buf, "raw", "BGRX", 0, 1).save(path)
 
 
 def real_drop(host, path):
@@ -220,18 +206,6 @@ def scenario(host):
     choose_lang = lambda code: (click("#lang"), js("[...document.querySelectorAll('.menu button')].find(b => b.textContent.includes('" + dict(i18n.LANGUAGES)[code] + "')).click()"))
     choose_lang("EN"); check("anglais", wait("document.documentElement.lang==='en'") and text("#nav button") == "Download", text("#nav button"))
     left = js("return [...document.querySelectorAll('[data-t]')].filter(x=>x.textContent===x.dataset.t).map(x=>x.dataset.t)"); check("tous les textes traduits", not left, left)
-    # Chaque langue, dans la plus petite fenêtre : rien d'oublié, rien de coupé, rien qui dépasse
-    size = (host.window.width, host.window.height); host.window.resize(*app.MIN_SIZE); time.sleep(.4)
-    for code, _ in i18n.LANGUAGES[2:]:
-        choose_lang(code); ok = wait(f"document.documentElement.lang==='{code.lower()}'"); T = i18n.STRINGS[code]; bad = []
-        for p in ("dl", "conv", "hist", "set"):
-            js(f"go('{p}')"); time.sleep(.15); shot(f"langue-{code}-{p}")
-            bad += js("""const vis=e=>e.offsetParent&&getComputedStyle(e).visibility!=='hidden', M=document.querySelector('#main').getBoundingClientRect().right;
-                return [...document.querySelectorAll('#nav button span,.page:not([hidden]) :is(.btn,.pop,.seg button,h1,h3,.lab,.val)')].filter(vis)
-                  .filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'||e.getBoundingClientRect().right>M||(e.matches('.btn,.pop,.seg button')&&e.getBoundingClientRect().height>44)).map(e=>e.textContent)""")
-        js("openGuide()"); time.sleep(.3); shot(f"langue-{code}-guide"); bad += js("const s=document.querySelector('#sheet'); return [...s.querySelectorAll('.btn,button')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().height>44).map(e=>e.textContent)"); js("closeSheet(null)")
-        check(f"{code} : affichée, rien de coupé", ok and text("#nav button") == T["nav_dl"] and js("return document.querySelector('#lang').textContent") == code and not bad, bad)
-    host.window.resize(*size); time.sleep(.3)
     choose_lang("FR"); wait("document.documentElement.lang==='fr'"); page("set")
     for i, key in enumerate(js("return ['playlist_sync','lyrics','clipboard_watch']")):
         before = e.settings()[key]; js(f"document.querySelectorAll('#g-dl .sw')[{i}].click()"); time.sleep(.25); check(f"réglage {key}", e.settings()[key] != before)

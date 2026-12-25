@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "يرسل الفيديو الموجود في الصفحة إلى MediaGrabber، التطبيق المجاني على جهازك."
+  },
+  "button": {
+    "message": "تنزيل"
+  },
+  "menu": {
+    "message": "تنزيل باستخدام MediaGrabber"
+  },
+  "open": {
+    "message": "فتح في MediaGrabber"
+  },
+  "open_hint": {
+    "message": "ثم تختار الصيغة والجودة."
+  },
+  "now": {
+    "message": "تنزيل فورًا"
+  },
+  "now_hint": {
+    "message": "بآخر صيغة اخترتها في التطبيق."
+  },
+  "show": {
+    "message": "زر على الفيديوهات"
+  },
+  "sent": {
+    "message": "أُرسل إلى MediaGrabber"
+  },
+  "no_page": {
+    "message": "افتح صفحة فيديو لإرساله."
+  },
+  "missing": {
+    "message": "لا يستجيب MediaGrabber. افتح التطبيق، ثم الإعدادات، إضافة المتصفح، وانقر على تثبيت."
+  },
+  "reload": {
+    "message": "أعد تحميل الصفحة ثم حاول مرة أخرى."
+  }
+}

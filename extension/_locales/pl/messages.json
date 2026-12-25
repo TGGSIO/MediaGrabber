@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "Wysyła film ze strony do MediaGrabber, darmowej aplikacji na twoim komputerze."
+  },
+  "button": {
+    "message": "Pobierz"
+  },
+  "menu": {
+    "message": "Pobierz przez MediaGrabber"
+  },
+  "open": {
+    "message": "Otwórz w MediaGrabber"
+  },
+  "open_hint": {
+    "message": "Potem wybierasz format i jakość."
+  },
+  "now": {
+    "message": "Pobierz od razu"
+  },
+  "now_hint": {
+    "message": "W ostatnim formacie wybranym w aplikacji."
+  },
+  "show": {
+    "message": "Przycisk na filmach"
+  },
+  "sent": {
+    "message": "Wysłano do MediaGrabber"
+  },
+  "no_page": {
+    "message": "Otwórz stronę z filmem, aby go wysłać."
+  },
+  "missing": {
+    "message": "MediaGrabber nie odpowiada. Otwórz aplikację, potem Ustawienia, Rozszerzenie przeglądarki, i kliknij Zainstaluj."
+  },
+  "reload": {
+    "message": "Odśwież stronę i spróbuj ponownie."
+  }
+}

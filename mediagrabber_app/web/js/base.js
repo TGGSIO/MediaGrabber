@@ -48,23 +48,29 @@ addEventListener("unhandledrejection", e => report(e.reason));
 /* ── Textes, tailles, durées ─────────────────────────────────────────── */
 
 let T = {}, LANG = "FR", BOOT = null, SET = null;
-const t = (k, v) => { let s = T[k] ?? k; for (const n in v) s = s.replace(`{${n}}`, () => v[n]); return s; };
-const locale = () => ({FR: "fr-FR", EN: "en-US", ES: "es-ES", DE: "de-DE", IT: "it-IT", PT: "pt-BR"})[LANG];
+const t = (k, v) => { let s = T[k] ?? k; for (const n in v) s = s.replace(`{${n}}`, () => rtl() ? `\u2068${v[n]}\u2069` : v[n]); return s; };
+// Chiffres 0-9 partout (-u-nu-latn), comme dans les durées et les vitesses
+const LOCALES = {FR: "fr-FR", EN: "en-US", ES: "es-ES", DE: "de-DE", IT: "it-IT", PT: "pt-BR", NL: "nl-NL", PL: "pl-PL", TR: "tr-TR", RU: "ru-RU", UK: "uk-UA",
+  AR: "ar-u-ca-gregory-nu-latn", FA: "fa-IR-u-nu-latn", UR: "ur-PK-u-nu-latn", HI: "hi-IN-u-nu-latn", BN: "bn-BD-u-nu-latn", TA: "ta-IN-u-nu-latn",
+  ZH: "zh-CN", JA: "ja-JP", KO: "ko-KR", VI: "vi-VN", TH: "th-TH-u-nu-latn", ID: "id-ID", TL: "fil-PH", SW: "sw-KE"};
+const locale = () => LOCALES[LANG];
+const rtl = () => root.dir === "rtl";       // arabe, persan, ourdou : la fenêtre est retournée
+const ltr = s => rtl() ? `\u2066${s}\u2069` : s;       // « 12 MB/s » garde son ordre au milieu d'un texte arabe
 const num = (n, d = 0) => n.toLocaleString(locale(), {minimumFractionDigits: d, maximumFractionDigits: d});
 
 function fmtSize(b) {
   const u = LANG === "FR" ? ["Ko", "Mo", "Go"] : ["KB", "MB", "GB"];
-  if (!b) return `0 ${u[1]}`;
-  if (b >= 1024 ** 3) return `${num(b / 1024 ** 3, 1)} ${u[2]}`;
-  if (b >= 1024 ** 2) return `${num(b / 1024 ** 2, b < 10 * 1024 ** 2 ? 1 : 0)} ${u[1]}`;
-  return `${num(Math.max(1, b / 1024))} ${u[0]}`;
+  if (!b) return ltr(`0 ${u[1]}`);
+  if (b >= 1024 ** 3) return ltr(`${num(b / 1024 ** 3, 1)} ${u[2]}`);
+  if (b >= 1024 ** 2) return ltr(`${num(b / 1024 ** 2, b < 10 * 1024 ** 2 ? 1 : 0)} ${u[1]}`);
+  return ltr(`${num(Math.max(1, b / 1024))} ${u[0]}`);
 }
-const fmtSpeed = b => `${fmtSize(b)}/s`;
+const fmtSpeed = b => ltr(`${fmtSize(b)}/s`);
 function fmtEta(s) {
   s = Math.max(1, Math.round(s));
-  if (s < 60) return `${s} s`;
+  if (s < 60) return ltr(`${s} s`);
   const m = Math.round(s / 60);
-  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
+  return ltr(m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`);
 }
 function fmtLength(s) {
   if (!s) return "";
@@ -73,7 +79,7 @@ function fmtLength(s) {
 }
 
 function applyTexts() {
-  root.lang = LANG.toLowerCase();
+  root.lang = LANG.toLowerCase(); root.dir = ["AR", "FA", "UR"].includes(LANG) ? "rtl" : "ltr";
   for (const e of document.querySelectorAll("[data-t]")) e.textContent = t(e.dataset.t);
   for (const e of document.querySelectorAll("[data-t-label]")) { const s = t(e.dataset.tLabel); e.setAttribute("aria-label", s); if (e.tagName === "BUTTON") e.title = s; }
 }
@@ -90,6 +96,7 @@ function h(tag, props, ...kids) {
     else if (k === "label") { e.setAttribute("aria-label", v); if (tag === "button") e.title = v; }
     else e.setAttribute(k, v === true ? "" : v);
   }
+  if (props?.class === "n") e.dir = "auto";       // un titre se lit dans le sens de sa langue
   e.append(...kids.flat().filter(k => k != null && k !== false));
   return e;
 }
@@ -129,12 +136,12 @@ function segmented(options, current, pick, label) {
   const set = v => {
     const i = options.findIndex(o => o[0] === v);
     knob.style.width = `calc((100% - 4px) / ${options.length})`;
-    knob.style.transform = `translateX(${i * 100}%)`;
+    knob.style.transform = `translateX(calc(${i * 100}% * var(--dir)))`;
     el.querySelectorAll("button").forEach((b, j) => { b.setAttribute("aria-checked", j === i); b.tabIndex = j === i ? 0 : -1; });
   };
   options.forEach(([v, text]) => el.append(h("button", {role: "radio", onclick: () => { set(v); pick(v); }}, text)));
   el.addEventListener("keydown", e => {
-    const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return;
+    const d = {ArrowRight: 1, ArrowLeft: -1}[e.key] * (rtl() ? -1 : 1); if (!d) return;
     const bs = [...el.querySelectorAll("button")], n = bs[(bs.indexOf(document.activeElement) + d + bs.length) % bs.length];
     n.focus(); n.click(); e.preventDefault();
   });
@@ -170,8 +177,9 @@ function popup(options, current, pick, label, short) {
     document.body.append(menu); openMenu = {menu, from: el}; el.setAttribute("aria-expanded", "true");
     const r = el.getBoundingClientRect(), up = r.bottom + menu.offsetHeight + 12 > innerHeight;
     menu.classList.toggle("up", up);
-    menu.style.left = `${Math.max(8, r.right - menu.offsetWidth)}px`;
+    menu.style.left = `${Math.max(8, rtl() ? Math.min(r.left, innerWidth - menu.offsetWidth - 8) : r.right - menu.offsetWidth)}px`;
     menu.style.top = `${Math.max(8, up ? r.top - menu.offsetHeight - 4 : r.bottom + 4)}px`;
+    menu.querySelector("[aria-checked=true]")?.scrollIntoView({block: "nearest"});
     if (!e.detail) (menu.querySelector("[aria-checked=true]") || menu.firstChild)?.focus();   // ouvert au clavier
     menu.addEventListener("keydown", k => {
       const bs = [...menu.children], i = bs.indexOf(document.activeElement);

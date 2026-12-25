@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "把页面上的视频发送到 MediaGrabber，你电脑上的免费应用。"
+  },
+  "button": {
+    "message": "下载"
+  },
+  "menu": {
+    "message": "用 MediaGrabber 下载"
+  },
+  "open": {
+    "message": "在 MediaGrabber 中打开"
+  },
+  "open_hint": {
+    "message": "然后选择格式和画质。"
+  },
+  "now": {
+    "message": "立即下载"
+  },
+  "now_hint": {
+    "message": "使用应用中上次选择的格式。"
+  },
+  "show": {
+    "message": "在视频上显示按钮"
+  },
+  "sent": {
+    "message": "已发送到 MediaGrabber"
+  },
+  "no_page": {
+    "message": "请打开一个视频页面再发送。"
+  },
+  "missing": {
+    "message": "MediaGrabber 没有响应。请打开应用，进入“设置”、“浏览器扩展”，然后点击“安装”。"
+  },
+  "reload": {
+    "message": "请刷新页面后重试。"
+  }
+}
