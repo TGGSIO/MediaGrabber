@@ -241,6 +241,8 @@ Alla fine di un download, fai clic su **Invia al telefono** e scansiona il codic
 
 ## Estensione per il browser
 
+L'estensione è un piccolo pulsante aggiunto al tuo browser. È inclusa nell'app, a partire dalla versione 2.6.
+
 Un pulsante compare quando passi il mouse su un video di YouTube, Twitch, TikTok, X, Instagram, Facebook, Reddit, Vimeo, Dailymotion o Bilibili. Un clic invia il video a MediaGrabber, che si apre da solo se è chiuso.
 
 <p align="center"><img src="docs/images/it/extension.webp" width="760" alt="Il pulsante dell'estensione su un video"></p>
@@ -251,6 +253,9 @@ Un pulsante compare quando passi il mouse su un video di YouTube, Twitch, TikTok
 2. Nel tuo browser, scrivi `chrome://extensions` nella barra degli indirizzi.
 3. Attiva la "Modalità sviluppatore" in quella pagina.
 4. Trascina la cartella sulla pagina.
+5. Apri un video, per esempio su YouTube, e passaci sopra il mouse: il pulsante compare in alto a sinistra. Se la pagina era già aperta, prima ricaricala.
+
+<p align="center"><img src="docs/images/it/extension-install.webp" width="760" alt="Installazione dell'estensione: il pulsante Installa nelle Impostazioni, poi la cartella trascinata sulla pagina del browser"></p>
 
 **Altri due modi di usarla:**
 

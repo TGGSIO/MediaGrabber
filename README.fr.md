@@ -241,6 +241,8 @@ Si un fichier du même nom que le résultat est déjà dans le dossier d'arrivé
 
 ## Extension pour navigateur
 
+L'extension est un petit bouton ajouté à ton navigateur. Elle est fournie avec l'app, à partir de la version 2.6.
+
 Un bouton apparaît quand tu passes la souris sur une vidéo de YouTube, Twitch, TikTok, X, Instagram, Facebook, Reddit, Vimeo, Dailymotion ou Bilibili. Un clic envoie la vidéo à MediaGrabber, qui s'ouvre tout seul s'il est fermé.
 
 <p align="center"><img src="docs/images/fr/extension.webp" width="760" alt="Le bouton de l'extension sur une vidéo"></p>
@@ -251,6 +253,9 @@ Un bouton apparaît quand tu passes la souris sur une vidéo de YouTube, Twitch,
 2. Dans ton navigateur, écris `chrome://extensions` dans la barre d'adresse.
 3. Active le « Mode développeur » sur cette page.
 4. Glisse le dossier sur la page.
+5. Ouvre une vidéo, sur YouTube par exemple, et passe la souris dessus : le bouton apparaît en haut à gauche. Si la page était déjà ouverte, recharge-la d'abord.
+
+<p align="center"><img src="docs/images/fr/extension-install.webp" width="760" alt="Installation de l'extension : le bouton Installer dans les Réglages, puis le dossier glissé sur la page du navigateur"></p>
 
 **Deux autres façons de s'en servir :**
 

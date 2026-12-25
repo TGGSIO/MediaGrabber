@@ -241,6 +241,8 @@ When a download is done, click **Send to phone** and scan the code with your pho
 
 ## Browser extension
 
+The extension is a small button added to your browser. It comes with the app, from version 2.6.
+
 A button appears when you move the mouse over a video on YouTube, Twitch, TikTok, X, Instagram, Facebook, Reddit, Vimeo, Dailymotion or Bilibili. One click sends the video to MediaGrabber, which opens by itself if it is closed.
 
 <p align="center"><img src="docs/images/en/extension.webp" width="760" alt="The extension's button on a video"></p>
@@ -251,6 +253,9 @@ A button appears when you move the mouse over a video on YouTube, Twitch, TikTok
 2. In your browser, type `chrome://extensions` in the address bar.
 3. Turn on "Developer mode" on that page.
 4. Drag the folder onto the page.
+5. Open a video, on YouTube for example, and move the mouse over it: the button appears at its top left. If the page was already open, reload it first.
+
+<p align="center"><img src="docs/images/en/extension-install.webp" width="760" alt="Installing the extension: the Install button in Settings, then the folder dragged onto the browser's page"></p>
 
 **Two other ways to use it:**
 
