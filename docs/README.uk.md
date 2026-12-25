@@ -109,9 +109,9 @@ MediaGrabber зберігає відео та музику на ваш комп'
 
 | Комп'ютер | Файл | Що потрібно |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 або 11 |
-| Mac із чипом Apple (M1 або новіший) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 або новіша |
-| Mac із процесором Intel | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 або новіша |
+| Windows | `MediaGrabber_Setup_v2.6.2.exe` | Windows 10 або 11 |
+| Mac із чипом Apple (M1 або новіший) | `MediaGrabber_v2.6.2_Mac_Apple.dmg` | macOS 13 або новіша |
+| Mac із процесором Intel | `MediaGrabber_v2.6.2_Mac_Intel.dmg` | macOS 12 або новіша |
 
 Усі файли є на [сторінці випусків](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ MediaGrabber зберігає відео та музику на ваш комп'
 Відбиток SHA-256 кожного файлу є на сторінці випуску. Щоб порівняти його зі своїм:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.2.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.2_Mac_Apple.dmg
 ```
 
 ### Оновлення
 
-Застосунок шукає нову версію під час кожного запуску. У Windows натисніть **Встановити**: він закриється, оновиться і відкриється знову. На Mac відкриється сторінка завантаження. Налаштування та історія зберігаються.
+Застосунок шукає нову версію під час кожного запуску. Якщо натиснути **Пізніше**, він тиждень не нагадуватиме про цю версію. У Windows натисніть **Встановити**: він закриється, оновиться і відкриється знову. На Mac відкриється сторінка завантаження. Налаштування та історія зберігаються.
 
 yt-dlp, рушій завантаження, оновлюється сам у фоновому режимі.
 

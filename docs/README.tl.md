@@ -109,9 +109,9 @@ Hindi gumagana, at hindi gagana, ang mga protektadong serbisyo gaya ng Netflix, 
 
 | Computer | File | Kailangan mo |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 o 11 |
-| Mac na may Apple chip (M1 o mas bago) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 o mas bago |
-| Mac na may Intel processor | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 o mas bago |
+| Windows | `MediaGrabber_Setup_v2.6.2.exe` | Windows 10 o 11 |
+| Mac na may Apple chip (M1 o mas bago) | `MediaGrabber_v2.6.2_Mac_Apple.dmg` | macOS 13 o mas bago |
+| Mac na may Intel processor | `MediaGrabber_v2.6.2_Mac_Intel.dmg` | macOS 12 o mas bago |
 
 Nasa [page ng mga release](https://github.com/TGGSIO/MediaGrabber/releases/latest) ang lahat ng file.
 
@@ -139,16 +139,16 @@ Nagsisimula sa French ang app. Para palitan, i-click ang **FR** sa ibabang kaliw
 Nasa page ng release ang SHA-256 fingerprint ng bawat file. Para ihambing ito sa iyo:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.2.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.2_Mac_Apple.dmg
 ```
 
 ### Pag-update
 
-Naghahanap ang app ng bagong bersyon tuwing binubuksan. Sa Windows, i-click ang **I-install**: magsasara ito, mag-a-update at bubukas ulit. Sa Mac, bubuksan nito ang page ng download. Mananatili ang mga setting at kasaysayan mo.
+Naghahanap ang app ng bagong bersyon tuwing binubuksan. Kapag nag-click ka ng **Mamaya na**, hindi na nito babanggitin ang bersyong iyon sa loob ng isang linggo. Sa Windows, i-click ang **I-install**: magsasara ito, mag-a-update at bubukas ulit. Sa Mac, bubuksan nito ang page ng download. Mananatili ang mga setting at kasaysayan mo.
 
 Kusang nag-a-update sa background ang yt-dlp, ang makinang nagda-download.
 

@@ -109,9 +109,9 @@ Layanan terlindungi seperti Netflix, Disney+, atau Prime Video tidak berfungsi, 
 
 | Komputer | Berkas | Yang dibutuhkan |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 atau 11 |
-| Mac dengan chip Apple (M1 atau lebih baru) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 atau lebih baru |
-| Mac dengan prosesor Intel | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 atau lebih baru |
+| Windows | `MediaGrabber_Setup_v2.6.2.exe` | Windows 10 atau 11 |
+| Mac dengan chip Apple (M1 atau lebih baru) | `MediaGrabber_v2.6.2_Mac_Apple.dmg` | macOS 13 atau lebih baru |
+| Mac dengan prosesor Intel | `MediaGrabber_v2.6.2_Mac_Intel.dmg` | macOS 12 atau lebih baru |
 
 Semua berkas ada di [halaman rilis](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ Aplikasi dimulai dalam bahasa Prancis. Untuk mengubahnya, klik **FR** di kiri ba
 Sidik SHA-256 setiap berkas ada di halaman rilisnya. Untuk membandingkannya dengan milik Anda:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.2.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.2_Mac_Apple.dmg
 ```
 
 ### Pembaruan
 
-Aplikasi mencari versi baru setiap kali dibuka. Di Windows, klik **Instal**: aplikasi menutup, memperbarui diri, dan terbuka lagi. Di Mac, halaman unduhan akan terbuka. Pengaturan dan riwayat Anda tetap ada.
+Aplikasi mencari versi baru setiap kali dibuka. Jika Anda mengeklik **Nanti**, versi itu tidak diingatkan lagi selama seminggu. Di Windows, klik **Instal**: aplikasi menutup, memperbarui diri, dan terbuka lagi. Di Mac, halaman unduhan akan terbuka. Pengaturan dan riwayat Anda tetap ada.
 
 yt-dlp, mesin pengunduh, memperbarui dirinya sendiri di latar belakang.
 

@@ -12,7 +12,7 @@ ENGINE_ACTIONS = frozenset({
     "history", "history_delete", "history_clear", "history_open", "history_export",
     "settings", "set_option", "cookies_choose", "extension_install", "spotify_save", "open_link",
     "cache_clear", "shortcut", "report_copy", "logs_open", "page_error",
-    "check_updates", "update_accept",
+    "check_updates", "update_accept", "update_later",
 })
 WINDOW_ACTIONS = frozenset({"page_ready", "win_min", "win_max", "win_close", "win_theme", "win_drop"})
 

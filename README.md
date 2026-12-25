@@ -109,9 +109,9 @@ Protected services such as Netflix, Disney+ or Prime Video do not work, and will
 
 | Computer | File | You need |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 or 11 |
-| Mac with an Apple chip (M1 or later) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 or later |
-| Mac with an Intel processor | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 or later |
+| Windows | `MediaGrabber_Setup_v2.6.2.exe` | Windows 10 or 11 |
+| Mac with an Apple chip (M1 or later) | `MediaGrabber_v2.6.2_Mac_Apple.dmg` | macOS 13 or later |
+| Mac with an Intel processor | `MediaGrabber_v2.6.2_Mac_Intel.dmg` | macOS 12 or later |
 
 All the files are on the [Releases page](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ The app starts in French. To change it, click **FR** at the bottom left and choo
 The SHA-256 fingerprint of each file is on its release page. To compare it with yours:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.2.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.2_Mac_Apple.dmg
 ```
 
 ### Update
 
-The app looks for a new version each time it opens. On Windows, click **Install**: it closes, updates and reopens. On a Mac, it opens the download page. Your settings and history are kept.
+The app looks for a new version each time it opens. If you click **Later**, it does not mention that version again for a week. On Windows, click **Install**: it closes, updates and reopens. On a Mac, it opens the download page. Your settings and history are kept.
 
 yt-dlp, the download engine, updates by itself in the background.
 

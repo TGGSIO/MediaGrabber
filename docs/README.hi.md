@@ -109,9 +109,9 @@ Netflix, Disney+ या Prime Video जैसी सुरक्षित से
 
 | कंप्यूटर | फ़ाइल | आपको चाहिए |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 या 11 |
-| Apple चिप वाला Mac (M1 या बाद का) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 या बाद का |
-| Intel प्रोसेसर वाला Mac | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 या बाद का |
+| Windows | `MediaGrabber_Setup_v2.6.2.exe` | Windows 10 या 11 |
+| Apple चिप वाला Mac (M1 या बाद का) | `MediaGrabber_v2.6.2_Mac_Apple.dmg` | macOS 13 या बाद का |
+| Intel प्रोसेसर वाला Mac | `MediaGrabber_v2.6.2_Mac_Intel.dmg` | macOS 12 या बाद का |
 
 सभी फ़ाइलें [रिलीज़ पेज](https://github.com/TGGSIO/MediaGrabber/releases/latest) पर हैं।
 
@@ -139,16 +139,16 @@ Netflix, Disney+ या Prime Video जैसी सुरक्षित से
 हर फ़ाइल का SHA-256 फ़िंगरप्रिंट उसके रिलीज़ पेज पर है। अपनी फ़ाइल से मिलाने के लिए:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.2.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.2_Mac_Apple.dmg
 ```
 
 ### अपडेट
 
-ऐप हर बार खुलने पर नया संस्करण खोजता है। Windows पर **इंस्टॉल करें** पर क्लिक करें: ऐप बंद होकर अपडेट होता है और फिर खुलता है। Mac पर डाउनलोड पेज खुलता है। आपकी सेटिंग और इतिहास बने रहते हैं।
+ऐप हर बार खुलने पर नया संस्करण खोजता है। अगर आप **बाद में** पर क्लिक करें, तो वह एक हफ़्ते तक उस संस्करण की याद नहीं दिलाता। Windows पर **इंस्टॉल करें** पर क्लिक करें: ऐप बंद होकर अपडेट होता है और फिर खुलता है। Mac पर डाउनलोड पेज खुलता है। आपकी सेटिंग और इतिहास बने रहते हैं।
 
 डाउनलोड करने वाला इंजन yt-dlp पीछे ही पीछे अपने आप अपडेट होता है।
 

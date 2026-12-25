@@ -109,9 +109,9 @@ MediaGrabber เป็นแอปบนคอมพิวเตอร์สำ�
 
 | คอมพิวเตอร์ | ไฟล์ | สิ่งที่ต้องมี |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 หรือ 11 |
-| Mac ที่ใช้ชิป Apple (M1 ขึ้นไป) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 ขึ้นไป |
-| Mac ที่ใช้โปรเซสเซอร์ Intel | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 ขึ้นไป |
+| Windows | `MediaGrabber_Setup_v2.6.2.exe` | Windows 10 หรือ 11 |
+| Mac ที่ใช้ชิป Apple (M1 ขึ้นไป) | `MediaGrabber_v2.6.2_Mac_Apple.dmg` | macOS 13 ขึ้นไป |
+| Mac ที่ใช้โปรเซสเซอร์ Intel | `MediaGrabber_v2.6.2_Mac_Intel.dmg` | macOS 12 ขึ้นไป |
 
 ไฟล์ทั้งหมดอยู่ที่ [หน้ารุ่นที่เผยแพร่](https://github.com/TGGSIO/MediaGrabber/releases/latest)
 
@@ -139,16 +139,16 @@ MediaGrabber เป็นแอปบนคอมพิวเตอร์สำ�
 ค่า SHA-256 ของแต่ละไฟล์อยู่ในหน้ารุ่นที่เผยแพร่ วิธีเทียบกับไฟล์ของคุณ:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.2.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.2_Mac_Apple.dmg
 ```
 
 ### อัปเดต
 
-แอปจะมองหาเวอร์ชันใหม่ทุกครั้งที่เปิด บน Windows ให้คลิก **ติดตั้ง** แอปจะปิด อัปเดต แล้วเปิดใหม่ บน Mac จะเปิดหน้าดาวน์โหลด การตั้งค่าและประวัติยังอยู่ครบ
+แอปจะมองหาเวอร์ชันใหม่ทุกครั้งที่เปิด หากคลิก **ไว้ทีหลัง** แอปจะไม่เตือนเรื่องเวอร์ชันนั้นอีกหนึ่งสัปดาห์ บน Windows ให้คลิก **ติดตั้ง** แอปจะปิด อัปเดต แล้วเปิดใหม่ บน Mac จะเปิดหน้าดาวน์โหลด การตั้งค่าและประวัติยังอยู่ครบ
 
 yt-dlp ซึ่งเป็นเครื่องยนต์ดาวน์โหลด จะอัปเดตตัวเองเบื้องหลัง
 

@@ -320,6 +320,18 @@ def launch(hours, auto=True):
 check("relancée 2 h après : nouvelle version proposée", launch(2) == (["app"], "9.9.9", False), launch(2))
 check("relancée 13 h après : yt-dlp aussi", launch(13) == (["yt-dlp", "app"], "9.9.9", True))
 check("vérification automatique coupée : rien", launch(13, False) == ([], None, False))
+# « Plus tard » : la même version ne se représente qu'une semaine après, une plus récente tout de suite
+quiet = lambda: (launch(2), app._update_state["offer"]["quiet"])[1]
+check("jamais refusée : message", quiet() is False)
+app.update_later(); check("refusée : plus de message au lancement suivant", quiet() is True)
+check("refusée : toujours proposée dans les Réglages", app._update_state["offer"]["version"] == "9.9.9" and app._update_state["kind"] == "ok")
+def refused(days, v="9.9.9"): app._save_config(update_later={"version": v, "time": time.time() - days * 86400})
+refused(6.9); check("6 jours après : pas de message", quiet() is True)
+refused(7.1); check("une semaine après : message", quiet() is False)
+refused(-3); check("horloge reculée : message", quiet() is False)
+refused(1, "9.9.8"); check("version plus récente que la refusée : message", quiet() is False)
+app._save_config(update_later="abîmé"); check("réglage abîmé : message", quiet() is False)
+refused(1); st = run_check(None, fake_rel); check("vérification demandée à la main : message", st["offer"]["quiet"] is False)
 ytdlp_update.check_and_download, app_update.latest_release = saved
 
 # ── Qualités réelles ────────────────────────────────────────────────────────

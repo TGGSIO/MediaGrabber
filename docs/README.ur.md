@@ -111,9 +111,9 @@
 
 | کمپیوٹر | فائل | کیا چاہیے |
 |---|---|---|
-| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.1.exe</code> | Windows 10 یا 11 |
-| Apple چپ والا Mac (M1 یا نیا) | <code dir="ltr">MediaGrabber&#95;v2.6.1&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا نیا |
-| Intel پروسیسر والا Mac | <code dir="ltr">MediaGrabber&#95;v2.6.1&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا نیا |
+| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.2.exe</code> | Windows 10 یا 11 |
+| Apple چپ والا Mac (M1 یا نیا) | <code dir="ltr">MediaGrabber&#95;v2.6.2&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا نیا |
+| Intel پروسیسر والا Mac | <code dir="ltr">MediaGrabber&#95;v2.6.2&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا نیا |
 
 تمام فائلیں [ریلیز صفحے](https://github.com/TGGSIO/MediaGrabber/releases/latest) پر ہیں۔
 
@@ -143,7 +143,7 @@
 <div dir="ltr">
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.2.exe
 ```
 
 </div>
@@ -151,14 +151,14 @@ Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 <div dir="ltr">
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.2_Mac_Apple.dmg
 ```
 
 </div>
 
 ### اپ ڈیٹ
 
-ایپ ہر بار کھلنے پر نیا نسخہ تلاش کرتی ہے۔ Windows پر **انسٹال کریں** پر کلک کریں: ایپ بند ہو کر اپ ڈیٹ ہوتی اور دوبارہ کھلتی ہے۔ Mac پر ڈاؤن لوڈ صفحہ کھلتا ہے۔ آپ کی ترتیبات اور تاریخ برقرار رہتی ہیں۔
+ایپ ہر بار کھلنے پر نیا نسخہ تلاش کرتی ہے۔ اگر آپ **بعد میں** پر کلک کریں تو یہ ایک ہفتے تک اس نسخے کا دوبارہ ذکر نہیں کرتی۔ Windows پر **انسٹال کریں** پر کلک کریں: ایپ بند ہو کر اپ ڈیٹ ہوتی اور دوبارہ کھلتی ہے۔ Mac پر ڈاؤن لوڈ صفحہ کھلتا ہے۔ آپ کی ترتیبات اور تاریخ برقرار رہتی ہیں۔
 
 ڈاؤن لوڈ انجن yt-dlp پس منظر میں خود اپ ڈیٹ ہوتا ہے۔
 

@@ -231,7 +231,11 @@ def scenario(host):
     named("#g-updates", js("return T.u_check")); check("vérifier : tout est à jour", wait("document.querySelector('#g-updates').textContent.includes(T.u_ok)"))
     app_update.latest_release = lambda: {"version": "9.9.9", "notes": "Nouveautés d'essai", "page": "https://exemple.invalid", "asset_url": ""}
     named("#g-updates", js("return T.u_check")); check("nouvelle version proposée dans la fenêtre", wait("sheet.open && sheet.textContent.includes(T.u_new_src)")); check("message court, dans la langue de l'app", js("return sheet.querySelector('p').textContent === T.u_new_src && !sheet.textContent.includes('essai')")); shot("mise-a-jour")
-    js("document.querySelector('#sheet .btn').click()"); time.sleep(.2); check("Plus tard", not js("return sheet.open"))
+    js("document.querySelector('#sheet .btn').click()"); time.sleep(.3); check("Plus tard", not js("return sheet.open"))
+    check("Plus tard : retenu", (storage.load_json(paths.CONFIG_FILE, {}).get("update_later") or {}).get("version") == "9.9.9")
+    app_update.latest_release = lambda: {"version": "9.9.10", "page": "https://exemple.invalid", "asset_url": ""}
+    e._save_config(update_later={"version": "9.9.10", "time": time.time()}); e.check_updates()
+    check("déjà refusée : dans les Réglages, sans message", wait("document.querySelector('#g-updates').textContent.includes('9.9.10')") and (time.sleep(.6) or not js("return sheet.open")))
     ytdlp_update.check_and_download, app_update.latest_release, app_update.enabled = keep
     sw = js("return document.querySelector('#g-updates .sw').getAttribute('aria-checked')"); click("#g-updates .sw"); time.sleep(.3); check("mises à jour automatiques : interrupteur", str(e.settings()["auto_update"]).lower() != sw)
     named("#g-help", js("return T.h_open")); check("revoir le guide", wait("sheet.open")); js("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))"); time.sleep(.2)

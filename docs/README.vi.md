@@ -109,9 +109,9 @@ Các dịch vụ có bảo vệ như Netflix, Disney+ hay Prime Video không ho�
 
 | Máy tính | Tệp | Bạn cần |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 hoặc 11 |
-| Mac có chip Apple (M1 trở lên) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 trở lên |
-| Mac có bộ xử lý Intel | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 trở lên |
+| Windows | `MediaGrabber_Setup_v2.6.2.exe` | Windows 10 hoặc 11 |
+| Mac có chip Apple (M1 trở lên) | `MediaGrabber_v2.6.2_Mac_Apple.dmg` | macOS 13 trở lên |
+| Mac có bộ xử lý Intel | `MediaGrabber_v2.6.2_Mac_Intel.dmg` | macOS 12 trở lên |
 
 Tất cả các tệp ở [trang phát hành](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ Tất cả các tệp ở [trang phát hành](https://github.com/TGGSIO/MediaGra
 Mã SHA-256 của mỗi tệp có trên trang phát hành. Để so sánh với tệp của bạn:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.2.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.2_Mac_Apple.dmg
 ```
 
 ### Cập nhật
 
-Ứng dụng tìm phiên bản mới mỗi lần mở. Trên Windows, nhấp **Cài đặt**: ứng dụng đóng, cập nhật rồi mở lại. Trên Mac, trang tải sẽ mở ra. Cài đặt và lịch sử của bạn được giữ nguyên.
+Ứng dụng tìm phiên bản mới mỗi lần mở. Nếu bạn nhấp **Để sau**, ứng dụng sẽ không nhắc lại phiên bản đó trong một tuần. Trên Windows, nhấp **Cài đặt**: ứng dụng đóng, cập nhật rồi mở lại. Trên Mac, trang tải sẽ mở ra. Cài đặt và lịch sử của bạn được giữ nguyên.
 
 yt-dlp, bộ máy tải, tự cập nhật trong nền.
 

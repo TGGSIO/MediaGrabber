@@ -195,7 +195,7 @@ function popup(options, current, pick, label, short) {
 }
 addEventListener("click", () => closeMenu());
 addEventListener("resize", () => closeMenu());
-addEventListener("keydown", e => { if (e.key === "Escape") { if (openMenu) closeMenu(true); else closeSheet(null); } });
+addEventListener("keydown", e => { if (e.key === "Escape") { if (openMenu) closeMenu(true); else closeSheet(false); } });
 
 function slider(min, max, value, show, save, label) {
   const out = h("span", {class: "num"}), el = h("input", {type: "range", min, max, value, label});

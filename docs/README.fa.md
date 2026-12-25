@@ -111,9 +111,9 @@
 
 | رایانه | فایل | چه لازم دارید |
 |---|---|---|
-| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.1.exe</code> | Windows 10 یا 11 |
-| Mac با تراشهٔ Apple (M1 یا جدیدتر) | <code dir="ltr">MediaGrabber&#95;v2.6.1&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا جدیدتر |
-| Mac با پردازندهٔ Intel | <code dir="ltr">MediaGrabber&#95;v2.6.1&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا جدیدتر |
+| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.2.exe</code> | Windows 10 یا 11 |
+| Mac با تراشهٔ Apple (M1 یا جدیدتر) | <code dir="ltr">MediaGrabber&#95;v2.6.2&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا جدیدتر |
+| Mac با پردازندهٔ Intel | <code dir="ltr">MediaGrabber&#95;v2.6.2&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا جدیدتر |
 
 همهٔ فایل‌ها در [صفحهٔ نسخه‌ها](https://github.com/TGGSIO/MediaGrabber/releases/latest) هستند.
 
@@ -143,7 +143,7 @@
 <div dir="ltr">
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.2.exe
 ```
 
 </div>
@@ -151,14 +151,14 @@ Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 <div dir="ltr">
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.2_Mac_Apple.dmg
 ```
 
 </div>
 
 ### به‌روزرسانی
 
-برنامه هر بار که باز می‌شود دنبال نسخهٔ تازه می‌گردد. در Windows روی **نصب** کلیک کنید: برنامه بسته، به‌روز و دوباره باز می‌شود. در Mac صفحهٔ دانلود باز می‌شود. تنظیمات و تاریخچهٔ شما می‌ماند.
+برنامه هر بار که باز می‌شود دنبال نسخهٔ تازه می‌گردد. اگر روی **بعداً** کلیک کنید، تا یک هفته دیگر آن نسخه را یادآوری نمی‌کند. در Windows روی **نصب** کلیک کنید: برنامه بسته، به‌روز و دوباره باز می‌شود. در Mac صفحهٔ دانلود باز می‌شود. تنظیمات و تاریخچهٔ شما می‌ماند.
 
 ‏yt-dlp، موتور دانلود، در پس‌زمینه خودش به‌روز می‌شود.
 

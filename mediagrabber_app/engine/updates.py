@@ -56,7 +56,7 @@ class UpdatesMixin:
             self._log(self.t("u_engine_ready").format(v=new_engine))
         if rel:
             self._release = rel
-            self._set_update(self.t("u_new").format(v=rel["version"]), "ok", self._offer(rel))
+            self._set_update(self.t("u_new").format(v=rel["version"]), "ok", {**self._offer(rel), "quiet": not manual and self._refused_lately(rel)})
         elif new_engine:
             self._set_update(self.t("u_engine_ready").format(v=new_engine), "ok")
         elif errors:
@@ -67,6 +67,17 @@ class UpdatesMixin:
     def _offer(self, rel):
         can = bool(getattr(sys, "frozen", False) and is_installed_copy() and rel.get("asset_url"))
         return {"version": rel["version"], "install": can}
+
+    def update_later(self):
+        """« Plus tard » : cette version ne sera plus annoncée pendant une semaine."""
+        if self._release:
+            self._save_config(update_later={"version": self._release["version"], "time": time.time()})
+        return {"ok": True}
+
+    def _refused_lately(self, rel):
+        last = self._config.get("update_later")
+        return (isinstance(last, dict) and last.get("version") == rel["version"]
+                and 0 <= time.time() - last.get("time", 0) < 7 * 86400)
 
     def update_accept(self):
         """Installe la nouvelle version, ou ouvre sa page si cette copie ne peut pas s'installer seule."""
