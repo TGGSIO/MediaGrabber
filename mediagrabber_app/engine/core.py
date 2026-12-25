@@ -109,7 +109,7 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
         threading.Thread(target=self._clip_watch, daemon=True, name="clipboard").start()
         # File retrouvée : titres qui n'étaient pas encore connus en fermant
         self._fill_titles([q["url"] for q in self._queue if q["status"] == "pending" and not q.get("title")])
-        if self._config.get("auto_update", True) and time.time() - self._config.get("last_update_check", 0) > 12 * 3600:
+        if self._config.get("auto_update", True):       # à chaque lancement
             t = threading.Timer(5, self.check_updates); t.daemon = True; t.start()
 
     def close(self):

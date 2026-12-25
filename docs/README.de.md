@@ -109,9 +109,9 @@ Geschützte Dienste wie Netflix, Disney+ oder Prime Video funktionieren nicht un
 
 | Computer | Datei | Du brauchst |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 oder 11 |
-| Mac mit Apple-Chip (M1 oder neuer) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 oder neuer |
-| Mac mit Intel-Prozessor | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 oder neuer |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 oder 11 |
+| Mac mit Apple-Chip (M1 oder neuer) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 oder neuer |
+| Mac mit Intel-Prozessor | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 oder neuer |
 
 Alle Dateien sind auf der [Seite der Versionen](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ Die App startet auf Französisch. Zum Ändern klicke unten links auf **FR** und 
 Die SHA-256-Prüfsumme jeder Datei steht auf der Seite ihrer Version. So vergleichst du sie mit deiner:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### Aktualisieren
 
-Die App sucht beim Öffnen nach einer neuen Version, höchstens alle 12 Stunden. Klicke unter Windows auf **Installieren**: Sie schließt sich, aktualisiert sich und öffnet sich wieder. Auf dem Mac öffnet sie die Downloadseite. Deine Einstellungen und dein Verlauf bleiben erhalten.
+Die App sucht bei jedem Öffnen nach einer neuen Version. Klicke unter Windows auf **Installieren**: Sie schließt sich, aktualisiert sich und öffnet sich wieder. Auf dem Mac öffnet sie die Downloadseite. Deine Einstellungen und dein Verlauf bleiben erhalten.
 
 yt-dlp, das Werkzeug hinter den Downloads, aktualisiert sich von selbst im Hintergrund.
 
@@ -337,7 +337,7 @@ MediaGrabber sammelt nichts: kein Konto, keine Statistiken, keine Werbung. Die A
 |---|---|---|
 | Die Website des Videos | Um es herunterzuladen | Wenn du einen Link einfügst |
 | YouTube | Zum Suchen und um Musik von Spotify und Deezer zu finden | Wenn du suchst oder herunterlädst |
-| GitHub | Um nach Updates zu suchen | Höchstens alle 12 Stunden, abschaltbar |
+| GitHub | Um nach Updates zu suchen | Bei jedem Öffnen der App, abschaltbar |
 | Spotify, Deezer | Um die Titel eines Albums oder einer Playlist zu lesen | Bei deren Links |
 | [LRCLIB](https://lrclib.net) | Um Songtexte zu finden, mit Künstler und Titel | Bei Musik, abschaltbar |
 | [SponsorBlock](https://sponsor.ajay.app) | Um die gesponserten Stellen zu kennen | Nur wenn du es einschaltest |

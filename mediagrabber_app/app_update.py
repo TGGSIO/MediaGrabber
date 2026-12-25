@@ -39,7 +39,6 @@ def latest_release():
                   if a["name"].lower().endswith(".exe") and "setup" in a["name"].lower()), None)
     return {
         "version": tag.lstrip("vV"),
-        "notes": (rel.get("body") or "").strip()[:600],
         "page": rel.get("html_url", ""),
         "asset_url": asset["browser_download_url"] if asset else None,
         "asset_name": asset["name"] if asset else None,

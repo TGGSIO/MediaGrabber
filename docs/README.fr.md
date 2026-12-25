@@ -109,9 +109,9 @@ Les services protégés comme Netflix, Disney+ ou Prime Video ne marchent pas, e
 
 | Ordinateur | Fichier | Il te faut |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 ou 11 |
-| Mac avec une puce Apple (M1 ou plus récent) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 ou plus récent |
-| Mac avec un processeur Intel | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 ou plus récent |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 ou 11 |
+| Mac avec une puce Apple (M1 ou plus récent) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 ou plus récent |
+| Mac avec un processeur Intel | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 ou plus récent |
 
 Tous les fichiers sont sur la [page des versions](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ L'app démarre en français. Pour changer, clique sur **FR** en bas à gauche et
 L'empreinte SHA-256 de chaque fichier est sur la page de sa version. Pour la comparer à la tienne :
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### Mettre à jour
 
-L'app cherche une nouvelle version à l'ouverture, au plus toutes les 12 heures. Sur Windows, clique sur **Installer** : elle se ferme, se met à jour et se rouvre. Sur Mac, elle ouvre la page de téléchargement. Tes réglages et ton historique sont conservés.
+L'app cherche une nouvelle version à chaque ouverture. Sur Windows, clique sur **Installer** : elle se ferme, se met à jour et se rouvre. Sur Mac, elle ouvre la page de téléchargement. Tes réglages et ton historique sont conservés.
 
 yt-dlp, le moteur de téléchargement, se met à jour tout seul en arrière-plan.
 
@@ -337,7 +337,7 @@ MediaGrabber ne récolte rien : pas de compte, pas de statistiques, pas de publi
 |---|---|---|
 | Le site de la vidéo | Pour la télécharger | Quand tu colles un lien |
 | YouTube | Pour chercher, et retrouver les musiques de Spotify et Deezer | Quand tu cherches ou télécharges |
-| GitHub | Pour chercher les mises à jour | Au plus toutes les 12 heures, désactivable |
+| GitHub | Pour chercher les mises à jour | À chaque ouverture de l'app, désactivable |
 | Spotify, Deezer | Pour lire les titres d'un album ou d'une playlist | Avec leurs liens |
 | [LRCLIB](https://lrclib.net) | Pour trouver les paroles, avec l'artiste et le titre | Avec les musiques, désactivable |
 | [SponsorBlock](https://sponsor.ajay.app) | Pour connaître les passages sponsorisés | Seulement si tu l'actives |

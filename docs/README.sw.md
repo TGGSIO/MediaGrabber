@@ -109,9 +109,9 @@ Huduma zilizolindwa kama Netflix, Disney+ au Prime Video hazifanyi kazi, na hazi
 
 | Kompyuta | Faili | Unahitaji |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 au 11 |
-| Mac yenye chipu ya Apple (M1 au mpya zaidi) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 au mpya zaidi |
-| Mac yenye kichakataji cha Intel | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 au mpya zaidi |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 au 11 |
+| Mac yenye chipu ya Apple (M1 au mpya zaidi) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 au mpya zaidi |
+| Mac yenye kichakataji cha Intel | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 au mpya zaidi |
 
 Faili zote ziko kwenye [ukurasa wa matoleo](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ Programu huanza kwa Kifaransa. Ili kubadilisha, bofya **FR** chini kushoto na uc
 Alama ya SHA-256 ya kila faili iko kwenye ukurasa wa toleo lake. Ili kuilinganisha na yako:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### Kusasisha
 
-Programu hutafuta toleo jipya inapofunguka, si zaidi ya mara moja kila saa 12. Kwenye Windows, bofya **Sakinisha**: hujifunga, hujisasisha na kufunguka tena. Kwenye Mac, hufungua ukurasa wa kupakua. Mipangilio na historia yako hubaki.
+Programu hutafuta toleo jipya kila inapofunguliwa. Kwenye Windows, bofya **Sakinisha**: hujifunga, hujisasisha na kufunguka tena. Kwenye Mac, hufungua ukurasa wa kupakua. Mipangilio na historia yako hubaki.
 
 yt-dlp, injini ya kupakua, hujisasisha yenyewe chinichini.
 
@@ -337,7 +337,7 @@ MediaGrabber haikusanyi chochote: hakuna akaunti, hakuna takwimu, hakuna matanga
 |---|---|---|
 | Tovuti ya video | Kuipakua | Unapobandika kiungo |
 | YouTube | Kutafuta, na kupata muziki wa Spotify na Deezer | Unapotafuta au kupakua |
-| GitHub | Kutafuta masasisho | Si zaidi ya mara moja kila saa 12, inaweza kuzimwa |
+| GitHub | Kutafuta masasisho | Kila programu inapofunguliwa, inaweza kuzimwa |
 | Spotify, Deezer | Kusoma majina ya albamu au orodha ya kucheza | Kwa viungo vyao |
 | [LRCLIB](https://lrclib.net) | Kupata mashairi, kwa msanii na jina | Kwa muziki, inaweza kuzimwa |
 | [SponsorBlock](https://sponsor.ajay.app) | Kujua sehemu za wadhamini | Ukiiwasha tu |

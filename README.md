@@ -109,9 +109,9 @@ Protected services such as Netflix, Disney+ or Prime Video do not work, and will
 
 | Computer | File | You need |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 or 11 |
-| Mac with an Apple chip (M1 or later) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 or later |
-| Mac with an Intel processor | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 or later |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 or 11 |
+| Mac with an Apple chip (M1 or later) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 or later |
+| Mac with an Intel processor | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 or later |
 
 All the files are on the [Releases page](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ The app starts in French. To change it, click **FR** at the bottom left and choo
 The SHA-256 fingerprint of each file is on its release page. To compare it with yours:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### Update
 
-The app looks for a new version when it opens, at most every 12 hours. On Windows, click **Install**: it closes, updates and reopens. On a Mac, it opens the download page. Your settings and history are kept.
+The app looks for a new version each time it opens. On Windows, click **Install**: it closes, updates and reopens. On a Mac, it opens the download page. Your settings and history are kept.
 
 yt-dlp, the download engine, updates by itself in the background.
 
@@ -337,7 +337,7 @@ MediaGrabber collects nothing: no account, no statistics, no advertising. It onl
 |---|---|---|
 | The site of the video | To download it | When you paste a link |
 | YouTube | To search, and to find Spotify and Deezer music | When you search or download |
-| GitHub | To look for updates | At most every 12 hours, can be turned off |
+| GitHub | To look for updates | Each time the app opens, can be turned off |
 | Spotify, Deezer | To read the titles of an album or a playlist | With their links |
 | [LRCLIB](https://lrclib.net) | To find lyrics, with the artist and the title | With music, can be turned off |
 | [SponsorBlock](https://sponsor.ajay.app) | To know the sponsored parts | Only if you turn it on |

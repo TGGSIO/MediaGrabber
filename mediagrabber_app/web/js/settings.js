@@ -108,7 +108,7 @@ pages.set = (() => {
   async function offer(o) {
     offered = o.version;
     while (sheet.open || document.querySelector("nav button i")) await new Promise(r => setTimeout(r, 3000));
-    const text = [o.notes, t(o.install ? "u_new_t" : "u_new_src")].filter(Boolean).join("\n\n");
+    const text = t(o.install ? "u_new_t" : "u_new_src");
     if (await alertSheet({title: t("u_new", {v: o.version}), text, ok: t(o.install ? "u_install" : "u_page"), cancel: t("u_later")})) {
       if (o.install) go("set", "updates");
       answer(call("update_accept"));

@@ -111,9 +111,9 @@
 
 | کمپیوٹر | فائل | کیا چاہیے |
 |---|---|---|
-| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.exe</code> | Windows 10 یا 11 |
-| Apple چپ والا Mac (M1 یا نیا) | <code dir="ltr">MediaGrabber&#95;v2.6.0&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا نیا |
-| Intel پروسیسر والا Mac | <code dir="ltr">MediaGrabber&#95;v2.6.0&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا نیا |
+| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.1.exe</code> | Windows 10 یا 11 |
+| Apple چپ والا Mac (M1 یا نیا) | <code dir="ltr">MediaGrabber&#95;v2.6.1&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا نیا |
+| Intel پروسیسر والا Mac | <code dir="ltr">MediaGrabber&#95;v2.6.1&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا نیا |
 
 تمام فائلیں [ریلیز صفحے](https://github.com/TGGSIO/MediaGrabber/releases/latest) پر ہیں۔
 
@@ -143,7 +143,7 @@
 <div dir="ltr">
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 </div>
@@ -151,14 +151,14 @@ Get-FileHash .\MediaGrabber_Setup_v2.6.exe
 <div dir="ltr">
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 </div>
 
 ### اپ ڈیٹ
 
-ایپ کھلنے پر نیا نسخہ تلاش کرتی ہے، زیادہ سے زیادہ ہر 12 گھنٹے میں ایک بار۔ Windows پر **انسٹال کریں** پر کلک کریں: ایپ بند ہو کر اپ ڈیٹ ہوتی اور دوبارہ کھلتی ہے۔ Mac پر ڈاؤن لوڈ صفحہ کھلتا ہے۔ آپ کی ترتیبات اور تاریخ برقرار رہتی ہیں۔
+ایپ ہر بار کھلنے پر نیا نسخہ تلاش کرتی ہے۔ Windows پر **انسٹال کریں** پر کلک کریں: ایپ بند ہو کر اپ ڈیٹ ہوتی اور دوبارہ کھلتی ہے۔ Mac پر ڈاؤن لوڈ صفحہ کھلتا ہے۔ آپ کی ترتیبات اور تاریخ برقرار رہتی ہیں۔
 
 ڈاؤن لوڈ انجن yt-dlp پس منظر میں خود اپ ڈیٹ ہوتا ہے۔
 
@@ -347,7 +347,7 @@ shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
 |---|---|---|
 | ویڈیو کی سائٹ | اسے ڈاؤن لوڈ کرنے کے لیے | جب آپ لنک چسپاں کریں |
 | YouTube | تلاش کرنے اور Spotify اور Deezer کی موسیقی ڈھونڈنے کے لیے | جب آپ تلاش یا ڈاؤن لوڈ کریں |
-| GitHub | اپ ڈیٹ تلاش کرنے کے لیے | زیادہ سے زیادہ ہر 12 گھنٹے میں، بند کیا جا سکتا ہے |
+| GitHub | اپ ڈیٹ تلاش کرنے کے لیے | ہر بار ایپ کھلنے پر، بند کیا جا سکتا ہے |
 | Spotify, Deezer | البم یا پلے لسٹ کے عنوان پڑھنے کے لیے | ان کے لنکس کے ساتھ |
 | [LRCLIB](https://lrclib.net) | فنکار اور عنوان سے گانے کے بول ڈھونڈنے کے لیے | موسیقی کے ساتھ، بند کیا جا سکتا ہے |
 | [SponsorBlock](https://sponsor.ajay.app) | اسپانسر شدہ حصے جاننے کے لیے | صرف جب آپ اسے آن کریں |

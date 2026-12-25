@@ -109,9 +109,9 @@ Netflix、Disney+、Prime Video 等受保护的服务不支持，以后也不会
 
 | 电脑 | 文件 | 系统要求 |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 或 11 |
-| Apple 芯片的 Mac（M1 或更新） | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 或更新版本 |
-| Intel 处理器的 Mac | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 或更新版本 |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 或 11 |
+| Apple 芯片的 Mac（M1 或更新） | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 或更新版本 |
+| Intel 处理器的 Mac | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 或更新版本 |
 
 所有文件都在[发布页面](https://github.com/TGGSIO/MediaGrabber/releases/latest)。
 
@@ -139,16 +139,16 @@ Netflix、Disney+、Prime Video 等受保护的服务不支持，以后也不会
 每个文件的 SHA-256 指纹都在它的发布页面上。要与你的文件比较：
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### 更新
 
-应用打开时会查找新版本，最多每 12 小时一次。在 Windows 上，点击 **安装**：应用会关闭、更新并重新打开。在 Mac 上会打开下载页面。设置和历史记录都会保留。
+应用每次打开时都会查找新版本。在 Windows 上，点击 **安装**：应用会关闭、更新并重新打开。在 Mac 上会打开下载页面。设置和历史记录都会保留。
 
 下载引擎 yt-dlp 会在后台自动更新。
 
@@ -337,7 +337,7 @@ MediaGrabber 不收集任何信息：没有账号，没有统计，没有广告�
 |---|---|---|
 | 视频所在的网站 | 下载视频 | 粘贴链接时 |
 | YouTube | 搜索，以及查找 Spotify 和 Deezer 的音乐 | 搜索或下载时 |
-| GitHub | 查找更新 | 最多每 12 小时一次，可以关闭 |
+| GitHub | 查找更新 | 每次打开应用时，可以关闭 |
 | Spotify, Deezer | 读取专辑或播放列表的标题 | 使用它们的链接时 |
 | [LRCLIB](https://lrclib.net) | 按歌手和标题查找歌词 | 下载音乐时，可以关闭 |
 | [SponsorBlock](https://sponsor.ajay.app) | 获取赞助内容的位置 | 仅在你打开此功能时 |

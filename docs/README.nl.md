@@ -109,9 +109,9 @@ Beveiligde diensten zoals Netflix, Disney+ of Prime Video werken niet, en dat bl
 
 | Computer | Bestand | Je hebt nodig |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 of 11 |
-| Mac met een Apple-chip (M1 of nieuwer) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 of nieuwer |
-| Mac met een Intel-processor | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 of nieuwer |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 of 11 |
+| Mac met een Apple-chip (M1 of nieuwer) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 of nieuwer |
+| Mac met een Intel-processor | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 of nieuwer |
 
 Alle bestanden staan op de [releasepagina](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ De app start in het Frans. Klik linksonder op **FR** om je taal te kiezen.
 De SHA-256-vingerafdruk van elk bestand staat op de releasepagina. Zo vergelijk je hem met die van jou:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### Bijwerken
 
-De app zoekt bij het openen naar een nieuwe versie, hooguit om de 12 uur. Klik in Windows op **Installeren**: de app sluit, werkt zichzelf bij en opent weer. Op een Mac opent de downloadpagina. Je instellingen en geschiedenis blijven behouden.
+De app zoekt bij elke start naar een nieuwe versie. Klik in Windows op **Installeren**: de app sluit, werkt zichzelf bij en opent weer. Op een Mac opent de downloadpagina. Je instellingen en geschiedenis blijven behouden.
 
 yt-dlp, de downloadmotor, werkt zichzelf op de achtergrond bij.
 
@@ -337,7 +337,7 @@ MediaGrabber verzamelt niets: geen account, geen statistieken, geen reclame. Het
 |---|---|---|
 | De site van de video | Om die te downloaden | Als je een link plakt |
 | YouTube | Om te zoeken, en om muziek van Spotify en Deezer te vinden | Als je zoekt of downloadt |
-| GitHub | Om updates te zoeken | Hooguit om de 12 uur, kan uit |
+| GitHub | Om updates te zoeken | Bij elke start van de app, kan uit |
 | Spotify, Deezer | Om de titels van een album of playlist te lezen | Met hun links |
 | [LRCLIB](https://lrclib.net) | Om songteksten te vinden, met de artiest en de titel | Bij muziek, kan uit |
 | [SponsorBlock](https://sponsor.ajay.app) | Om de gesponsorde stukken te kennen | Alleen als je het aanzet |

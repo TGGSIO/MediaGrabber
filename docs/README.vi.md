@@ -109,9 +109,9 @@ Các dịch vụ có bảo vệ như Netflix, Disney+ hay Prime Video không ho�
 
 | Máy tính | Tệp | Bạn cần |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 hoặc 11 |
-| Mac có chip Apple (M1 trở lên) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 trở lên |
-| Mac có bộ xử lý Intel | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 trở lên |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 hoặc 11 |
+| Mac có chip Apple (M1 trở lên) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 trở lên |
+| Mac có bộ xử lý Intel | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 trở lên |
 
 Tất cả các tệp ở [trang phát hành](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ Tất cả các tệp ở [trang phát hành](https://github.com/TGGSIO/MediaGra
 Mã SHA-256 của mỗi tệp có trên trang phát hành. Để so sánh với tệp của bạn:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### Cập nhật
 
-Ứng dụng tìm phiên bản mới khi mở, tối đa 12 giờ một lần. Trên Windows, nhấp **Cài đặt**: ứng dụng đóng, cập nhật rồi mở lại. Trên Mac, trang tải sẽ mở ra. Cài đặt và lịch sử của bạn được giữ nguyên.
+Ứng dụng tìm phiên bản mới mỗi lần mở. Trên Windows, nhấp **Cài đặt**: ứng dụng đóng, cập nhật rồi mở lại. Trên Mac, trang tải sẽ mở ra. Cài đặt và lịch sử của bạn được giữ nguyên.
 
 yt-dlp, bộ máy tải, tự cập nhật trong nền.
 
@@ -337,7 +337,7 @@ MediaGrabber không thu thập gì: không tài khoản, không thống kê, kh�
 |---|---|---|
 | Trang của video | Để tải video | Khi bạn dán liên kết |
 | YouTube | Để tìm kiếm, và tìm nhạc từ Spotify và Deezer | Khi bạn tìm hoặc tải |
-| GitHub | Để tìm bản cập nhật | Tối đa 12 giờ một lần, có thể tắt |
+| GitHub | Để tìm bản cập nhật | Mỗi lần mở ứng dụng, có thể tắt |
 | Spotify, Deezer | Để đọc tên các bài trong album hoặc danh sách phát | Với liên kết của họ |
 | [LRCLIB](https://lrclib.net) | Để tìm lời bài hát, theo nghệ sĩ và tên bài | Với nhạc, có thể tắt |
 | [SponsorBlock](https://sponsor.ajay.app) | Để biết các đoạn được tài trợ | Chỉ khi bạn bật |

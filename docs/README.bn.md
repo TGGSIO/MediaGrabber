@@ -109,9 +109,9 @@ Netflix, Disney+ বা Prime Video-র মতো সুরক্ষিত স�
 
 | কম্পিউটার | ফাইল | যা লাগবে |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 বা 11 |
-| Apple চিপের Mac (M1 বা পরের) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 বা পরের |
-| Intel প্রসেসরের Mac | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 বা পরের |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 বা 11 |
+| Apple চিপের Mac (M1 বা পরের) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 বা পরের |
+| Intel প্রসেসরের Mac | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 বা পরের |
 
 সব ফাইল [রিলিজ পাতায়](https://github.com/TGGSIO/MediaGrabber/releases/latest) আছে।
 
@@ -139,16 +139,16 @@ Netflix, Disney+ বা Prime Video-র মতো সুরক্ষিত স�
 প্রতিটি ফাইলের SHA-256 ছাপ তার রিলিজ পাতায় আছে। আপনার ফাইলের সঙ্গে মেলাতে:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### হালনাগাদ
 
-অ্যাপ খোলার সময় নতুন সংস্করণ খোঁজে, বড়জোর প্রতি 12 ঘণ্টায় একবার। Windows-এ **ইনস্টল করুন** ক্লিক করুন: অ্যাপ বন্ধ হয়ে হালনাগাদ হয় ও আবার খোলে। Mac-এ ডাউনলোড পাতা খোলে। আপনার সেটিংস ও ইতিহাস থেকে যায়।
+অ্যাপ প্রতিবার খোলার সময় নতুন সংস্করণ খোঁজে। Windows-এ **ইনস্টল করুন** ক্লিক করুন: অ্যাপ বন্ধ হয়ে হালনাগাদ হয় ও আবার খোলে। Mac-এ ডাউনলোড পাতা খোলে। আপনার সেটিংস ও ইতিহাস থেকে যায়।
 
 ডাউনলোড ইঞ্জিন yt-dlp আড়ালে নিজেই হালনাগাদ হয়।
 
@@ -337,7 +337,7 @@ MediaGrabber কিছুই সংগ্রহ করে না: অ্যা�
 |---|---|---|
 | ভিডিওর সাইট | সেটি ডাউনলোড করতে | লিংক পেস্ট করলে |
 | YouTube | খুঁজতে, এবং Spotify ও Deezer-এর গান পেতে | খুঁজলে বা ডাউনলোড করলে |
-| GitHub | হালনাগাদ খুঁজতে | বড়জোর প্রতি 12 ঘণ্টায়, বন্ধ করা যায় |
+| GitHub | হালনাগাদ খুঁজতে | প্রতিবার অ্যাপ খোলার সময়, বন্ধ করা যায় |
 | Spotify, Deezer | অ্যালবাম বা প্লেলিস্টের শিরোনাম পড়তে | তাদের লিংকের সঙ্গে |
 | [LRCLIB](https://lrclib.net) | শিল্পী ও শিরোনাম দিয়ে গানের কথা খুঁজতে | গানের সঙ্গে, বন্ধ করা যায় |
 | [SponsorBlock](https://sponsor.ajay.app) | স্পনসর করা অংশ জানতে | শুধু আপনি চালু করলে |

@@ -109,9 +109,9 @@ Hindi gumagana, at hindi gagana, ang mga protektadong serbisyo gaya ng Netflix, 
 
 | Computer | File | Kailangan mo |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 o 11 |
-| Mac na may Apple chip (M1 o mas bago) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 o mas bago |
-| Mac na may Intel processor | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 o mas bago |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 o 11 |
+| Mac na may Apple chip (M1 o mas bago) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 o mas bago |
+| Mac na may Intel processor | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 o mas bago |
 
 Nasa [page ng mga release](https://github.com/TGGSIO/MediaGrabber/releases/latest) ang lahat ng file.
 
@@ -139,16 +139,16 @@ Nagsisimula sa French ang app. Para palitan, i-click ang **FR** sa ibabang kaliw
 Nasa page ng release ang SHA-256 fingerprint ng bawat file. Para ihambing ito sa iyo:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### Pag-update
 
-Naghahanap ang app ng bagong bersyon kapag binuksan, hindi lalampas sa isang beses kada 12 oras. Sa Windows, i-click ang **I-install**: magsasara ito, mag-a-update at bubukas ulit. Sa Mac, bubuksan nito ang page ng download. Mananatili ang mga setting at kasaysayan mo.
+Naghahanap ang app ng bagong bersyon tuwing binubuksan. Sa Windows, i-click ang **I-install**: magsasara ito, mag-a-update at bubukas ulit. Sa Mac, bubuksan nito ang page ng download. Mananatili ang mga setting at kasaysayan mo.
 
 Kusang nag-a-update sa background ang yt-dlp, ang makinang nagda-download.
 
@@ -337,7 +337,7 @@ Walang kinokolekta ang MediaGrabber: walang account, walang estadistika, walang 
 |---|---|---|
 | Ang site ng video | Para i-download ito | Kapag nag-paste ka ng link |
 | YouTube | Para maghanap, at mahanap ang musika ng Spotify at Deezer | Kapag naghahanap o nagda-download ka |
-| GitHub | Para maghanap ng mga update | Hindi lalampas sa isang beses kada 12 oras, puwedeng i-off |
+| GitHub | Para maghanap ng mga update | Tuwing binubuksan ang app, puwedeng i-off |
 | Spotify, Deezer | Para basahin ang mga pamagat ng album o playlist | Kapag gamit ang kanilang mga link |
 | [LRCLIB](https://lrclib.net) | Para mahanap ang lyrics, gamit ang artist at pamagat | Kapag musika, puwedeng i-off |
 | [SponsorBlock](https://sponsor.ajay.app) | Para malaman ang mga bahaging may sponsor | Kung i-on mo lang |

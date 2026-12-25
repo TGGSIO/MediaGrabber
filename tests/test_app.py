@@ -1,5 +1,5 @@
 """Tests automatiques de MediaGrabber (APPDATA redirigé : la vraie config n'est pas touchée)."""
-import os, sys, json, tempfile, urllib.request, time
+import os, sys, json, tempfile, urllib.request, time, threading
 
 SANDBOX = tempfile.mkdtemp(prefix="mg_test_")
 os.environ["APPDATA"] = SANDBOX
@@ -299,11 +299,27 @@ def run_check(engine, release):
 check("tout est à jour", run_check(None, None)["text"] == app.t("u_ok") and cfg()["last_update_check"] > 0)
 check("nouveau yt-dlp", "2099" in run_check("2099.1", None)["text"])
 check("échec de vérification", run_check(OSError("réseau"), None)["kind"] == "error")
-fake_rel = {"version": "9.9.9", "notes": "n", "page": "https://exemple.invalid", "asset_url": None}
+fake_rel = {"version": "9.9.9", "page": "https://exemple.invalid", "asset_url": None}
 st = run_check(None, fake_rel); check("nouvelle version proposée", st["offer"]["version"] == "9.9.9" and st["offer"]["install"] is False)
 web = []; updates_mod.webbrowser.open = web.append
 app._is_downloading = True; check("pas de mise à jour pendant un téléchargement", app.update_accept()["code"] == "u_busy" and not web); app._is_downloading = False
 app.update_accept(); check("page de la nouvelle version", web == ["https://exemple.invalid"])
+# Au lancement : l'app est vérifiée à chaque fois, yt-dlp une fois par demi-journée, et rien si le réglage est coupé
+from mediagrabber_app.engine import core as core_mod
+class NowTimer(threading.Thread):
+    def __init__(self, delay, fn): super().__init__(target=fn, daemon=True)
+def launch(hours, auto=True):
+    seen = []; ytdlp_update.check_and_download = lambda *a, **k: seen.append("yt-dlp"); app_update.latest_release = lambda: seen.append("app") or fake_rel
+    app._save_config(last_update_check=time.time() - hours * 3600, auto_update=auto); app._set_update("")
+    keep = core_mod.threading.Timer, app._warm_up, app._clip_watch, app._extension_refresh
+    core_mod.threading.Timer = NowTimer; app._warm_up = app._clip_watch = app._extension_refresh = lambda: None
+    before = cfg()["last_update_check"]
+    try: app.start(); time.sleep(0.5)
+    finally: core_mod.threading.Timer, app._warm_up, app._clip_watch, app._extension_refresh = keep
+    return seen, (app._update_state["offer"] or {}).get("version"), cfg()["last_update_check"] > before
+check("relancée 2 h après : nouvelle version proposée", launch(2) == (["app"], "9.9.9", False), launch(2))
+check("relancée 13 h après : yt-dlp aussi", launch(13) == (["yt-dlp", "app"], "9.9.9", True))
+check("vérification automatique coupée : rien", launch(13, False) == ([], None, False))
 ytdlp_update.check_and_download, app_update.latest_release = saved
 
 # ── Qualités réelles ────────────────────────────────────────────────────────

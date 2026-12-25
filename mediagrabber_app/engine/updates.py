@@ -31,14 +31,16 @@ class UpdatesMixin:
             return False
         self._update_checking = True
         if manual: self._set_update(self.t("u_checking"), "work")
-        threading.Thread(target=self._check_work, daemon=True, name="update-check").start()
+        threading.Thread(target=self._check_work, args=(manual,), daemon=True, name="update-check").start()
         return True
 
-    def _check_work(self):
+    def _check_work(self, manual=False):
         new_engine = rel = None; errors = []
+        # yt-dlp : deux fois par jour suffisent. L'application : à chaque fois.
+        engine = manual or time.time() - self._config.get("last_update_check", 0) > 12 * 3600
         try:
             try:
-                new_engine = ytdlp_update.check_and_download()
+                if engine: new_engine = ytdlp_update.check_and_download()
             except Exception as e:
                 log.warning("Mise à jour yt-dlp impossible : %s", e); errors.append(f"yt-dlp : {e}")
             if app_update.enabled():
@@ -46,7 +48,7 @@ class UpdatesMixin:
                     rel = app_update.latest_release()
                 except Exception as e:
                     log.warning("Vérification de version impossible : %s", e); errors.append(f"MediaGrabber : {e}")
-            if not errors:
+            if engine and not errors:
                 self._save_config(last_update_check=time.time())
         finally:
             self._update_checking = False
@@ -64,7 +66,7 @@ class UpdatesMixin:
 
     def _offer(self, rel):
         can = bool(getattr(sys, "frozen", False) and is_installed_copy() and rel.get("asset_url"))
-        return {"version": rel["version"], "notes": rel.get("notes") or "", "install": can}
+        return {"version": rel["version"], "install": can}
 
     def update_accept(self):
         """Installe la nouvelle version, ou ouvre sa page si cette copie ne peut pas s'installer seule."""

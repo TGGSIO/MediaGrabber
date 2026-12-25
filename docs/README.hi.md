@@ -109,9 +109,9 @@ Netflix, Disney+ या Prime Video जैसी सुरक्षित से
 
 | कंप्यूटर | फ़ाइल | आपको चाहिए |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 या 11 |
-| Apple चिप वाला Mac (M1 या बाद का) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 या बाद का |
-| Intel प्रोसेसर वाला Mac | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 या बाद का |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 या 11 |
+| Apple चिप वाला Mac (M1 या बाद का) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 या बाद का |
+| Intel प्रोसेसर वाला Mac | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 या बाद का |
 
 सभी फ़ाइलें [रिलीज़ पेज](https://github.com/TGGSIO/MediaGrabber/releases/latest) पर हैं।
 
@@ -139,16 +139,16 @@ Netflix, Disney+ या Prime Video जैसी सुरक्षित से
 हर फ़ाइल का SHA-256 फ़िंगरप्रिंट उसके रिलीज़ पेज पर है। अपनी फ़ाइल से मिलाने के लिए:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### अपडेट
 
-ऐप खुलने पर नया संस्करण खोजता है, ज़्यादा से ज़्यादा हर 12 घंटे में एक बार। Windows पर **इंस्टॉल करें** पर क्लिक करें: ऐप बंद होकर अपडेट होता है और फिर खुलता है। Mac पर डाउनलोड पेज खुलता है। आपकी सेटिंग और इतिहास बने रहते हैं।
+ऐप हर बार खुलने पर नया संस्करण खोजता है। Windows पर **इंस्टॉल करें** पर क्लिक करें: ऐप बंद होकर अपडेट होता है और फिर खुलता है। Mac पर डाउनलोड पेज खुलता है। आपकी सेटिंग और इतिहास बने रहते हैं।
 
 डाउनलोड करने वाला इंजन yt-dlp पीछे ही पीछे अपने आप अपडेट होता है।
 
@@ -337,7 +337,7 @@ MediaGrabber कुछ भी इकट्ठा नहीं करता: न 
 |---|---|---|
 | वीडियो की साइट | उसे डाउनलोड करने के लिए | जब आप लिंक चिपकाते हैं |
 | YouTube | खोजने और Spotify तथा Deezer का संगीत ढूँढने के लिए | जब आप खोजते या डाउनलोड करते हैं |
-| GitHub | अपडेट खोजने के लिए | ज़्यादा से ज़्यादा हर 12 घंटे में, बंद किया जा सकता है |
+| GitHub | अपडेट खोजने के लिए | हर बार ऐप खुलने पर, बंद किया जा सकता है |
 | Spotify, Deezer | एल्बम या प्लेलिस्ट के शीर्षक पढ़ने के लिए | उनके लिंक के साथ |
 | [LRCLIB](https://lrclib.net) | कलाकार और शीर्षक से गीत के बोल ढूँढने के लिए | संगीत के साथ, बंद किया जा सकता है |
 | [SponsorBlock](https://sponsor.ajay.app) | प्रायोजित हिस्से जानने के लिए | सिर्फ़ जब आप इसे चालू करें |

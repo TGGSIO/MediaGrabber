@@ -109,9 +109,9 @@ Los servicios protegidos como Netflix, Disney+ o Prime Video no funcionan, ni fu
 
 | Ordenador | Archivo | Necesitas |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 u 11 |
-| Mac con chip de Apple (M1 o posterior) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 o posterior |
-| Mac con procesador Intel | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 o posterior |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 u 11 |
+| Mac con chip de Apple (M1 o posterior) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 o posterior |
+| Mac con procesador Intel | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 o posterior |
 
 Todos los archivos están en la [página de versiones](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ La app empieza en francés. Para cambiarlo, haz clic en **FR** abajo a la izquie
 La huella SHA-256 de cada archivo está en la página de su versión. Para compararla con la tuya:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### Actualizar
 
-La app busca una versión nueva al abrirse, como mucho cada 12 horas. En Windows, haz clic en **Instalar**: se cierra, se actualiza y se vuelve a abrir. En Mac, abre la página de descarga. Tus ajustes y tu historial se conservan.
+La app busca una versión nueva cada vez que se abre. En Windows, haz clic en **Instalar**: se cierra, se actualiza y se vuelve a abrir. En Mac, abre la página de descarga. Tus ajustes y tu historial se conservan.
 
 yt-dlp, el motor de descarga, se actualiza solo en segundo plano.
 
@@ -337,7 +337,7 @@ MediaGrabber no recopila nada: sin cuenta, sin estadísticas, sin publicidad. So
 |---|---|---|
 | El sitio del vídeo | Para descargarlo | Cuando pegas un enlace |
 | YouTube | Para buscar, y encontrar la música de Spotify y Deezer | Cuando buscas o descargas |
-| GitHub | Para buscar actualizaciones | Como mucho cada 12 horas, se puede desactivar |
+| GitHub | Para buscar actualizaciones | Cada vez que se abre la app, se puede desactivar |
 | Spotify, Deezer | Para leer los títulos de un álbum o una lista | Con sus enlaces |
 | [LRCLIB](https://lrclib.net) | Para encontrar las letras, con el artista y el título | Con la música, se puede desactivar |
 | [SponsorBlock](https://sponsor.ajay.app) | Para conocer las partes patrocinadas | Solo si lo activas |

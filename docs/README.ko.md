@@ -109,9 +109,9 @@ Netflix, Disney+, Prime Video 같은 보호된 서비스는 작동하지 않으�
 
 | 컴퓨터 | 파일 | 필요한 것 |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 또는 11 |
-| Apple 칩이 있는 Mac(M1 이상) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 이상 |
-| Intel 프로세서가 있는 Mac | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 이상 |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 또는 11 |
+| Apple 칩이 있는 Mac(M1 이상) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 이상 |
+| Intel 프로세서가 있는 Mac | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 이상 |
 
 모든 파일은 [릴리스 페이지](https://github.com/TGGSIO/MediaGrabber/releases/latest)에 있습니다.
 
@@ -139,16 +139,16 @@ Netflix, Disney+, Prime Video 같은 보호된 서비스는 작동하지 않으�
 각 파일의 SHA-256 값은 릴리스 페이지에 있습니다. 내 파일과 비교하려면:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### 업데이트
 
-앱을 열 때 새 버전을 찾습니다. 최대 12시간에 한 번입니다. Windows에서는 **설치** 버튼을 누르면 앱이 닫히고 업데이트된 뒤 다시 열립니다. Mac에서는 다운로드 페이지가 열립니다. 설정과 기록은 그대로 유지됩니다.
+앱을 열 때마다 새 버전을 찾습니다. Windows에서는 **설치** 버튼을 누르면 앱이 닫히고 업데이트된 뒤 다시 열립니다. Mac에서는 다운로드 페이지가 열립니다. 설정과 기록은 그대로 유지됩니다.
 
 다운로드 엔진인 yt-dlp는 백그라운드에서 스스로 업데이트됩니다.
 
@@ -337,7 +337,7 @@ MediaGrabber는 아무것도 수집하지 않습니다. 계정도, 통계도, �
 |---|---|---|
 | 동영상이 있는 사이트 | 동영상을 다운로드하려고 | 링크를 붙여넣을 때 |
 | YouTube | 검색하고, Spotify와 Deezer 음악을 찾으려고 | 검색하거나 다운로드할 때 |
-| GitHub | 업데이트를 찾으려고 | 최대 12시간에 한 번, 끌 수 있음 |
+| GitHub | 업데이트를 찾으려고 | 앱을 열 때마다, 끌 수 있음 |
 | Spotify, Deezer | 앨범이나 재생목록의 제목을 읽으려고 | 해당 링크를 쓸 때 |
 | [LRCLIB](https://lrclib.net) | 아티스트와 제목으로 가사를 찾으려고 | 음악일 때, 끌 수 있음 |
 | [SponsorBlock](https://sponsor.ajay.app) | 스폰서 구간을 알려고 | 직접 켰을 때만 |

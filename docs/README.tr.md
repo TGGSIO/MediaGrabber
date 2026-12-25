@@ -109,9 +109,9 @@ Netflix, Disney+ veya Prime Video gibi korumalı hizmetler çalışmaz, çalış
 
 | Bilgisayar | Dosya | Gerekenler |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 veya 11 |
-| Apple çipli Mac (M1 veya sonrası) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 veya sonrası |
-| Intel işlemcili Mac | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 veya sonrası |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 veya 11 |
+| Apple çipli Mac (M1 veya sonrası) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 veya sonrası |
+| Intel işlemcili Mac | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 veya sonrası |
 
 Bütün dosyalar [sürümler sayfasında](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ Uygulama Fransızca başlar. Değiştirmek için sol alttaki **FR** düğmesine 
 Her dosyanın SHA-256 parmak izi sürüm sayfasındadır. Sizinkiyle karşılaştırmak için:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### Güncelleme
 
-Uygulama açılışta, en fazla 12 saatte bir yeni sürüm arar. Windows'ta **Yükle** düğmesine tıklayın: kapanır, güncellenir ve yeniden açılır. Mac'te indirme sayfası açılır. Ayarlarınız ve geçmişiniz korunur.
+Uygulama her açılışta yeni sürüm arar. Windows'ta **Yükle** düğmesine tıklayın: kapanır, güncellenir ve yeniden açılır. Mac'te indirme sayfası açılır. Ayarlarınız ve geçmişiniz korunur.
 
 İndirme motoru yt-dlp arka planda kendiliğinden güncellenir.
 
@@ -337,7 +337,7 @@ MediaGrabber hiçbir şey toplamaz: hesap yok, istatistik yok, reklam yok. Yaln�
 |---|---|---|
 | Videonun sitesi | Onu indirmek için | Bir bağlantı yapıştırdığınızda |
 | YouTube | Aramak ve Spotify ile Deezer müziklerini bulmak için | Arama yaptığınızda veya indirdiğinizde |
-| GitHub | Güncellemeleri aramak için | En fazla 12 saatte bir, kapatılabilir |
+| GitHub | Güncellemeleri aramak için | Uygulama her açıldığında, kapatılabilir |
 | Spotify, Deezer | Bir albümün veya oynatma listesinin başlıklarını okumak için | Onların bağlantılarıyla |
 | [LRCLIB](https://lrclib.net) | Sanatçı ve başlıkla şarkı sözlerini bulmak için | Müzikte, kapatılabilir |
 | [SponsorBlock](https://sponsor.ajay.app) | Sponsorlu bölümleri öğrenmek için | Yalnızca açarsanız |

@@ -111,9 +111,9 @@
 
 | الحاسوب | الملف | ما تحتاجه |
 |---|---|---|
-| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.exe</code> | Windows 10 أو 11 |
-| Mac بشريحة Apple (M1 أو أحدث) | <code dir="ltr">MediaGrabber&#95;v2.6.0&#95;Mac&#95;Apple.dmg</code> | macOS 13 أو أحدث |
-| Mac بمعالج Intel | <code dir="ltr">MediaGrabber&#95;v2.6.0&#95;Mac&#95;Intel.dmg</code> | macOS 12 أو أحدث |
+| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.1.exe</code> | Windows 10 أو 11 |
+| Mac بشريحة Apple (M1 أو أحدث) | <code dir="ltr">MediaGrabber&#95;v2.6.1&#95;Mac&#95;Apple.dmg</code> | macOS 13 أو أحدث |
+| Mac بمعالج Intel | <code dir="ltr">MediaGrabber&#95;v2.6.1&#95;Mac&#95;Intel.dmg</code> | macOS 12 أو أحدث |
 
 كل الملفات موجودة في [صفحة الإصدارات](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -143,7 +143,7 @@
 <div dir="ltr">
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 </div>
@@ -151,14 +151,14 @@ Get-FileHash .\MediaGrabber_Setup_v2.6.exe
 <div dir="ltr">
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 </div>
 
 ### التحديث
 
-يبحث التطبيق عن إصدار جديد عند فتحه، مرة كل 12 ساعة على الأكثر. في Windows انقر على **تثبيت**: يُغلق التطبيق ويُحدّث ثم يُفتح من جديد. في Mac تُفتح صفحة التنزيل. تبقى إعداداتك وسجلك.
+يبحث التطبيق عن إصدار جديد عند كل فتح. في Windows انقر على **تثبيت**: يُغلق التطبيق ويُحدّث ثم يُفتح من جديد. في Mac تُفتح صفحة التنزيل. تبقى إعداداتك وسجلك.
 
 يُحدّث محرك التنزيل yt-dlp نفسه في الخلفية.
 
@@ -347,7 +347,7 @@ shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
 |---|---|---|
 | موقع الفيديو | لتنزيله | عندما تلصق رابطًا |
 | YouTube | للبحث، وللعثور على موسيقى Spotify وDeezer | عندما تبحث أو تنزّل |
-| GitHub | للبحث عن تحديثات | مرة كل 12 ساعة على الأكثر، ويمكن إيقافه |
+| GitHub | للبحث عن تحديثات | عند كل فتح للتطبيق، ويمكن إيقافه |
 | Spotify, Deezer | لقراءة عناوين ألبوم أو قائمة تشغيل | مع روابطهما |
 | [LRCLIB](https://lrclib.net) | للعثور على كلمات الأغاني حسب الفنان والعنوان | مع الموسيقى، ويمكن إيقافه |
 | [SponsorBlock](https://sponsor.ajay.app) | لمعرفة المقاطع الدعائية | فقط إذا فعّلت ذلك |

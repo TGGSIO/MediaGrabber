@@ -109,9 +109,9 @@ Netflix、Disney+、Prime Video などの保護されたサービスには対応
 
 | パソコン | ファイル | 必要なもの |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 または 11 |
-| Apple チップの Mac（M1 以降） | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 以降 |
-| Intel プロセッサの Mac | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 以降 |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 または 11 |
+| Apple チップの Mac（M1 以降） | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 以降 |
+| Intel プロセッサの Mac | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 以降 |
 
 すべてのファイルは[リリースページ](https://github.com/TGGSIO/MediaGrabber/releases/latest)にあります。
 
@@ -139,16 +139,16 @@ Netflix、Disney+、Prime Video などの保護されたサービスには対応
 各ファイルの SHA-256 値はリリースページにあります。手元のファイルと比べるには：
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### 更新
 
-アプリは起動時に新しいバージョンを確認します（最大で 12 時間に 1 回）。Windows では **インストール** をクリックすると、アプリが閉じて更新され、再び開きます。Mac ではダウンロードページが開きます。設定と履歴は残ります。
+アプリは起動するたびに新しいバージョンを確認します。Windows では **インストール** をクリックすると、アプリが閉じて更新され、再び開きます。Mac ではダウンロードページが開きます。設定と履歴は残ります。
 
 ダウンロードエンジンの yt-dlp は、バックグラウンドで自動更新されます。
 
@@ -337,7 +337,7 @@ MediaGrabber は何も収集しません。アカウントも統計も広告も�
 |---|---|---|
 | 動画のサイト | 動画をダウンロードするため | リンクを貼り付けたとき |
 | YouTube | 検索と、Spotify や Deezer の曲を探すため | 検索またはダウンロードのとき |
-| GitHub | 更新を確認するため | 最大で 12 時間に 1 回。オフにできます |
+| GitHub | 更新を確認するため | アプリを起動するたび。オフにできます |
 | Spotify, Deezer | アルバムやプレイリストの曲名を読み取るため | それらのリンクを使うとき |
 | [LRCLIB](https://lrclib.net) | アーティスト名と曲名で歌詞を探すため | 音楽のとき。オフにできます |
 | [SponsorBlock](https://sponsor.ajay.app) | スポンサー部分を知るため | オンにした場合のみ |

@@ -109,9 +109,9 @@ Chronione serwisy, takie jak Netflix, Disney+ czy Prime Video, nie działają i 
 
 | Komputer | Plik | Wymagania |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.exe` | Windows 10 lub 11 |
-| Mac z układem Apple (M1 lub nowszy) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 lub nowszy |
-| Mac z procesorem Intel | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 lub nowszy |
+| Windows | `MediaGrabber_Setup_v2.6.1.exe` | Windows 10 lub 11 |
+| Mac z układem Apple (M1 lub nowszy) | `MediaGrabber_v2.6.1_Mac_Apple.dmg` | macOS 13 lub nowszy |
+| Mac z procesorem Intel | `MediaGrabber_v2.6.1_Mac_Intel.dmg` | macOS 12 lub nowszy |
 
 Wszystkie pliki są na [stronie wydań](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,16 +139,16 @@ Aplikacja uruchamia się po francusku. Aby to zmienić, kliknij **FR** w lewym d
 Odcisk SHA-256 każdego pliku jest na stronie jego wydania. Aby porównać go ze swoim:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.1_Mac_Apple.dmg
 ```
 
 ### Aktualizacja
 
-Aplikacja szuka nowej wersji przy otwarciu, najwyżej co 12 godzin. W Windows kliknij **Zainstaluj**: aplikacja zamknie się, zaktualizuje i otworzy ponownie. Na Macu otworzy stronę pobierania. Ustawienia i historia zostają zachowane.
+Aplikacja szuka nowej wersji przy każdym otwarciu. W Windows kliknij **Zainstaluj**: aplikacja zamknie się, zaktualizuje i otworzy ponownie. Na Macu otworzy stronę pobierania. Ustawienia i historia zostają zachowane.
 
 yt-dlp, silnik pobierania, aktualizuje się sam w tle.
 
@@ -337,7 +337,7 @@ MediaGrabber niczego nie zbiera: bez konta, bez statystyk, bez reklam. Łączy s
 |---|---|---|
 | Strona z filmem | Aby go pobrać | Gdy wklejasz link |
 | YouTube | Aby szukać i znaleźć muzykę ze Spotify i Deezera | Gdy szukasz lub pobierasz |
-| GitHub | Aby szukać aktualizacji | Najwyżej co 12 godzin, można wyłączyć |
+| GitHub | Aby szukać aktualizacji | Przy każdym otwarciu aplikacji, można wyłączyć |
 | Spotify, Deezer | Aby odczytać tytuły albumu lub playlisty | Przy ich linkach |
 | [LRCLIB](https://lrclib.net) | Aby znaleźć teksty piosenek po wykonawcy i tytule | Przy muzyce, można wyłączyć |
 | [SponsorBlock](https://sponsor.ajay.app) | Aby poznać fragmenty sponsorowane | Tylko po włączeniu |

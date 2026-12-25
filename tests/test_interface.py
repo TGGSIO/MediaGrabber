@@ -230,7 +230,7 @@ def scenario(host):
     ytdlp_update.check_and_download = lambda *a, **k: None; app_update.enabled = lambda: True; app_update.latest_release = lambda: None
     named("#g-updates", js("return T.u_check")); check("vérifier : tout est à jour", wait("document.querySelector('#g-updates').textContent.includes(T.u_ok)"))
     app_update.latest_release = lambda: {"version": "9.9.9", "notes": "Nouveautés d'essai", "page": "https://exemple.invalid", "asset_url": ""}
-    named("#g-updates", js("return T.u_check")); check("nouvelle version proposée dans la fenêtre", wait("sheet.open && sheet.textContent.includes('9.9.9') && sheet.textContent.includes('essai')")); shot("mise-a-jour")
+    named("#g-updates", js("return T.u_check")); check("nouvelle version proposée dans la fenêtre", wait("sheet.open && sheet.textContent.includes(T.u_new_src)")); check("message court, dans la langue de l'app", js("return sheet.querySelector('p').textContent === T.u_new_src && !sheet.textContent.includes('essai')")); shot("mise-a-jour")
     js("document.querySelector('#sheet .btn').click()"); time.sleep(.2); check("Plus tard", not js("return sheet.open"))
     ytdlp_update.check_and_download, app_update.latest_release, app_update.enabled = keep
     sw = js("return document.querySelector('#g-updates .sw').getAttribute('aria-checked')"); click("#g-updates .sw"); time.sleep(.3); check("mises à jour automatiques : interrupteur", str(e.settings()["auto_update"]).lower() != sw)
