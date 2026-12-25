@@ -24,50 +24,88 @@
   </picture>
 </p>
 
-## Incolla un link, o scrivi solo un titolo
+## Indice
 
-Incolla un link e l'app mostra il titolo, la durata e le qualità disponibili. Non hai il link? Scrivi un titolo e scegli il video tra i risultati. Poi scegli video (MP4, fino a 2K) o audio (MP3, WAV, M4A) e fai clic su Scarica.
+- [Presentazione](#presentazione)
+- [Funzioni](#funzioni)
+- [Siti supportati](#siti-supportati)
+- [Installazione](#installazione)
+- [Guida all'uso](#guida-alluso)
+- [Estensione per il browser](#estensione-per-il-browser)
+- [Spotify e Deezer](#spotify-e-deezer)
+- [Impostazioni](#impostazioni)
+- [Formati](#formati)
+- [Risoluzione dei problemi](#risoluzione-dei-problemi)
+- [Privacy e sicurezza](#privacy-e-sicurezza)
+- [Domande](#domande)
+- [Per gli sviluppatori](#per-gli-sviluppatori)
+- [Segnalare un problema](#segnalare-un-problema)
+- [Ringraziamenti](#ringraziamenti)
+- [Licenza e note legali](#licenza-e-note-legali)
 
-## Tieni solo la parte che ti serve
+## Presentazione
 
-Attiva "Tieni solo una clip", poi trascina sulle immagini del video, scegli un capitolo o scrivi i tempi. Puoi prendere più clip dallo stesso video: ognuna diventa un file.
+MediaGrabber è un'applicazione per computer che salva video e musica. Incolla un link, o scrivi un titolo, scegli il formato e fai clic su Scarica. Tutto avviene in una sola finestra, senza riga di comando e senza altro da installare.
 
-<p align="center"><img src="docs/images/it/clip.webp" width="820" alt="Scegliere una clip trascinando sulle immagini del video"></p>
+Si basa su [yt-dlp](https://github.com/yt-dlp/yt-dlp), lo strumento di riferimento per scaricare dal web, e lo tiene aggiornato da sola. È per questo che funziona con più di 1.000 siti.
 
-## Metti in coda tutto quello che vuoi
+- **Semplice**: un link, un pulsante, un file. Tutto il resto è facoltativo.
+- **Gratuita e aperta**: niente pubblicità, niente account, nessuna versione a pagamento. Tutto il codice è qui.
+- **Privata**: non viene raccolto nulla. La cronologia e le impostazioni restano sul tuo computer.
+- **Sei lingue**: italiano, inglese, francese, spagnolo, tedesco e portoghese (Brasile).
 
-Aggiungi link uno dopo l'altro o importa un elenco intero. Metti in pausa un download e riprendilo più tardi, anche dopo aver chiuso l'app: la coda resta. Se qualcosa non riesce, basta un clic per riprovare.
+### Novità della versione 2.6
 
-<p align="center"><img src="docs/images/it/queue.webp" width="820" alt="La coda dei download, con il tema scuro"></p>
+- MediaGrabber ora funziona su **Mac**, con chip Apple o processore Intel.
+- Un'**estensione per il browser** invia i video all'app con un clic.
+- I download si possono **mettere in pausa e riprendere**, anche dopo aver chiuso l'app.
+- Puoi scegliere la **lingua dell'audio** quando un video ne ha più di una.
+- Le **dirette** si possono registrare.
+- L'app è disponibile in **sei lingue**.
 
-## Invia i video dal tuo browser
+L'elenco delle modifiche di ogni versione è nella [pagina delle versioni](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
-Con l'estensione per Chrome, Edge e Brave, appare un pulsante quando passi il mouse su un video di YouTube, Twitch, TikTok, X, Instagram, Vimeo e altri. Un clic e il video è nell'app. Funziona anche il clic destro su un link.
+## Funzioni
 
-<p align="center"><img src="docs/images/it/extension.webp" width="820" alt="Il pulsante Scarica dell'estensione su un video"></p>
-
-## Converti i tuoi file, ritrova i tuoi download
-
-| Converti | Cronologia |
+| Scaricare | |
 |---|---|
-| Trascina dei file o una cartella intera e scegli il formato. | Cerca, filtra, apri la cartella o scarica di nuovo. |
-| ![Converti](docs/images/it/convert.webp) | ![Cronologia](docs/images/it/history.webp) |
+| Video | MP4, da 480p alla migliore qualità offerta dal video, fino al 4K |
+| Audio | MP3 (320 o 192 kbps), WAV o M4A, con titolo, artista e copertina |
+| Ricerca | Scrivi un titolo e scegli il video tra i risultati di YouTube |
+| Playlist e album | Tutto insieme, o solo i brani che selezioni, in una cartella dedicata |
+| Estratti | Conserva una o più parti, scelte trascinando, per capitolo o per tempo |
+| Dirette | Registrale e fermati quando vuoi |
+| Lingua dell'audio | Scegli la versione doppiata o quella originale |
+| Sottotitoli | Francese e inglese, salvati accanto al video |
+| Testi | Aggiunti all'MP3 e salvati in un file sincronizzato |
+| Parti sponsorizzate | Tagliate dai video di YouTube, se vuoi |
 
-## E inoltre
+| Organizzare | |
+|---|---|
+| Coda | Conservata quando chiudi l'app, con pausa, ripresa e nuovo tentativo |
+| Cronologia | Ricerca, filtri, nuovo download, esportazione |
+| Conversione | 11 tipi di file accettati, 9 formati di uscita, una cartella intera in una volta |
+| Telefono | Invia il file al telefono con un codice QR |
+| Estensione per il browser | Un pulsante sui video in Chrome, Edge e Brave |
+| Aspetto | Chiaro o scuro, tre colori |
 
-- **Playlist e album**: prendi tutto o spunta solo i brani che vuoi. La volta dopo si scaricano solo le novità.
-- **Spotify e Deezer**: ogni brano viene cercato e scaricato da YouTube Music, con la sua copertina.
-- **Testi**: aggiunti alla tua musica e salvati in un file sincronizzato, grazie a [LRCLIB](https://lrclib.net).
-- **Dirette**: registrale e fermati quando vuoi. Il video resta.
-- **Sottotitoli e lingua dell'audio**: sceglili quando un video ne offre più di uno.
-- **Parti sponsorizzate**: toglile dai video di YouTube, grazie a [SponsorBlock](https://sponsor.ajay.app) (facoltativo).
-- **Telefono**: scansiona un codice QR per avere il file sul telefono, con lo stesso Wi-Fi.
-- **Sei lingue**: italiano, inglese, francese, spagnolo, tedesco e portoghese. Tema chiaro o scuro, con più colori.
-- **Sempre aggiornata**: su Windows l'app si aggiorna da sola. Su Mac ti avvisa quando esce una nuova versione.
+## Siti supportati
 
-## Installare
+| Sito | Che cosa funziona |
+|---|---|
+| YouTube, YouTube Music | Video, Shorts, playlist, album, dirette, ricerca |
+| Spotify | Brani, album e playlist, con una chiave gratuita ([come fare](#spotify)) |
+| Deezer | Brani, album e playlist, senza account |
+| TikTok, Instagram, Facebook, X, Reddit | Video pubblici |
+| Twitch | Dirette, trasmissioni passate e clip |
+| Vimeo, Dailymotion, Bilibili | Video |
+| Più di 1.000 altri | Vedi l'[elenco completo](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) |
 
-Trovi tutto nella [pagina delle versioni](https://github.com/TGGSIO/MediaGrabber/releases/latest). Prendi il file adatto al tuo computer:
+La musica di Spotify e Deezer non viene presa da questi servizi: ogni brano viene cercato su YouTube Music e scaricato da lì.
+
+I servizi protetti come Netflix, Disney+ o Prime Video non funzionano, e non funzioneranno. Inoltre i siti cambiano spesso: se uno smette di funzionare, di solito basta un aggiornamento di yt-dlp.
+
+## Installazione
 
 | Computer | File | Ti serve |
 |---|---|---|
@@ -75,59 +113,290 @@ Trovi tutto nella [pagina delle versioni](https://github.com/TGGSIO/MediaGrabber
 | Mac con chip Apple (M1 o successivo) | `MediaGrabber_v2.6.0_Mac_Apple.dmg` | macOS 13 o successivo |
 | Mac con processore Intel | `MediaGrabber_v2.6.0_Mac_Intel.dmg` | macOS 12 o successivo |
 
-**Windows**: avvia il file, scegli la lingua e segui i passaggi. Non servono i diritti di amministratore.
+Tutti i file sono nella [pagina delle versioni](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
-**Mac**: apri il file, trascina MediaGrabber in Applicazioni e aprilo da quella cartella. Per sapere quale Mac hai: menu Apple, "Informazioni su questo Mac".
+### Windows
 
-> **Un avviso la prima volta?** È normale: l'app non è firmata, perché un certificato si paga ogni anno.
-> - Su Windows, fai clic su "Ulteriori informazioni" e poi su "Esegui comunque".
-> - Su Mac, apri Impostazioni di Sistema, "Privacy e sicurezza", scorri in basso e fai clic su "Apri comunque".
+1. Scarica il file e aprilo.
+2. Scegli la tua lingua: l'app userà la stessa.
+3. Segui i passaggi. Non servono i diritti di amministratore.
 
-**Estensione per il browser**: nell'app, apri Impostazioni, "Estensione per il browser", fai clic su Installa e segui i quattro passaggi.
+> **"PC protetto da Windows"?** È normale: il programma di installazione non è firmato, perché un certificato si paga ogni anno. Fai clic su "Ulteriori informazioni" e poi su "Esegui comunque".
+
+L'app usa WebView2, un componente gratuito di Microsoft già presente su Windows 11 e sulla maggior parte dei PC con Windows 10. Se manca, l'app apre la sua pagina di download.
+
+### Mac
+
+1. Guarda quale Mac hai: menu Apple, "Informazioni su questo Mac".
+2. Scarica il file corrispondente e aprilo.
+3. Trascina MediaGrabber in Applicazioni e aprilo da quella cartella.
+4. macOS lo blocca la prima volta, perché l'app non è firmata da Apple. Apri Impostazioni di Sistema, "Privacy e sicurezza", scorri in basso e fai clic su "Apri comunque".
+
+L'app si avvia in francese. Per cambiare, fai clic su **FR** in basso a sinistra e scegli la tua lingua.
+
+### Verificare il file scaricato
+
+L'impronta SHA-256 di ogni file è nella pagina della sua versione. Per confrontarla con la tua:
+
+```powershell
+Get-FileHash .\MediaGrabber_Setup_v2.6.exe
+```
+
+```bash
+shasum -a 256 MediaGrabber_v2.6.0_Mac_Apple.dmg
+```
+
+### Aggiornare
+
+L'app cerca una nuova versione all'apertura, al massimo ogni 12 ore. Su Windows, fai clic su **Installa**: si chiude, si aggiorna e si riapre. Su Mac, apre la pagina di download. Le impostazioni e la cronologia vengono conservate.
+
+yt-dlp, il motore di download, si aggiorna da solo in background.
+
+### Disinstallare
+
+- **Windows**: Impostazioni, "App", "App installate", MediaGrabber, "Disinstalla".
+- **Mac**: trascina MediaGrabber da Applicazioni al Cestino.
+
+I file scaricati restano dove sono. Anche le impostazioni e la cronologia: per cancellarle, elimina la cartella indicata in [Dove si trovano i tuoi dati](#dove-si-trovano-i-tuoi-dati).
+
+## Guida all'uso
+
+### Scaricare un video o un brano
+
+1. Copia il link del video nel tuo browser.
+2. In **Scarica**, fai clic su **Incolla**. L'app mostra il titolo, la durata e le qualità disponibili.
+3. Scegli video o audio, poi la qualità. L'app ricorda la tua scelta.
+4. Controlla la cartella nella riga **Salva in**. All'inizio è la cartella Download.
+5. Fai clic su **Scarica**. Alla fine, **Apri la cartella** ti porta al file.
+
+Se hai già scaricato questo link, l'app te lo dice e ti mostra la cartella.
+
+### Cercare senza link
+
+Scrivi un titolo al posto del link, poi premi Invio. Fai clic su un risultato per scegliere il formato.
+
+<p align="center"><img src="docs/images/it/search.webp" width="760" alt="Risultati di ricerca per un titolo"></p>
+
+### Playlist e album
+
+Incolla il link della playlist. All'inizio viene scaricato tutto, in una cartella con il nome della playlist. Per una playlist di YouTube, fai clic su **Scegli** per selezionare solo i brani che vuoi.
+
+Se scarichi di nuovo la stessa playlist più tardi, vengono aggiunti solo i brani nuovi.
+
+<p align="center"><img src="docs/images/it/playlist.webp" width="760" alt="Scelta dei brani di una playlist"></p>
+
+### Conservare solo un estratto
+
+1. Attiva **Tieni solo una clip**.
+2. Scrivi l'inizio e la fine, per esempio `80`, `1:20` o `1:02:03`. Oppure fai clic su **Immagini** e trascina sulle immagini del video. Se il video ha dei capitoli, puoi anche sceglierne uno.
+3. Per un secondo estratto, fai clic su **Aggiungi un'altra clip**. Ogni estratto diventa un file.
+
+<p align="center"><img src="docs/images/it/clip.webp" width="760" alt="Scelta di un estratto trascinando sulle immagini del video"></p>
+
+### Coda, pausa e ripresa
+
+Fai clic su **Aggiungi alla coda** per preparare più download, poi su **Scarica tutto**. Puoi anche fare clic su **Importa un elenco di link** per aggiungere un file di testo con un link per riga.
+
+Il pulsante di pausa ferma un download senza perdere ciò che è già arrivato. La coda viene conservata quando chiudi l'app: puoi finire il giorno dopo. **Riprova quelli falliti** rilancia tutto ciò che non è riuscito.
+
+Gli estratti e le dirette non si possono mettere in pausa.
+
+<p align="center"><img src="docs/images/it/queue.webp" width="760" alt="La coda dei download, in modalità scura"></p>
+
+### Dirette e lingua dell'audio
+
+- **Diretta**: incolla il suo link e fai clic su **Registra la diretta**. Fai clic su **Ferma e conserva** quando vuoi: il video viene conservato.
+- **Lingua dell'audio**: quando un video ne ha più di una, compare una riga **Lingua dell'audio**. All'inizio è scelta la versione originale.
+
+### Convertire file
+
+In **Converti**, trascina dei file o una cartella intera, scegli il formato e fai clic su **Converti**. I file di partenza non vengono modificati.
+
+Se nella cartella di destinazione c'è già un file con lo stesso nome del risultato, viene sostituito. I file del tuo elenco non vengono mai sovrascritti.
+
+<p align="center"><img src="docs/images/it/convert.webp" width="760" alt="La scheda Converti con quattro file"></p>
+
+### Cronologia
+
+**Cronologia** conserva l'elenco dei tuoi download. Puoi cercare, filtrare per tipo o per sito, aprire la cartella, scaricare di nuovo, o esportare tutto in un file CSV che si apre con Excel. Cancellare la cronologia non elimina i tuoi file.
+
+<p align="center"><img src="docs/images/it/history.webp" width="760" alt="La scheda Cronologia"></p>
+
+### Inviare al telefono
+
+Alla fine di un download, fai clic su **Invia al telefono** e scansiona il codice con il telefono. I due dispositivi devono essere sulla stessa rete Wi-Fi. Sono accessibili solo i file appena scaricati, a un indirizzo difficile da indovinare, finché non fai clic su **Interrompi la condivisione**.
+
+<p align="center"><img src="docs/images/it/phone.webp" width="760" alt="Il codice QR mostrato dopo un download"></p>
+
+### Scorciatoie
+
+| Azione | Come |
+|---|---|
+| Cercare, o confermare | Invio |
+| Cancellare il link, chiudere un menu | Esc |
+| Spostare l'inizio o la fine di un estratto di 1 secondo | Frecce su e giù, o la rotellina del mouse |
+| Spostarlo di 10 secondi | Maiusc con le frecce |
+| Aggiungere link | Trascina un link o un file di testo sulla finestra |
+| Convertire file | Trascina video, musica o una cartella sulla finestra |
+
+## Estensione per il browser
+
+Un pulsante compare quando passi il mouse su un video di YouTube, Twitch, TikTok, X, Instagram, Facebook, Reddit, Vimeo, Dailymotion o Bilibili. Un clic invia il video a MediaGrabber, che si apre da solo se è chiuso.
+
+<p align="center"><img src="docs/images/it/extension.webp" width="760" alt="Il pulsante dell'estensione su un video"></p>
+
+**Per installarla** in Chrome, Edge o Brave:
+
+1. Nell'app, apri **Impostazioni**, **Estensione per il browser**, e fai clic su **Installa**. Si apre una finestra con una cartella chiamata "Extension MediaGrabber".
+2. Nel tuo browser, scrivi `chrome://extensions` nella barra degli indirizzi.
+3. Attiva la "Modalità sviluppatore" in quella pagina.
+4. Trascina la cartella sulla pagina.
+
+**Altri due modi di usarla:**
+
+- Clic destro su un link o una pagina, poi **Scarica con MediaGrabber**.
+- Fai clic sull'icona di MediaGrabber nella barra del browser: **Apri in MediaGrabber** ti lascia scegliere il formato, **Scarica subito** usa l'ultimo. Lì puoi anche nascondere il pulsante sui video.
+
+L'estensione passa solo il link all'app sul tuo computer. Non invia nulla su internet.
+
+## Spotify e Deezer
+
+### Spotify
+
+Spotify richiede una chiave gratuita. Si crea una sola volta, in 2 minuti:
+
+1. Apri la [pagina di Spotify per sviluppatori](https://developer.spotify.com/dashboard) e accedi.
+2. Fai clic su "Create app" e dai un nome, per esempio MediaGrabber.
+3. In "Redirect URI", scrivi `http://localhost:8888/callback`
+4. Copia il Client ID e il Client Secret in **Impostazioni**, **Spotify**.
+
+Poi incolla il link di un brano, un album o una playlist. La musica arriva in MP3, con la copertina. Su Mac, i link di Spotify richiedono un chip Apple.
+
+### Deezer
+
+Niente da configurare: incolla il link di un brano, un album o una playlist. Se alcuni brani non si trovano, l'app li elenca in un file di testo, nella stessa cartella.
+
+## Impostazioni
+
+<p align="center"><img src="docs/images/it/settings.webp" width="760" alt="La scheda Impostazioni"></p>
+
+| Impostazione | A che cosa serve | All'inizio |
+|---|---|---|
+| **Tema**, **Colore** | Chiaro o scuro, blu, verde o blu scuro | Scuro, blu |
+| **Lingua** | Lingua dell'app | Quella dell'installazione |
+| **Sottotitoli** | Sottotitoli in francese e inglese, solo ufficiali o anche automatici | Nessuno |
+| **Velocità massima** | Limita i download, da 1 a 20 MB/s | Illimitata |
+| **Playlist: scarica solo le novità** | Salta i brani che hai già | Attivo |
+| **Aggiungi i testi alla musica** | Cerca il testo di ogni canzone | Attivo |
+| **Proponi i link copiati** | Propone di scaricare un link appena lo copi | Attivo (Mac: disattivato) |
+| **Togli le parti sponsorizzate** | Toglie le parti segnalate su SponsorBlock | Disattivato |
+| **Usa l'accesso del browser** | Usa il tuo accesso per i video che lo richiedono | Nessuno |
+| **Brani scaricati insieme** | Brani di Deezer scaricati insieme, da 1 a 10 | 3 |
+| **Controlla automaticamente** | Cerca nuove versioni dell'app e di yt-dlp | Attivo |
+
+## Formati
+
+| Scaricare | Da sapere |
+|---|---|
+| MP4, qualità migliore | La qualità più alta del video, fino al 4K. Il file può essere pesante |
+| MP4 1440p, 1080p, 720p, 480p | Se questa qualità non esiste, l'app prende la più vicina al di sotto e te lo dice |
+| MP3 320 o 192 kbps | Funziona ovunque |
+| M4A | Più leggero dell'MP3 a parità di qualità |
+| WAV | File pesante, per il montaggio. Non migliora l'audio originale |
+
+| Convertire | Formati |
+|---|---|
+| Da | MP4, MKV, WEBM, AVI, MOV, MP3, M4A, WAV, FLAC, OGG, OPUS |
+| A | MP3, MP4, WAV, M4A, AVI, MKV, WEBM, OGG, FLAC |
+
+## Risoluzione dei problemi
+
+| Problema | Soluzione |
+|---|---|
+| YouTube chiede l'accesso, o ti scambia per un bot | In **Impostazioni**, **YouTube**, attiva **Usa l'accesso del browser** e scegli il browser in cui hai effettuato l'accesso. Firefox è il più affidabile |
+| L'accesso del browser non può essere letto | Chiudi del tutto il browser, o scegli Firefox o un file cookies.txt |
+| Un download non riesce | Riprova. Poi, in **Impostazioni**, **Aggiornamenti**, fai clic su **Controlla ora** e riavvia l'app |
+| Un video non si apre, o non ha l'audio | Il tuo lettore non conosce il suo formato. Aprilo con [VLC](https://www.videolan.org), o convertilo in MP4 nell'app |
+| I link di Spotify non funzionano | Controlla la chiave in **Impostazioni**, **Spotify** |
+| Il pulsante dell'estensione non compare | Ricarica la pagina. Poi controlla che sia attivo, facendo clic sull'icona di MediaGrabber nel browser |
+| L'estensione dice che l'app non risponde | Apri l'app, poi **Impostazioni**, **Estensione per il browser**, e fai di nuovo clic su **Installa** |
+| Il telefono non apre la pagina | Collega i due dispositivi alla stessa rete Wi-Fi, e consenti MediaGrabber se il firewall di Windows lo chiede |
+
+Se il problema continua, [segnalalo](#segnalare-un-problema).
+
+## Privacy e sicurezza
+
+MediaGrabber non raccoglie nulla: niente account, niente statistiche, niente pubblicità. Contatta solo questi servizi:
+
+| Servizio | Perché | Quando |
+|---|---|---|
+| Il sito del video | Per scaricarlo | Quando incolli un link |
+| YouTube | Per cercare, e trovare la musica di Spotify e Deezer | Quando cerchi o scarichi |
+| GitHub | Per cercare gli aggiornamenti | Al massimo ogni 12 ore, si può disattivare |
+| Spotify, Deezer | Per leggere i titoli di un album o di una playlist | Con i loro link |
+| [LRCLIB](https://lrclib.net) | Per trovare i testi, con l'artista e il titolo | Con la musica, si può disattivare |
+| [SponsorBlock](https://sponsor.ajay.app) | Per conoscere le parti sponsorizzate | Solo se lo attivi |
+
+### Dove si trovano i tuoi dati
+
+| Computer | Impostazioni, cronologia e registri |
+|---|---|
+| Windows | `%APPDATA%\MediaGrabber` |
+| Mac | `~/Library/Application Support/MediaGrabber` |
+
+La tua chiave Spotify è conservata in questa cartella e serve solo con Spotify. È cifrata su Windows, ma non su Mac.
 
 ## Domande
 
 <details>
-<summary>Dove finiscono i miei file?</summary>
+<summary>È davvero gratuita?</summary>
 
-Nella tua cartella Download. Puoi sceglierne un'altra prima di ogni download, alla riga "Salva in".
-
-</details>
-
-<details>
-<summary>YouTube mi chiede di accedere. Cosa faccio?</summary>
-
-In Impostazioni, sezione YouTube, attiva "Usa l'accesso del browser" e scegli il browser in cui hai effettuato l'accesso a YouTube.
+Sì. Non ci sono versioni a pagamento, pubblicità o richieste di donazioni nell'app.
 
 </details>
 
 <details>
-<summary>Cosa serve per Spotify?</summary>
+<summary>È legale?</summary>
 
-Una chiave gratuita di Spotify, da creare una sola volta in 2 minuti: l'app ti spiega come nelle Impostazioni. Su Mac, i link Spotify richiedono un chip Apple. YouTube Music e Deezer funzionano senza chiave.
-
-</details>
-
-<details>
-<summary>Cosa invia l'app su internet?</summary>
-
-MediaGrabber non raccoglie nulla su di te: nessun account, nessuna statistica. Contatta solo i siti da cui scarichi, GitHub per cercare gli aggiornamenti, [LRCLIB](https://lrclib.net) per i testi e [SponsorBlock](https://sponsor.ajay.app) se attivi questa opzione. L'estensione passa i link solo all'app sul tuo computer.
-
-La tua chiave Spotify resta sul tuo computer. Su Windows è cifrata, su Mac no.
+L'app è uno strumento. Conta ciò che scarichi: i tuoi video, contenuti liberi o contenuti che hai il permesso di salvare non sono un problema. Il diritto d'autore e le condizioni di ogni sito restano validi, e cambiano da un paese all'altro.
 
 </details>
 
 <details>
-<summary>Windows dice che manca WebView2</summary>
+<summary>Perché il mio antivirus o Windows mostra un avviso?</summary>
 
-È un componente gratuito di Microsoft, già presente in Windows 11 e nella maggior parte dei PC con Windows 10. Se manca, l'app apre la pagina per scaricarlo.
+Perché l'app non è firmata e finora l'hanno scaricata in pochi. Puoi leggere tutto il codice qui, creare l'app da te, o confrontare l'impronta del tuo file con quella della pagina della versione.
+
+</details>
+
+<details>
+<summary>Esiste una versione per Android, iPhone o Linux?</summary>
+
+No. MediaGrabber esiste solo per Windows e Mac.
+
+</details>
+
+<details>
+<summary>Posso cambiare lingua più tardi?</summary>
+
+Sì. Fai clic sulle due lettere in basso a sinistra nella finestra, anche durante un download.
 
 </details>
 
 ## Per gli sviluppatori
 
-<details>
-<summary>Avviare dal codice sorgente</summary>
+L'app è scritta in Python. La sua finestra mostra una pagina web locale, grazie a [pywebview](https://pywebview.flowrl.com), che parla con il motore.
+
+```mermaid
+flowchart LR
+  E[Estensione per il browser] -->|link| M
+  P[Interfaccia<br>HTML, CSS, JavaScript] <--> M[Motore<br>Python]
+  M --> Y[yt-dlp e Deno]
+  M --> S[spotDL]
+  M --> F[FFmpeg]
+```
+
+### Avviare dal codice sorgente
 
 Servono Windows 10 o 11 e Python 3.10 o successivo.
 
@@ -141,51 +410,70 @@ python download_deno.py
 python mediagrabber.py
 ```
 
-Su Mac usa `python3` e avvia `download_mac.py` al posto dei tre script `download_`.
+Su Mac, usa `python3`, e avvia `download_mac.py` al posto dei tre script `download_`.
 
-</details>
+### Creare i programmi di installazione
 
-<details>
-<summary>Creare gli installer</summary>
+| Comando | Risultato |
+|---|---|
+| `build.bat` | L'app per Windows, in `dist\MediaGrabber\` |
+| `build_installer.bat` | Il programma di installazione per Windows, in `installer_output\` (richiede [Inno Setup](https://jrsoftware.org/isinfo.php)) |
+| `bash build_mac.sh` | L'app per Mac e il suo file `.dmg`, su un Mac |
+| `python build_extension.py` | I file dell'estensione |
 
-- `build.bat` crea l'app in `dist\MediaGrabber\`.
-- `build_installer.bat` crea l'installer in `installer_output\` (usa Inno Setup).
-- Su Mac, `bash build_mac.sh` crea l'app e il suo file `.dmg` in `installer_output/`.
-- `python build_extension.py` crea i file dell'estensione.
+### Test
 
-</details>
+`lancer_tests.bat` esegue più di 500 controlli: interfaccia, coda, lingue, conversione, aggiornamenti e veri download da YouTube. Usa cartelle temporanee, quindi le tue impostazioni e la tua cronologia non vengono toccate. Serve una connessione a internet.
 
-<details>
-<summary>Avviare i test</summary>
+La versione per Mac viene creata e provata sui Mac di GitHub, con `.github/workflows/mac.yml`.
 
-Avvia `lancer_tests.bat`: oltre 500 controlli su interfaccia, coda, lingue, aggiornamenti e download reali da YouTube. Usa una configurazione temporanea: le tue impostazioni e la tua cronologia non vengono toccate. Serve una connessione a internet.
-
-</details>
-
-<details>
-<summary>Struttura del progetto</summary>
+### Organizzazione del progetto
 
 ```
-mediagrabber.py            punto di ingresso
-mediagrabber_app/          codice dell'app (dati, aggiornamenti, testi)
-mediagrabber_app/langues/  traduzioni
-mediagrabber_app/engine/   download, conversione, cronologia, impostazioni
-mediagrabber_app/window/   la finestra dell'app (Windows e Mac)
-mediagrabber_app/web/      l'interfaccia (HTML, CSS, JavaScript)
-extension/                 l'estensione per il browser
-tests/                     test automatici
+mediagrabber.py             punto di ingresso
+mediagrabber_app/           salvataggio, aggiornamenti, testi, condivisione
+mediagrabber_app/langues/   traduzioni
+mediagrabber_app/engine/    download, conversione, cronologia, impostazioni
+mediagrabber_app/window/    la finestra (Windows e Mac)
+mediagrabber_app/web/       l'interfaccia
+extension/                  l'estensione per il browser
+tests/                      test automatici
 ```
 
-</details>
+### Aggiungere una lingua
 
-## Grazie
+1. Copia `mediagrabber_app/langues/es.py` e traduci i suoi testi.
+2. Aggiungi la lingua a `LANGUAGES` e `_MORE` in `mediagrabber_app/i18n.py`, e a `LANGUAGES` in `gen_build_files.py`.
+3. Traduci `extension/_locales/en/messages.json` in una nuova cartella.
+4. Avvia `python tests/test_app.py`: segnala i testi mancanti.
 
-MediaGrabber si basa su [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org), [spotDL](https://github.com/spotDL/spotify-downloader), [Deno](https://deno.com) e [pywebview](https://pywebview.flowrl.com). Grazie a chi li realizza.
+## Segnalare un problema
 
-## Uso corretto
+Apri una [segnalazione](https://github.com/TGGSIO/MediaGrabber/issues) e indica:
 
-Scarica solo contenuti che hai il diritto di scaricare. Rispetta il diritto d'autore e le condizioni d'uso di ogni sito.
+- la tua versione di MediaGrabber e di Windows o macOS;
+- che cosa hai fatto, e il link se non è privato;
+- il rapporto di errore: **Impostazioni**, **Aiuto**, **Rapporto di errore**, **Copia**.
 
-I video mostrati nelle immagini sono esempi inventati. MediaGrabber non è affiliato ai siti e ai marchi citati qui.
+Leggi il rapporto prima di pubblicarlo: contiene l'attività recente dell'app, link compresi. Non pubblicare mai la tua chiave Spotify o un file cookies.txt.
 
-Distribuito con [licenza MIT](LICENSE).
+Anche le correzioni alle traduzioni sono benvenute: nessun madrelingua le ha ancora rilette.
+
+## Ringraziamenti
+
+| Progetto | Ruolo | Licenza |
+|---|---|---|
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Download | Unlicense |
+| [FFmpeg](https://ffmpeg.org) | Conversione ed estratti | GPL |
+| [spotDL](https://github.com/spotDL/spotify-downloader) | Link di Spotify | MIT |
+| [Deno](https://deno.com) | Aiuta yt-dlp con YouTube | MIT |
+| [pywebview](https://pywebview.flowrl.com) | La finestra | BSD |
+| [LRCLIB](https://lrclib.net) | Testi | Servizio gratuito |
+| [SponsorBlock](https://sponsor.ajay.app) | Parti sponsorizzate | CC BY-NC-SA 4.0 |
+| [Inter](https://rsms.me/inter/) | Carattere | OFL |
+
+## Licenza e note legali
+
+MediaGrabber è distribuito con [licenza MIT](LICENSE).
+
+Scarica solo ciò che hai il diritto di scaricare. Rispetta il diritto d'autore e le condizioni d'uso di ogni sito. MediaGrabber non è collegato ai siti e ai marchi citati qui. I video mostrati nelle immagini sono esempi inventati.
