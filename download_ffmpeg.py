@@ -1,14 +1,17 @@
 """
-Télécharge ffmpeg.exe depuis gyan.dev pour le bundler dans le .exe final.
+Télécharge ffmpeg.exe (version de gyan.dev) pour le bundler dans le .exe final.
 À lancer une seule fois avant le build.
 """
 
+import hashlib
 import urllib.request
 import zipfile
 import os
 import sys
 
-FFMPEG_URL = "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip"
+# Version fixe, comparée à son empreinte : pour en changer, modifier les deux lignes ensemble
+FFMPEG_URL = "https://github.com/GyanD/codexffmpeg/releases/download/8.1.1/ffmpeg-8.1.1-essentials_build.zip"
+SHA256     = "6f58ce889f59c311410f7d2b18895b33c03456463486f3b1ebc93d97a0f54541"
 ZIP_FILE   = "ffmpeg_temp.zip"
 OUT_FILE   = "ffmpeg.exe"
 
@@ -32,6 +35,9 @@ print()
 try:
     urllib.request.urlretrieve(FFMPEG_URL, ZIP_FILE, reporthook=progress_hook)
     print("\n")
+    with open(ZIP_FILE, "rb") as f:
+        if hashlib.sha256(f.read()).hexdigest() != SHA256:
+            raise ValueError("empreinte différente de celle attendue, fichier refusé")
     print("  Extraction de ffmpeg.exe...")
 
     with zipfile.ZipFile(ZIP_FILE) as z:

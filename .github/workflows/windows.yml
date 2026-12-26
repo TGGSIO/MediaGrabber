@@ -1,0 +1,50 @@
+# Fabrique et essaie l'installateur Windows sur les machines de GitHub. À la demande : onglet Actions, « Windows », Run workflow.
+# Rien n'est publié : l'installateur se télécharge en bas de la page de l'essai.
+name: Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.14"}
+      - name: Fabriquer l'application
+        shell: cmd
+        run: call .\build.bat < nul
+      # Une fois SignPath accepté, dist\MediaGrabber\MediaGrabber.exe sera signé ici, avant d'entrer dans l'installateur
+      - name: Fabriquer l'installateur
+        shell: cmd
+        run: call .\build_installer.bat < nul
+      # Puis l'installateur lui-même sera signé ici
+      - name: Installer, ouvrir et désinstaller l'application
+        run: python tests/windows_app.py captures --installateur
+      - name: Moteur, pause, directs, langues, extension
+        if: always()
+        shell: bash
+        run: |
+          python tests/test_app.py > moteur.txt 2>&1 & a=$!
+          python tests/test_direct.py > direct.txt 2>&1 & b=$!
+          python tests/test_extension.py > extension.txt 2>&1 & c=$!
+          code=0; wait $a || code=1; wait $b || code=1; wait $c || code=1
+          cat moteur.txt direct.txt extension.txt; exit $code
+      - name: La vraie fenêtre
+        if: always()
+        run: python tests/test_interface.py captures
+      - name: Empreinte de l'installateur
+        run: Get-FileHash installer_output\*.exe | Format-List
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: Windows
+          path: |
+            installer_output/*.exe
+            captures/

@@ -3,12 +3,16 @@ Telecharge deno.exe (Windows x64) depuis GitHub pour le bundler dans le .exe fin
 Requis par yt-dlp >= 2025.11 pour resoudre les signatures/n-challenges YouTube
 (sans ca : formats limites ou HTTP 403). Voir https://github.com/yt-dlp/yt-dlp/wiki/EJS
 """
+import hashlib
 import urllib.request
 import zipfile
 import os
 import sys
 
-API_URL  = "https://api.github.com/repos/denoland/deno/releases/latest"
+# Version fixe, comparée à son empreinte : pour en changer, modifier les deux lignes ensemble
+VERSION  = "2.9.6"
+SHA256   = "15e5300b0ba3c3695a7621d90160a746ec9e710228cee639afa9d580f6e3cd11"
+URL      = f"https://github.com/denoland/deno/releases/download/v{VERSION}/deno-x86_64-pc-windows-msvc.zip"
 ZIP_FILE = "deno_temp.zip"
 OUT_FILE = "deno.exe"
 
@@ -25,36 +29,14 @@ def progress_hook(count, block_size, total_size):
 
 
 print()
-print("  Recherche de la derniere version de Deno...")
+print(f"  Telechargement de Deno {VERSION}...")
 
 try:
-    req = urllib.request.Request(API_URL, headers={"User-Agent": "MediaGrabber-Build"})
-    with urllib.request.urlopen(req, timeout=15) as r:
-        import json
-        data = json.loads(r.read())
-except Exception as e:
-    print(f"  ERREUR API GitHub : {e}")
-    sys.exit(1)
-
-tag = data.get("tag_name", "?")
-print(f"  Version : {tag}")
-
-asset_url = None
-for asset in data.get("assets", []):
-    if asset["name"] == "deno-x86_64-pc-windows-msvc.zip":
-        asset_url = asset["browser_download_url"]
-        break
-
-if not asset_url:
-    print("  ERREUR : Asset Windows x64 introuvable.")
-    print("  Assets disponibles :", [a["name"] for a in data.get("assets", [])])
-    sys.exit(1)
-
-print(f"  Telechargement de deno-x86_64-pc-windows-msvc.zip...")
-
-try:
-    urllib.request.urlretrieve(asset_url, ZIP_FILE, reporthook=progress_hook)
+    urllib.request.urlretrieve(URL, ZIP_FILE, reporthook=progress_hook)
     print("\n")
+    with open(ZIP_FILE, "rb") as f:
+        if hashlib.sha256(f.read()).hexdigest() != SHA256:
+            raise ValueError("empreinte différente de celle attendue, fichier refusé")
     print("  Extraction de deno.exe...")
 
     with zipfile.ZipFile(ZIP_FILE) as z:
