@@ -25,6 +25,11 @@ jobs:
         shell: cmd
         run: call .\build_installer.bat < nul
       # Puis l'installateur lui-même sera signé ici
+      - name: Empreinte de l'installateur
+        run: Get-FileHash installer_output\*.exe | Format-List
+      # L'écran de ces machines est plus petit que la fenêtre : « agrandir » n'y agrandirait rien
+      - name: Écran de taille normale
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
       - name: Installer, ouvrir et désinstaller l'application
         run: python tests/windows_app.py captures --installateur
       - name: Moteur, pause, directs, langues, extension
@@ -39,8 +44,6 @@ jobs:
       - name: La vraie fenêtre
         if: always()
         run: python tests/test_interface.py captures
-      - name: Empreinte de l'installateur
-        run: Get-FileHash installer_output\*.exe | Format-List
       - uses: actions/upload-artifact@v5
         if: always()
         with:
