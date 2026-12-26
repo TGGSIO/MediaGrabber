@@ -45,7 +45,7 @@ VSVersionInfo(
         StringStruct('FileDescription', {description!r}),
         StringStruct('FileVersion', {v4s!r}),
         StringStruct('InternalName', {name!r}),
-        StringStruct('LegalCopyright', '© 2026 {author}. Tous droits réservés.'),
+        StringStruct('LegalCopyright', '© 2026 {author}. Licence MIT.'),
         StringStruct('OriginalFilename', '{name}.exe'),
         StringStruct('ProductName', {name!r}),
         StringStruct('ProductVersion', {v4s!r})])
@@ -107,7 +107,7 @@ iss += [
     f"VersionInfoProductVersion={version}",
     f"VersionInfoProductName={name}",
     f"VersionInfoDescription={description}",
-    f"VersionInfoCopyright=© 2026 {author}. Tous droits réservés.",
+    f"VersionInfoCopyright=© 2026 {author}. Licence MIT.",
     f"VersionInfoCompany={author}",
     f"VersionInfoOriginalFileName={setup_name}.exe",
     "",

@@ -37,6 +37,7 @@
 - [Formats](#formats)
 - [Troubleshooting](#troubleshooting)
 - [Privacy and security](#privacy-and-security)
+- [Code signing policy](#code-signing-policy)
 - [Questions](#questions)
 - [For developers](#for-developers)
 - [Report a problem](#report-a-problem)
@@ -351,6 +352,19 @@ MediaGrabber collects nothing: no account, no statistics, no advertising. It onl
 
 Your Spotify key is kept in this folder and only used with Spotify. It is encrypted on Windows, but not on a Mac.
 
+## Code signing policy
+
+The current versions are not signed yet. We are asking the SignPath Foundation, which signs open source projects for free, to sign the next Windows versions. If they accept, this policy will apply:
+
+> Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+- **Committer, reviewer and approver**: [TGGSIO](https://github.com/TGGSIO). Changes proposed by anyone else are reviewed before being accepted, and each signed version is approved by hand.
+- **Origin of the files**: signed versions are built on GitHub's machines from the code published here, by `.github/workflows/windows.yml`. FFmpeg, spotDL and Deno are included as published by their own projects, in fixed versions whose fingerprint is checked. They are not signed in our name.
+- **Privacy**: MediaGrabber collects nothing. The services it contacts, and those you can turn off, are listed in [Privacy and security](#privacy-and-security).
+- **Uninstalling**: see [Uninstall](#uninstall).
+
+The Mac version is not covered by this policy.
+
 ## Questions
 
 <details>
@@ -430,7 +444,7 @@ On a Mac, use `python3`, and run `download_mac.py` instead of the three `downloa
 
 `lancer_tests.bat` runs more than 500 checks: interface, queue, languages, conversion, updates and real YouTube downloads. It uses temporary folders, so your own settings and history are not touched. It needs an internet connection.
 
-The Mac version is built and tested on GitHub's Macs, by `.github/workflows/mac.yml`.
+The Mac version is built and tested on GitHub's Macs, by `.github/workflows/mac.yml`. `.github/workflows/windows.yml` does the same for Windows: it builds the installer, installs the app, opens it and uninstalls it.
 
 ### Project layout
 
