@@ -59,7 +59,7 @@ jobs:
           - {nom: Debian-12, os: ubuntu-24.04, image: "debian:12"}
           - {nom: Fedora, os: ubuntu-24.04, image: "fedora:latest"}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
@@ -75,12 +75,12 @@ jobs:
           if [ -z "$IMAGE" ]; then
             sudo apt-get update -q; sudo apt-get install -yq ${DEB/libasound2/libasound2t64}
             cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns
-            eval "$ESSAI"
+            eval "timeout 300 $ESSAI"
           else
             # Sans FUSE dans un conteneur : l'AppImage se déballe seule
-            docker run --rm -v "$PWD:/essai" -w /essai -e APPIMAGE_EXTRACT_AND_RUN=1 -e LANG=C.UTF-8 --shm-size 1g "$IMAGE" bash -c "
+            docker run --rm --init -v "$PWD:/essai" -w /essai -e APPIMAGE_EXTRACT_AND_RUN=1 -e LANG=C.UTF-8 --shm-size 1g "$IMAGE" bash -c "
               if command -v apt-get >/dev/null; then apt-get update -q && apt-get install -yq $DEB; else dnf install -yq $RPM; fi >/tmp/paquets.txt 2>&1 || { tail -20 /tmp/paquets.txt; exit 1; }
-              $ESSAI"
+              timeout 300 $ESSAI"
           fi
       - uses: actions/upload-artifact@v5
         if: always()

@@ -16,9 +16,12 @@ for c in libx264 libmp3lame aac flac libopus libvorbis; do echo "$FF" | grep -qw
 "$IN/deno" --version | head -1; ok $? "deno"
 "$IN/spotdl" --version; ok $? "spotDL"
 
+MISS="$(LD_LIBRARY_PATH="$IN:$IN/PySide6/Qt/lib:$IN/secours" ldd "$IN"/PySide6/Qt/libexec/QtWebEngineProcess "$IN"/PySide6/Qt/plugins/platforms/*.so "$IN"/PySide6/Qt/lib/libQt6*.so.6 | grep "not found" | sort -u)"
+[ -z "$MISS" ]; ok $? "aucune bibliothèque ne manque"; echo "$MISS"
+
 # Sans recherche de mise à jour : GitHub la refuse souvent à ses propres machines
 echo '{"auto_update": false}' > "$DATA/config.json"
-"$APP" > "$OUT/sortie.txt" 2>&1 & PID=$!
+LANG=fr_FR.UTF-8 "$APP" > "$OUT/sortie.txt" 2>&1 & PID=$!
 waitlog "Page prête"; ok $? "la page et le moteur se parlent"
 sleep 5; kill -0 $PID; ok $? "application ouverte"; shot 6-application
 command -v xprop >/dev/null && { xprop -root _NET_CLIENT_LIST | grep -q 0x; ok $? "fenêtre à l'écran"; }

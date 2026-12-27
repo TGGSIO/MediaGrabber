@@ -29,6 +29,9 @@ if [ "$SPOTDL" != 0 ]; then wait "$SPOTDL" || { tail -40 build/spotdl.txt; exit 
 IN=dist/MediaGrabber/_internal; QT="$IN/PySide6/Qt"
 # Ce que l'application n'utilise pas. libqgtk3 remplacerait les sélecteurs de fichiers du bureau et demande GTK
 rm -rf "$QT/qml" "$QT/plugins/platformthemes/libqgtk3.so" "$IN"/libgtk-3.so* "$IN"/libgdk-3.so* "$QT"/resources/qtwebengine_devtools_resources*.pak "$QT"/translations/*.qm
+"$PY" slim_linux.py "$IN"
+# D'habitude fournie par le bureau, et toujours prise chez lui d'abord : la nôtre ne sert que si elle manque (window/linux.py)
+mkdir "$IN/secours"; cp -L "$(/sbin/ldconfig -p | awk '/libwayland-server\.so\.0 .*x86-64/ {print $NF; exit}')" "$IN/secours/libwayland-server.so.0"
 # Copiés après coup : PyInstaller modifierait ces programmes, et spotDL ne le supporte pas
 cp ffmpeg deno spotdl "$IN/"; strip "$IN/ffmpeg"
 

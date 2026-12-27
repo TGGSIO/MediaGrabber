@@ -1,5 +1,6 @@
 """La fenêtre de l'application sur Linux (pywebview + Qt WebEngine, livré avec l'application)."""
 
+import ctypes
 import os
 import sys
 import threading
@@ -32,7 +33,18 @@ def sandbox_allowed():
             and _number("/proc/sys/kernel/unprivileged_userns_clone") != 0 and _number("/proc/sys/user/max_user_namespaces") != 0)
 
 
+def _lend_library(name="libwayland-server.so.0"):
+    """Qt la demande au système, qui l'a presque toujours. Sinon, on prête la nôtre, à l'affichage aussi (un programme à part)."""
+    folder = os.path.join(getattr(sys, "_MEIPASS", ""), "secours")
+    if not os.path.isfile(os.path.join(folder, name)): return
+    try: ctypes.CDLL(name)
+    except OSError:
+        ctypes.CDLL(os.path.join(folder, name))
+        os.environ["LD_LIBRARY_PATH"] = os.pathsep.join(filter(None, (os.environ.get("LD_LIBRARY_PATH"), folder)))
+
+
 # À décider avant de charger Qt
+_lend_library()
 os.environ["QT_API"] = "pyside6"
 os.environ.setdefault("QT_QPA_PLATFORMTHEME", "xdgdesktopportal")       # les sélecteurs de fichiers du bureau, pas ceux de Qt
 if not sandbox_allowed(): os.environ["QTWEBENGINE_DISABLE_SANDBOX"] = "1"

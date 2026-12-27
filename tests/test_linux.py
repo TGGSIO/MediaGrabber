@@ -31,8 +31,8 @@ utils.open_in_explorer(SANDBOX); utils.open_url("https://exemple.fr"); utils.sub
 check("dossier et page ouverts par le bureau", opened == [["xdg-open", SANDBOX], ["xdg-open", "https://exemple.fr"]], opened)
 
 from mediagrabber_app.window import linux
-from PySide6.QtCore import QMimeData, Qt, QUrl
-from PySide6.QtGui import QGuiApplication
+from mediagrabber_app.window.host import BACKGROUND
+from PySide6.QtCore import QMimeData, QUrl
 
 def drive(host):
     e, w = host.engine, host.window; ask = host.desk.ask
@@ -58,10 +58,10 @@ def drive(host):
         for page in ("conv", "hist", "set"): js(f"go({page!r})"); check(f"page {page}", wait(f"document.querySelector('#p-{page}').offsetHeight>100")); shot("2-" + page)
         check("pas de raccourci Windows", js("return !document.querySelector('#p-set').textContent.includes(T.h_shortcut)"))
         check("clé Spotify : le bon texte", js("return document.querySelector('#p-set').textContent.includes(T.sp_secret_linux)"))
-        scheme = lambda: ask(lambda: QGuiApplication.styleHints().colorScheme())
-        check("thème sombre au départ, fenêtre comprise", js("return document.documentElement.dataset.theme") == "dark" and scheme() == Qt.ColorScheme.Dark, scheme())
-        js("document.querySelector('#theme').click()"); check("thème clair", wait("document.documentElement.dataset.theme==='light'") and until(lambda: scheme() == Qt.ColorScheme.Light)); shot("3-clair")
-        js("document.querySelector('#theme').click()"); check("retour au sombre", wait("document.documentElement.dataset.theme==='dark'") and until(lambda: scheme() == Qt.ColorScheme.Dark))
+        back = lambda: ask(lambda: w.native.webview.page().backgroundColor().name())
+        check("thème sombre au départ, fenêtre comprise", js("return document.documentElement.dataset.theme") == "dark" and back() == BACKGROUND["dark"], back())
+        js("document.querySelector('#theme').click()"); check("thème clair", wait("document.documentElement.dataset.theme==='light'") and until(lambda: back() == BACKGROUND["light"])); shot("3-clair")
+        js("document.querySelector('#theme').click()"); check("retour au sombre", wait("document.documentElement.dataset.theme==='dark'") and until(lambda: back() == BACKGROUND["dark"]))
         host.set_clipboard("é https://exemple.fr"); check("presse-papier écrit", subprocess.run(["xclip", "-o", "-selection", "clipboard"], capture_output=True, timeout=5).stdout.decode() == "é https://exemple.fr")
         n = host.clipboard_seq(); js("go('dl')")
         subprocess.run(["xclip", "-selection", "clipboard"], input="https://www.youtube.com/watch?v=test0000009".encode(), timeout=5, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
