@@ -214,12 +214,13 @@ class YtdlpWorkerMixin:
             # qui plantait la vidéo entière quand les sous-titres échouaient)
             opts["merge_output_format"] = "mp4"
         else:
-            opts["writethumbnail"] = True
             opts["postprocessors"] = [
                 {"key": "FFmpegExtractAudio", "preferredcodec": ext, "preferredquality": fmt.get("quality","0")},
                 {"key": "FFmpegMetadata", "add_metadata": True},
-                {"key": "EmbedThumbnail"},
             ]
+            if ext != "wav":        # ce format n'a pas de place pour une pochette : yt-dlp échouait, le son pourtant enregistré
+                opts["writethumbnail"] = True
+                opts["postprocessors"].append({"key": "EmbedThumbnail"})
 
         # ── Synchro : un fichier "archive" (masqué) dans le dossier de la playlist
         # retient ce qui a déjà été téléchargé -> seuls les nouveaux titres sont

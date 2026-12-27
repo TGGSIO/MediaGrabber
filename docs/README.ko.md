@@ -109,9 +109,9 @@ Netflix, Disney+, Prime Video 같은 보호된 서비스는 작동하지 않으�
 
 | 컴퓨터 | 파일 | 필요한 것 |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.2.exe` | Windows 10 또는 11 |
-| Apple 칩이 있는 Mac(M1 이상) | `MediaGrabber_v2.6.2_Mac_Apple.dmg` | macOS 13 이상 |
-| Intel 프로세서가 있는 Mac | `MediaGrabber_v2.6.2_Mac_Intel.dmg` | macOS 12 이상 |
+| Windows | `MediaGrabber_Setup_v2.6.3.exe` | Windows 10 또는 11 |
+| Apple 칩이 있는 Mac(M1 이상) | `MediaGrabber_v2.6.3_Mac_Apple.dmg` | macOS 13 이상 |
+| Intel 프로세서가 있는 Mac | `MediaGrabber_v2.6.3_Mac_Intel.dmg` | macOS 12 이상 |
 
 모든 파일은 [릴리스 페이지](https://github.com/TGGSIO/MediaGrabber/releases/latest)에 있습니다.
 
@@ -139,11 +139,11 @@ Netflix, Disney+, Prime Video 같은 보호된 서비스는 작동하지 않으�
 각 파일의 SHA-256 값은 릴리스 페이지에 있습니다. 내 파일과 비교하려면:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.2.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.3.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.2_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.3_Mac_Apple.dmg
 ```
 
 ### 업데이트
