@@ -27,18 +27,26 @@ def enabled():
     return bool(UPDATE_REPO.strip())
 
 
+def _for_linux(releases):
+    """La plus récente qui a un fichier Linux : il sort à part, en bêta, et la version principale peut ne pas en avoir."""
+    ours = [r for r in releases if any(a["name"].endswith("_Linux.AppImage") for a in r.get("assets", []))]
+    return max(ours, key=lambda r: _vtuple(r.get("tag_name")), default={})
+
+
 def latest_release():
     """Retourne la release si elle est plus récente que la version en cours, sinon None."""
-    url = f"https://api.github.com/repos/{UPDATE_REPO.strip()}/releases/latest"
+    linux = sys.platform == "linux"
+    url = f"https://api.github.com/repos/{UPDATE_REPO.strip()}/releases" + ("?per_page=30" if linux else "/latest")
     with urllib.request.urlopen(urllib.request.Request(url, headers=_UA), timeout=15) as r:
         rel = json.loads(r.read())
+    if linux: rel = _for_linux(rel)
     tag = rel.get("tag_name", "")
     if _vtuple(tag) <= _vtuple(VERSION):
         return None
     asset = next((a for a in rel.get("assets", [])
                   if a["name"].lower().endswith(".exe") and "setup" in a["name"].lower()), None)
     return {
-        "version": tag.lstrip("vV"),
+        "version": tag.lstrip("vV").split("-")[0],
         "page": rel.get("html_url", ""),
         "asset_url": asset["browser_download_url"] if asset else None,
         "asset_name": asset["name"] if asset else None,

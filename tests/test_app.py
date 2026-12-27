@@ -287,6 +287,20 @@ from mediagrabber_app import app_update, ytdlp_update
 app_update.UPDATE_REPO = "yt-dlp/yt-dlp"
 rel = app_update.latest_release()
 check("lecture release GitHub", rel and rel["version"] and rel["asset_url"] is None, rel)
+# Linux : ses fichiers sortent à part, en bêta. Une version sans fichier Linux n'y est pas annoncée
+import io
+def seen_by(platform, version, *found):
+    rels = [{"tag_name": t, "html_url": "page " + t, "assets": [{"name": n, "browser_download_url": n} for n in names]} for t, *names in found]; asked = []
+    keep = sys.platform, app_update.VERSION, app_update.urllib.request.urlopen
+    app_update.urllib.request.urlopen = lambda req, **k: asked.append(req.full_url) or io.BytesIO(json.dumps(rels[0] if req.full_url.endswith("/latest") else rels).encode())
+    sys.platform, app_update.VERSION = platform, version
+    try: r = app_update.latest_release()
+    finally: sys.platform, app_update.VERSION, app_update.urllib.request.urlopen = keep
+    return r and (r["version"], r["page"], r["asset_url"])
+WIN, LIN = ("v2.6.3", "MediaGrabber_Setup_v2.6.3.exe"), ("v2.6.2-linux-beta", "MediaGrabber_v2.6.2_Linux.AppImage")
+check("Linux : version sans fichier Linux passée sous silence", seen_by("linux", "2.6.2", WIN, LIN) is None and seen_by("linux", "2.6.2", WIN) is None and seen_by("linux", "2.6.2") is None)
+check("Linux : version avec un fichier Linux annoncée", seen_by("linux", "2.6.2", WIN, LIN, ("v2.6.10-linux-beta", "MediaGrabber_v2.6.10_Linux.AppImage")) == ("2.6.10", "page v2.6.10-linux-beta", None))
+check("Windows : toujours la version principale", seen_by("win32", "2.6.2", WIN, LIN) == ("2.6.3", "page v2.6.3", "MediaGrabber_Setup_v2.6.3.exe") and seen_by("win32", "2.6.3", WIN, LIN) is None)
 saved = ytdlp_update.check_and_download, app_update.latest_release
 def run_check(engine, release):
     def e(): 
