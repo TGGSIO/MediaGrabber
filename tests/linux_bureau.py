@@ -62,6 +62,7 @@ def finish(url, sec=100):
     """Attend la fin du téléchargement de ce lien : (état, erreur, fichiers nouveaux)."""
     item = until(lambda: next((i for i in reversed(queue()["items"]) if i["url"] == url and i["status"] in ("done", "ok", "error", "cancelled")), None), sec, 1) or {"status": "trop long"}
     return item
+app_log = lambda: "".join(open(p, encoding="utf-8").read() for p in glob.glob(DATA + "/logs/*.log"))
 files = lambda: {p for p in glob.glob(OUT + "/**/*", recursive=True) if os.path.isfile(p) and not p.endswith((".part", ".ytdl"))}
 def copy(text): subprocess.run(["xclip", "-selection", "clipboard"], input=text.encode(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
 
@@ -74,7 +75,7 @@ try:
     check("lien copié : proposé", page.js("return document.body.innerText.includes('Lien copié')"))
     click("$('#url')"); copy(link); run("xdotool", "key", "ctrl+a", "ctrl+v"); time.sleep(3); shot("a3-lien-colle")
     check("lien collé au clavier", page.js("return $('#url').value") == link, page.js("return $('#url').value"))
-    click("Télécharger"); item = finish(link); new = files() - before; shot("a4-termine")
+    click("$('#r-go')"); item = finish(link); new = files() - before; shot("a4-termine")
     check("vidéo téléchargée par un clic", len(new) == 1 and probe(*new)[0] == 10.0, (item, new))
     check("notification du bureau", until(lambda: "MediaGrabber" in open(SHOTS + "/notifications.txt").read(), 5))
     had = set(windows("--class", "thunar")); click("Ouvrir le dossier")
@@ -92,11 +93,11 @@ try:
         ("YouTube, vidéo", "https://www.youtube.com/watch?v=jNQXAC9IVRw", "fmt_mp4_480", [], lambda d, c: 18 <= d <= 20 and len(c) == 2),
         ("YouTube, MP3", "https://youtu.be/jNQXAC9IVRw", "fmt_mp3_192", [], lambda d, c: 18 <= d <= 20 and "mp3" in c),
         ("Deezer, MP3", "https://www.deezer.com/track/3135556", "fmt_mp3_320", [], lambda d, c: 200 < d < 240 and "mp3" in c)]:
-        before = files(); t0 = time.monotonic(); page.js(f"await call('queue_clear_finished'); await call('set_format',{key!r}); await call('add',{json.dumps(url)},...{json.dumps(clip)})")
+        before = files(); t0 = time.monotonic(); said = len(app_log()); page.js(f"await call('queue_clear_finished'); await call('set_format',{key!r}); await call('add',{json.dumps(url)},...{json.dumps(clip)})")
         item = finish(url); new = sorted(files() - before); got = [(os.path.basename(p), *probe(p)) for p in new if p.endswith((".mp4", ".mp3", ".wav"))]
-        err = str((item.get("error") or {}).get("text", "")); refused = re.search(r"not a bot|Sign in|HTTP Error 40[39]|429|blocked|IP address|login", err)
-        if got and test(*got[0][1:]): check(name, True); print("     ", got[0], f"{time.monotonic() - t0:.0f} s", flush=True)
-        elif refused: notes.append(name); print("REFUS", name, ": le site refuse cette machine :", err[:260], flush=True)
+        err = str((item.get("error") or {}).get("text", "")) + " | " + " ".join(re.findall(r"journal \| Passé : (.*)", app_log()[said:])); refused = re.search(r"not a bot|Sign in|HTTP Error 40[39]|429|blocked|IP address|login", err)
+        if got and item["status"] in ("done", "ok") and test(*got[0][1:]): check(name, True); print("     ", got[0], f"{time.monotonic() - t0:.0f} s", flush=True)
+        elif refused and not got: notes.append(name); print("REFUS", name, ": le site refuse cette machine :", err[:260], flush=True)
         else: check(name, False, (item, got))
     shot("a6-file")
 
@@ -125,10 +126,10 @@ try:
         proc, page = start()
 
     # ── 5. Page web ouverte dans le navigateur de l'utilisateur ────────────
-    page.js("call('open_link','spotify')"); check("un lien s'ouvre dans le navigateur", until(lambda: run("pgrep", "-f", "[d]eveloper.spotify.com"), 15)); time.sleep(3); shot("d1-lien-web")
+    page.js("call('open_link','spotify')"); check("un lien s'ouvre dans le navigateur", until(lambda: run("pgrep", "-f", "chrome/chrome .*[d]eveloper.spotify.com"), 15), run("pgrep", "-af", "[d]eveloper.spotify.com")); time.sleep(3); shot("d1-lien-web")
 except Exception as e:
     import traceback; traceback.print_exc(); shot("z-erreur"); check("essai mené au bout", False, e)
 run("pkill", "-f", "usr/lib/mediagrabber/MediaGrabber"); time.sleep(1)
-log = "".join(open(p, encoding="utf-8").read() for p in glob.glob(DATA + "/logs/*.log")); bad = re.findall(r"^[\d-]+ [\d:]+ (?:ERROR|CRITICAL) .*", log, re.M)
+log = app_log(); bad = re.findall(r"^[\d-]+ [\d:]+ (?:ERROR|CRITICAL) .*", log, re.M)
 check("journal sans erreur", not bad, bad[:4]); shutil.copytree(DATA + "/logs", SHOTS + "/logs", dirs_exist_ok=True)
 print(f"\nREFUS (à essayer ailleurs) : {notes}\nRESULTAT: {'TOUT OK' if not fails else fails}", flush=True); sys.exit(bool(fails))

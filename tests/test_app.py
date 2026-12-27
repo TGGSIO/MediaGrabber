@@ -441,6 +441,11 @@ try:
     check("sous-titres et limite transmis à yt-dlp", o["writesubtitles"] and o["writeautomaticsub"] and o["ratelimit"] == 3 * 1048576)
     check("barre : image puis son, sans recul", vals == sorted(vals) and abs(vals[0] - 10/22) < .01 and abs(vals[-1] - 21/22) < .01, vals)
     app._set_progress = real_prog; app.set_option("subtitle_mode", "none"); app.set_option("speed_limit", 0)
+    FakeYDL.steps = []; covers = {}
+    for key in ("fmt_wav", "fmt_mp3_320"):
+        app._queue.clear(); app.set_format(key); app.add("https://example.com/son"); wait_idle(); o = FakeYDL.calls[-1]
+        covers[key] = (bool(o.get("writethumbnail")), "EmbedThumbnail" in [p["key"] for p in o["postprocessors"]])
+    check("pochette : pas en WAV, qui n'en accepte pas", covers == {"fmt_wav": (False, False), "fmt_mp3_320": (True, True)}, covers)
 finally:
     _real_ytdlp.YoutubeDL = RealYDL
 app._queue.clear()

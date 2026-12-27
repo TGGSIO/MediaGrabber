@@ -7,6 +7,7 @@ export XDG_CURRENT_DESKTOP=XFCE DESKTOP_SESSION=xfce XDG_SESSION_TYPE=x11 LANG=f
 unset WAYLAND_DISPLAY
 mkdir -p ~/.config/xdg-desktop-portal ~/.config/google-chrome ~/Downloads
 printf '[preferred]\ndefault=gtk\n' > ~/.config/xdg-desktop-portal/portals.conf        # comme Xubuntu
+mkdir -p ~/.config/xfce4; echo 'WebBrowser=google-chrome' > ~/.config/xfce4/helpers.rc          # un navigateur choisi, comme sur un vrai poste
 dbus-update-activation-environment --all 2>/dev/null
 xfce4-session > "$OUT/bureau.txt" 2>&1 & sleep 7
 dbus-monitor "interface='org.freedesktop.Notifications',member='Notify'" > "$OUT/notifications.txt" 2>/dev/null &
