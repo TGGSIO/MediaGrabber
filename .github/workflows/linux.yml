@@ -100,7 +100,7 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -yq xvfb xfce4-session xfwm4 xfdesktop4 xfce4-panel xfce4-settings xfce4-notifyd thunar xdg-desktop-portal xdg-desktop-portal-gtk \
-            libnotify-bin xdg-utils xdotool xclip imagemagick x11-utils ffmpeg weston python3-websocket language-pack-fr fonts-dejavu-core > /tmp/paquets.txt 2>&1 || { tail -20 /tmp/paquets.txt; exit 1; }
+            libnotify-bin xdg-utils xdotool xclip imagemagick x11-utils ffmpeg sway grim python3-websocket language-pack-fr fonts-dejavu-core > /tmp/paquets.txt 2>&1 || { tail -20 /tmp/paquets.txt; exit 1; }
       - name: Vrais téléchargements, à la souris, dans le bureau
         run: ${{ env.ECRAN }} bash tests/linux_bureau.sh sorties
       - name: Wayland

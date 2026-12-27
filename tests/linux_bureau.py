@@ -22,6 +22,11 @@ def until(f, sec=10, step=.25):
     return None
 def shot(n): time.sleep(.7); run("import", "-window", "root", f"{SHOTS}/{n}.png")
 windows = lambda *a: [w for w in run("xdotool", "search", "--onlyvisible", *a).split() if w]
+def main_window():
+    """(identifiant, x, y) du contenu de la grande fenêtre : le bureau en garde d'autres, minuscules, au même nom."""
+    for w in windows("--name", "^MediaGrabber$"):
+        info = run("xwininfo", "-id", w); num = lambda k: int(re.search(k + r":\s+(-?\d+)", info)[1])
+        if num("Width") > 600: return w, num("Absolute upper-left X"), num("Absolute upper-left Y")
 def probe(path):
     d = json.loads(run("ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", path) or "{}")
     return round(float(d.get("format", {}).get("duration", 0)), 1), sorted(s["codec_name"] for s in d.get("streams", []))
@@ -50,8 +55,7 @@ def click(find):
         a = page.js(f"const e={find}; if(!e) return null; e.scrollIntoView({{block:'nearest'}}); await new Promise(r=>setTimeout(r,350)); const r=e.getBoundingClientRect(); return [r.x+r.width/2,r.y+r.height/2,devicePixelRatio]"); return a
     a = until(where, 8)
     if not a: raise RuntimeError("introuvable : " + find)
-    w = windows("--name", "^MediaGrabber$")[-1]; g = dict(l.split("=") for l in run("xdotool", "getwindowgeometry", "--shell", w).splitlines())
-    run("xdotool", "mousemove", str(int(int(g["X"]) + a[0] * a[2])), str(int(int(g["Y"]) + a[1] * a[2])), "click", "1"); time.sleep(.4)
+    _, x, y = main_window(); run("xdotool", "mousemove", str(int(x + a[0] * a[2])), str(int(y + a[1] * a[2]))); time.sleep(.15); run("xdotool", "click", "1"); time.sleep(.4)
 
 queue = lambda: page.js("return (await call('boot')).download.queue")
 def finish(url, sec=100):
@@ -63,7 +67,7 @@ def copy(text): subprocess.run(["xclip", "-selection", "clipboard"], input=text.
 
 proc, page = start()
 try:
-    check("l'application s'ouvre dans le bureau", page and windows("--name", "^MediaGrabber$")); shot("a1-bureau")
+    check("l'application s'ouvre dans le bureau", page and main_window()); shot("a1-bureau")
     # ── 1. Comme quelqu'un : un lien copié, un clic sur la proposition ─────
     link = "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4"; page.js("call('set_format','fmt_mp4_best')"); before = files()
     copy("https://www.dailymotion.com/video/x5kesuj"); time.sleep(1.5); shot("a2-lien-copie")
@@ -113,11 +117,11 @@ try:
         profile = tempfile.mkdtemp(); shutil.copytree(os.path.dirname(man), profile + "/NativeMessagingHosts")     # Chrome n'accepte d'être piloté que dans un profil à part
         def chrome(url, start): return run("node", os.path.join(os.path.dirname(__file__), "linux_chrome.mjs"), DATA + "/navigateur/Extension MediaGrabber", profile, url, start)
         r = chrome("https://www.youtube.com/watch?v=depuisChro1", "0"); check("Chrome envoie un lien à l'application ouverte", '"ok":true' in r and until(lambda: "depuisChro1" in page.js("return $('#url').value"), 6), r); shot("c2-lien-de-chrome")
-        page.ws.close(); run("xdotool", "windowactivate", "--sync", windows("--name", "^MediaGrabber$")[-1], "key", "alt+F4")
+        page.ws.close(); run("xdotool", "windowactivate", "--sync", main_window()[0], "key", "alt+F4")
         check("Alt+F4 ferme l'application", until(lambda: proc.poll() is not None, 12))
         r = chrome("https://www.youtube.com/watch?v=depuisChro2", "0")
-        check("application fermée : Chrome l'ouvre", '"ok":true' in r and until(lambda: windows("--name", "^MediaGrabber$"), 25), r); time.sleep(4); shot("c3-ouverte-par-chrome")
-        check("elle survit à la fermeture de Chrome", not run("pgrep", "-f", profile) and windows("--name", "^MediaGrabber$")); run("pkill", "-f", "usr/lib/mediagrabber/MediaGrabber"); time.sleep(1.5)
+        check("application fermée : Chrome l'ouvre", '"ok":true' in r and until(main_window, 25), r); time.sleep(4); shot("c3-ouverte-par-chrome")
+        check("elle survit à la fermeture de Chrome", not run("pgrep", "-f", profile) and main_window()); run("pkill", "-f", "usr/lib/mediagrabber/MediaGrabber"); time.sleep(1.5)
         proc, page = start()
 
     # ── 5. Page web ouverte dans le navigateur de l'utilisateur ────────────
