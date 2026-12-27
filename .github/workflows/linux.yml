@@ -87,3 +87,27 @@ jobs:
         with:
           name: Linux-${{ matrix.nom }}
           path: sorties/
+  bureau:
+    needs: fabriquer
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: {name: Linux-AppImage}
+      - name: Installer un vrai bureau (XFCE), et Wayland
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq xvfb xfce4-session xfwm4 xfdesktop4 xfce4-panel xfce4-settings xfce4-notifyd thunar xdg-desktop-portal xdg-desktop-portal-gtk \
+            libnotify-bin xdg-utils xdotool xclip imagemagick x11-utils ffmpeg weston python3-websocket language-pack-fr fonts-dejavu-core > /tmp/paquets.txt 2>&1 || { tail -20 /tmp/paquets.txt; exit 1; }
+      - name: Vrais téléchargements, à la souris, dans le bureau
+        run: ${{ env.ECRAN }} bash tests/linux_bureau.sh sorties
+      - name: Wayland
+        if: always()
+        run: timeout 120 dbus-run-session -- bash tests/linux_wayland.sh sorties
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: Linux-bureau
+          path: sorties/
