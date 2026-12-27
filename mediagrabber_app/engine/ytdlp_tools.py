@@ -1,5 +1,6 @@
 """Ce que l'app ajoute à yt-dlp. À importer seulement au moment de s'en servir : c'est ce fichier qui charge yt-dlp."""
 
+import os
 import re
 import subprocess
 import threading
@@ -14,6 +15,7 @@ yt_dlp = load()
 from yt_dlp.downloader import external
 from yt_dlp.networking.exceptions import HTTPError
 from yt_dlp.postprocessor import ModifyChaptersPP, SponsorBlockPP, get_postprocessor
+from yt_dlp.postprocessor.common import PostProcessor
 from yt_dlp.utils import DownloadCancelled, DownloadError, ReExtractInfo
 
 
@@ -101,6 +103,16 @@ class _Tracked(external.Popen):
 
 
 external.Popen = _Tracked
+
+
+class _WantedName(PostProcessor):
+    """Son préparé sous un nom provisoire, parce que la vidéo du même nom était déjà là : il reprend le sien."""
+
+    def run(self, info):
+        want = info.get("mg_want")
+        if want and info["filepath"] != want:
+            os.replace(info["filepath"], want); info["filepath"] = want
+        return [], info
 
 
 class _Sponsors(SponsorBlockPP):

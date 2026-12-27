@@ -29,7 +29,7 @@ import zipfile
 
 from .logs import log
 from .paths import CONFIG_DIR
-from .storage import load_json, save_json
+from .storage import load_json, save_json, typed
 
 YTDLP_DIR  = os.path.join(CONFIG_DIR, "ytdlp")
 STATE_FILE = os.path.join(YTDLP_DIR, "state.json")
@@ -80,7 +80,7 @@ def load():
 
 def _downloaded():
     """État du yt-dlp téléchargé s'il est utilisable et plus récent que l'intégré, sinon None."""
-    st = load_json(STATE_FILE, {})
+    st = typed(load_json(STATE_FILE, {}), {"file": str, "version": str})
     zp = st.get("file")
     if not zp or not os.path.isfile(zp) or st.get("bad"):
         return None
@@ -128,7 +128,7 @@ def is_updated():
 
 def pending_version():
     """Version téléchargée mais pas encore chargée (il faut redémarrer), ou None."""
-    st = load_json(STATE_FILE, {})
+    st = typed(load_json(STATE_FILE, {}), {"file": str, "version": str})
     v = st.get("version")
     if v and not st.get("bad") and os.path.isfile(st.get("file") or "") and _vtuple(v) > _vtuple(current_version()):
         return v
@@ -173,6 +173,9 @@ def check_and_download():
         return None
     if pending_version() == tag:
         return tag   # déjà téléchargée, en attente de redémarrage
+    st = typed(load_json(STATE_FILE, {}), {"file": str, "version": str})
+    if st.get("bad") and _vtuple(st.get("version")) == _vtuple(tag):
+        return None  # déjà essayée, elle ne marche pas ici : inutile de la reprendre à chaque fois
 
     assets = {a["name"]: a["browser_download_url"] for a in rel.get("assets", [])}
     if "yt-dlp" not in assets or "SHA2-256SUMS" not in assets:
@@ -212,7 +215,7 @@ def check_and_download():
     keep = {os.path.normcase(dest), os.path.normcase(active_zip or "")}
     for f in os.listdir(YTDLP_DIR):
         p = os.path.join(YTDLP_DIR, f)
-        if f.endswith(".zip") and os.path.normcase(p) not in keep:
+        if f.endswith((".zip", ".part", ".pyc")) and os.path.normcase(p) not in keep:
             try: os.remove(p)
             except OSError: pass
     return version

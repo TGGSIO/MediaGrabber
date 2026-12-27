@@ -63,7 +63,7 @@ class HistoryMixin:
         found = [e for e in entries if keep(e)] if (words or kind or source) else entries
         folders, page = {}, []
         for e in found[offset:offset + limit]:
-            d = parse_date(e.get("date")); folder = str(e.get("folder", ""))
+            d = parse_date(str(e.get("date"))); folder = str(e.get("folder", ""))
             if folder not in folders: folders[folder] = bool(folder) and os.path.isdir(folder)
             url = _real_url(str(e.get("url", "")))
             page.append({"key": [e.get("date"), e.get("url"), e.get("title"), e.get("format")],
@@ -75,7 +75,7 @@ class HistoryMixin:
 
     def _history_stats(self, entries):
         week_ago = datetime.now() - timedelta(days=7)
-        week = sum(1 for e in entries if (d := parse_date(e.get("date"))) is not None and d >= week_ago)
+        week = sum(1 for e in entries if (d := parse_date(str(e.get("date")))) is not None and d >= week_ago)
         sites = Counter(s for e in entries if (s := extract_domain(str(e.get("url", "")))) != "?")
         return {"week": week, "top": sites.most_common(1)[0][0] if sites else ""}
 

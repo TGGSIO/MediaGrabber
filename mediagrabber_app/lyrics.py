@@ -8,6 +8,7 @@ import json
 import os
 import urllib.parse
 import urllib.request
+from http.client import HTTPException
 
 from .logs import log
 
@@ -19,7 +20,7 @@ def _get(path, params):
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=_UA), timeout=10) as r:
             return json.loads(r.read())
-    except (OSError, ValueError):
+    except (OSError, ValueError, HTTPException):
         return None
 
 
@@ -47,8 +48,10 @@ def add_to_file(media_path, artist, title, album="", duration=0):
     if not synced and not plain:
         return False
     if synced:
-        with open(os.path.splitext(media_path)[0] + ".lrc", "w", encoding="utf-8") as f:
-            f.write(synced)
+        try:
+            with open(os.path.splitext(media_path)[0] + ".lrc", "x", encoding="utf-8") as f:       # « x » : jamais par-dessus celles de l'utilisateur
+                f.write(synced)
+        except FileExistsError: pass
     if media_path.lower().endswith(".mp3"):
         try:
             from mutagen.id3 import ID3, USLT, ID3NoHeaderError

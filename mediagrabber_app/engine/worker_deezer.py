@@ -1,6 +1,7 @@
 """Liens Deezer : chaque piste est retrouvée et téléchargée depuis YouTube Music."""
 
 import concurrent.futures
+import itertools
 import os
 import threading
 import time
@@ -8,7 +9,7 @@ import time
 from .. import deezer as dz
 from .. import lyrics
 from ..logs import log
-from ..paths import MEDIA_EXTS, ffmpeg_location
+from ..paths import ffmpeg_location
 from ..utils import safe_name, send_notification
 
 
@@ -32,7 +33,7 @@ class DeezerWorkerMixin:
             self._deezer_run(url, fmt_label, fmt)
         except Exception as e:
             log.exception("Erreur inattendue (Deezer) sur %s", url)
-            self._fail(str(e))
+            self._fail(str(e)); self._history_save()
 
     def _deezer_run(self, url, fmt_label, fmt):
         if dz.is_short_link(url):
@@ -44,8 +45,11 @@ class DeezerWorkerMixin:
             self._log(self.t("dz_resolved").format(url=url))
 
         self._set_status(self.t("w_deezer"))
-        tracks, collection = dz.fetch_tracks(
-            url, lambda done, total: self._log(self.t("dz_page").format(done=done, total=total)))
+        try:
+            tracks, collection = dz.fetch_tracks(
+                url, lambda done, total: self._log(self.t("dz_page").format(done=done, total=total)))
+        except ConnectionError as e:
+            log.warning("%s : %s", e, url); tracks = []
         if not tracks:
             self._fail(self.t("dz_none")); return
 
@@ -65,7 +69,7 @@ class DeezerWorkerMixin:
         ok_count = [0]
         skipped = []
         produced = []
-        done_count = [0]; finished = [0]; last_ui = [0.0]
+        done_count = [0]; finished = [0]; last_ui = [0.0]; last_save = [time.monotonic()]
 
         sync = self._config.get("playlist_sync", True)
         want_lyrics = self._config.get("lyrics", True)
@@ -75,10 +79,13 @@ class DeezerWorkerMixin:
         def _skip(name):
             with lock: skipped.append(name)
 
+        exts = (f".{ext}",) if is_audio else (".mp4", ".mkv", ".webm")
+        started = set(); last_error = [""]
+
         def _existing(name):
-            """Fichier déjà téléchargé pour cette piste (synchro), ou None."""
+            """Fichier déjà téléchargé pour cette piste (synchro) dans ce format, ou None."""
             base = os.path.join(out_folder, safe_name(name, 150))
-            return next((base + e for e in MEDIA_EXTS if os.path.isfile(base + e)), None)
+            return next((base + e for e in exts if os.path.isfile(base + e)), None)
 
         def _lyrics(path, artist, title, album, duration):
             if not want_lyrics or not path.lower().endswith((".mp3", ".m4a", ".flac", ".wav", ".ogg", ".opus")):
@@ -93,7 +100,9 @@ class DeezerWorkerMixin:
             with lock:
                 ok_count[0] += 1
                 produced.append(path)
-            self._history_add(name, track_url, fmt_txt, out_folder)
+                save = time.monotonic() - last_save[0] >= 10      # réécrire tout l'historique à chaque chanson ralentissait les longues listes
+                if save: last_save[0] = time.monotonic()
+            self._history_add(name, track_url, fmt_txt, out_folder, save=save, files={os.path.basename(path): track_url})
             self._log(self.t("dz_ok").format(name=name))
 
         def _youtube(i, artist, title, cover_url, duration, isrc, name):
@@ -106,10 +115,11 @@ class DeezerWorkerMixin:
                 self._log(self.t("dz_notfound").format(name=name))
                 return
             log.info("Deezer : %s -> [%s] %s", name, source, best_url)
-            files = []
+            files = []; temp = self._item.setdefault("temp", set()); base = os.path.join(out_folder, safe_name(name, 150))
             def hook(dd):
                 if self._cancel_event.is_set(): raise DownloadCancelled("__CANCEL__")
                 with lock:
+                    temp.update(p for p in (dd.get("tmpfilename"), dd.get("filename")) if p)
                     speeds[i] = (dd.get("speed") or 0) if dd["status"] == "downloading" else 0
                     now = time.monotonic(); show = now - last_ui[0] >= 0.25
                     if show: last_ui[0] = now
@@ -117,9 +127,10 @@ class DeezerWorkerMixin:
                 if show: self._set_progress(speed=total_speed)
             opts = {
                 "format": fmt["format"],
-                # "%" doublé : sinon un titre comme "100% Pure" cassait le modèle yt-dlp
-                "outtmpl": os.path.join(out_folder, safe_name(name, 150).replace("%", "%%") + ".%(ext)s"),
-                "quiet": True, "no_warnings": True, "noplaylist": True,
+                # "%" doublé : sinon un titre comme "100% Pure" cassait le modèle yt-dlp.
+                # Nom provisoire : ce que yt-dlp efface après la conversion ne doit jamais être un fichier déjà là
+                "outtmpl": base.replace("%", "%%") + " [%(id).20s].%(ext)s",
+                "quiet": True, "no_warnings": True, "noprogress": True, "noplaylist": True,
                 "progress_hooks": [hook], "post_hooks": [files.append],
                 **self._ytdlp_cookie_opts(),
             }
@@ -137,7 +148,11 @@ class DeezerWorkerMixin:
                 ydl.download([best_url])
             if not files:
                 raise ValueError(self.t("log_no_file"))
-            path = files[-1]
+            end = os.path.splitext(files[-1])[1]; path = base + end
+            for n in itertools.count(2):        # sans synchro : jamais par-dessus un fichier qui n'est pas ce morceau
+                if not os.path.exists(path) or self._same_file(path, best_url, best_url, fmt_label, True): break
+                path = f"{base} ({n}){end}"
+            os.replace(files[-1], path)
             if path.lower().endswith(".mp3"):
                 try:
                     _tag_mp3(path, artist, title, "", dz.download_cover(cover_url) if cover_url else None)
@@ -160,10 +175,16 @@ class DeezerWorkerMixin:
                 if (sync or self._item.get("resumed")) and _existing(name):
                     with lock: already[0] += 1
                     return
+                key = os.path.normcase(safe_name(name, 150))
+                with lock:
+                    twice = key in started; started.add(key)
+                if twice:           # deux fois dans la liste : deux téléchargements écriraient le même fichier
+                    with lock: already[0] += 1
+                    return
                 _youtube(i, artist, title, cover_url, duration, isrc, name)
             except Exception as e:
                 if self._cancel_event.is_set(): return
-                _skip(name)
+                _skip(name); last_error[0] = str(e)
                 self._log(self.t("log_skip").format(msg=f"{name}, {str(e).splitlines()[-1][:80] if str(e) else '?'}"))
             finally:
                 with lock:
@@ -171,7 +192,7 @@ class DeezerWorkerMixin:
                 self._set_progress(value=finished[0] / total)
 
         # ── Lancement parallèle ───────────────────────────────────────────────
-        n_workers = max(1, min(int(self._config.get("deezer_parallel", 3)), 10))
+        n_workers = max(1, min(self._parallel(), 10))
         self._log(self.t("dz_parallel").format(n=n_workers))
         with concurrent.futures.ThreadPoolExecutor(max_workers=n_workers) as pool:
             futures = [pool.submit(_process_track, item) for item in enumerate(tracks)]
@@ -210,7 +231,7 @@ class DeezerWorkerMixin:
             except OSError:
                 pass
         if not ok_count[0]:
-            self._fail(self.t("log_no_file"))
+            self._fail(self.t("log_no_file"), self._hint_for_error(last_error[0]))
             self._history_save()
             return
         self._set_status(self.t("st_done"), "ok")

@@ -260,8 +260,9 @@ pages.dl = (() => {
   function showCopied({url: u, had}) {
     if (!SET.clipboard_watch || u === link?.url || u === clean(url.value)) return;
     copied = u; copiedHad = had; $("#copied").hidden = true; paintCopied();
-    requestAnimationFrame(() => { $("#copied").hidden = false; });
-    clearTimeout(copiedTimer); copiedTimer = setTimeout(hideCopied, 20000);
+    clearTimeout(copiedTimer);
+    // Fenêtre cachée par une autre : ceci attend qu'elle revienne, et les 20 secondes partent de là
+    requestAnimationFrame(() => { if (copied !== u) return; $("#copied").hidden = false; clearTimeout(copiedTimer); copiedTimer = setTimeout(hideCopied, 20000); });
   }
   function paintCopied() {
     const u = copied, take = async start => {

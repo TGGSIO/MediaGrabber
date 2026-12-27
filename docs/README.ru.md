@@ -109,9 +109,9 @@ MediaGrabber сохраняет видео и музыку на ваш комп�
 
 | Компьютер | Файл | Что нужно |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.3.exe` | Windows 10 или 11 |
-| Mac с чипом Apple (M1 или новее) | `MediaGrabber_v2.6.3_Mac_Apple.dmg` | macOS 13 или новее |
-| Mac с процессором Intel | `MediaGrabber_v2.6.3_Mac_Intel.dmg` | macOS 12 или новее |
+| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 или 11 |
+| Mac с чипом Apple (M1 или новее) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 или новее |
+| Mac с процессором Intel | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 или новее |
 
 Все файлы есть на [странице выпусков](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,11 +139,11 @@ MediaGrabber сохраняет видео и музыку на ваш комп�
 Отпечаток SHA-256 каждого файла указан на странице выпуска. Чтобы сравнить его со своим:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.3.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.3_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
 ```
 
 ### Обновление

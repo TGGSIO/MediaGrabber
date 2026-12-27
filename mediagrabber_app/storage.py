@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 
 from .paths import INFO_CACHE, THUMB_DIR
 
@@ -17,17 +18,30 @@ def load_json(path, default):
     return default
 
 
+def typed(data, types):
+    """Sans les valeurs d'un type inattendu : un fichier abîmé ou retouché à la main ne doit pas empêcher l'app de s'ouvrir."""
+    if not isinstance(data, dict): return {}
+    return {k: v for k, v in data.items() if k not in types or isinstance(v, types[k]) and not isinstance(v, bool)}
+
+
 def save_json(path, data):
     """Écriture atomique : un plantage en pleine écriture ne corrompt plus config/historique."""
+    tmp = None
     try:
         d = os.path.dirname(path)
         os.makedirs(d, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-        os.replace(tmp, path)
+        # « replace » : un titre coupé au milieu d'un émoji ne s'écrit pas, et faisait échouer le téléchargement
+        with os.fdopen(fd, "w", encoding="utf-8", errors="replace") as f:
+            f.write(json.dumps(data, ensure_ascii=False))       # d'un bloc et sans mise en page : trois fois plus rapide sur un long historique
+        for wait in (0.05, 0.2, 0):         # un antivirus peut tenir le fichier un court instant
+            try: os.replace(tmp, path); return
+            except PermissionError: time.sleep(wait)
     except OSError:
         pass
+    if tmp:
+        try: os.remove(tmp)
+        except OSError: pass
 
 
 def get_cache_size_kb():

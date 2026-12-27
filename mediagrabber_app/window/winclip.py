@@ -19,7 +19,7 @@ _MAX = 200_000      # un lien n'est jamais plus long : inutile de lire un énorm
 
 
 def _open():
-    for _ in range(8):      # une autre application peut l'occuper un court instant
+    for _ in range(25):     # une autre application peut l'occuper un court instant
         if _u.OpenClipboard(None): return True
         time.sleep(0.02)
     return False

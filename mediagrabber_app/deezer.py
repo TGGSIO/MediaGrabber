@@ -9,9 +9,14 @@ informations publiques des pistes sont lues, l'audio vient de YouTube Music.
 import http.cookiejar as _cookiejar
 import json
 import re
+import time
+import unicodedata
+import urllib.parse
 import urllib.request
+from http.client import HTTPException
 
 from . import ytdlp_update
+from .logs import log
 from .utils import CLIP_RE
 
 _API_UA = {"User-Agent": "MediaGrabber/2.0"}
@@ -20,12 +25,18 @@ _API_UA = {"User-Agent": "MediaGrabber/2.0"}
 # ── API publique (sans clé) ──────────────────────────────────────────────────
 
 def public_api(path):
-    try:
-        req = urllib.request.Request(f"https://api.deezer.com/{path}", headers=_API_UA)
-        with urllib.request.urlopen(req, timeout=10) as r:
-            return json.loads(r.read())
-    except (OSError, ValueError):
-        return None
+    """None si Deezer ne répond pas. Une coupure d'un instant au milieu d'une longue playlist en faisait perdre la fin : on insiste un peu."""
+    for wait in (1, 3, 0):
+        try:
+            req = urllib.request.Request(f"https://api.deezer.com/{path}", headers=_API_UA)
+            with urllib.request.urlopen(req, timeout=10) as r:
+                data = json.loads(r.read())
+            if not (isinstance(data, dict) and (data.get("error") or {}).get("code") == 4):       # 4 : trop de demandes à la fois
+                return data
+        except (OSError, ValueError, HTTPException):
+            pass
+        time.sleep(wait)
+    return None
 
 
 def _extract_id(url, kind):
@@ -40,7 +51,7 @@ def _cover(album):
 
 def _row(t, cover):
     """(artist, title, cover_url, duration_sec, isrc, track_id)"""
-    return (t.get("artist", {}).get("name", ""), t.get("title", ""), cover,
+    return ((t.get("artist") or {}).get("name", ""), t.get("title", ""), cover,
             t.get("duration", 0), t.get("isrc", ""), str(t.get("id", "")))
 
 
@@ -49,15 +60,16 @@ def _paginate(path, on_page=None):
     items, index, total = [], 0, None
     while True:
         data = public_api(f"{path}?limit=100&index={index}")
+        if items and data is None:
+            raise ConnectionError("Deezer ne répond plus")      # sinon la fin de la playlist manquerait sans que personne le sache
         if not data or not data.get("data"):
             break
         if total is None:
             total = data.get("total", 0)
-        items += data["data"]
+        items += data["data"]; index += 100
         if on_page: on_page(len(items), total)
         if not data.get("next") or (total and len(items) >= total):
             break
-        index = len(items)
     return items
 
 
@@ -114,7 +126,7 @@ def resolve_short_link(url):
                 final = r.url
             if "deezer.com/" in final and not is_short_link(final):
                 return final
-        except OSError:
+        except (OSError, HTTPException):
             pass
     return url  # échec : URL originale
 
@@ -123,7 +135,7 @@ def download_cover(url):
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=_API_UA), timeout=10) as r:
             return r.read()
-    except OSError:
+    except (OSError, HTTPException):
         return None
 
 
@@ -132,52 +144,55 @@ def download_cover(url):
 def _search(query, extra=None):
     opts = {"quiet": True, "no_warnings": True, "extract_flat": True, "noplaylist": True}
     opts.update(extra or {})
-    try:
-        with ytdlp_update.load().YoutubeDL(opts) as ydl:
-            info = ydl.extract_info(query, download=False)
-        return [e for e in ((info or {}).get("entries") or []) if e]
-    except Exception:
-        return []
+    with ytdlp_update.load().YoutubeDL(opts) as ydl:
+        info = ydl.extract_info(query, download=False)
+    return [e for e in ((info or {}).get("entries") or []) if e]
 
 
 def _url_of(e):
     return e.get("url") or e.get("webpage_url")
 
 
+def _plain(text):
+    """Sans accents, ponctuation ni majuscules, pour comparer deux noms."""
+    text = "".join(c for c in unicodedata.normalize("NFKD", text or "") if not unicodedata.combining(c))
+    return re.sub(r"[\W_]+", " ", text.casefold()).strip()
+
+
+def _same_title(a, b):
+    short = lambda s: _plain(re.sub(r"\(.*?\)|\[.*?\]", " ", s or "")) or _plain(s)      # sans « (feat. …) »
+    return bool(_plain(a)) and (_plain(a) == _plain(b) or short(a) == short(b))
+
+
+# Dans le titre trouvé mais pas dans celui demandé : ce n'est pas le même enregistrement
+_ALTERED = re.compile(r"\b(remix|x|instrumental|karaoke|cover|live|acoustic|slowed|sped|reverb|nightcore|8d|mashup|bootleg|reaction|tutorial|english version)\b")
+
+
 def find_on_youtube(artist, title, deezer_dur, isrc=""):
     """
-    1. ISRC via ytmsearch (YouTube Music) → résultat quasi garanti si disponible
-    2. Recherche texte ytmsearch avec filtre durée ±15s
-    3. ytsearch10 avec filtre anti-clip et durée ±30s
-    Retourne (url, source) ou (None, None).
+    1. Le code international du morceau (ISRC) sur YouTube Music : la version officielle. Quand il ne connaît pas
+       le code, il répond n'importe quoi : on vérifie donc le titre.
+    2. Sinon une recherche YouTube, sans les clips, à 30 s près. La chaîne de l'artiste passe devant les copies et les remix.
+    Retourne (url, source) ou (None, None). Lève une exception si YouTube ne répond pas.
     """
     if isrc:
-        entries = _search(f"ytmsearch:{isrc}")
-        if entries and _url_of(entries[0]):
-            return _url_of(entries[0]), "ISRC"
+        try:
+            found = _search(f"https://music.youtube.com/search?q={urllib.parse.quote(isrc)}#songs", {"playlist_items": "1-3"})
+        except Exception as e:
+            log.info("Recherche par code impossible (%s) : %s", isrc, e); found = []
+        hit = next((e for e in found if e.get("id") and _same_title(e.get("title"), title)), None)
+        if hit:
+            return f"https://www.youtube.com/watch?v={hit['id']}", "ISRC"
 
     term = f"{artist} {title}" if artist else title
-
-    entries = _search(f"ytmsearch:{term}", {"playlist_items": "1-5"})
-    def _is_audio_entry(e):
-        t = (e.get("title") or "").lower()
-        return "official audio" in t or "audio only" in t or not CLIP_RE.search(t)
-    pool = [e for e in entries if _is_audio_entry(e)] or entries
-    for e in pool:
-        dur = e.get("duration") or 0
-        if deezer_dur and dur and abs(dur - deezer_dur) <= 15 and _url_of(e):
-            return _url_of(e), "YTMusic"
-    if pool and not any((e.get("duration") or 0) > 0 for e in pool) and _url_of(pool[0]):
-        return _url_of(pool[0]), "YTMusic"
-
     entries = [e for e in _search(f"ytsearch10:{term} official audio")
-               if not CLIP_RE.search((e.get("title") or "").lower())]
-    for e in entries:
-        dur = e.get("duration") or 0
-        if deezer_dur and dur and abs(dur - deezer_dur) <= 30 and _url_of(e):
-            return _url_of(e), "YT-audio"
-    for e in entries:
-        if _url_of(e):
-            return _url_of(e), "YT-fallback"
-
-    return None, None
+               if _url_of(e) and not CLIP_RE.search((e.get("title") or "").lower())]
+    gap = lambda e: abs((e.get("duration") or 0) - deezer_dur)
+    near = [e for e in entries if deezer_dur and e.get("duration") and gap(e) <= 30]
+    who = _plain(artist)
+    own = lambda e: bool(who) and who.replace(" ", "") in _plain(e.get("channel") or e.get("uploader")).replace(" ", "")
+    asked = set(_ALTERED.findall(_plain(term)))
+    other = lambda e: bool(set(_ALTERED.findall(_plain(e.get("title")))) - asked)
+    if near:
+        return _url_of(min(near, key=lambda e: (other(e), not own(e), gap(e) > 5))), "YT-audio"      # à égalité, l'ordre de YouTube
+    return (_url_of(entries[0]), "YT-fallback") if entries else (None, None)

@@ -9,6 +9,7 @@ import logging
 import logging.handlers
 import os
 import platform
+import re
 import sys
 import threading
 
@@ -52,7 +53,9 @@ def setup_logging():
 def _redact(text):
     # Le nom du compte Windows n'a rien à faire dans un rapport partagé
     home = os.path.expanduser("~")
-    return text.replace(home, "~") if home and len(home) > 3 else text
+    if len(home) <= 3: return text
+    # Ses barres sont écrites de trois façons selon l'endroit : simples, doubles ou dans l'autre sens
+    return re.sub(r"[\\/]+".join(map(re.escape, re.split(r"[\\/]+", home))), "~", text, flags=re.I)
 
 
 def build_report(extra_lines=(), max_lines=200):

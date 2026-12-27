@@ -1,6 +1,8 @@
 """Télécharger : aperçu, file d'attente, journal, progression, presse-papier, dépôt, partage."""
 
+import glob
 import hashlib
+import http.client
 import itertools
 import os
 import re
@@ -13,7 +15,7 @@ from datetime import datetime
 from io import BytesIO
 
 from .. import browser
-from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA, format_display
+from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA, format_display, format_key_from_label
 from ..logs import log
 from ..media_info import estimate, parse_time, quality_summary
 from ..paths import HISTORY_FILE, INFO_CACHE, MEDIA_EXTS, NO_WINDOW, QUEUE_FILE, THUMB_DIR
@@ -27,6 +29,7 @@ LOG_MAX = 350
 THUMB_SIZE = (640, 360)
 CLIP_DEFAULT = sys.platform != "darwin"         # macOS demande une autorisation à chaque lecture du presse-papier : au choix
 WAITING = ("pending", "running", "paused")      # pas encore terminé
+_PICTURES = (".jpg", ".jpeg", ".png", ".webp", ".gif")
 
 
 def is_playlist_url(url):
@@ -63,7 +66,7 @@ class DownloadsMixin:
         self._status = {"text": "", "kind": "idle"}
         self._progress = {}
         self._log_lines = []; self._log_lock = threading.Lock()
-        self._spotdl_proc = None
+        self._spotdl_proc = None; self._spotdl_work = None      # (dossier, fichiers déjà là, heure de départ)
         self._last_dl_path = None; self._last_dl_files = []
         self._share = None; self._share_info = None
         self._thumb_small = {}
@@ -100,7 +103,7 @@ class DownloadsMixin:
             return base
         live = bool(info.get("live"))
         q = info.get("q") if (info.get("q") or {}).get("h") and not live else None
-        film = info.get("film"); formats = {}
+        film = info.get("film") if (info.get("film") or {}).get("sheets") else None; formats = {}
         if q:
             for key in FORMAT_KEYS:
                 res, size, wanted = estimate(q, key)
@@ -150,7 +153,7 @@ class DownloadsMixin:
                 pil = ImageOps.fit(pil, THUMB_SIZE, Image.LANCZOS)
                 path = os.path.join(THUMB_DIR, hashlib.md5(cache_key(url).encode()).hexdigest() + ".jpg")
                 pil.save(path, "JPEG", quality=86); data["thumb_path"] = path
-            except (OSError, ValueError):
+            except (OSError, ValueError, http.client.HTTPException, Image.DecompressionBombError):
                 pass
         with self._queue_lock:
             self._info_cache[cache_key(url)] = data
@@ -168,7 +171,7 @@ class DownloadsMixin:
         try:
             with open(self._cached_info(url).get("thumb_path") or "", "rb") as f:
                 return _data_uri(f.read())
-        except OSError:
+        except (OSError, ValueError):
             return ""
 
     def thumbs(self, urls, big=False):
@@ -250,13 +253,28 @@ class DownloadsMixin:
 
     # ── Historique (appelé par les téléchargements) ──────────────────────────
 
-    def _history_add(self, title, url, fmt_label, folder, save=True):
+    def _history_add(self, title, url, fmt_label, folder, save=True, files=None):
+        """files : {nom du fichier: vidéo}, pour reconnaître plus tard ce qui est déjà là."""
         entry = {"title": title, "url": url, "format": fmt_label, "folder": folder, "date": now_str()}
+        if files: entry["files"] = files
         with self._history_lock:
             self._history.insert(0, entry)
             del self._history[HISTORY_MAX:]
             if save: save_json(HISTORY_FILE, list(self._history))
         if save: self.emit("history")
+
+    def _same_file(self, path, vid, url, fmt_label, playlist):
+        """Ce fichier est-il déjà cette vidéo, dans ce format ? Sinon il est à une autre, ou à l'utilisateur : ne pas y toucher."""
+        folder, name = os.path.split(path); folder = os.path.normcase(os.path.normpath(folder)); key = cache_key(url)
+        same_format = lambda e: e.get("format") == fmt_label or format_key_from_label(e.get("format")) == (format_key_from_label(fmt_label) or 0)
+        for e in self._history_copy():
+            if os.path.normcase(os.path.normpath(str(e.get("folder") or "."))) != folder: continue
+            files = e.get("files")
+            if isinstance(files, dict):
+                if name in files: return files[name] == vid and same_format(e)
+            elif cache_key(str(e.get("url", ""))) == key and same_format(e) and (not playlist or e.get("title") == os.path.splitext(name)[0]):
+                return True             # noté par une version d'avant 2.6.4
+        return False
 
     def _already(self, url):
         """Dernier téléchargement de ce lien d'après l'historique, ou None. Une playlist a déjà sa synchro."""
@@ -314,7 +332,8 @@ class DownloadsMixin:
             keep = [{"url": q["url"], "fmt_key": q["fmt_key"], "clip": q["clip"], "items": q["items"], "lang": q["lang"],
                      "paused": q["status"] == "paused",
                      "title": q.get("title") or self._cached_info(q["url"]).get("title") or "",
-                     "error": q.get("error") if q["status"] == "error" else None}
+                     "error": q.get("error") if q["status"] == "error" else None,
+                     "temp": sorted(p for p in list(q.get("temp") or ()) if p.endswith(".part"))}
                     for q in self._queue if q["status"] in (*WAITING, "error")]
             if keep != self._queue_saved:
                 save_json(QUEUE_FILE, keep); self._queue_saved = keep
@@ -328,10 +347,12 @@ class DownloadsMixin:
                 clip = (float(clip[0]), None if clip[1] is None else float(clip[1])) if clip else None
                 key = s.get("fmt_key") if s.get("fmt_key") in FORMAT_KEYS else self._current_format_key()
                 if not re.match(r"https?://\S+$", s["url"]): continue
-                item, err = self._make_item(s["url"], key, clip, [int(i) for i in items] if items else None, _lang(s.get("lang")))
+                item, err = self._make_item(s["url"], key, clip, [int(i) for i in items] if items else None, _lang(s.get("lang")),
+                                            check=False)        # l'ouverture de la fenêtre n'attend pas la réponse de ffmpeg
                 if err: continue
                 if s.get("paused"): item["status"] = "paused"
                 item["title"] = str(s.get("title") or "")
+                item["temp"] = {p for p in s.get("temp") or () if isinstance(p, str) and p.endswith(".part")}
                 if s.get("error"):
                     item["status"] = "error"
                     item["error"] = {"text": str(s["error"].get("text", "")), "hint": str(s["error"].get("hint", ""))}
@@ -350,14 +371,14 @@ class DownloadsMixin:
         return {"queue": self._queue_state(), "status": self._status, "progress": self._progress,
                 "log": lines, "share": self._share_info}
 
-    def _make_item(self, url, fmt_key, clip, items=None, lang=None):
+    def _make_item(self, url, fmt_key, clip, items=None, lang=None, check=True):
         """(élément, None) ou (None, code d'erreur)."""
         fmt = FORMATS_DATA[fmt_key]; label = self.t(fmt_key)
         if self._is_spotdl_url(url):
             if not self._config.get("spotify_client_id"):
                 return None, "spot_no_key"
             fmt_key, label, fmt = None, "MP3 (Spotify)", FORMATS_DATA["fmt_mp3_320"]
-        elif fmt.get("audio_only") and not self._ffmpeg:
+        elif check and fmt.get("audio_only") and not self._ffmpeg:
             return None, "no_ffmpeg"
         return {"id": next(self._queue_ids), "url": url, "fmt_key": fmt_key, "fmt_label": label, "fmt": fmt,
                 "audio": bool(fmt.get("audio_only")), "clip": clip, "items": items, "lang": lang, "status": "pending"}, None
@@ -366,14 +387,15 @@ class DownloadsMixin:
         """Ajoute des liens (doublons ignorés). Renvoie (nombre ajouté, dernier code d'erreur)."""
         added, error, picked = 0, None, tuple(items or ())
         with self._queue_lock:
-            known = {(q["url"], q["clip"], tuple(q["items"] or ()), q["lang"]) for q in self._queue if q["status"] in WAITING}
+            known = {(q["url"], q["fmt_key"], q["clip"], tuple(q["items"] or ()), q["lang"]) for q in self._queue if q["status"] in WAITING}
             for url in urls:
-                if (url, clip, picked, lang) in known:
-                    error = error or "queue_dup"; continue
                 item, err = self._make_item(url, fmt_key or self._current_format_key(), clip, items, lang)
                 if err:
                     error = err; continue
-                self._queue.append(item); known.add((url, clip, picked, lang)); added += 1
+                key = (url, item["fmt_key"], clip, picked, lang)      # la même vidéo dans un autre format n'est pas un doublon
+                if key in known:
+                    error = error or "queue_dup"; continue
+                self._queue.append(item); known.add(key); added += 1
         if added:
             self._emit_queue()
         return added, error
@@ -406,6 +428,9 @@ class DownloadsMixin:
             return self._refused("clip_invalid")
         if any(clips) and (self._source(url) or is_playlist_url(url)):
             self._log(self.t("log_clip_no")); clips = [None]
+        length = self._cached_info(url).get("duration") or 0
+        if length and any(c and c[0] >= length for c in clips):
+            return self._refused("clip_invalid")
         items = sorted({int(i) for i in items if int(i) > 0}) or None if items else None
         added, err = 0, None
         for clip in dict.fromkeys(clips):
@@ -429,15 +454,30 @@ class DownloadsMixin:
                 if self._fetch_info(u): self._emit_queue()
         threading.Thread(target=work, daemon=True, name="titles").start()
 
+    def _sweep(self, gone):
+        """Retirés sans avoir abouti : leurs morceaux ne resteront pas dans le dossier. Seulement les fichiers créés par eux."""
+        with self._queue_lock: kept = {q["url"] for q in self._queue}
+        for q in gone:
+            if q["status"] in ("done", "running") or q["url"] in kept: continue
+            whole = {os.path.splitext(f)[0] for _, f in q.get("tracks") or ()}        # titres arrivés : on n'y touche plus
+            paths = set(q.get("temp") or ()) | {s + x for s in set(q.get("raw") or ()) - whole for x in _PICTURES}
+            for p in list(paths):
+                if p.endswith(".part"): paths |= {p.removesuffix(".part") + ".ytdl", *glob.glob(glob.escape(p) + "-Frag*")}
+            for p in paths:
+                try: os.remove(p)
+                except OSError: pass
+
     def queue_remove(self, item_id):
         with self._queue_lock:
+            gone = [q for q in self._queue if q["id"] == item_id and q["status"] != "running"]
             self._queue[:] = [q for q in self._queue if q["id"] != item_id or q["status"] == "running"]
-        self._emit_queue(); return True
+        self._sweep(gone); self._emit_queue(); return True
 
     def queue_clear_finished(self):
         with self._queue_lock:
+            gone = [q for q in self._queue if q["status"] not in WAITING]
             self._queue[:] = [q for q in self._queue if q["status"] in WAITING]
-        self._emit_queue(); return True
+        self._sweep(gone); self._emit_queue(); return True
 
     def queue_retry(self, item_id):
         with self._queue_lock:
@@ -479,9 +519,10 @@ class DownloadsMixin:
 
     def _stop(self, pausing):
         if self._is_downloading:
-            self._pausing = pausing
-            self._stop_queue = True
-            self._cancel_event.set()
+            with self._queue_lock:
+                self._pausing = pausing
+                self._stop_queue = True
+                self._cancel_event.set()
             self._kill_spotdl(); self._kill_clip()
         return True
 
@@ -507,7 +548,7 @@ class DownloadsMixin:
                     self._is_downloading = False
                     break
                 item["status"] = "running"; self._current = item["id"]
-            self._cancel_event.clear(); self._pausing = False
+                self._cancel_event.clear(); self._pausing = False      # sous le verrou : un « Annuler » au même instant n'est pas perdu
             self._last_result = "error"; self._last_dl_files = []; self._item_error = None
             self._progress_reset(); self._set_status(self.t("w_prepare")); self._emit_queue()
             log.info("Téléchargement : %s [%s]", item["url"], item["fmt_label"])
@@ -517,11 +558,14 @@ class DownloadsMixin:
             except Exception as e:
                 log.exception("Erreur sur %s", item["url"])
                 self._fail(self.t("log_item_error").format(url=item["url"], msg=e))
-            if self._cancel_event.is_set():
+            if self._cancel_event.is_set() and self._last_result != "ok":       # « Annuler » juste après la fin : le fichier est bien là
                 item["status"] = "paused" if self._pausing else "cancelled"; tally[item["status"]] += 1
                 item["at"] = self._progress.get("value") if self._pausing else None
             elif self._last_result == "ok":
                 item["status"] = "done"; tally["ok"] += 1; item.pop("tracks", None)
+                for p in [p for p in item.pop("temp", None) or () if p.endswith(".part") and os.path.isfile(p)]:      # repris sous un autre nom
+                    try: os.remove(p)
+                    except OSError: pass
             else:
                 item["status"] = "error"; tally["bad"] += 1
                 item["error"] = self._item_error or {"text": self.t("log_no_file"), "hint": ""}
@@ -627,8 +671,9 @@ class DownloadsMixin:
 
     def open_result(self):
         """Ouvre le dossier d'arrivée (montre le fichier s'il n'y en a qu'un)."""
-        if len(self._last_dl_files) == 1 and os.path.isfile(self._last_dl_files[0]):
-            open_in_explorer(self._last_dl_files[0])
+        files = self._last_dl_files         # un téléchargement qui démarre au même instant vide cette liste
+        if len(files) == 1 and os.path.isfile(files[0]):
+            open_in_explorer(files[0])
         else:
             open_in_explorer(self._last_dl_path or self._out_folder)
         return True

@@ -111,9 +111,9 @@
 
 | رایانه | فایل | چه لازم دارید |
 |---|---|---|
-| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.3.exe</code> | Windows 10 یا 11 |
-| Mac با تراشهٔ Apple (M1 یا جدیدتر) | <code dir="ltr">MediaGrabber&#95;v2.6.3&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا جدیدتر |
-| Mac با پردازندهٔ Intel | <code dir="ltr">MediaGrabber&#95;v2.6.3&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا جدیدتر |
+| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.4.exe</code> | Windows 10 یا 11 |
+| Mac با تراشهٔ Apple (M1 یا جدیدتر) | <code dir="ltr">MediaGrabber&#95;v2.6.4&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا جدیدتر |
+| Mac با پردازندهٔ Intel | <code dir="ltr">MediaGrabber&#95;v2.6.4&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا جدیدتر |
 
 همهٔ فایل‌ها در [صفحهٔ نسخه‌ها](https://github.com/TGGSIO/MediaGrabber/releases/latest) هستند.
 
@@ -143,7 +143,7 @@
 <div dir="ltr">
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.3.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
 ```
 
 </div>
@@ -151,7 +151,7 @@ Get-FileHash .\MediaGrabber_Setup_v2.6.3.exe
 <div dir="ltr">
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.3_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
 ```
 
 </div>

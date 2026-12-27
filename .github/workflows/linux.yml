@@ -34,6 +34,9 @@ jobs:
       - name: La vraie fenêtre
         if: always()
         run: ${{ env.ECRAN }} bash -c 'openbox & sleep 1; python tests/test_linux.py captures'
+      - name: Les fichiers de l'utilisateur ne sont jamais abîmés
+        if: always()
+        run: python tests/test_fichiers.py
       - name: Pause, directs, langues, extension
         if: always()
         run: |

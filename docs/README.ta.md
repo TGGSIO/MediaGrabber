@@ -109,9 +109,9 @@ Netflix, Disney+, Prime Video போன்ற பாதுகாக்கப்�
 
 | கணினி | கோப்பு | தேவையானவை |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.3.exe` | Windows 10 அல்லது 11 |
-| Apple சிப் கொண்ட Mac (M1 அல்லது புதியது) | `MediaGrabber_v2.6.3_Mac_Apple.dmg` | macOS 13 அல்லது புதியது |
-| Intel செயலி கொண்ட Mac | `MediaGrabber_v2.6.3_Mac_Intel.dmg` | macOS 12 அல்லது புதியது |
+| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 அல்லது 11 |
+| Apple சிப் கொண்ட Mac (M1 அல்லது புதியது) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 அல்லது புதியது |
+| Intel செயலி கொண்ட Mac | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 அல்லது புதியது |
 
 எல்லாக் கோப்புகளும் [வெளியீடுகள் பக்கத்தில்](https://github.com/TGGSIO/MediaGrabber/releases/latest) உள்ளன.
 
@@ -139,11 +139,11 @@ Netflix, Disney+, Prime Video போன்ற பாதுகாக்கப்�
 ஒவ்வொரு கோப்பின் SHA-256 கைரேகையும் அதன் வெளியீட்டுப் பக்கத்தில் உள்ளது. உங்கள் கோப்புடன் ஒப்பிட:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.3.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.3_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
 ```
 
 ### புதுப்பித்தல்

@@ -110,9 +110,9 @@ Protected services such as Netflix, Disney+ or Prime Video do not work, and will
 
 | Computer | File | You need |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.3.exe` | Windows 10 or 11 |
-| Mac with an Apple chip (M1 or later) | `MediaGrabber_v2.6.3_Mac_Apple.dmg` | macOS 13 or later |
-| Mac with an Intel processor | `MediaGrabber_v2.6.3_Mac_Intel.dmg` | macOS 12 or later |
+| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 or 11 |
+| Mac with an Apple chip (M1 or later) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 or later |
+| Mac with an Intel processor | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 or later |
 
 All the files are on the [Releases page](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -140,11 +140,11 @@ The app starts in French. To change it, click **FR** at the bottom left and choo
 The SHA-256 fingerprint of each file is on its release page. To compare it with yours:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.3.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.3_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
 ```
 
 ### Update

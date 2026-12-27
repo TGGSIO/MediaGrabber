@@ -38,8 +38,8 @@ pages.hist = (() => {
     exportB.hidden = clearB.hidden = tools.hidden = !some;
   }
 
-  async function load(fresh) {
-    const mine = ++ticket, r = await call("history", search, kind, source, fresh ? 0 : shown, PAGE);
+  async function load(fresh, count = PAGE) {
+    const mine = ++ticket, r = await call("history", search, kind, source, fresh ? 0 : shown, count);
     if (mine !== ticket) return;
     dirty = false; headline(r);
     if (fresh) { list.replaceChildren(); shown = 0; lastDay = null; }
@@ -76,6 +76,7 @@ pages.hist = (() => {
       popup(() => [["", t("hist_src_all")], ["youtube", "YouTube"], ["spotify", "Spotify"], ["deezer", "Deezer"]], source, v => { source = v; load(true); }, t("hist_src_all")));
     P.replaceChildren(h("div", {class: "col"}, h("div", {class: "head"}, h("div", {class: "titleline"}, h("div", null, h("h1", null, t("nav_hist")), sum), exportB, clearB), tools), list));
   }
-  on("history", () => { dirty = true; if (page === "hist") load(true); });
+  // Pendant une playlist, cela arrive souvent : on garde ce qui est déjà déplié, sans remonter en haut
+  on("history", () => { dirty = true; if (page === "hist") load(true, Math.max(PAGE, Math.min(shown, 400))); });
   return {start: build, texts() { build(); dirty = true; if (page === "hist") load(true); }, show() { if (dirty) load(true); }};
 })();
