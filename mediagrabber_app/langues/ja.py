@@ -213,6 +213,7 @@ TEXTS = {
     "sp_secret": "Client Secret",
     "sp_secret_t": "このパソコンに暗号化して保存されます。",
     "sp_secret_mac": "この Mac にだけ保存されます。",
+    "sp_secret_linux": "このパソコンにだけ保存されます。",
     "g_ext": "ブラウザ拡張機能",
     "ext_intro": "ブラウザの動画にボタンを表示し、ワンクリックでここに送れます。",
     "ext_on": "Chrome、Edge、Brave",

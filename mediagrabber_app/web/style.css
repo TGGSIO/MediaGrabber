@@ -80,8 +80,8 @@ nav button i{width:7px;height:7px;margin-inline-start:auto;border-radius:50%;bac
 .ctl button:hover{background:var(--fill)}
 .ctl .x:hover{background:#c42b1c;color:#fff}
 .ctl svg{width:10px;height:10px;stroke-width:1;stroke-linecap:butt}
-/* Mac : ses propres boutons, posés en haut de la barre latérale */
-[data-os=mac] .ctl{display:none}
+/* Mac : ses propres boutons, posés en haut de la barre latérale. Linux : sa barre de titre habituelle */
+[data-os] .ctl{display:none}
 [data-os=mac] .name{padding-top:40px}
 
 /* ── Zone principale ──────────────────────────────────────────────────── */

@@ -3,11 +3,10 @@
 import sys
 import threading
 import time
-import webbrowser
 
 from .. import app_update, ytdlp_update
 from ..logs import log
-from ..utils import is_installed_copy
+from ..utils import is_installed_copy, open_url
 from ..version import VERSION
 
 
@@ -87,7 +86,7 @@ class UpdatesMixin:
         if self.busy():                     # ne jamais fermer l'app en plein travail
             return self._refused("u_busy")
         if not self._offer(rel)["install"]:
-            webbrowser.open(rel["page"]); return {"ok": True}
+            open_url(rel["page"]); return {"ok": True}
         self._installing = True
         threading.Thread(target=self._install_work, args=(rel,), daemon=True, name="app-update").start()
         return {"ok": True}

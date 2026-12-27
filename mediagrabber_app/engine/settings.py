@@ -4,14 +4,13 @@ import os
 import platform
 import shutil
 import sys
-import webbrowser
 
 from .. import browser
 from ..i18n import STRINGS, THEMES
 from ..logs import LOG_DIR, build_report, log
 from ..paths import INFO_CACHE, THUMB_DIR
 from ..storage import get_cache_size_kb, protect
-from ..utils import create_desktop_shortcut, is_installed_copy, open_in_explorer
+from ..utils import create_desktop_shortcut, is_installed_copy, open_in_explorer, open_url
 from ..version import APP_NAME, VERSION
 from .downloads import CLIP_DEFAULT
 
@@ -104,7 +103,7 @@ class SettingsMixin:
         return self.settings()
 
     def open_link(self, name):
-        if name in LINKS: webbrowser.open(LINKS[name])
+        if name in LINKS: open_url(LINKS[name])
         return name in LINKS
 
     # ── Aide ─────────────────────────────────────────────────────────────────

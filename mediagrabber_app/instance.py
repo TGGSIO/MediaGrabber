@@ -45,3 +45,13 @@ else:
         f = acquire()
         if f: f.close()
         return f is None
+
+    # Linux : une 2e ouverture demande à la première de passer devant (macOS et Windows ont leur propre moyen)
+    _FRONT = os.path.join(CONFIG_DIR, "devant")
+
+    def ask_front():
+        with open(_FRONT, "w"): pass
+
+    def front_asked():
+        try: os.remove(_FRONT); return True
+        except OSError: return False

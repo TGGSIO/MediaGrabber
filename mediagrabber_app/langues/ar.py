@@ -213,6 +213,7 @@ TEXTS = {
     "sp_secret": "Client Secret",
     "sp_secret_t": "محفوظ ومشفَّر على هذا الكمبيوتر.",
     "sp_secret_mac": "محفوظ على جهاز Mac هذا فقط.",
+    "sp_secret_linux": "محفوظ على هذا الكمبيوتر فقط.",
     "g_ext": "إضافة المتصفح",
     "ext_intro": "زر على الفيديوهات في متصفحك، لإرسالها إلى هنا بنقرة واحدة.",
     "ext_on": "Chrome و Edge و Brave",

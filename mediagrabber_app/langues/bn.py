@@ -213,6 +213,7 @@ TEXTS = {
     "sp_secret": "Client Secret",
     "sp_secret_t": "এই পিসিতে এনক্রিপ্ট করে রাখা হয়।",
     "sp_secret_mac": "শুধু এই Mac-এ রাখা হয়।",
+    "sp_secret_linux": "শুধু এই কম্পিউটারে রাখা হয়।",
     "g_ext": "ব্রাউজার এক্সটেনশন",
     "ext_intro": "ব্রাউজারের ভিডিওর ওপর একটি বোতাম, এক ক্লিকে সেগুলো এখানে পাঠাতে।",
     "ext_on": "Chrome, Edge ও Brave",

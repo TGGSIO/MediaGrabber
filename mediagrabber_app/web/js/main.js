@@ -30,7 +30,7 @@
   addEventListener("drop", e => {
     e.preventDefault(); depth = 0; over(false);
     if (e.dataTransfer.files.length) {
-      if (document.documentElement.dataset.os === "mac") call("win_drop");
+      if (document.documentElement.dataset.os) call("win_drop");
       return;
     }
     const text = e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain");

@@ -1,0 +1,88 @@
+# Fabrique et essaie l'AppImage sur les machines de GitHub. À la demande : onglet Actions, « Linux », Run workflow.
+# Ne publie rien : le résultat est à télécharger en bas de la page de l'essai.
+name: Linux
+on:
+  workflow_dispatch:
+  push:
+    branches: [linux]
+permissions:
+  contents: read
+env:
+  PYTHONIOENCODING: utf-8
+  ECRAN: xvfb-run -a -s "-screen 0 1600x1000x24" dbus-run-session --
+jobs:
+  fabriquer:
+    runs-on: ubuntu-22.04        # la plus ancienne : l'application marche ensuite sur les plus récentes
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - name: Ce que Qt demande, et un écran pour les essais
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq xvfb openbox imagemagick xclip x11-utils dbus fuse3 libegl1 libopengl0 libnss3 libasound2 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libxkbcommon-x11-0 libxkbfile1
+      - name: Fabriquer l'AppImage
+        run: bash build_linux.sh
+      - name: Son poids et son empreinte
+        run: |
+          sha256sum installer_output/*.AppImage
+          du -am dist/MediaGrabber | sort -rn | head -40
+      - name: L'AppImage s'ouvre et répond
+        run: ${{ env.ECRAN }} bash tests/linux_app.sh captures
+      - name: La vraie fenêtre
+        if: always()
+        run: ${{ env.ECRAN }} bash -c 'openbox & sleep 1; python tests/test_linux.py captures'
+      - name: Pause, directs, langues, extension
+        if: always()
+        run: |
+          python tests/test_direct.py > direct.txt 2>&1 & a=$!
+          python tests/test_extension.py > extension.txt 2>&1 & b=$!
+          code=0; wait $a || code=1; wait $b || code=1
+          cat direct.txt extension.txt; exit $code
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: Linux-AppImage
+          path: |
+            installer_output/*.AppImage
+            captures/
+  ailleurs:
+    needs: fabriquer
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {nom: Ubuntu-24.04, os: ubuntu-24.04}
+          - {nom: Debian-12, os: ubuntu-24.04, image: "debian:12"}
+          - {nom: Fedora, os: ubuntu-24.04, image: "fedora:latest"}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: {name: Linux-AppImage}
+      - name: Ouvrir la même AppImage sur ${{ matrix.nom }}
+        env:
+          IMAGE: ${{ matrix.image }}
+          # Ce qu'un bureau Linux a déjà, et qu'une machine vide n'a pas
+          DEB: xvfb xauth openbox imagemagick x11-utils procps dbus python3 fuse3 libegl1 libgl1 libopengl0 libnss3 libasound2 fontconfig fonts-dejavu-core
+          RPM: xorg-x11-server-Xvfb xauth openbox ImageMagick xprop procps-ng dbus-daemon python3 fuse3 mesa-libEGL mesa-libGL libglvnd-opengl nss alsa-lib fontconfig dejavu-sans-fonts
+        run: |
+          chmod +x installer_output/*.AppImage; ESSAI="$ECRAN bash tests/linux_app.sh sorties"
+          if [ -z "$IMAGE" ]; then
+            sudo apt-get update -q; sudo apt-get install -yq ${DEB/libasound2/libasound2t64}
+            cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns
+            eval "$ESSAI"
+          else
+            # Sans FUSE dans un conteneur : l'AppImage se déballe seule
+            docker run --rm -v "$PWD:/essai" -w /essai -e APPIMAGE_EXTRACT_AND_RUN=1 -e LANG=C.UTF-8 --shm-size 1g "$IMAGE" bash -c "
+              if command -v apt-get >/dev/null; then apt-get update -q && apt-get install -yq $DEB; else dnf install -yq $RPM; fi >/tmp/paquets.txt 2>&1 || { tail -20 /tmp/paquets.txt; exit 1; }
+              $ESSAI"
+          fi
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: Linux-${{ matrix.nom }}
+          path: sorties/

@@ -213,6 +213,7 @@ TEXTS = {
     "sp_secret": "Client Secret",
     "sp_secret_t": "Versleuteld bewaard op deze pc.",
     "sp_secret_mac": "Alleen op deze Mac bewaard.",
+    "sp_secret_linux": "Alleen op deze computer bewaard.",
     "g_ext": "Browserextensie",
     "ext_intro": "Een knop op video's in je browser, om ze met één klik hierheen te sturen.",
     "ext_on": "Chrome, Edge en Brave",

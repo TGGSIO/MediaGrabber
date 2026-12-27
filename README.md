@@ -424,6 +424,7 @@ On a Mac, use `python3`, and run `download_mac.py` instead of the three `downloa
 | `build.bat` | The Windows app, in `dist\MediaGrabber\` |
 | `build_installer.bat` | The Windows installer, in `installer_output\` (needs [Inno Setup](https://jrsoftware.org/isinfo.php)) |
 | `bash build_mac.sh` | The Mac app and its `.dmg` file, on a Mac |
+| `bash build_linux.sh` | The Linux app, a single `.AppImage` file, on Linux |
 | `python build_extension.py` | The extension files |
 
 ### Tests
@@ -439,7 +440,7 @@ mediagrabber.py             entry point
 mediagrabber_app/           storage, updates, lyrics, sharing
 mediagrabber_app/langues/   translations
 mediagrabber_app/engine/    downloads, conversion, history, settings
-mediagrabber_app/window/    the window (Windows and Mac)
+mediagrabber_app/window/    the window (Windows, Mac and Linux)
 mediagrabber_app/web/       the interface
 extension/                  the browser extension
 installateur/               installer texts for the languages Inno Setup lacks

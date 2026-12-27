@@ -261,6 +261,7 @@ _T = {
     "sp_secret": ("Client Secret", "Client Secret"),
     "sp_secret_t": ("Gardé chiffré sur ce PC.", "Kept encrypted on this PC."),
     "sp_secret_mac": ("Gardé seulement sur ce Mac.", "Kept only on this Mac."),
+    "sp_secret_linux": ("Gardé seulement sur cet ordinateur.", "Kept only on this computer."),
     "g_ext": ("Extension pour navigateur", "Browser extension"),
     "ext_intro": ("Un bouton sur les vidéos, dans ton navigateur, pour les envoyer ici en un clic.",
                   "A button on videos in your browser, to send them here in one click."),

@@ -1,8 +1,8 @@
 """
-Mac : pywebview et notre page, sans eval().
+Mac et Linux : pywebview et notre page, sans eval().
 
 La page interdit d'exécuter du texte comme du code (Content-Security-Policy), ce que pywebview fait à deux endroits.
-WebView2 laisse passer, WebKit non : la page ne pouvait plus rien demander au moteur. On remplace ces deux endroits.
+WebView2 laisse passer, WebKit et Qt non : la page ne pouvait plus rien demander au moteur. On remplace ces deux endroits.
 """
 
 _BUILT = '''new Function(
@@ -35,5 +35,5 @@ def prepare():
 
 
 def answer_directly(window):
-    """Les réponses du moteur : WebKit sait les exécuter sans passer par eval()."""
+    """Les réponses du moteur : WebKit et Qt savent les exécuter sans passer par eval()."""
     window.evaluate_js = lambda script, callback=None: window.run_js(script)

@@ -5,6 +5,7 @@ import subprocess
 import sys
 
 _PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_START_ENV = dict(os.environ)
 
 
 def _find_exe(name):
@@ -35,6 +36,28 @@ def ffmpeg_location():
 # Dans un .exe --windowed, chaque appel à un programme console (ffmpeg, spotdl,
 # cscript, taskkill) ouvrait une fenêtre noire furtive. Ce flag la masque.
 NO_WINDOW = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
+
+
+def outside_env():
+    """
+    Environnement pour lancer un programme du système (navigateur, dossier, notification) depuis l'AppImage.
+    L'application apporte ses bibliothèques et les annonce à tout ce qu'elle lance : un programme du système
+    prendrait les nôtres à la place des siennes. None : rien à changer.
+    """
+    if sys.platform != "linux" or not getattr(sys, "frozen", False): return None
+    ours, env = sys._MEIPASS, {}
+    for k, v in _START_ENV.items():
+        if k.startswith("_PYI") or k in ("APPDIR", "APPIMAGE", "ARGV0", "OWD") or k.endswith("_ORIG") and k[:-5] in _START_ENV: continue
+        v = _START_ENV.get(k + "_ORIG", v)
+        if v := os.pathsep.join(p for p in v.split(os.pathsep) if not p.startswith(ours)): env[k] = v
+    return env
+
+
+def program():
+    """Ce qu'il faut lancer pour ouvrir l'application fabriquée. AppImage : le fichier lui-même, son contenu changeant de place à chaque fois."""
+    image, inside = os.environ.get("APPIMAGE"), os.environ.get("APPDIR")
+    if sys.platform == "linux" and image and inside and os.path.realpath(sys.executable).startswith(os.path.realpath(inside) + os.sep): return image
+    return sys.executable
 
 
 def _data_home():

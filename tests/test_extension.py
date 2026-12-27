@@ -4,7 +4,7 @@ SANDBOX = tempfile.mkdtemp(prefix="mg_ext_")
 os.environ["APPDATA"] = os.environ["LOCALAPPDATA"] = os.environ["MEDIAGRABBER_HOME"] = SANDBOX
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT); os.chdir(PROJECT)
-WIN = sys.platform == "win32"
+WIN, LINUX = sys.platform == "win32", sys.platform == "linux"
 
 # Registre et dossiers personnels remplacés par des faux : rien n'est écrit chez l'utilisateur
 import types
@@ -18,7 +18,7 @@ if WIN:
     fake.CreateKey = lambda root, name: Key(name); fake.SetValueEx = lambda k, n, z, t, v: keys.__setitem__(k.name, v)
     real_reg = sys.modules.get("winreg")
 else:
-    os.environ["HOME"] = SANDBOX; os.makedirs(SANDBOX + "/Library/Application Support/Google/Chrome")
+    os.environ["HOME"] = SANDBOX; BASE = SANDBOX + ("/.config/" if LINUX else "/Library/Application Support/"); CHROME = BASE + ("google-chrome" if LINUX else "Google/Chrome"); os.makedirs(CHROME)
 
 from mediagrabber_app import browser, instance
 from mediagrabber_app.i18n import LANGUAGES
@@ -76,8 +76,8 @@ if WIN:
     check("présenté aux navigateurs", len(keys) == 6 and all(k.endswith(browser.HOST) for k in keys) and all(os.path.isfile(v) for v in keys.values()), keys)
     chrome = json.load(open(next(v for k, v in keys.items() if "Chrome" in k))); fox = json.load(open(next(v for k, v in keys.items() if "Mozilla" in k)))
 else:
-    base = SANDBOX + "/Library/Application Support/"; chrome = json.load(open(base + f"Google/Chrome/NativeMessagingHosts/{browser.HOST}.json")); fox = json.load(open(base + f"Mozilla/NativeMessagingHosts/{browser.HOST}.json"))
-    check("rien pour un navigateur absent", not os.path.exists(base + "Vivaldi"))
+    chrome = json.load(open(f"{CHROME}/NativeMessagingHosts/{browser.HOST}.json")); fox = json.load(open((SANDBOX + "/.mozilla/native-messaging-hosts/" if LINUX else BASE + "Mozilla/NativeMessagingHosts/") + browser.HOST + ".json"))
+    check("rien pour un navigateur absent", not os.path.exists(BASE + ("vivaldi" if LINUX else "Vivaldi")))
 check("seule notre extension est acceptée", chrome["allowed_origins"] == [f"chrome-extension://{browser.CHROME_ID}/"] and fox["allowed_extensions"] == [browser.FIREFOX_ID] and "allowed_origins" not in fox)
 data = json.dumps({"url": good[0]}).encode()
 r = subprocess.run([chrome["path"], chrome["allowed_origins"][0]], input=struct.pack("=I", len(data)) + data, capture_output=True, timeout=20)

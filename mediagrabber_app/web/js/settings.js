@@ -42,7 +42,7 @@ pages.set = (() => {
       h("ol", {class: "steps"}, ["sp_s1", "sp_s2", "sp_s3", "sp_s4"].map(k => h("li", null, t(k)))), h("div", null, btn(t("sp_open"), () => call("open_link", "spotify")))));
     const more = h("button", {class: "disc", "aria-expanded": String(howOpen), onclick: () => { howOpen = how.classList.toggle("o"); more.setAttribute("aria-expanded", howOpen); }}, icon("i-chev"), t("sp_how"));
     return group("spotify", t("g_sp"), t("sp_intro"), h("div", {class: "row"}, more, h("span")), how,
-      row(t("sp_id"), id), row(t("sp_secret"), secret, t(SET.os === "win32" ? "sp_secret_t" : "sp_secret_mac")), row(st, btn(t("save"), save)));
+      row(t("sp_id"), id), row(t("sp_secret"), secret, t({win32: "sp_secret_t", darwin: "sp_secret_mac"}[SET.os] || "sp_secret_linux")), row(st, btn(t("save"), save)));
   }
 
   let extOpen = false;

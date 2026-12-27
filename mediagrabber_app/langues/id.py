@@ -213,6 +213,7 @@ TEXTS = {
     "sp_secret": "Client Secret",
     "sp_secret_t": "Disimpan terenkripsi di PC ini.",
     "sp_secret_mac": "Hanya disimpan di Mac ini.",
+    "sp_secret_linux": "Hanya disimpan di komputer ini.",
     "g_ext": "Ekstensi browser",
     "ext_intro": "Tombol pada video di browsermu, untuk mengirimnya ke sini dengan satu klik.",
     "ext_on": "Chrome, Edge, dan Brave",

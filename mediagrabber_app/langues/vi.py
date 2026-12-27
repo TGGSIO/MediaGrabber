@@ -213,6 +213,7 @@ TEXTS = {
     "sp_secret": "Client Secret",
     "sp_secret_t": "Được mã hóa và lưu trên máy tính này.",
     "sp_secret_mac": "Chỉ lưu trên máy Mac này.",
+    "sp_secret_linux": "Chỉ lưu trên máy tính này.",
     "g_ext": "Tiện ích trình duyệt",
     "ext_intro": "Một nút trên các video trong trình duyệt, để gửi chúng tới đây chỉ bằng một cú nhấp.",
     "ext_on": "Chrome, Edge và Brave",

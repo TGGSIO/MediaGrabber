@@ -1,4 +1,4 @@
-"""Ce que la fenêtre fait pareil sur Windows et sur Mac."""
+"""Ce que la fenêtre fait pareil sur Windows, Mac et Linux."""
 
 import os
 import threading

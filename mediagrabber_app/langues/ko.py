@@ -213,6 +213,7 @@ TEXTS = {
     "sp_secret": "Client Secret",
     "sp_secret_t": "이 PC에 암호화되어 저장됩니다.",
     "sp_secret_mac": "이 Mac에만 저장됩니다.",
+    "sp_secret_linux": "이 컴퓨터에만 저장됩니다.",
     "g_ext": "브라우저 확장 프로그램",
     "ext_intro": "브라우저의 동영상 위에 버튼을 띄워 클릭 한 번으로 여기에 보냅니다.",
     "ext_on": "Chrome, Edge, Brave",

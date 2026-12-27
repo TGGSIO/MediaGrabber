@@ -213,6 +213,7 @@ TEXTS = {
     "sp_secret": "Client Secret",
     "sp_secret_t": "Bu bilgisayarda şifrelenmiş olarak saklanır.",
     "sp_secret_mac": "Yalnızca bu Mac'te saklanır.",
+    "sp_secret_linux": "Yalnızca bu bilgisayarda saklanır.",
     "g_ext": "Tarayıcı uzantısı",
     "ext_intro": "Tarayıcınızdaki videoların üzerinde, tek tıkla buraya göndermek için bir düğme.",
     "ext_on": "Chrome, Edge ve Brave",

@@ -213,6 +213,7 @@ TEXTS = {
     "sp_secret": "Client Secret",
     "sp_secret_t": "Umehifadhiwa kwa usimbaji kwenye PC hii.",
     "sp_secret_mac": "Umehifadhiwa kwenye Mac hii pekee.",
+    "sp_secret_linux": "Umehifadhiwa kwenye kompyuta hii pekee.",
     "g_ext": "Kiendelezi cha kivinjari",
     "ext_intro": "Kitufe juu ya video kwenye kivinjari chako, ili kuzituma hapa kwa mbofyo mmoja.",
     "ext_on": "Chrome, Edge na Brave",

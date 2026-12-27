@@ -60,3 +60,8 @@ Downloads/
 /spotdl
 /deno
 *.dmg
+
+# Pour Linux (retelecharges par download_linux.py)
+/appimagetool
+/runtime-x86_64
+*.AppImage

@@ -213,6 +213,7 @@ TEXTS = {
     "sp_secret": "Client Secret",
     "sp_secret_t": "Nakatago nang naka-encrypt sa PC na ito.",
     "sp_secret_mac": "Sa Mac na ito lang nakatago.",
+    "sp_secret_linux": "Sa computer na ito lang nakatago.",
     "g_ext": "Extension ng browser",
     "ext_intro": "Isang button sa mga video sa browser mo, para ipadala ang mga ito rito sa isang click.",
     "ext_on": "Chrome, Edge, at Brave",

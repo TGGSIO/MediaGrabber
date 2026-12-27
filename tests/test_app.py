@@ -301,7 +301,7 @@ check("nouveau yt-dlp", "2099" in run_check("2099.1", None)["text"])
 check("échec de vérification", run_check(OSError("réseau"), None)["kind"] == "error")
 fake_rel = {"version": "9.9.9", "page": "https://exemple.invalid", "asset_url": None}
 st = run_check(None, fake_rel); check("nouvelle version proposée", st["offer"]["version"] == "9.9.9" and st["offer"]["install"] is False)
-web = []; updates_mod.webbrowser.open = web.append
+web = []; utils.webbrowser.open = web.append
 app._is_downloading = True; check("pas de mise à jour pendant un téléchargement", app.update_accept()["code"] == "u_busy" and not web); app._is_downloading = False
 app.update_accept(); check("page de la nouvelle version", web == ["https://exemple.invalid"])
 # Au lancement : l'app est vérifiée à chaque fois, yt-dlp une fois par demi-journée, et rien si le réglage est coupé

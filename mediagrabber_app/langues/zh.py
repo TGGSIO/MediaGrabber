@@ -213,6 +213,7 @@ TEXTS = {
     "sp_secret": "Client Secret",
     "sp_secret_t": "已加密保存在这台电脑上。",
     "sp_secret_mac": "仅保存在这台 Mac 上。",
+    "sp_secret_linux": "仅保存在这台电脑上。",
     "g_ext": "浏览器扩展",
     "ext_intro": "在浏览器的视频上显示一个按钮，点一下就能发送到这里。",
     "ext_on": "Chrome、Edge 和 Brave",

@@ -12,8 +12,8 @@ if __name__ == "__main__" and browser.is_host_call(sys.argv):     # lancé par l
     sys.exit(browser.host_main())
 
 
-if sys.platform == "darwin" and getattr(sys, "frozen", False):
-    # L'application n'a pas accès aux certificats de macOS : sans ceux-ci, aucun site sécurisé ne répond
+if sys.platform != "win32" and getattr(sys, "frozen", False):
+    # Les certificats de macOS sont hors d'atteinte, et chaque Linux les range ailleurs : sans ceux-ci, aucun site sécurisé ne répond
     import os
     import certifi
     os.environ.setdefault("SSL_CERT_FILE", certifi.where())
@@ -38,6 +38,8 @@ setup_logging()
 
 if sys.platform == "darwin":
     from mediagrabber_app.window.mac import main
+elif sys.platform == "linux":
+    from mediagrabber_app.window.linux import main
 else:
     from mediagrabber_app.window.app import main
 

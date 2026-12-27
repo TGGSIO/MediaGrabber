@@ -7,10 +7,11 @@ import subprocess
 import sys
 import tempfile
 import urllib.parse
+import webbrowser
 from datetime import datetime
 from functools import lru_cache
 
-from .paths import FFMPEG_EXE, FIRST_RUN, MEDIA_EXTS, NO_WINDOW
+from .paths import FFMPEG_EXE, FIRST_RUN, MEDIA_EXTS, NO_WINDOW, outside_env
 from .storage import save_json
 
 def send_notification(title, msg):
@@ -18,6 +19,9 @@ def send_notification(title, msg):
         if sys.platform == "darwin":        # textes donnés à part : ils ne peuvent pas être pris pour du code
             subprocess.run(["osascript", "-e", "on run argv", "-e", "display notification (item 2 of argv) with title (item 1 of argv)",
                             "-e", "end run", title, msg], capture_output=True, timeout=10)
+            return
+        if sys.platform == "linux":
+            subprocess.run(["notify-send", "-a", "MediaGrabber", "--", title, msg], capture_output=True, timeout=10, env=outside_env())
             return
         from plyer import notification
         notification.notify(title=title, message=msg, timeout=5)
@@ -190,6 +194,16 @@ def list_media(folder):
         return set()
 
 
+def open_url(url):
+    """Ouvre une page dans le navigateur de l'utilisateur."""
+    if sys.platform == "linux":
+        # Sans l'attendre : xdg-open peut durer autant que le navigateur qu'il ouvre
+        try: subprocess.Popen(["xdg-open", url], env=outside_env(), start_new_session=True, stdin=subprocess.DEVNULL,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); return
+        except OSError: pass
+    webbrowser.open(url)
+
+
 def open_in_explorer(path):
     """Ouvre un dossier, ou sélectionne un fichier dans l'explorateur."""
     try:
@@ -201,6 +215,6 @@ def open_in_explorer(path):
         elif sys.platform == "darwin":
             subprocess.run(["open", path] if os.path.isdir(path) else ["open", "-R", path] if os.path.exists(path) else ["open", os.path.dirname(path)])
         else:
-            subprocess.run(["xdg-open", path if os.path.isdir(path) else os.path.dirname(path)])
+            open_url(path if os.path.isdir(path) else os.path.dirname(path))
     except OSError:
         pass
