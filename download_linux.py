@@ -1,5 +1,5 @@
 """
-Télécharge ffmpeg, spotDL, Deno et l'outil AppImage pour Linux (PC 64 bits), à côté de ce fichier. Lancé par build_linux.sh.
+Télécharge ffmpeg, Deno et l'outil AppImage pour Linux (PC 64 bits), à côté de ce fichier. Lancé par build_linux.sh.
 Versions fixes : chaque fichier est comparé à l'empreinte notée ici avant d'être gardé.
 """
 import hashlib
@@ -16,8 +16,6 @@ FILES = {
                "4749aa8d7c46c0c194373e97d0dba0b8cee66cd1c4fcea84a91ac37d46f79dc1"),
     "deno": (GITHUB.format("denoland/deno", "v2.9.6/deno-x86_64-unknown-linux-gnu.zip"),
              "394f07f4da2bebe6ce6f1e7ce0fa16429b29b08c35e3fac3fe25972676dff4b2"),
-    "spotdl": (GITHUB.format("spotDL/spotify-downloader", "v4.5.0/spotdl-4.5.0-linux"),
-               "78421ad44509465cb04c89e2ff565b1484bec412a033a329431ad22ccb08786a"),
     "appimagetool": (GITHUB.format("AppImage/appimagetool", "1.9.1/appimagetool-x86_64.AppImage"),
                      "ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0"),
     "runtime-x86_64": (GITHUB.format("AppImage/type2-runtime", "20251108/runtime-x86_64"),

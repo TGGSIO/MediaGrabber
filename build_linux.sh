@@ -12,18 +12,25 @@ PY="${PYTHON:-python3}"
 "$PY" -m compileall -q mediagrabber_app mediagrabber.py
 
 rm -rf build dist
-"$PY" -m PyInstaller --noconfirm --clean --onedir --noupx --name MediaGrabber \
+mkdir -p build
+SPOTDL=0
+if [ ! -f spotdl ]; then        # en même temps que l'application, et dans un environnement à part : il a ses propres versions
+  ( "$PY" -m venv build/venv-spotdl && build/venv-spotdl/bin/pip install --quiet "spotdl==4.5.0" pyinstaller &&
+    build/venv-spotdl/bin/python build_spotdl.py build/spotdl ) > build/spotdl.txt 2>&1 & SPOTDL=$!
+fi
+"$PY" -m PyInstaller --noconfirm --onedir --noupx --name MediaGrabber \
   --add-data "mediagrabber_app/web:mediagrabber_app/web" --add-data "extension:extension" \
   --collect-data certifi --hidden-import mutagen.id3 --hidden-import qrcode.image.pil --hidden-import secretstorage \
   --hidden-import webview.platforms.qt \
   --exclude-module tkinter --exclude-module setuptools --exclude-module jinja2 --exclude-module markupsafe \
   --exclude-module pydoc --exclude-module gi --exclude-module plyer mediagrabber.py
+if [ "$SPOTDL" != 0 ]; then wait "$SPOTDL" || { tail -40 build/spotdl.txt; exit 1; }; fi
 
 IN=dist/MediaGrabber/_internal; QT="$IN/PySide6/Qt"
 # Ce que l'application n'utilise pas. libqgtk3 remplacerait les sélecteurs de fichiers du bureau et demande GTK
-rm -rf "$QT/qml" "$QT/plugins/platformthemes/libqgtk3.so" "$QT"/resources/qtwebengine_devtools_resources*.pak "$QT"/translations/*.qm
+rm -rf "$QT/qml" "$QT/plugins/platformthemes/libqgtk3.so" "$IN"/libgtk-3.so* "$IN"/libgdk-3.so* "$QT"/resources/qtwebengine_devtools_resources*.pak "$QT"/translations/*.qm
 # Copiés après coup : PyInstaller modifierait ces programmes, et spotDL ne le supporte pas
-cp ffmpeg deno spotdl "$IN/"
+cp ffmpeg deno spotdl "$IN/"; strip "$IN/ffmpeg"
 
 APP=build/MediaGrabber.AppDir
 mkdir -p "$APP/usr/lib" installer_output
@@ -56,5 +63,5 @@ VERSION="$("$PY" -c 'import re; print(re.search(r"^VERSION\s*=\s*\"([^\"]*)\"", 
 OUT="installer_output/MediaGrabber_v${VERSION}_Linux.AppImage"
 rm -f "$OUT"
 # Sans FUSE : une machine de fabrication n'en a pas toujours
-ARCH=x86_64 ./appimagetool --appimage-extract-and-run --no-appstream --runtime-file runtime-x86_64 "$APP" "$OUT"
+ARCH=x86_64 ./appimagetool --appimage-extract-and-run --no-appstream --mksquashfs-opt -Xcompression-level --mksquashfs-opt 22 --runtime-file runtime-x86_64 "$APP" "$OUT"
 du -m "$OUT"

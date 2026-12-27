@@ -50,6 +50,7 @@ jobs:
             captures/
   ailleurs:
     needs: fabriquer
+    if: ${{ !cancelled() }}        # un essai raté là-haut n'empêche pas de voir ce que donnent les autres
     strategy:
       fail-fast: false
       matrix:
