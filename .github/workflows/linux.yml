@@ -69,7 +69,7 @@ jobs:
           IMAGE: ${{ matrix.image }}
           # Ce qu'un bureau Linux a déjà, et qu'une machine vide n'a pas
           DEB: xvfb xauth openbox imagemagick x11-utils procps dbus python3 fuse3 libegl1 libgl1 libopengl0 libnss3 libasound2 fontconfig fonts-dejavu-core
-          RPM: xorg-x11-server-Xvfb xauth openbox ImageMagick xprop procps-ng dbus-daemon python3 fuse3 mesa-libEGL mesa-libGL libglvnd-opengl nss alsa-lib fontconfig dejavu-sans-fonts
+          RPM: xorg-x11-server-Xvfb xauth openbox ImageMagick xprop procps-ng dbus-daemon python3 fuse3 mesa-libEGL mesa-libGL libglvnd-opengl nss alsa-lib libwayland-cursor libwayland-egl fontconfig dejavu-sans-fonts
         run: |
           chmod +x installer_output/*.AppImage; ESSAI="$ECRAN bash tests/linux_app.sh sorties"
           if [ -z "$IMAGE" ]; then

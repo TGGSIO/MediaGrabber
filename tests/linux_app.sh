@@ -38,13 +38,14 @@ P
 }
 send https://vimeo.com/1; ok $? "répond à l'extension du navigateur"
 sleep 3; shot 7-lien-recu; [ -z "$(ls "$DATA/liens")" ]; ok $? "lien pris par l'application"
-kill $PID; wait $PID 2>/dev/null; sleep 1
+stop() { pkill -f usr/lib/mediagrabber/MediaGrabber; for _ in $(seq 20); do pgrep -f usr/lib/mediagrabber/MediaGrabber >/dev/null || return 0; sleep .5; done; return 1; }
+stop; ok $? "application arrêtée"; wait $PID 2>/dev/null
 
 # Application fermée : le message du navigateur l'ouvre
 rm -f "$DATA"/logs/*.log; send https://vimeo.com/2; ok $? "répond aussi quand l'application est fermée"
 waitlog "Page prête"; ok $? "et l'ouvre"
 sleep 4; [ -z "$(ls "$DATA/liens")" ]; ok $? "avec le lien"; shot 8-ouverte-par-le-navigateur
-pkill -f usr/lib/mediagrabber/MediaGrabber; sleep 1
+stop
 ! grep -E -A12 "^[0-9-]+ [0-9:]+ (ERROR|CRITICAL|WARNING) " "$DATA"/logs/*.log; ok $? "journal sans erreur"
 echo "--- sortie du programme"; tail -30 "$OUT/sortie.txt"
 exit $bad
