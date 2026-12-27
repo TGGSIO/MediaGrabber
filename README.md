@@ -41,6 +41,7 @@
 - [For developers](#for-developers)
 - [Report a problem](#report-a-problem)
 - [Credits](#credits)
+- [Code signing policy](#code-signing-policy)
 - [License and legal notice](#license-and-legal-notice)
 
 ## Overview
@@ -477,6 +478,19 @@ Corrections to the translations are welcome too: they have not been proofread by
 | [LRCLIB](https://lrclib.net) | Lyrics | Free service |
 | [SponsorBlock](https://sponsor.ajay.app) | Sponsored parts | CC BY-NC-SA 4.0 |
 | [Inter](https://rsms.me/inter/) | Font | OFL |
+
+## Code signing policy
+
+The current versions are not signed yet. We are asking the SignPath Foundation, which signs open source projects for free, to sign the next Windows versions. If they accept, this policy will apply:
+
+> Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+- **Committer, reviewer and approver**: [TGGSIO](https://github.com/TGGSIO). Changes proposed by anyone else are reviewed before being accepted, and each signed version is approved by hand.
+- **Origin of the files**: signed versions are built on GitHub's machines from the code published here, by [`windows.yml`](https://github.com/TGGSIO/MediaGrabber/blob/windows/.github/workflows/windows.yml). FFmpeg, spotDL and Deno are included as published by their own projects, in fixed versions whose fingerprint is checked. They are not signed in our name.
+- **Privacy**: MediaGrabber collects nothing. The services it contacts, and those you can turn off, are listed in [Privacy and security](#privacy-and-security).
+- **Uninstalling**: see [Uninstall](#uninstall).
+
+The Mac version is not covered by this policy.
 
 ## License and legal notice
 
