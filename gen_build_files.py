@@ -101,6 +101,9 @@ iss += [
     "PrivilegesRequiredOverridesAllowed=commandline dialog",
     # Ferme l'app si elle tourne pendant une mise à jour
     "CloseApplications=yes",
+    # Liste de désinstallation neuve à chaque mise à jour : ajoutée à celle d'une version d'avant la 2.6.4, elle gardait
+    # sa consigne d'effacer tout le dossier, fichiers de l'utilisateur compris. Rien n'est perdu : tout est réinstallé.
+    "UninstallLogMode=overwrite",
     f"UninstallDisplayIcon={{app}}\\{name}.exe",
     f"UninstallDisplayName={name} v{short}",
     f"VersionInfoVersion={v4s}",
