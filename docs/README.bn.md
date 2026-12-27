@@ -109,9 +109,9 @@ Netflix, Disney+ বা Prime Video-র মতো সুরক্ষিত স�
 
 | কম্পিউটার | ফাইল | যা লাগবে |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.2.exe` | Windows 10 বা 11 |
-| Apple চিপের Mac (M1 বা পরের) | `MediaGrabber_v2.6.2_Mac_Apple.dmg` | macOS 13 বা পরের |
-| Intel প্রসেসরের Mac | `MediaGrabber_v2.6.2_Mac_Intel.dmg` | macOS 12 বা পরের |
+| Windows | `MediaGrabber_Setup_v2.6.3.exe` | Windows 10 বা 11 |
+| Apple চিপের Mac (M1 বা পরের) | `MediaGrabber_v2.6.3_Mac_Apple.dmg` | macOS 13 বা পরের |
+| Intel প্রসেসরের Mac | `MediaGrabber_v2.6.3_Mac_Intel.dmg` | macOS 12 বা পরের |
 
 সব ফাইল [রিলিজ পাতায়](https://github.com/TGGSIO/MediaGrabber/releases/latest) আছে।
 
@@ -139,11 +139,11 @@ Netflix, Disney+ বা Prime Video-র মতো সুরক্ষিত স�
 প্রতিটি ফাইলের SHA-256 ছাপ তার রিলিজ পাতায় আছে। আপনার ফাইলের সঙ্গে মেলাতে:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.2.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.3.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.2_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.3_Mac_Apple.dmg
 ```
 
 ### হালনাগাদ

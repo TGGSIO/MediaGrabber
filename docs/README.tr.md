@@ -109,9 +109,9 @@ Netflix, Disney+ veya Prime Video gibi korumalı hizmetler çalışmaz, çalış
 
 | Bilgisayar | Dosya | Gerekenler |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.2.exe` | Windows 10 veya 11 |
-| Apple çipli Mac (M1 veya sonrası) | `MediaGrabber_v2.6.2_Mac_Apple.dmg` | macOS 13 veya sonrası |
-| Intel işlemcili Mac | `MediaGrabber_v2.6.2_Mac_Intel.dmg` | macOS 12 veya sonrası |
+| Windows | `MediaGrabber_Setup_v2.6.3.exe` | Windows 10 veya 11 |
+| Apple çipli Mac (M1 veya sonrası) | `MediaGrabber_v2.6.3_Mac_Apple.dmg` | macOS 13 veya sonrası |
+| Intel işlemcili Mac | `MediaGrabber_v2.6.3_Mac_Intel.dmg` | macOS 12 veya sonrası |
 
 Bütün dosyalar [sürümler sayfasında](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,11 +139,11 @@ Uygulama Fransızca başlar. Değiştirmek için sol alttaki **FR** düğmesine 
 Her dosyanın SHA-256 parmak izi sürüm sayfasındadır. Sizinkiyle karşılaştırmak için:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.2.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.3.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.2_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.3_Mac_Apple.dmg
 ```
 
 ### Güncelleme
