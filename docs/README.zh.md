@@ -109,9 +109,9 @@ Netflix、Disney+、Prime Video 等受保护的服务不支持，以后也不会
 
 | 电脑 | 文件 | 系统要求 |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.3.exe` | Windows 10 或 11 |
-| Apple 芯片的 Mac（M1 或更新） | `MediaGrabber_v2.6.3_Mac_Apple.dmg` | macOS 13 或更新版本 |
-| Intel 处理器的 Mac | `MediaGrabber_v2.6.3_Mac_Intel.dmg` | macOS 12 或更新版本 |
+| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 或 11 |
+| Apple 芯片的 Mac（M1 或更新） | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 或更新版本 |
+| Intel 处理器的 Mac | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 或更新版本 |
 
 所有文件都在[发布页面](https://github.com/TGGSIO/MediaGrabber/releases/latest)。
 
@@ -139,11 +139,11 @@ Netflix、Disney+、Prime Video 等受保护的服务不支持，以后也不会
 每个文件的 SHA-256 指纹都在它的发布页面上。要与你的文件比较：
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.3.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.3_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
 ```
 
 ### 更新

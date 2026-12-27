@@ -109,9 +109,9 @@ Huduma zilizolindwa kama Netflix, Disney+ au Prime Video hazifanyi kazi, na hazi
 
 | Kompyuta | Faili | Unahitaji |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.3.exe` | Windows 10 au 11 |
-| Mac yenye chipu ya Apple (M1 au mpya zaidi) | `MediaGrabber_v2.6.3_Mac_Apple.dmg` | macOS 13 au mpya zaidi |
-| Mac yenye kichakataji cha Intel | `MediaGrabber_v2.6.3_Mac_Intel.dmg` | macOS 12 au mpya zaidi |
+| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 au 11 |
+| Mac yenye chipu ya Apple (M1 au mpya zaidi) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 au mpya zaidi |
+| Mac yenye kichakataji cha Intel | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 au mpya zaidi |
 
 Faili zote ziko kwenye [ukurasa wa matoleo](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,11 +139,11 @@ Programu huanza kwa Kifaransa. Ili kubadilisha, bofya **FR** chini kushoto na uc
 Alama ya SHA-256 ya kila faili iko kwenye ukurasa wa toleo lake. Ili kuilinganisha na yako:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.3.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.3_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
 ```
 
 ### Kusasisha

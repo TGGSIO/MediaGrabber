@@ -10,7 +10,7 @@ from collections import deque
 from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA, LANGUAGES, STRINGS, format_key_from_label, start_language
 from ..logs import log
 from ..paths import CONFIG_FILE, HISTORY_FILE, INFO_CACHE, ONBOARDING_FLAG
-from ..storage import is_protected, load_json, protect, save_json, unprotect
+from ..storage import is_protected, load_json, protect, save_json, typed, unprotect
 from ..utils import check_ffmpeg, first_run_setup
 from ..version import APP_NAME, AUTHOR, VERSION
 from .convert import ConvertMixin
@@ -45,6 +45,14 @@ class Host:
     def close(self): pass
 
 
+_CONFIG_TYPES = {"speed_limit": int, "last_update_check": (int, float)} | dict.fromkeys(
+    ("lang", "install_lang", "out_folder", "conv_folder", "subtitle_mode", "conv_format", "format", "format_key", "appearance",
+     "cookies_source", "cookies_file", "spotify_client_id", "spotify_client_secret"), str)
+_ABSENT = type(None)
+_INFO_TYPES = {"duration": (int, float, _ABSENT), "chapters": (list, _ABSENT), "langs": (list, _ABSENT), "film": (dict, _ABSENT), "q": (dict, _ABSENT),
+               "thumb_path": (str, _ABSENT)}
+
+
 class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, DeezerWorkerMixin,
              ConvertMixin, HistoryMixin, SettingsMixin, UpdatesMixin):
 
@@ -57,8 +65,7 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
         self._cond = threading.Condition()
         self._config_lock = threading.RLock()
 
-        self._config = load_json(CONFIG_FILE, {})
-        if not isinstance(self._config, dict): self._config = {}
+        self._config = typed(load_json(CONFIG_FILE, {}), _CONFIG_TYPES)
         self._migrate_config()
         self._lang, chosen = start_language(self._config)
         if chosen: self._save_config(lang=self._lang, install_lang=chosen)
@@ -67,11 +74,11 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
         self._history_lock = threading.Lock()
         self._history = load_json(HISTORY_FILE, [])
         if not isinstance(self._history, list): self._history = []
-        self._info_cache = load_json(INFO_CACHE, {})
-        if not isinstance(self._info_cache, dict): self._info_cache = {}
+        cache = load_json(INFO_CACHE, {})
+        self._info_cache = {k: typed(v, _INFO_TYPES) for k, v in cache.items()} if isinstance(cache, dict) else {}
 
-        self._out_folder = self._config.get("out_folder", os.path.expanduser("~/Downloads"))
-        self._conv_folder = self._config.get("conv_folder", os.path.expanduser("~/Downloads"))
+        self._out_folder = self._config.get("out_folder") or os.path.expanduser("~/Downloads")
+        self._conv_folder = self._config.get("conv_folder") or os.path.expanduser("~/Downloads")
         self._speed_limit = self._config.get("speed_limit", 0)           # 0 = illimité, sinon octets/s
         self._subtitle_mode = self._config.get("subtitle_mode", "none")  # none / auto / all
 
@@ -114,11 +121,12 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
 
     def close(self):
         """Arrête proprement : sans ça spotDL et ffmpeg continueraient en arrière-plan."""
+        self._sweep([q for q in self._queue if q["status"] == "cancelled"])      # ceux-là ne reviendront pas au prochain lancement
         self.closing.set()
         self._stop_queue = True
         self._live_rescue()
         self._cancel_event.set()
-        self._kill_spotdl(); self._kill_clip()
+        self._kill_spotdl(); self._kill_clip(); self._spotdl_tidy()
         self.conv_cancel()
         self.share_stop()
         with self._cond:
@@ -133,6 +141,8 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
     def emit(self, kind, data=None):
         with self._cond:
             self._last_seq = next(self._seq)
+            # Un état remplace le précédent du même genre : les garder tous prenait des centaines de Mo sur une longue liste
+            if kind in _LATEST_ONLY and (old := next((e for e in reversed(self._events) if e[1] == kind), None)): self._events.remove(old)
             self._events.append((self._last_seq, kind, data))
             self._cond.notify_all()
 
@@ -185,10 +195,11 @@ class Engine(DownloadsMixin, ExploreMixin, YtdlpWorkerMixin, SpotdlWorkerMixin, 
     def _hint_for_error(self, msg):
         """Conseil à afficher sous une erreur yt-dlp, ou None."""
         m = (msg or "").lower()
-        if re.search(r"cookie|dpapi|could not copy|failed to decrypt", m):
-            return self.t("hint_cookie_fail")
+        # D'abord la demande de connexion : son texte parle aussi de « cookies »
         if re.search(r"sign in|confirm you.re not a bot|age-restricted|age restricted|members-only|login required", m):
             return self.t("hint_cookies")
+        if re.search(r"cookie|dpapi|could not copy|failed to decrypt", m):
+            return self.t("hint_cookie_fail")
         return None
 
     # ── Config ───────────────────────────────────────────────────────────────

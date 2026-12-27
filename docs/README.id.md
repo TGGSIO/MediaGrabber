@@ -109,9 +109,9 @@ Layanan terlindungi seperti Netflix, Disney+, atau Prime Video tidak berfungsi, 
 
 | Komputer | Berkas | Yang dibutuhkan |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.3.exe` | Windows 10 atau 11 |
-| Mac dengan chip Apple (M1 atau lebih baru) | `MediaGrabber_v2.6.3_Mac_Apple.dmg` | macOS 13 atau lebih baru |
-| Mac dengan prosesor Intel | `MediaGrabber_v2.6.3_Mac_Intel.dmg` | macOS 12 atau lebih baru |
+| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 atau 11 |
+| Mac dengan chip Apple (M1 atau lebih baru) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 atau lebih baru |
+| Mac dengan prosesor Intel | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 atau lebih baru |
 
 Semua berkas ada di [halaman rilis](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,11 +139,11 @@ Aplikasi dimulai dalam bahasa Prancis. Untuk mengubahnya, klik **FR** di kiri ba
 Sidik SHA-256 setiap berkas ada di halaman rilisnya. Untuk membandingkannya dengan milik Anda:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.3.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.3_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
 ```
 
 ### Pembaruan

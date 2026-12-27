@@ -45,7 +45,7 @@ VSVersionInfo(
         StringStruct('FileDescription', {description!r}),
         StringStruct('FileVersion', {v4s!r}),
         StringStruct('InternalName', {name!r}),
-        StringStruct('LegalCopyright', '© 2026 {author}. Tous droits réservés.'),
+        StringStruct('LegalCopyright', '© 2026 {author}. Licence MIT.'),
         StringStruct('OriginalFilename', '{name}.exe'),
         StringStruct('ProductName', {name!r}),
         StringStruct('ProductVersion', {v4s!r})])
@@ -107,7 +107,7 @@ iss += [
     f"VersionInfoProductVersion={version}",
     f"VersionInfoProductName={name}",
     f"VersionInfoDescription={description}",
-    f"VersionInfoCopyright=© 2026 {author}. Tous droits réservés.",
+    f"VersionInfoCopyright=© 2026 {author}. Licence MIT.",
     f"VersionInfoCompany={author}",
     f"VersionInfoOriginalFileName={setup_name}.exe",
     "",
@@ -155,7 +155,10 @@ iss += [
     f'Filename: "{{app}}\\{name}.exe"; Flags: nowait runasoriginaluser; Check: WizardSilent',
     "",
     "[UninstallDelete]",
-    'Type: filesandordirs; Name: "{app}"',
+    # Seulement ce qui est à l'application : le dossier choisi à l'installation peut contenir les fichiers de l'utilisateur
+    'Type: filesandordirs; Name: "{app}\\_internal"',
+    'Type: files; Name: "{app}\\langue.txt"',
+    'Type: dirifempty; Name: "{app}"',
     "",
     "[Code]",
     # La langue choisie ici devient celle de l'application (lue par i18n.start_language). La date fait compter

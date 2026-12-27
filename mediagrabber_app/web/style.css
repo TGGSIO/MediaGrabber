@@ -288,9 +288,9 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;m
 #sa{fill:rgba(255,255,255,.16);stroke:none}
 #sl{stroke:rgba(255,255,255,.8);stroke-width:1.6;vector-effect:non-scaling-stroke}
 .bar{position:relative;height:5px;margin-top:8px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:3px;background:#fff;transform-origin:calc(50% - 50%*var(--dir)) 50%;transform:scaleX(0);transition:transform .35s linear}
-.bar.indef i{width:34%;transform:none;transition:none;animation:indef 1.5s ease-in-out infinite}
-@keyframes indef{from{translate:calc(-100%*var(--dir))}to{translate:calc(300%*var(--dir))}}
+.bar i{display:block;height:100%;border-radius:3px;background:#fff;transform-origin:calc(50% - 50%*var(--dir)) 50%;transform:scaleX(0);transition:transform .35s steps(6)}      /* par petits pas : en continu, un écran à 360 images par seconde la redessinait 360 fois, un tiers de cœur pour rien */
+.bar.indef i{width:34%;transform:none;transition:none;animation:indef 1.5s steps(11) infinite}
+@keyframes indef{from{translate:calc(-100%*var(--dir))}25%{translate:calc(-48%*var(--dir))}50%{translate:calc(100%*var(--dir))}75%{translate:calc(248%*var(--dir))}to{translate:calc(300%*var(--dir))}}
 .nums{display:flex;justify-content:space-between;gap:20px;min-height:19px;margin-top:9px;font-size:13px;color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums}
 .outcome{display:none}
 [data-over] .outcome{display:block;animation:in .45s var(--ease)}
@@ -341,7 +341,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;m
 .zone .acts{margin-top:18px}
 .scroll{max-height:290px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--fill2) transparent}
 .li .meter{width:96px;height:4px;border-radius:2px;background:var(--fill2);overflow:hidden}
-.li .meter i{display:block;height:100%;border-radius:2px;background:var(--go);transform-origin:calc(50% - 50%*var(--dir)) 50%;transition:transform .3s linear}
+.li .meter i{display:block;height:100%;border-radius:2px;background:var(--go);transform-origin:calc(50% - 50%*var(--dir)) 50%;transition:transform .3s steps(6)}
 .gap{margin-top:16px}
 
 /* ── Historique ───────────────────────────────────────────────────────── */

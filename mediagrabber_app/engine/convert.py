@@ -16,6 +16,28 @@ from ..utils import list_media, open_in_explorer
 AUDIO_FMTS = ("mp3", "wav", "m4a", "ogg", "flac")
 
 
+_TOO_VAGUE = ("Conversion failed!", "Error opening output file")      # dernières lignes de ffmpeg qui n'apprennent rien
+
+
+def _options(src, ext):
+    """
+    Réglages ffmpeg selon le fichier. Une pochette n'est pas une vidéo : prise pour telle, MP3 vers M4A ou MP4 échouait.
+    Et un son extrait d'une vidéo ne doit pas garder l'image.
+    """
+    r = subprocess.run([FFMPEG_EXE, "-hide_banner", "-i", src], stdin=subprocess.DEVNULL, capture_output=True, **NO_WINDOW)
+    pics = re.findall(r"Stream #\S+: Video: (.*)", r.stderr.decode("utf-8", "replace"))
+    film = any("(attached pic)" not in p for p in pics)
+    if ext in ("m4a", "ogg"):
+        if ext == "m4a" and len(pics) == 1 and not film and pics[0].startswith(("mjpeg", "png")):
+            return ["-map", "0:a:0", "-map", "0:v:0", "-c:v", "copy", "-disposition:v:0", "attached_pic"]
+        return ["-vn"]
+    if ext in ("mp3", "flac", "wav"): return []
+    if not film: return ["-vn"]
+    if ext == "avi": return []
+    # H.264 refuse une largeur ou une hauteur impaire, et beaucoup de lecteurs refusent les couleurs non réduites
+    return ["-vf", "crop=trunc(iw/2)*2:trunc(ih/2)*2", *(["-pix_fmt", "yuv420p"] if ext == "mp4" else [])]
+
+
 def _seconds(h, m, s):
     return int(h) * 3600 + int(m) * 60 + float(s)
 
@@ -103,7 +125,7 @@ class ConvertMixin:
         open_in_explorer(self._conv_folder); return True
 
     def _conv_dest(self, src, ext, taken):
-        """Chemin d'arrivée : jamais le fichier de départ, jamais deux fois le même."""
+        """Chemin d'arrivée : jamais le fichier de départ, jamais deux fois le même, jamais un fichier déjà là."""
         base = os.path.splitext(os.path.basename(src))[0]
         dst = os.path.join(self._conv_folder, f"{base}.{ext}")
         same = lambda a, b: os.path.normcase(os.path.abspath(a)) == os.path.normcase(os.path.abspath(b))
@@ -111,12 +133,15 @@ class ConvertMixin:
             # ffmpeg écraserait le fichier pendant qu'il le lit
             dst = os.path.join(self._conv_folder, f"{base}_converted.{ext}")
         n = 2
-        while os.path.normcase(dst) in taken:      # a.mp4 et a.mkv vers a.mp3
+        while os.path.normcase(dst) in taken or os.path.exists(dst):      # a.mp4 et a.mkv vers a.mp3
             dst = os.path.join(self._conv_folder, f"{base} ({n}).{ext}"); n += 1
         taken.add(os.path.normcase(dst))
         return dst
 
     def conv_start(self):
+        try: os.makedirs(self._conv_folder, exist_ok=True)
+        except OSError as e:                       # disque débranché : avant, la conversion restait bloquée « en cours »
+            return {"ok": False, "code": "folder", "text": str(e)}
         with self._conv_lock:
             if self._conv_running:
                 return {"ok": True}
@@ -128,7 +153,6 @@ class ConvertMixin:
             for f in self._conv_files:
                 f.update(status="pending", value=0, error="")
             jobs = list(self._conv_files)
-        os.makedirs(self._conv_folder, exist_ok=True)
         threading.Thread(target=self._conv_worker, args=(jobs, self._conv_format().lower()),
                          daemon=True, name="convert").start()
         self._conv_emit()
@@ -167,7 +191,6 @@ class ConvertMixin:
         if self._conv_cancel.is_set():
             f["status"] = "cancelled"; return
         f["status"] = "running"; self._conv_emit()
-        existed = os.path.exists(dst)
         err = self._conv_one(f, dst)
         if self._conv_cancel.is_set():
             f["status"] = "cancelled"
@@ -176,7 +199,7 @@ class ConvertMixin:
         else:
             f.update(status="error", error=err)
             self._conv_log(f"{f['name']} : " + self.t("log_error").format(msg=err))
-        if err is not None and not existed and os.path.exists(dst):
+        if err is not None and os.path.exists(dst):
             try: os.remove(dst)            # fichier incomplet
             except OSError: pass
         self._conv_emit()
@@ -185,7 +208,7 @@ class ConvertMixin:
         """Convertit un fichier en suivant l'avancement. Renvoie None si réussi, sinon l'erreur."""
         try:
             proc = subprocess.Popen(
-                [FFMPEG_EXE, "-nostdin", "-nostats", "-progress", "pipe:1", "-i", f["path"], "-y", dst],
+                [FFMPEG_EXE, "-nostdin", "-nostats", "-progress", "pipe:1", "-i", f["path"], *_options(f["path"], dst.rsplit(".", 1)[1]), "-y", dst],
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace",
                 **NO_WINDOW)
         except OSError as e:
@@ -200,8 +223,8 @@ class ConvertMixin:
             elif m := re.match(r"out_time=(\d+):(\d+):([\d.]+)", line):
                 if duration:
                     f["value"] = min(_seconds(*m.groups()) / duration, 1); self._conv_emit()
-            elif line and not re.match(r"[\w.]+=\S*", line):
-                last = line
+            elif line and not re.match(r"[\w.]+=\S*", line) and not line.startswith(_TOO_VAGUE):
+                last = re.sub(r"^\[[^\]]*@ [^\]]*\] ", "", line)          # « [out#0/mp3 @ 0000018…] » ne sert qu'à ffmpeg
         code = proc.wait()
         with self._conv_lock: self._conv_procs.discard(proc)
         return None if code == 0 else (last or self.t("error"))

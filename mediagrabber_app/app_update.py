@@ -5,6 +5,8 @@ Publier une mise à jour = créer une release sur le dépôt UPDATE_REPO avec
 un tag "vX.Y.Z" et y joindre l'installateur MediaGrabber_Setup_vX.Y.exe.
 """
 
+import glob
+import hashlib
 import json
 import os
 import re
@@ -43,22 +45,30 @@ def latest_release():
         "asset_url": asset["browser_download_url"] if asset else None,
         "asset_name": asset["name"] if asset else None,
         "asset_size": asset.get("size", 0) if asset else 0,
+        "sha256": (asset.get("digest") or "").removeprefix("sha256:") if asset else "",
     }
 
 
 def download_installer(rel, on_progress=None):
     dest = os.path.join(tempfile.gettempdir(), rel["asset_name"])
     tmp = dest + ".part"
+    for old in glob.glob(os.path.join(glob.escape(tempfile.gettempdir()), "MediaGrabber_Setup_v*.exe*")):     # 125 Mo laissés par chaque mise à jour
+        try: os.remove(old)
+        except OSError: pass
+    seen = hashlib.sha256()
     with urllib.request.urlopen(urllib.request.Request(rel["asset_url"], headers={"User-Agent": _UA["User-Agent"]}),
                                 timeout=60) as r, open(tmp, "wb") as f:
         total = int(r.headers.get("Content-Length") or rel.get("asset_size") or 0)
         done = 0
         while chunk := r.read(262144):
-            f.write(chunk); done += len(chunk)
+            f.write(chunk); seen.update(chunk); done += len(chunk)
             if on_progress and total: on_progress(done / total)
     if rel.get("asset_size") and os.path.getsize(tmp) != rel["asset_size"]:
         os.remove(tmp)
         raise ValueError("téléchargement incomplet")
+    if rel.get("sha256") and seen.hexdigest() != rel["sha256"]:
+        os.remove(tmp)
+        raise ValueError("fichier abîmé pendant le téléchargement")
     os.replace(tmp, dest)
     return dest
 

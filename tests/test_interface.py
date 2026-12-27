@@ -276,7 +276,7 @@ def scenario(host):
 
     # ── Lien copié, fenêtre ──
     if not e.settings()["clipboard_watch"]: js("document.querySelectorAll('#g-dl .sw')[2].click()"); time.sleep(.3)
-    winclip.set_text("https://www.youtube.com/watch?v=test0000002"); check("proposition du lien copié", wait("!document.querySelector('#copied').hidden", 6)); shot("lien-copie")
+    winclip.set_text("https://www.youtube.com/watch?v=test0000002"); check("proposition du lien copié", wait("!document.querySelector('#copied').hidden || document.hidden && document.querySelector('#copied').textContent.includes('test0000002')", 6)); shot("lien-copie")      # cachée par une autre fenêtre, la page attend de revenir
     js("document.querySelector('#copied .ic').click()"); check("proposition refermée", js("return document.querySelector('#copied').hidden"))
     size = js("return [innerWidth,innerHeight]"); click("#ctl [data-win=win_max]"); time.sleep(.6); big = js("return [innerWidth,innerHeight]"); check("agrandir", big[0] > size[0], (size, big)); shot("agrandie")
     click("#ctl [data-win=win_max]"); time.sleep(.8); now = js("return [innerWidth,innerHeight]"); check("restaurer", now == size, (size, now))

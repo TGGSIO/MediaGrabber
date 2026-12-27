@@ -20,7 +20,8 @@ echo [OK]
 
 echo [3/6] Binaires externes (ffmpeg / spotdl / deno)...
 if not exist ffmpeg.exe python download_ffmpeg.py
-if not exist spotdl.exe python download_spotdl.py
+REM spotDL : toujours la derniere version, YouTube finit par refuser les anciennes (sans Internet, l'ancienne est gardee)
+python download_spotdl.py
 if not exist deno.exe  python download_deno.py
 if not exist ffmpeg.exe goto missing
 if not exist spotdl.exe goto missing

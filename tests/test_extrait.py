@@ -82,7 +82,9 @@ def scene(host):
     click(".chips .chip button"); check("revenir au premier", vals() == ["1:00", "3:00"]); click("#c-view"); check("panneau refermé, extraits visibles", js("return !$('#c-fold').classList.contains('o')&&!$('#c-chips').hidden"))
     click(".more-row .link"); js("document.querySelectorAll('.chip')[2].querySelectorAll('button')[1].click()"); time.sleep(.1); check("retirer un extrait", js("return document.querySelectorAll('.chip').length") == 2)
     click("#lang"); js("[...document.querySelectorAll('.menu button')].find(b => b.textContent.includes('English')).click()"); wait("document.documentElement.lang==='en'"); check("langue changée : extraits gardés", js("return document.querySelectorAll('.chip').length") == 2 and text("#r-go") == "Download 2 clips" and text("#c-view") == "Pictures"); click("#lang"); js("[...document.querySelectorAll('.menu button')].find(b => b.textContent.includes('Français')).click()"); wait("document.documentElement.lang==='fr'")
-    click("#r-go"); check("un téléchargement par extrait", wait("!$('#ready').classList.contains('in')") and sorted(r[1] for r in ran) == [(60, 180), (180, 300)], ran); ran.clear()
+    click("#r-go"); end = time.monotonic() + 5
+    while len(ran) < 2 and time.monotonic() < end: time.sleep(.05)
+    check("un téléchargement par extrait", wait("!$('#ready').classList.contains('in')") and sorted(r[1] for r in ran) == [(60, 180), (180, 300)], ran); ran.clear()
 
     # ── Barre, images en panne, durée inconnue ──
     card(U + "b"); show(U + "b"); check("nouvelle fiche : extrait éteint", js("return $('#clip').getAttribute('aria-checked')") == "false"); click("#clip"); check("sans images : bouton Barre", text("#c-view") == "Barre")

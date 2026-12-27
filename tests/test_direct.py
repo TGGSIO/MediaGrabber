@@ -74,7 +74,8 @@ check("un extrait ne se met pas en pause", e2.pause() is False and not e2._queue
 known = {"id": "a", "extractor_key": "Youtube", "artist": "A", "track": "T"}; words = []
 real = tools.yt_dlp.YoutubeDL
 class FakeYdl:
-    def __init__(s, o): s.o = o; s.cookiejar = []
+    def __init__(s, o): s.o = s.params = o; s.cookiejar = []
+    def prepare_filename(s, v): return os.path.join(OUT, v["id"] + ".webm")
     def __enter__(s): return s
     def __exit__(s, *a): pass
     def dl(s, *a, **k): pass

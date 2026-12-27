@@ -16,7 +16,8 @@ _u.IsZoomed.argtypes = _u.IsIconic.argtypes = _u.SetForegroundWindow.argtypes = 
 _u.ShowWindow.argtypes = [W.HWND, ctypes.c_int]
 _u.PostMessageW.argtypes = [W.HWND, W.UINT, W.WPARAM, W.LPARAM]
 _u.SetWindowPos.argtypes = [W.HWND, W.HWND] + [ctypes.c_int] * 4 + [W.UINT]
-_u.FindWindowW.argtypes = [W.LPCWSTR, W.LPCWSTR]; _u.FindWindowW.restype = W.HWND
+_u.FindWindowExW.argtypes = [W.HWND, W.HWND, W.LPCWSTR, W.LPCWSTR]; _u.FindWindowExW.restype = W.HWND
+_u.GetClassNameW.argtypes = [W.HWND, W.LPWSTR, ctypes.c_int]
 _u.GetWindowRect.argtypes = [W.HWND, ctypes.POINTER(W.RECT)]
 _dwm.DwmSetWindowAttribute.argtypes = [W.HWND, W.DWORD, ctypes.c_void_p, W.DWORD]
 
@@ -68,7 +69,10 @@ def toggle_max(hwnd): _u.PostMessageW(hwnd, _WM_SYSCOMMAND, _SC_RESTORE if _u.Is
 
 def bring_front(title):
     """Montre la fenêtre déjà ouverte. Faux si elle n'existe pas."""
-    hwnd = _u.FindWindowW(None, title)
+    hwnd = None; kind = ctypes.create_unicode_buffer(64)
+    while hwnd := _u.FindWindowExW(None, hwnd, None, title):
+        _u.GetClassNameW(hwnd, kind, 64)
+        if kind.value.startswith("WindowsForms"): break         # et pas un dossier « MediaGrabber » ouvert dans l'explorateur
     if not hwnd: return False
     if _u.IsIconic(hwnd): _u.ShowWindow(hwnd, 9)
     return bool(_u.SetForegroundWindow(hwnd))

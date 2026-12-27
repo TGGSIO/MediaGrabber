@@ -116,6 +116,7 @@ def extract_domain(url):
         if part in _DOMAIN_MAP:
             return _DOMAIN_MAP[part]
     parts = host.split(".")
+    if len(parts) > 2 and len(parts[-1]) == 2 and parts[-2] in ("co", "com", "org", "net", "gov", "ac", "or", "ne"): parts.pop()     # bbc.co.uk : « Bbc », pas « Co »
     return parts[-2].capitalize() if len(parts) >= 2 else host
 
 
@@ -137,7 +138,7 @@ def is_media_url(text):
 
 
 _YT_ID = re.compile(r"(?:v=|youtu\.be/|/shorts/|/live/|/embed/)([A-Za-z0-9_-]{11})")
-_TRACKING = ("si", "feature", "pp", "fbclid", "igshid", "t")
+_TRACKING = ("si", "feature", "pp", "fbclid", "igshid")
 
 
 @lru_cache(8192)       # tout l'historique (5000) est relu à chaque lien collé
@@ -160,7 +161,9 @@ def cache_key(url):
         m = _YT_ID.search(u)
         if m:
             return "v3|yt:" + m.group(1)
-    kept = [(k, v) for k, v in urllib.parse.parse_qsl(p.query) if k not in _TRACKING and not k.startswith("utm_")]
+    # « t » est un moment de la vidéo sur ces sites, mais le numéro de la page sur d'autres
+    drop = (*_TRACKING, "t") if re.search(r"(^|\.)(youtube|youtu|twitch|vimeo|dailymotion)\.", host) else _TRACKING
+    kept = [(k, v) for k, v in urllib.parse.parse_qsl(p.query) if k not in drop and not k.startswith("utm_")]
     return "v3|" + urllib.parse.urlunparse(p._replace(query=urllib.parse.urlencode(kept), fragment=""))
 
 
@@ -177,8 +180,10 @@ def set_hidden(path):
 def safe_name(s, max_len=80):
     """Sanitise un nom de fichier/dossier en remplaçant les caractères invalides."""
     for ch in r'/:*?"<>|\\': s = s.replace(ch, "_")
-    s = s.strip().rstrip(".")   # Windows refuse un nom qui finit par un point
-    return s[:max_len]
+    s = re.sub(r"[\x00-\x1f\x7f]", " ", s).strip()[:max_len]
+    while sys.platform != "win32" and len(s.encode("utf-8", "replace")) > 200: s = s[:-1]      # la limite y est en octets
+    s = s.rstrip(". ")          # Windows refuse un nom qui finit par un point ou une espace. Après la coupe : elle peut en laisser une
+    return "_" + s if re.fullmatch(r"(con|prn|aux|nul|com\d|lpt\d)(\..*)?", s, re.I) else s
 
 
 def list_media(folder):
@@ -195,7 +200,7 @@ def open_in_explorer(path):
     try:
         if sys.platform == "win32":
             if os.path.isfile(path):
-                subprocess.run(["explorer", "/select,", os.path.normpath(path)])
+                subprocess.run(f'explorer /select,"{os.path.normpath(path)}"')      # entre guillemets : une virgule dans le nom trompait l'explorateur
             else:
                 os.startfile(path)
         elif sys.platform == "darwin":

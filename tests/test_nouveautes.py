@@ -74,7 +74,8 @@ del e._dl_worker; e._queue.clear()
 calls = []
 class YDL(yt_dlp.YoutubeDL):
     def __init__(s, o=None): calls.append({**o}); super().__init__({**o, "postprocessors": []})
-    def add_post_processor(s, pp, when="post_process"): calls[-1].setdefault("pps", []).append((type(pp).__name__, when))
+    def add_post_processor(s, pp, when="post_process"):
+        if when != "after_move": calls[-1].setdefault("pps", []).append((type(pp).__name__, when))
     def extract_info(s, url, download=False):
         if url.startswith("ytsearch"):
             return {"entries": [{"url": YT + "1", "title": "Un", "duration": 62.0, "channel": "C", "thumbnails": [{"url": "g", "width": 720}, {"url": "p", "width": 360}]},

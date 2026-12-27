@@ -7,6 +7,7 @@ import webbrowser
 
 from .. import app_update, ytdlp_update
 from ..logs import log
+from ..storage import typed
 from ..utils import is_installed_copy
 from ..version import VERSION
 
@@ -37,7 +38,7 @@ class UpdatesMixin:
     def _check_work(self, manual=False):
         new_engine = rel = None; errors = []
         # yt-dlp : deux fois par jour suffisent. L'application : à chaque fois.
-        engine = manual or time.time() - self._config.get("last_update_check", 0) > 12 * 3600
+        engine = manual or abs(time.time() - self._config.get("last_update_check", 0)) > 12 * 3600       # abs : horloge du PC reculée
         try:
             try:
                 if engine: new_engine = ytdlp_update.check_and_download()
@@ -75,8 +76,8 @@ class UpdatesMixin:
         return {"ok": True}
 
     def _refused_lately(self, rel):
-        last = self._config.get("update_later")
-        return (isinstance(last, dict) and last.get("version") == rel["version"]
+        last = typed(self._config.get("update_later"), {"time": (int, float)})
+        return (last.get("version") == rel["version"]
                 and 0 <= time.time() - last.get("time", 0) < 7 * 86400)
 
     def update_accept(self):
