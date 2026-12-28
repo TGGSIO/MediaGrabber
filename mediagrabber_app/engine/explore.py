@@ -54,6 +54,26 @@ def langs_of(info):
     return sorted(best, key=lambda c: -best[c]) if len(best) > 1 else []
 
 
+# Codes de chaque langue, le meilleur en premier : chaque site a les siens (fr, fr-FR, fra…)
+_SUB_CODES = {
+    "FR": "fr fra fre", "EN": "en eng", "ES": "es spa", "DE": "de deu ger", "IT": "it ita", "PT": "pt-br pt por", "NL": "nl nld dut",
+    "PL": "pl pol", "TR": "tr tur", "RU": "ru rus", "UK": "uk ukr", "AR": "ar ara arb", "FA": "fa fas per", "UR": "ur urd",
+    "HI": "hi hin", "BN": "bn ben", "TA": "ta tam", "ZH": "zh-hans zh-cn zh-sg zh zho chi cmn", "JA": "ja jpn", "KO": "ko kor",
+    "VI": "vi vie", "TH": "th tha", "ID": "id ind in", "TL": "fil tl tgl", "SW": "sw swa swh"}
+
+
+def subtitles_of(info, lang, auto):
+    """Les sous-titres à prendre, sous la forme attendue par yt-dlp : {code: fichier}. Officiels d'abord, un seul par vidéo."""
+    codes = _SUB_CODES[lang].split()
+    for tracks in (info.get("subtitles"), info.get("automatic_captions") if auto else None):
+        known = {c.lower().replace("_", "-"): c for c, formats in (tracks or {}).items() if formats}
+        for match in (str.__eq__, lambda c, code: c.startswith(code + "-")):       # « fr », sinon « fr-CA »
+            for code in codes:
+                found = next((known[c] for c in known if match(c, code)), None)
+                if found: return {found: tracks[found][-1]}         # yt-dlp range le meilleur format en dernier
+    return None
+
+
 class ExploreMixin:
 
     def _init_explore(self):

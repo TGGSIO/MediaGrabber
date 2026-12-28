@@ -10,6 +10,8 @@
 ‏  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/fa/button-windows.svg" height="46" alt="دانلود برای Windows"></a>
 ‏  &nbsp;
 ‏  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/fa/button-mac.svg" height="46" alt="دانلود برای Mac"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/fa/button-linux.svg" height="46" alt="دانلود برای Linux"></a>
 </p>
 
 <p align="center">
@@ -78,7 +80,7 @@
 | برش‌ها | یک یا چند بخش از ویدیو را نگه دارید، با کشیدن، بر اساس فصل یا زمان |
 | پخش زنده | ضبط کنید و هر وقت خواستید متوقف کنید |
 | زبان صدا | نسخهٔ دوبله یا اصلی را انتخاب کنید |
-| زیرنویس | فرانسوی و انگلیسی، کنار ویدیو ذخیره می‌شود |
+| زیرنویس | به زبان دلخواه تو، کنار ویدیو ذخیره می‌شود |
 | متن ترانه‌ها | به MP3 افزوده و در فایلی هماهنگ ذخیره می‌شود |
 | بخش‌های تبلیغاتی | اگر بخواهید از ویدیوهای YouTube بریده می‌شوند |
 
@@ -111,9 +113,9 @@
 
 | رایانه | فایل | چه لازم دارید |
 |---|---|---|
-| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.4.exe</code> | Windows 10 یا 11 |
-| Mac با تراشهٔ Apple (M1 یا جدیدتر) | <code dir="ltr">MediaGrabber&#95;v2.6.4&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا جدیدتر |
-| Mac با پردازندهٔ Intel | <code dir="ltr">MediaGrabber&#95;v2.6.4&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا جدیدتر |
+| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.5.exe</code> | Windows 10 یا 11 |
+| Mac با تراشهٔ Apple (M1 یا جدیدتر) | <code dir="ltr">MediaGrabber&#95;v2.6.5&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا جدیدتر |
+| Mac با پردازندهٔ Intel | <code dir="ltr">MediaGrabber&#95;v2.6.5&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا جدیدتر |
 
 همهٔ فایل‌ها در [صفحهٔ نسخه‌ها](https://github.com/TGGSIO/MediaGrabber/releases/latest) هستند.
 
@@ -143,7 +145,7 @@
 <div dir="ltr">
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 </div>
@@ -151,7 +153,7 @@ Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
 <div dir="ltr">
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 </div>
@@ -299,7 +301,8 @@ shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
 |---|---|---|
 | **پوسته**, **رنگ** | روشن یا تیره؛ آبی، سبز یا سرمه‌ای | تیره، آبی |
 | **زبان** | زبان برنامه | همان زبان برنامهٔ نصب |
-| **زیرنویس** | زیرنویس فرانسوی و انگلیسی، فقط رسمی یا خودکار هم | هیچ‌کدام |
+| **زیرنویس** | فقط رسمی یا خودکار هم | هیچ‌کدام |
+| **زبان زیرنویس** | ۲۵ زبان. وقتی زیرنویس روشن است دیده می‌شود | زبان برنامه |
 | **بیشترین سرعت** | سرعت دانلود را محدود می‌کند، از 1 تا 20 MB/s | نامحدود |
 | **پلی‌لیست‌ها: فقط تازه‌ها** | قطعه‌هایی را که از قبل دارید رد می‌کند | روشن |
 | **افزودن متن ترانه به موسیقی** | متن هر ترانه را جستجو می‌کند | روشن |
@@ -387,7 +390,7 @@ shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
 <details>
 <summary>نسخه‌ای برای Android، iPhone یا Linux هست؟</summary>
 
-نه. MediaGrabber فقط برای Windows و Mac است.
+برای Linux بله: یک [نسخهٔ آزمایشی (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta) هست. برای Android و iPhone نه.
 
 </details>
 

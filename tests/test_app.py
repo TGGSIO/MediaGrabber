@@ -136,7 +136,7 @@ check("langue EN", app.set_option("lang", "EN")["lang"] == "EN" and app.strings(
 check("format conservé après langue", app._current_format_key() == "fmt_mp4_best")
 app.set_option("lang", "FR")
 for k, v, want in (("appearance", "light", "light"), ("theme", "green", "green"), ("theme", "dark-blue", "dark-blue"),
-                   ("subtitle_mode", "auto", "auto"), ("subtitle_mode", "all", "all"), ("speed_limit", 5, 5),
+                   ("subtitle_mode", "auto", "auto"), ("subtitle_mode", "all", "all"), ("subtitle_lang", "JA", "JA"), ("subtitle_lang", "xx", "JA"), ("speed_limit", 5, 5),
                    ("deezer_parallel", 8, 8), ("deezer_parallel", 99, 10), ("clipboard_watch", False, False),
                    ("playlist_sync", False, False), ("lyrics", False, False), ("auto_update", False, False)):
     check(f"réglage {k} = {v}", app.set_option(k, v)[k] == want and Engine(FakeHost()).settings()[k] == want)

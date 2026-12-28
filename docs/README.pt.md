@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/pt/button-windows.svg" height="46" alt="Baixar para Windows"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/pt/button-mac.svg" height="46" alt="Baixar para Mac"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/pt/button-linux.svg" height="46" alt="Baixar para Linux"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ A lista de mudanças de cada versão está na [página de versões](https://gith
 | Trechos | Guarde uma ou várias partes, escolhidas arrastando, por capítulo ou por tempo |
 | Transmissões ao vivo | Grave e pare quando quiser |
 | Idioma do áudio | Escolha a versão dublada ou a original |
-| Legendas | Francês e inglês, salvas ao lado do vídeo |
+| Legendas | No idioma que você escolher, salvas ao lado do vídeo |
 | Letras | Adicionadas ao MP3 e salvas em um arquivo sincronizado |
 | Partes patrocinadas | Cortadas dos vídeos do YouTube, se você quiser |
 
@@ -109,9 +111,9 @@ Serviços protegidos como Netflix, Disney+ ou Prime Video não funcionam, nem v�
 
 | Computador | Arquivo | Você precisa de |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 ou 11 |
-| Mac com chip Apple (M1 ou mais recente) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 ou mais recente |
-| Mac com processador Intel | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 ou mais recente |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 ou 11 |
+| Mac com chip Apple (M1 ou mais recente) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 ou mais recente |
+| Mac com processador Intel | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 ou mais recente |
 
 Todos os arquivos estão na [página de versões](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,11 +141,11 @@ O app começa em francês. Para mudar, clique em **FR** no canto inferior esquer
 A impressão digital SHA-256 de cada arquivo está na página da versão. Para compará-la com a sua:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### Atualizar
@@ -289,7 +291,8 @@ Nada para configurar: cole o link de uma faixa, um álbum ou uma playlist. Se al
 |---|---|---|
 | **Tema**, **Cor** | Claro ou escuro, azul, verde ou azul-escuro | Escuro, azul |
 | **Idioma** | Idioma do app | O do instalador |
-| **Legendas** | Legendas em francês e inglês, só oficiais ou também automáticas | Nenhuma |
+| **Legendas** | Só oficiais ou também automáticas | Nenhuma |
+| **Idioma das legendas** | 25 idiomas. Visível quando as legendas estão ativadas | O do app |
 | **Velocidade máxima** | Limita os downloads, de 1 a 20 MB/s | Ilimitada |
 | **Playlists: baixar só as novidades** | Pula as faixas que você já tem | Ativado |
 | **Adicionar as letras às músicas** | Procura a letra de cada música | Ativado |
@@ -377,7 +380,7 @@ Porque o app não é assinado e ainda foi baixado por pouca gente. Você pode le
 <details>
 <summary>Existe uma versão para Android, iPhone ou Linux?</summary>
 
-Não. O MediaGrabber existe só para Windows e Mac.
+Para Linux, sim: há uma [versão de teste (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta). Para Android e iPhone, não.
 
 </details>
 

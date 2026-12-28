@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/nl/button-windows.svg" height="46" alt="Downloaden voor Windows"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/nl/button-mac.svg" height="46" alt="Downloaden voor Mac"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/nl/button-linux.svg" height="46" alt="Downloaden voor Linux"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ De lijst met wijzigingen per versie staat op de [releasepagina](https://github.c
 | Fragmenten | Bewaar een of meer delen van een video, gekozen door te slepen, per hoofdstuk of op tijd |
 | Livestreams | Neem er een op en stop wanneer je wilt |
 | Taal van het geluid | Kies de nagesynchroniseerde of de originele versie |
-| Ondertitels | Frans en Engels, opgeslagen naast de video |
+| Ondertitels | In de taal van je keuze, opgeslagen naast de video |
 | Songteksten | Toegevoegd aan de MP3 en opgeslagen in een gesynchroniseerd bestand |
 | Gesponsorde stukken | Uit YouTube-video's geknipt, als je dat wilt |
 
@@ -109,9 +111,9 @@ Beveiligde diensten zoals Netflix, Disney+ of Prime Video werken niet, en dat bl
 
 | Computer | Bestand | Je hebt nodig |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 of 11 |
-| Mac met een Apple-chip (M1 of nieuwer) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 of nieuwer |
-| Mac met een Intel-processor | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 of nieuwer |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 of 11 |
+| Mac met een Apple-chip (M1 of nieuwer) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 of nieuwer |
+| Mac met een Intel-processor | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 of nieuwer |
 
 Alle bestanden staan op de [releasepagina](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,11 +141,11 @@ De app start in het Frans. Klik linksonder op **FR** om je taal te kiezen.
 De SHA-256-vingerafdruk van elk bestand staat op de releasepagina. Zo vergelijk je hem met die van jou:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### Bijwerken
@@ -289,7 +291,8 @@ Niets in te stellen: plak een link naar een nummer, album of playlist. Worden so
 |---|---|---|
 | **Thema**, **Kleur** | Licht of donker, blauw, groen of donkerblauw | Donker, blauw |
 | **Taal** | Taal van de app | Die van de installatie |
-| **Ondertitels** | Ondertitels in het Frans en Engels, alleen officiële of ook automatische | Geen |
+| **Ondertitels** | Alleen officiële of ook automatische | Geen |
+| **Taal van de ondertitels** | 25 talen. Zichtbaar als ondertitels aanstaan | Die van de app |
 | **Maximale snelheid** | Beperkt downloads, van 1 tot 20 MB/s | Onbeperkt |
 | **Afspeellijsten: alleen nieuwe nummers** | Slaat nummers over die je al hebt | Aan |
 | **Songteksten aan muziek toevoegen** | Zoekt de songtekst van elk nummer | Aan |
@@ -377,7 +380,7 @@ Omdat de app niet ondertekend is en nog weinig mensen hem hebben gedownload. Je 
 <details>
 <summary>Is er een versie voor Android, iPhone of Linux?</summary>
 
-Nee. MediaGrabber bestaat alleen voor Windows en Mac.
+Voor Linux wel: er is een [testversie (bèta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta). Voor Android en iPhone niet.
 
 </details>
 

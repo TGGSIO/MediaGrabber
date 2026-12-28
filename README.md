@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="docs/images/en/button-windows.svg" height="46" alt="Download for Windows"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="docs/images/en/button-mac.svg" height="46" alt="Download for Mac"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="docs/images/en/button-linux.svg" height="46" alt="Download for Linux"></a>
 </p>
 
 <p align="center">
@@ -77,7 +79,7 @@ The list of changes for every version is on the [Releases page](https://github.c
 | Clips | Keep one or several parts of a video, chosen by dragging, by chapter or by time |
 | Live streams | Record one and stop whenever you want |
 | Sound language | Choose the dubbed or original version |
-| Subtitles | French and English, saved next to the video |
+| Subtitles | In the language of your choice, saved next to the video |
 | Lyrics | Added to the MP3 and saved in a synced file |
 | Sponsored parts | Cut out of YouTube videos, if you want |
 
@@ -110,9 +112,9 @@ Protected services such as Netflix, Disney+ or Prime Video do not work, and will
 
 | Computer | File | You need |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 or 11 |
-| Mac with an Apple chip (M1 or later) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 or later |
-| Mac with an Intel processor | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 or later |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 or 11 |
+| Mac with an Apple chip (M1 or later) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 or later |
+| Mac with an Intel processor | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 or later |
 
 All the files are on the [Releases page](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -140,11 +142,11 @@ The app starts in French. To change it, click **FR** at the bottom left and choo
 The SHA-256 fingerprint of each file is on its release page. To compare it with yours:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### Update
@@ -290,7 +292,8 @@ Nothing to set up: paste a link to a track, an album or a playlist. If some trac
 |---|---|---|
 | **Theme**, **Color** | Light or dark, blue, green or dark blue | Dark, blue |
 | **Language** | Language of the app | The installer's |
-| **Subtitles** | Subtitles in French and English, official only or automatic too | None |
+| **Subtitles** | Official only, or automatic too | None |
+| **Subtitle language** | 25 languages. Shown when subtitles are on | The app's language |
 | **Maximum speed** | Limits downloads, from 1 to 20 MB/s | Unlimited |
 | **Playlists: only get what is new** | Skips the tracks you already have | On |
 | **Add lyrics to music** | Looks for the lyrics of each song | On |
@@ -378,7 +381,7 @@ Because the app is not signed and few people have downloaded it yet. You can rea
 <details>
 <summary>Is there a version for Android, iPhone or Linux?</summary>
 
-No. MediaGrabber exists for Windows and Mac only.
+For Linux, yes: a [test version (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta) is available. For Android and iPhone, no.
 
 </details>
 

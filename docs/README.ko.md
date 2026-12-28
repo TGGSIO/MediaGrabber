@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ko/button-windows.svg" height="46" alt="Windows용 다운로드"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ko/button-mac.svg" height="46" alt="Mac용 다운로드"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/ko/button-linux.svg" height="46" alt="Linux용 다운로드"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ MediaGrabber는 동영상과 음악을 컴퓨터에 저장하는 데스크톱 �
 | 클립 | 동영상의 한 부분 또는 여러 부분을 저장. 끌어서, 챕터로, 시간으로 선택 |
 | 라이브 방송 | 녹화하고 원할 때 중지 |
 | 음성 언어 | 더빙판 또는 원본 선택 |
-| 자막 | 프랑스어와 영어, 동영상 옆에 저장 |
+| 자막 | 선택한 언어로, 동영상 옆에 저장 |
 | 가사 | MP3에 추가하고 싱크 파일로도 저장 |
 | 스폰서 구간 | 원하면 YouTube 동영상에서 잘라냄 |
 
@@ -109,9 +111,9 @@ Netflix, Disney+, Prime Video 같은 보호된 서비스는 작동하지 않으�
 
 | 컴퓨터 | 파일 | 필요한 것 |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 또는 11 |
-| Apple 칩이 있는 Mac(M1 이상) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 이상 |
-| Intel 프로세서가 있는 Mac | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 이상 |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 또는 11 |
+| Apple 칩이 있는 Mac(M1 이상) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 이상 |
+| Intel 프로세서가 있는 Mac | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 이상 |
 
 모든 파일은 [릴리스 페이지](https://github.com/TGGSIO/MediaGrabber/releases/latest)에 있습니다.
 
@@ -139,11 +141,11 @@ Netflix, Disney+, Prime Video 같은 보호된 서비스는 작동하지 않으�
 각 파일의 SHA-256 값은 릴리스 페이지에 있습니다. 내 파일과 비교하려면:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### 업데이트
@@ -289,7 +291,8 @@ Spotify는 무료 키를 요구합니다. 한 번만, 2분이면 만들 수 있�
 |---|---|---|
 | **테마**, **색상** | 밝게 또는 어둡게; 파란색, 초록색 또는 남색 | 어둡게, 파란색 |
 | **언어** | 앱의 언어 | 설치할 때 고른 언어 |
-| **자막** | 프랑스어와 영어 자막, 공식 자막만 또는 자동 자막도 | 없음 |
+| **자막** | 공식 자막만 또는 자동 자막도 | 없음 |
+| **자막 언어** | 25개 언어. 자막을 켜면 표시됨 | 앱의 언어 |
 | **최고 속도** | 다운로드 속도를 1에서 20 MB/s로 제한 | 제한 없음 |
 | **재생목록: 새 곡만** | 이미 있는 곡은 건너뜀 | 켜짐 |
 | **음악에 가사 추가** | 각 곡의 가사를 찾음 | 켜짐 |
@@ -377,7 +380,7 @@ Spotify 키는 이 폴더에 보관되며 Spotify에만 사용됩니다. Windows
 <details>
 <summary>Android, iPhone, Linux 버전이 있나요?</summary>
 
-아니요. MediaGrabber는 Windows와 Mac용만 있습니다.
+Linux용은 있습니다. [테스트 버전(베타)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta)을 사용할 수 있습니다. Android와 iPhone용은 없습니다.
 
 </details>
 

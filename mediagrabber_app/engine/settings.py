@@ -31,7 +31,7 @@ class SettingsMixin:
             "lang": self._lang, "appearance": "light" if c.get("appearance") == "light" else "dark",
             "theme": c.get("theme") if c.get("theme") in THEMES else "blue",
             "format_key": self._current_format_key(), "out_folder": self._folder_name(self._out_folder),
-            "subtitle_mode": self._subtitle_mode, "speed_limit": round(self._speed_limit / MB),
+            "subtitle_mode": self._subtitle_mode, "subtitle_lang": self._sub_lang(), "speed_limit": round(self._speed_limit / MB),
             **{k: bool(c.get(k, d)) for k, d in SWITCHES.items()},
             "cookies_source": c.get("cookies_source", "none"), "cookies_file": os.path.basename(path),
             "deezer_parallel": self._parallel(), "cache_kb": get_cache_size_kb(),
@@ -42,6 +42,11 @@ class SettingsMixin:
     def _parallel(self):
         try: return max(1, min(int(self._config.get("deezer_parallel", 3)), 10))
         except (TypeError, ValueError): return 3
+
+    def _sub_lang(self):
+        """Langue des sous-titres : celle de l'app tant qu'aucune autre n'est choisie."""
+        chosen = self._config.get("subtitle_lang")
+        return chosen if chosen in STRINGS else self._lang
 
     def set_option(self, key, value):
         """Change un réglage simple. Une valeur hors liste est refusée."""
@@ -55,6 +60,8 @@ class SettingsMixin:
             self._lang = value; self._save_config(lang=value)
         elif key == "subtitle_mode" and value in ("none", "auto", "all"):
             self._subtitle_mode = value; self._save_config(subtitle_mode=value)
+        elif key == "subtitle_lang" and value in STRINGS:
+            self._save_config(subtitle_lang=value)
         elif key == "speed_limit":
             self._speed_limit = max(0, min(int(value), 20)) * MB; self._save_config(speed_limit=self._speed_limit)
         elif key == "deezer_parallel":

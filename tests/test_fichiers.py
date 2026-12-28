@@ -111,6 +111,31 @@ check("extrait dans quatre formats", r == ["done"] * 4 and len(files(d)) == 4, (
 e._info_cache[utils.cache_key("https://ex.com/v")] = {"title": "v", "duration": 60}
 check("durée connue : refusé tout de suite", e.add("https://ex.com/v", "1:00", "1:10", start=False)["code"] == "clip_invalid")
 
+# ── Sous-titres : ceux de la langue choisie, et la vidéo arrive même s'ils sont refusés ──
+def with_subs(name, *codes, dead=()):
+    tracks = "".join(f'<track kind="subtitles" src="{B}{"rien" if c in dead else "st"}/{c}.vtt" srclang="{c}">' for c in codes)
+    with open(os.path.join(SITE, name + ".html"), "w") as f: f.write(f'<html><head><title>{name}</title></head><body><video src="{B}a/Live.mp4">{tracks}</video></body></html>')
+    return B + name + ".html"
+os.makedirs(os.path.join(SITE, "st"))
+for c in ("fr", "en-US", "en-GB", "pt", "pt-BR", "zh-Hant", "zh-Hans", "ger", "es-419"): text(os.path.join(SITE, "st", c + ".vtt"), f"WEBVTT\n\n00:00.000 --> 00:01.000\n{c}\n")
+every = with_subs("Film", "fr", "en-US", "en-GB", "pt", "pt-BR", "zh-Hant", "zh-Hans", "ger", "es-419")
+subs = lambda d: [".".join(f.split(".")[-2:]) for f in files(d) if f.endswith(".vtt")]
+d = folder("sous-titres aucun"); get(every); check("sans le demander : pas de sous-titres", subs(d) == [], files(d))
+e.set_option("subtitle_mode", "all"); d = folder("sous-titres app"); get(every); check("au départ : la langue de l'app", e.settings()["subtitle_lang"] == "FR" and subs(d) == ["fr.vtt"], files(d))
+for code, want in (("EN", "en-US"), ("PT", "pt-BR"), ("ZH", "zh-Hans"), ("DE", "ger"), ("ES", "es-419")):
+    e.set_option("subtitle_lang", code); d = folder("sous-titres " + code); r = get(every)
+    check(f"sous-titres {code} : le bon fichier, un seul", r == "done" and subs(d) == [want + ".vtt"] and want in read(os.path.join(d, next((f for f in files(d) if f.endswith(".vtt")), ""))), files(d))
+e.set_option("subtitle_lang", "JA"); d = folder("sous-titres absents"); e._log_lines.clear(); r = get(every)
+check("langue absente : la vidéo arrive, et c'est dit", r == "done" and len(files(d)) == 1 and e.t("log_subs_no") in e._log_lines, (r, files(d), list(e._log_lines)))
+e.set_option("subtitle_lang", "FR"); d = folder("sous-titres refuses"); e._log_lines.clear(); r = get(with_subs("Refus", "fr", dead=("fr",)))
+check("sous-titres refusés : la vidéo arrive, et c'est dit", r == "done" and len(files(d)) == 1 and e.t("log_subs_no") in e._log_lines, (r, files(d), list(e._log_lines)))
+with open(os.path.join(SITE, "liste.xml"), "w") as f:
+    f.write('<rss version="2.0"><channel><title>Liste</title>' + "".join(f"<item><title>{u}</title><link>{u}</link></item>" for u in (B + "Refus.html", every)) + "</channel></rss>")
+d = folder("sous-titres liste"); e.preview(B + "liste.xml"); r = get(B + "liste.xml")
+check("dans une liste non plus, aucune vidéo sautée", r == "done" and len([f for f in files(d) if f.endswith(".mp4")]) == 2 and subs(d) == ["fr.vtt"], (r, files(d)))
+e.set_option("subtitle_lang", "xx"); check("langue inconnue refusée", e.settings()["subtitle_lang"] == "FR")
+e.set_option("subtitle_mode", "none")
+
 with open(os.path.join(SITE, "flux.xml"), "w") as f:
     f.write('<rss version="2.0"><channel><title>Flux</title>' + "".join(f'<item><title>{t}</title><link>{B}tout/{t}.mp4</link><enclosure url="{B}{p}/{t}.mp4" type="video/mp4"/></item>'
             for p, t in (("tout", "Un"), ("rien", "Mort"), ("tout", "Deux"))).replace(f"{B}tout/Mort.mp4", f"{B}rien/Mort.mp4") + "</channel></rss>")

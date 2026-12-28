@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/th/button-windows.svg" height="46" alt="ดาวน์โหลดสำหรับ Windows"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/th/button-mac.svg" height="46" alt="ดาวน์โหลดสำหรับ Mac"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/th/button-linux.svg" height="46" alt="ดาวน์โหลดสำหรับ Linux"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ MediaGrabber เป็นแอปบนคอมพิวเตอร์สำ�
 | คลิปบางช่วง | เก็บวิดีโอหนึ่งช่วงหรือหลายช่วง เลือกด้วยการลาก ตามบท หรือตามเวลา |
 | ไลฟ์สด | บันทึกและหยุดเมื่อไรก็ได้ |
 | ภาษาของเสียง | เลือกฉบับพากย์หรือต้นฉบับ |
-| คำบรรยาย | ฝรั่งเศสและอังกฤษ บันทึกไว้ข้างวิดีโอ |
+| คำบรรยาย | ในภาษาที่คุณเลือก บันทึกไว้ข้างวิดีโอ |
 | เนื้อเพลง | เพิ่มลงใน MP3 และบันทึกเป็นไฟล์ที่ตรงจังหวะ |
 | ช่วงสปอนเซอร์ | ตัดออกจากวิดีโอ YouTube ได้ถ้าต้องการ |
 
@@ -109,9 +111,9 @@ MediaGrabber เป็นแอปบนคอมพิวเตอร์สำ�
 
 | คอมพิวเตอร์ | ไฟล์ | สิ่งที่ต้องมี |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 หรือ 11 |
-| Mac ที่ใช้ชิป Apple (M1 ขึ้นไป) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 ขึ้นไป |
-| Mac ที่ใช้โปรเซสเซอร์ Intel | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 ขึ้นไป |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 หรือ 11 |
+| Mac ที่ใช้ชิป Apple (M1 ขึ้นไป) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 ขึ้นไป |
+| Mac ที่ใช้โปรเซสเซอร์ Intel | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 ขึ้นไป |
 
 ไฟล์ทั้งหมดอยู่ที่ [หน้ารุ่นที่เผยแพร่](https://github.com/TGGSIO/MediaGrabber/releases/latest)
 
@@ -139,11 +141,11 @@ MediaGrabber เป็นแอปบนคอมพิวเตอร์สำ�
 ค่า SHA-256 ของแต่ละไฟล์อยู่ในหน้ารุ่นที่เผยแพร่ วิธีเทียบกับไฟล์ของคุณ:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### อัปเดต
@@ -289,7 +291,8 @@ Spotify ต้องใช้คีย์ฟรี สร้างเพีย�
 |---|---|---|
 | **ธีม**, **สี** | สว่างหรือมืด สีฟ้า สีเขียว หรือสีน้ำเงินเข้ม | มืด สีฟ้า |
 | **ภาษา** | ภาษาของแอป | ตามตัวติดตั้ง |
-| **คำบรรยาย** | คำบรรยายฝรั่งเศสและอังกฤษ เฉพาะทางการหรือรวมอัตโนมัติด้วย | ไม่มี |
+| **คำบรรยาย** | เฉพาะทางการหรือรวมอัตโนมัติด้วย | ไม่มี |
+| **ภาษาของคำบรรยาย** | 25 ภาษา แสดงเมื่อเปิดคำบรรยาย | ภาษาของแอป |
 | **ความเร็วสูงสุด** | จำกัดความเร็วดาวน์โหลด ตั้งแต่ 1 ถึง 20 MB/s | ไม่จำกัด |
 | **เพลย์ลิสต์: เฉพาะเพลงใหม่** | ข้ามเพลงที่มีอยู่แล้ว | เปิด |
 | **ใส่เนื้อเพลงในเพลง** | ค้นหาเนื้อเพลงของแต่ละเพลง | เปิด |
@@ -377,7 +380,7 @@ MediaGrabber ไม่เก็บข้อมูลใด ๆ ไม่มี�
 <details>
 <summary>มีเวอร์ชันสำหรับ Android, iPhone หรือ Linux ไหม</summary>
 
-ไม่มี MediaGrabber มีเฉพาะ Windows และ Mac
+สำหรับ Linux มี [เวอร์ชันทดสอบ (เบต้า)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta) ให้ใช้ ส่วน Android และ iPhone ไม่มี
 
 </details>
 

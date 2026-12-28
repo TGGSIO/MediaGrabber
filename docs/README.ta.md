@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ta/button-windows.svg" height="46" alt="Windows-க்குப் பதிவிறக்கு"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ta/button-mac.svg" height="46" alt="Mac-க்குப் பதிவிறக்கு"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/ta/button-linux.svg" height="46" alt="Linux-க்குப் பதிவிறக்கு"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ MediaGrabber என்பது வீடியோக்களையும் �
 | துண்டுகள் | வீடியோவின் ஒரு பகுதியையோ பல பகுதிகளையோ வைத்துக்கொள்ளுங்கள்; இழுத்து, அத்தியாயம் அல்லது நேரம் மூலம் தேர்வு செய்யலாம் |
 | நேரலைகள் | பதிவு செய்து விரும்பும்போது நிறுத்துங்கள் |
 | ஒலி மொழி | மொழிமாற்றப் பதிப்பு அல்லது மூலப் பதிப்பைத் தேர்ந்தெடுங்கள் |
-| வசனங்கள் | பிரெஞ்சு, ஆங்கிலம்; வீடியோவுக்கு அருகில் சேமிக்கப்படும் |
+| வசனங்கள் | விருப்பமான மொழியில், வீடியோவுக்கு அருகில் சேமிக்கப்படும் |
 | பாடல் வரிகள் | MP3-இல் சேர்க்கப்பட்டு, ஒத்திசைக்கப்பட்ட கோப்பிலும் சேமிக்கப்படும் |
 | ஸ்பான்சர் பகுதிகள் | விரும்பினால் YouTube வீடியோக்களில் இருந்து வெட்டப்படும் |
 
@@ -109,9 +111,9 @@ Netflix, Disney+, Prime Video போன்ற பாதுகாக்கப்�
 
 | கணினி | கோப்பு | தேவையானவை |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 அல்லது 11 |
-| Apple சிப் கொண்ட Mac (M1 அல்லது புதியது) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 அல்லது புதியது |
-| Intel செயலி கொண்ட Mac | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 அல்லது புதியது |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 அல்லது 11 |
+| Apple சிப் கொண்ட Mac (M1 அல்லது புதியது) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 அல்லது புதியது |
+| Intel செயலி கொண்ட Mac | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 அல்லது புதியது |
 
 எல்லாக் கோப்புகளும் [வெளியீடுகள் பக்கத்தில்](https://github.com/TGGSIO/MediaGrabber/releases/latest) உள்ளன.
 
@@ -139,11 +141,11 @@ Netflix, Disney+, Prime Video போன்ற பாதுகாக்கப்�
 ஒவ்வொரு கோப்பின் SHA-256 கைரேகையும் அதன் வெளியீட்டுப் பக்கத்தில் உள்ளது. உங்கள் கோப்புடன் ஒப்பிட:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### புதுப்பித்தல்
@@ -289,7 +291,8 @@ Spotify ஓர் இலவச விசையைக் கேட்கிறத
 |---|---|---|
 | **தீம்**, **நிறம்** | வெளிர் அல்லது அடர்; நீலம், பச்சை அல்லது கருநீலம் | அடர், நீலம் |
 | **மொழி** | செயலியின் மொழி | நிறுவியில் தேர்ந்தெடுத்தது |
-| **வசன வரிகள்** | பிரெஞ்சு, ஆங்கில வசனங்கள்; அதிகாரப்பூர்வமானவை மட்டும் அல்லது தானியங்கியும் | எதுவுமில்லை |
+| **வசன வரிகள்** | அதிகாரப்பூர்வமானவை மட்டும் அல்லது தானியங்கியும் | எதுவுமில்லை |
+| **வசன வரிகளின் மொழி** | 25 மொழிகள். வசன வரிகள் இயக்கப்பட்டால் தெரியும் | ஆப்பின் மொழி |
 | **அதிகபட்ச வேகம்** | பதிவிறக்க வேகத்தைக் கட்டுப்படுத்தும், 1 முதல் 20 MB/s வரை | வரம்பில்லை |
 | **பிளேலிஸ்ட்: புதியவை மட்டும்** | ஏற்கெனவே உள்ள பாடல்களைத் தவிர்க்கும் | இயக்கம் |
 | **இசையில் பாடல் வரிகளைச் சேர்** | ஒவ்வொரு பாடலின் வரிகளையும் தேடும் | இயக்கம் |
@@ -377,7 +380,7 @@ MediaGrabber எதையும் சேகரிப்பதில்லை: �
 <details>
 <summary>Android, iPhone அல்லது Linux பதிப்பு உள்ளதா?</summary>
 
-இல்லை. MediaGrabber Windows மற்றும் Mac-க்கு மட்டுமே.
+Linux-க்கு உண்டு: ஒரு [சோதனைப் பதிப்பு (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta) கிடைக்கிறது. Android மற்றும் iPhone-க்கு இல்லை.
 
 </details>
 

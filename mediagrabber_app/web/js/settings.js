@@ -77,13 +77,16 @@ pages.set = (() => {
     if (!SET) return;
     const colors = h("div", {class: "dots", role: "radiogroup", label: t("s_color")}, ["blue", "green", "dark-blue"].map(c =>
       h("button", {class: `dot ${c}`, role: "radio", label: t("c_" + c), "aria-checked": String(SET.theme === c), onclick: async () => { await setOption("theme", c); applyLook(); build(); $(`.dot.${c}`).focus(); }})));
+    const subLang = row(t("s_sub_lang"), popup(() => BOOT.languages, SET.subtitle_lang, v => setOption("subtitle_lang", v), t("s_sub_lang")));
+    subLang.hidden = SET.subtitle_mode === "none";
     P.replaceChildren(h("div", {class: "col"}, h("div", {class: "head"}, h("h1", null, t("nav_set"))),
       group("look", t("g_look"), null,
         row(t("s_theme"), segmented([["light", t("light")], ["dark", t("dark")]], SET.appearance, setLook, t("s_theme"))),
         row(t("s_color"), colors),
         row(t("s_lang"), langMenu())),
       group("dl", t("g_dl"), null,
-        row(t("s_subs"), popup(() => ["none", "auto", "all"].map(k => [k, t("sub_" + k)]), SET.subtitle_mode, v => setOption("subtitle_mode", v), t("s_subs"))),
+        row(t("s_subs"), popup(() => ["none", "auto", "all"].map(k => [k, t("sub_" + k)]), SET.subtitle_mode, v => { subLang.hidden = v === "none"; setOption("subtitle_mode", v); }, t("s_subs"))),
+        subLang,
         row(t("s_limit"), slider(0, 20, SET.speed_limit, v => v ? `${v} ${LANG === "FR" ? "Mo/s" : "MB/s"}` : t("unlimited"), v => setOption("speed_limit", v), t("s_limit"))),
         sw("playlist_sync", "s_sync_t"), sw("lyrics", "s_lyrics_t"), sw("clipboard_watch", "s_watch_t"), sw("skip_sponsors", "s_sponsor_t")),
       extension(), cookies(), spotify(),

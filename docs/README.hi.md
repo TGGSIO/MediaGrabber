@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/hi/button-windows.svg" height="46" alt="Windows के लिए डाउनलोड"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/hi/button-mac.svg" height="46" alt="Mac के लिए डाउनलोड"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/hi/button-linux.svg" height="46" alt="Linux के लिए डाउनलोड"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ MediaGrabber एक डेस्कटॉप ऐप है जो वीडि�
 | क्लिप | वीडियो के एक या कई हिस्से रखें, खींचकर, अध्याय से या समय से चुनकर |
 | लाइव स्ट्रीम | रिकॉर्ड करें और जब चाहें रोकें |
 | आवाज़ की भाषा | डब किया हुआ या मूल संस्करण चुनें |
-| सबटाइटल | फ़्रेंच और अंग्रेज़ी, वीडियो के साथ सहेजे जाते हैं |
+| सबटाइटल | आपकी चुनी हुई भाषा में, वीडियो के साथ सहेजे जाते हैं |
 | गीत के बोल | MP3 में जोड़े जाते हैं और सिंक की गई फ़ाइल में सहेजे जाते हैं |
 | प्रायोजित हिस्से | चाहें तो YouTube वीडियो से काट दिए जाते हैं |
 
@@ -109,9 +111,9 @@ Netflix, Disney+ या Prime Video जैसी सुरक्षित से
 
 | कंप्यूटर | फ़ाइल | आपको चाहिए |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 या 11 |
-| Apple चिप वाला Mac (M1 या बाद का) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 या बाद का |
-| Intel प्रोसेसर वाला Mac | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 या बाद का |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 या 11 |
+| Apple चिप वाला Mac (M1 या बाद का) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 या बाद का |
+| Intel प्रोसेसर वाला Mac | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 या बाद का |
 
 सभी फ़ाइलें [रिलीज़ पेज](https://github.com/TGGSIO/MediaGrabber/releases/latest) पर हैं।
 
@@ -139,11 +141,11 @@ Netflix, Disney+ या Prime Video जैसी सुरक्षित से
 हर फ़ाइल का SHA-256 फ़िंगरप्रिंट उसके रिलीज़ पेज पर है। अपनी फ़ाइल से मिलाने के लिए:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### अपडेट
@@ -289,7 +291,8 @@ Spotify एक मुफ़्त कुंजी माँगता है। �
 |---|---|---|
 | **थीम**, **रंग** | हल्का या गहरा; नीला, हरा या गहरा नीला | गहरा, नीला |
 | **भाषा** | ऐप की भाषा | इंस्टॉलर वाली |
-| **सबटाइटल** | फ़्रेंच और अंग्रेज़ी सबटाइटल, सिर्फ़ आधिकारिक या अपने आप बने हुए भी | कोई नहीं |
+| **सबटाइटल** | सिर्फ़ आधिकारिक या अपने आप बने हुए भी | कोई नहीं |
+| **सबटाइटल की भाषा** | 25 भाषाएँ। सबटाइटल चालू होने पर दिखता है | ऐप की भाषा |
 | **अधिकतम रफ़्तार** | डाउनलोड की रफ़्तार सीमित करती है, 1 से 20 MB/s तक | असीमित |
 | **प्लेलिस्ट: सिर्फ़ नए गाने** | जो गाने आपके पास हैं उन्हें छोड़ देती है | चालू |
 | **संगीत में बोल जोड़ें** | हर गाने के बोल खोजती है | चालू |
@@ -377,7 +380,7 @@ MediaGrabber कुछ भी इकट्ठा नहीं करता: न 
 <details>
 <summary>क्या Android, iPhone या Linux के लिए संस्करण है?</summary>
 
-नहीं। MediaGrabber सिर्फ़ Windows और Mac के लिए है।
+Linux के लिए हाँ: एक [परीक्षण संस्करण (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta) उपलब्ध है। Android और iPhone के लिए नहीं।
 
 </details>
 

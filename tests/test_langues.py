@@ -26,7 +26,7 @@ from mediagrabber_app.logs import setup_logging; setup_logging()
 from mediagrabber_app.window import app
 
 OUT = os.path.join(SANDBOX, "Sorties"); os.makedirs(OUT); URL = "https://www.youtube.com/watch?v=test0000001"
-storage.save_json(paths.CONFIG_FILE, {"appearance": "light", "out_folder": OUT, "conv_folder": OUT, "auto_update": False, "clipboard_watch": False, "format_key": "fmt_mp4_720"})
+storage.save_json(paths.CONFIG_FILE, {"appearance": "light", "out_folder": OUT, "conv_folder": OUT, "auto_update": False, "clipboard_watch": False, "format_key": "fmt_mp4_720", "subtitle_mode": "all"})
 for f in (paths.ONBOARDING_FLAG, paths.FIRST_RUN): storage.save_json(f, {})
 results = []
 

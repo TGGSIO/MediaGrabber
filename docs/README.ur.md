@@ -10,6 +10,8 @@
 ‏  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ur/button-windows.svg" height="46" alt="Windows کے لیے ڈاؤن لوڈ"></a>
 ‏  &nbsp;
 ‏  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ur/button-mac.svg" height="46" alt="Mac کے لیے ڈاؤن لوڈ"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/ur/button-linux.svg" height="46" alt="Linux کے لیے ڈاؤن لوڈ"></a>
 </p>
 
 <p align="center">
@@ -78,7 +80,7 @@
 | کلپ | ویڈیو کے ایک یا کئی حصے رکھیں، گھسیٹ کر، باب سے یا وقت سے چن کر |
 | براہ راست نشریات | ریکارڈ کریں اور جب چاہیں روکیں |
 | آواز کی زبان | ڈب شدہ یا اصل نسخہ چنیں |
-| سب ٹائٹل | فرانسیسی اور انگریزی، ویڈیو کے ساتھ محفوظ ہوتے ہیں |
+| سب ٹائٹل | آپ کی منتخب زبان میں، ویڈیو کے ساتھ محفوظ ہوتے ہیں |
 | گانوں کے بول | MP3 میں شامل ہوتے ہیں اور ہم وقت فائل میں محفوظ ہوتے ہیں |
 | اسپانسر شدہ حصے | چاہیں تو YouTube ویڈیوز سے کاٹ دیے جاتے ہیں |
 
@@ -111,9 +113,9 @@
 
 | کمپیوٹر | فائل | کیا چاہیے |
 |---|---|---|
-| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.4.exe</code> | Windows 10 یا 11 |
-| Apple چپ والا Mac (M1 یا نیا) | <code dir="ltr">MediaGrabber&#95;v2.6.4&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا نیا |
-| Intel پروسیسر والا Mac | <code dir="ltr">MediaGrabber&#95;v2.6.4&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا نیا |
+| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.6.5.exe</code> | Windows 10 یا 11 |
+| Apple چپ والا Mac (M1 یا نیا) | <code dir="ltr">MediaGrabber&#95;v2.6.5&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا نیا |
+| Intel پروسیسر والا Mac | <code dir="ltr">MediaGrabber&#95;v2.6.5&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا نیا |
 
 تمام فائلیں [ریلیز صفحے](https://github.com/TGGSIO/MediaGrabber/releases/latest) پر ہیں۔
 
@@ -143,7 +145,7 @@
 <div dir="ltr">
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 </div>
@@ -151,7 +153,7 @@ Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
 <div dir="ltr">
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 </div>
@@ -299,7 +301,8 @@ shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
 |---|---|---|
 | **تھیم**, **رنگ** | ہلکی یا گہری؛ نیلا، سبز یا گہرا نیلا | گہری، نیلا |
 | **زبان** | ایپ کی زبان | انسٹالر والی |
-| **سب ٹائٹل** | فرانسیسی اور انگریزی سب ٹائٹل، صرف سرکاری یا خودکار بھی | کوئی نہیں |
+| **سب ٹائٹل** | صرف سرکاری یا خودکار بھی | کوئی نہیں |
+| **سب ٹائٹل کی زبان** | 25 زبانیں۔ سب ٹائٹل آن ہونے پر نظر آتا ہے | ایپ کی زبان |
 | **زیادہ سے زیادہ رفتار** | ڈاؤن لوڈ کی رفتار محدود کرتی ہے، 1 سے 20 MB/s تک | لامحدود |
 | **پلے لسٹ: صرف نئے گانے** | جو گانے پہلے سے ہوں انہیں چھوڑ دیتی ہے | آن |
 | **موسیقی میں بول شامل کریں** | ہر گانے کے بول تلاش کرتی ہے | آن |
@@ -387,7 +390,7 @@ shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
 <details>
 <summary>کیا Android، iPhone یا Linux کے لیے نسخہ ہے؟</summary>
 
-نہیں۔ MediaGrabber صرف Windows اور Mac کے لیے ہے۔
+Linux کے لیے ہاں: ایک [آزمائشی نسخہ (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta) دستیاب ہے۔ Android اور iPhone کے لیے نہیں۔
 
 </details>
 
