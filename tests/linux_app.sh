@@ -14,6 +14,7 @@ FF="$("$IN/ffmpeg" -hide_banner -encoders 2>/dev/null)"
 for c in libx264 libmp3lame aac flac libopus libvorbis; do echo "$FF" | grep -qw "$c"; ok $? "ffmpeg sait faire $c"; done
 "$IN/ffmpeg" -hide_banner -protocols 2>/dev/null | grep -qw https; ok $? "ffmpeg lit les liens sécurisés"
 "$IN/deno" --version | head -1; ok $? "deno"
+[ -d "$IN/curl_cffi" ]; ok $? "imitation d'un navigateur (Dailymotion la demande parfois)"
 "$IN/spotdl" --version; ok $? "spotDL"
 
 MISS="$(LD_LIBRARY_PATH="$IN:$IN/PySide6/Qt/lib:$IN/secours" ldd "$IN"/PySide6/Qt/libexec/QtWebEngineProcess "$IN"/PySide6/Qt/plugins/platforms/*.so "$IN"/PySide6/Qt/lib/libQt6*.so.6 | grep "not found" | sort -u)"
