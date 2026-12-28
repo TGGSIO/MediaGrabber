@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="docs/images/en/button-mac.svg" height="46" alt="Download for Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="docs/images/en/button-linux.svg" height="46" alt="Download for Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="docs/images/en/button-linux.svg" height="46" alt="Download for Linux"></a>
 </p>
 
 <p align="center">
@@ -57,14 +57,14 @@ It relies on [yt-dlp](https://github.com/yt-dlp/yt-dlp), the reference tool for 
 - **Private**: nothing is collected. Your history and settings stay on your computer.
 - **25 languages**: from English and Spanish to Arabic, Hindi, Chinese and Japanese. The full list is at the top of this page.
 
-### New in version 2.6
+### New in version 2.7
 
-- MediaGrabber now runs on **Mac**, with an Apple chip or an Intel processor.
-- A **browser extension** sends videos to the app in one click.
-- Downloads can be **paused and resumed**, even after closing the app.
-- You can choose the **sound language** when a video has several.
-- **Live streams** can be recorded.
-- The app is available in **25 languages**.
+- **Subtitles** are now inside the video, as well as in the file next to it.
+- **Listen for 10 seconds** before you download.
+- The video's **thumbnail** shows in your folder.
+- The app **warns you before it starts** if your disk does not have enough room.
+- Your computer can **shut down** when everything is done.
+- **New options** in Settings: Plays everywhere, Same volume for all songs, Keep chapters, Correct song details, Prevent sleep, and a light or dark theme that follows your computer.
 
 The list of changes for every version is on the [Releases page](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -79,7 +79,7 @@ The list of changes for every version is on the [Releases page](https://github.c
 | Clips | Keep one or several parts of a video, chosen by dragging, by chapter or by time |
 | Live streams | Record one and stop whenever you want |
 | Sound language | Choose the dubbed or original version |
-| Subtitles | In the language of your choice, saved next to the video |
+| Subtitles | In the language of your choice, inside the video and in a file next to it |
 | Lyrics | Added to the MP3 and saved in a synced file |
 | Sponsored parts | Cut out of YouTube videos, if you want |
 
@@ -90,7 +90,7 @@ The list of changes for every version is on the [Releases page](https://github.c
 | Conversion | 11 file types accepted, 9 output formats, a whole folder at once |
 | Phone | Send the file to your phone with a QR code |
 | Browser extension | A button on videos in Chrome, Edge and Brave |
-| Appearance | Light or dark, three colors |
+| Appearance | Light, dark or automatic, three colors |
 
 ## Supported sites
 
@@ -112,9 +112,9 @@ Protected services such as Netflix, Disney+ or Prime Video do not work, and will
 
 | Computer | File | You need |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 or 11 |
-| Mac with an Apple chip (M1 or later) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 or later |
-| Mac with an Intel processor | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 or later |
+| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 or 11 |
+| Mac with an Apple chip (M1 or later) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 or later |
+| Mac with an Intel processor | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 or later |
 
 All the files are on the [Releases page](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -142,11 +142,11 @@ The app starts in French. To change it, click **FR** at the bottom left and choo
 The SHA-256 fingerprint of each file is on its release page. To compare it with yours:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
 ```
 
 ### Update
@@ -204,6 +204,8 @@ The pause button stops a download without losing what has already arrived. The q
 
 Clips and live streams cannot be paused.
 
+During a download, you can turn on **Shut down the computer when done**. You then have one minute to change your mind. The app never remembers this choice.
+
 <p align="center"><img src="docs/images/en/queue.webp" width="760" alt="The download queue, in dark mode"></p>
 
 ### Live streams and sound language
@@ -215,7 +217,7 @@ Clips and live streams cannot be paused.
 
 In **Convert**, drop files or a whole folder, choose the format and click **Convert**. Your original files are not changed.
 
-If a file with the same name as the result is already in the destination folder, it is replaced. The files in your list are never overwritten.
+If a file with the same name is already in the destination folder, it is kept: the new one gets a number, for example “title (2)”. Your files are never overwritten.
 
 <p align="center"><img src="docs/images/en/convert.webp" width="760" alt="The Convert tab with four files"></p>
 
@@ -290,15 +292,20 @@ Nothing to set up: paste a link to a track, an album or a playlist. If some trac
 
 | Setting | What it does | At first |
 |---|---|---|
-| **Theme**, **Color** | Light or dark, blue, green or dark blue | Dark, blue |
+| **Theme**, **Color** | Light, dark or the same as your computer; blue, green or dark blue | Dark, blue |
 | **Language** | Language of the app | The installer's |
-| **Subtitles** | Official only, or automatic too | None |
-| **Subtitle language** | 25 languages. Shown when subtitles are on | The app's language |
 | **Maximum speed** | Limits downloads, from 1 to 20 MB/s | Unlimited |
 | **Playlists: only get what is new** | Skips the tracks you already have | On |
-| **Add lyrics to music** | Looks for the lyrics of each song | On |
 | **Offer copied links** | Offers to download a link as soon as you copy it | On (Mac: off) |
+| **Prevent sleep** | The computer stays awake during downloads. The screen can still turn off | Off |
+| **Plays everywhere** | For iPhones, TVs and older devices. Most often, 1080p at most | Off |
+| **Subtitles** | Official only, or automatic too | None |
+| **Subtitle language** | 25 languages. Shown when subtitles are on | The app's language |
+| **Keep chapters** | Jump from one part of the video to another, if it has chapters | Off |
 | **Cut sponsored parts** | Removes the sponsored parts reported on SponsorBlock | Off |
+| **Add lyrics to music** | Looks for the lyrics of each song | On |
+| **Same volume for all songs** | Songs that are too loud are turned down, quiet ones are turned up | Off |
+| **Correct song details** | When a song is done, a button lets you change its title, artist and cover | Off |
 | **Use the browser's sign-in** | Uses your sign-in for videos that require it | None |
 | **Tracks downloaded at once** | Deezer tracks downloaded at the same time, from 1 to 10 | 3 |
 | **Check automatically** | Looks for new versions of the app and of yt-dlp | On |
@@ -325,7 +332,7 @@ Nothing to set up: paste a link to a track, an album or a playlist. If some trac
 | YouTube asks for a sign-in, or thinks you are a bot | In **Settings**, **YouTube**, turn on **Use the browser's sign-in** and choose the browser where you are signed in. Firefox is the most reliable |
 | The browser's sign-in cannot be read | Close the browser completely, or choose Firefox or a cookies.txt file |
 | A download fails | Try again. Then, in **Settings**, **Updates**, click **Check now** and restart the app |
-| A video does not play, or has no sound | Your player does not know its format. Open it with [VLC](https://www.videolan.org), or convert it to MP4 in the app |
+| A video does not play, or has no sound | Your player does not know its format. Open it with [VLC](https://www.videolan.org), or convert it to MP4 in the app. For the next videos, turn on **Plays everywhere** in Settings |
 | Spotify links do not work | Check your key in **Settings**, **Spotify** |
 | The extension's button does not appear | Reload the page. Then check that it is turned on, by clicking the MediaGrabber icon in the browser |
 | The extension says the app is not answering | Open the app, then **Settings**, **Browser extension**, and click **Install** again |
@@ -381,7 +388,7 @@ Because the app is not signed and few people have downloaded it yet. You can rea
 <details>
 <summary>Is there a version for Android, iPhone or Linux?</summary>
 
-For Linux, yes: a [test version (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta) is available. For Android and iPhone, no.
+For Linux, yes: a [test version (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta) is available. For Android and iPhone, no.
 
 </details>
 

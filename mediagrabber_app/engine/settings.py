@@ -17,7 +17,8 @@ from .downloads import CLIP_DEFAULT
 
 COOKIE_SOURCES = ("none", *(["safari"] if sys.platform == "darwin" else []), "firefox", "chrome", "edge", "brave", "opera", "vivaldi", "file")
 SWITCHES = {"clipboard_watch": CLIP_DEFAULT, "playlist_sync": True, "lyrics": True, "auto_update": True,
-            "skip_sponsors": False, "clip_view": False}
+            "skip_sponsors": False, "clip_view": False, "keep_awake": False, "same_volume": False, "edit_tags": False, "keep_chapters": False,
+            "plays_everywhere": False}
 # Seules pages que l'écran peut ouvrir dans le navigateur
 LINKS = {"spotify": "https://developer.spotify.com/dashboard"}
 MB = 1_048_576
@@ -27,9 +28,10 @@ class SettingsMixin:
 
     def settings(self):
         c = self._config
-        path = c.get("cookies_file", "")
+        path = c.get("cookies_file", ""); look = c.get("appearance")
         return {
-            "lang": self._lang, "appearance": "light" if c.get("appearance") == "light" else "dark",
+            "lang": self._lang, "appearance": look if look in ("light", "auto") else "dark",
+            "dark": self.host.system_dark() if look == "auto" else look != "light",
             "theme": c.get("theme") if c.get("theme") in THEMES else "blue",
             "format_key": self._current_format_key(), "out_folder": self._folder_name(self._out_folder),
             "subtitle_mode": self._subtitle_mode, "subtitle_lang": self._sub_lang(), "speed_limit": round(self._speed_limit / MB),
@@ -53,7 +55,7 @@ class SettingsMixin:
         """Change un réglage simple. Une valeur hors liste est refusée."""
         if key in SWITCHES:
             self._save_config(**{key: bool(value)})
-        elif key == "appearance" and value in ("light", "dark"):
+        elif key == "appearance" and value in ("light", "dark", "auto"):
             self._save_config(appearance=value)
         elif key == "theme" and value in THEMES:
             self._save_config(theme=value)

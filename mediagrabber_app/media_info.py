@@ -37,7 +37,38 @@ def _size(f, duration, formats=()):
     return 0   # inconnu : affiché "?" plutôt qu'un chiffre faux
 
 
-def _selected(ydl, info):
+# « Compatible partout » : l'image et le son que lisent les iPhone, les télés et les appareils anciens
+_IMAGE, _SOUND = "(?i)^(avc|h264)", "(?i)^(mp4a|aac|mp3)"
+
+
+def easy_first(selector):
+    """Même choix, mais seulement ce qui se lit partout : image et son, puis au moins l'image. À faire suivre du choix habituel."""
+    ways = selector.split("/")
+    # Le dernier recours, sans limite de hauteur, donnerait plus grand que demandé
+    ways = [w for w in ways if "[height" in w] or ways
+    def only(way, sound):
+        parts = []
+        for p in way.split("+"):
+            alone = p.startswith("ba")
+            parts.append(p + ("" if alone else f"[vcodec~='{_IMAGE}']") + (f"[acodec~='{_SOUND}']" if sound and (alone or p[:2] in ("b", "b[")) else ""))
+        return "+".join(parts)
+    return "/".join(only(w, sound) for sound in (True, False) for w in ways)
+
+
+def format_for(fmt, everywhere=False):
+    """Ce qu'on demande à yt-dlp. everywhere : un format lu partout d'abord, s'il existe."""
+    f = fmt["format"]
+    return f if fmt.get("audio_only") or not everywhere else f"{easy_first(f)}/{f}"
+
+
+def reads_everywhere(info):
+    """Faux seulement si on est sûr que non : beaucoup de sites ne disent rien."""
+    known = lambda c: c not in (None, "none", "unknown")
+    return all((not known(p.get("vcodec")) or re.search(_IMAGE, p["vcodec"])) and (not known(p.get("acodec")) or re.search(_SOUND, p["acodec"]))
+               for p in info.get("requested_formats") or [info])
+
+
+def _selected(ydl, info, everywhere=False):
     """
     Pour chaque format vidéo du menu, le format EXACT que yt-dlp choisira
     (même sélecteur que le téléchargement) : {clé: [hauteur, taille]}.
@@ -53,7 +84,7 @@ def _selected(ydl, info):
         if data.get("audio_only"):
             continue
         try:
-            chosen = next(iter(ydl.build_format_selector(data["format"])(ctx)), None)
+            chosen = next(iter(ydl.build_format_selector(format_for(data, everywhere))(ctx)), None)
         except Exception:
             chosen = None
         if chosen:
@@ -67,7 +98,7 @@ def quality_summary(info, ydl=None):
     """
     Résumé compact (stockable en cache JSON) des qualités d'une vidéo :
     {"h": [[hauteur, taille_octets], ...] du meilleur au moins bon, "a": taille_audio, "d": durée,
-     "sel": {clé_format: [hauteur, taille]} si ydl est fourni (choix exact de yt-dlp)}
+     "sel": {clé_format: [hauteur, taille]} si ydl est fourni (choix exact de yt-dlp), "easy": pareil avec « Compatible partout »}
     """
     fmts = info.get("formats") or []
     dur = info.get("duration") or 0
@@ -84,14 +115,28 @@ def quality_summary(info, ydl=None):
         by_h[h] = max(by_h.get(h, 0), s)
     q = {"h": [[h, by_h[h]] for h in sorted(by_h, reverse=True)], "a": best_audio, "d": dur}
     if ydl is not None:
-        q["sel"] = _selected(ydl, info)
+        q["sel"] = _selected(ydl, info); q["easy"] = _selected(ydl, info, True)
     return q
 
 
-def fmt_size(n):
+def fmt_size(n, lang="FR"):
     if not n: return "?"
-    if n >= 1024 ** 3: return f"{n / 1024 ** 3:.1f} Go"
-    return f"{max(n / 1024 ** 2, 0.1):.0f} Mo" if n >= 10 * 1024 ** 2 else f"{n / 1024 ** 2:.1f} Mo"
+    mb, gb = ("Mo", "Go") if lang == "FR" else ("MB", "GB")
+    return f"{n / 1024 ** 3:.1f} {gb}" if n >= 1024 ** 3 else f"{n / 1024 ** 2:.0f} {mb}"
+
+
+def space_needed(info, fmt, clip=None):
+    """
+    Place à prévoir sur le disque pour cette vidéo, en octets (0 si le site ne donne pas de taille). L'image et le son arrivent
+    dans deux fichiers, réunis ensuite dans un troisième : pendant un instant, tout est là deux fois.
+    """
+    parts, dur = info.get("requested_formats") or [info], info.get("duration") or 0
+    size = sum(p.get("filesize") or p.get("filesize_approx") or (p.get("tbr") or 0) * 125 * dur for p in parts)
+    if not size: return 0
+    if fmt.get("audio_only"): need = size + dur * (176_400 if fmt["ext"] == "wav" else 40_000)
+    else: need = size * (2 if len(parts) > 1 else 1)
+    if clip and dur: need *= max(0, min(clip[1] if clip[1] is not None else dur, dur) - clip[0]) / dur
+    return int(need)
 
 
 def available_text(q):
@@ -99,7 +144,7 @@ def available_text(q):
     return " · ".join(f"{h}p" for h, _ in q.get("h", [])[:6]) or "?"
 
 
-def estimate(q, fmt_key):
+def estimate(q, fmt_key, everywhere=False):
     """
     (résolution_obtenue, taille, résolution_demandée_ou_None).
     résolution_demandée est renseignée quand elle n'est PAS disponible (on obtiendra moins).
@@ -110,8 +155,9 @@ def estimate(q, fmt_key):
         size = int(q.get("d", 0) * bps / 8) if bps else q.get("a", 0)
         return None, size, None
     limit = _HEIGHT_LIMIT.get(fmt_key)
-    if fmt_key in q.get("sel", {}):
-        h, s = q["sel"][fmt_key]
+    sel = everywhere and q.get("easy") or q.get("sel", {})
+    if fmt_key in sel:
+        h, s = sel[fmt_key]
     else:
         avail = [(h, s) for h, s in q.get("h", []) if limit is None or h <= limit]
         if not avail:

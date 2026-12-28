@@ -57,11 +57,19 @@ pages.dl = (() => {
     try { p = await call("preview", u); } catch (e) { p = {url: u, found: false, clip: true, formats: {}}; }
     if (link?.url === u) { if (p.thumb) big.set(u, p.thumb); setLink({...p, url: u, state: "ok"}); }
   }
+  /** « Compatible partout » changé dans les Réglages : les tailles et les qualités de la fiche ne sont plus les mêmes. */
+  async function recount() {
+    const l = link;
+    if (l?.state !== "ok" || !l.formats || l.everywhere === undefined || l.everywhere === !!SET.plays_everywhere) return;
+    const p = await call("preview", l.url).catch(() => null);
+    if (p?.found && link === l) { l.formats = p.formats; l.best = p.best; l.everywhere = p.everywhere; renderReady(); }
+  }
   function open(u) { go("dl"); url.value = u; paintField(); read(u); }
 
   /* ── Fiche avant de lancer ── */
 
   function setLink(l) {
+    if (hear.url && hear.url !== l?.url) hear.stop();
     const fresh = !link || !l || link.url !== l.url;
     link = l;
     if (l && !Q.busy && Q.result) dismissed = Q.current;       // un nouveau lien remplace le bilan précédent
@@ -79,6 +87,8 @@ pages.dl = (() => {
       : l.source === "spotify" ? t("sp_preview") : l.source === "deezer" ? t("dz_preview") : l.found ? l.author : t("no_preview");
     $("#r-sub2").textContent = !l.found ? "" : l.count != null ? t("pl_count", {n: num(l.count)})
       : l.live ? t("live") : [fmtLength(l.duration), l.best && t("up_to", {res: l.best})].filter(Boolean).join(", ");
+    const ear = $("#r-hear"); ear.hidden = wait || !l.found || l.count != null || !!l.live;
+    if (ear.dataset.hear !== l.url) { ear.dataset.hear = l.url; hear.paint(); }
     $("#row-fmt").hidden = $("#row-q").hidden = audioOnly;
     $("#row-lang").hidden = !(l.langs?.length > 1);
     if (l.langs?.length > 1) sound.set(l.lang);
@@ -115,6 +125,7 @@ pages.dl = (() => {
   }
   async function send(start) {
     if (!link) return;
+    hear.stop();
     const sent = link, busy = Q.busy, cut = clipper.value;
     if ($("#r-go").disabled || !await answer(call("add", link.url, cut.from, cut.to, start || busy, cut.more, picker.value, link.langs?.[0] === link.lang ? null : link.lang))) return;
     if (link === sent) { url.value = ""; finder.close(); paintField(); setLink(null); }
@@ -189,10 +200,30 @@ pages.dl = (() => {
     $("#n-why").textContent = it.status === "error" && it.error ? [it.error.text, it.error.hint].filter(Boolean).join("\n") : "";
     if (it.status === "error" || stopped) acts.push(btn(t(paused ? "resume" : "retry"), () => { dismissed = null; call("queue_retry", it.id); }));
     if (it.status === "error" && it.error?.hint) acts.push(btn(t("go_settings"), () => go("set", "youtube")));
+    if (r.songs && SET.edit_tags) acts.push(btn(t("edit_go"), () => editTags(0)));
     if (r.files) acts.push(btn(t("qr_btn"), share));
     if (r.ok) acts.push(btn(t("open_folder"), () => call("open_result")));
     $("#n-acts").replaceChildren(...acts);
     if (!sharing) $("#qr").classList.remove("o");
+  }
+  /** Titre, artiste et pochette d'une chanson reçue. */
+  async function editTags(i) {
+    const r = await call("tags_read", i);
+    if (!await answer(r)) return;
+    const title = h("input", {class: "txt", label: t("edit_title"), value: r.title, dir: "auto", spellcheck: "false", autocomplete: "off"});
+    const artist = h("input", {class: "txt", label: t("edit_artist"), value: r.artist, dir: "auto", spellcheck: "false", autocomplete: "off"});
+    const pic = picture(h("div", {class: "pic"}), r.cover, true);
+    const next = await openSheet(done => {
+      const save = async () => { if (await answer(call("tags_save", r.i, title.value, artist.value))) done(null); };
+      for (const e of [title, artist]) e.addEventListener("keydown", k => { if (k.key === "Enter") save(); });
+      return h("div", {class: "alert tags"}, h("h2", null, t("edit_go")),
+        r.files.length > 1 && popup(() => r.files.map((f, n) => [n, f]), r.i, n => done(n), t("edit_go")),
+        h("div", {class: "both"}, h("div", null, pic, h("button", {class: "btn small", onclick: async () => {
+          const c = await call("tags_cover"); if (await answer(c)) picture(pic, c.cover, true); }}, t("edit_cover"))),
+        h("div", null, h("label", null, t("edit_title"), title), h("label", null, t("edit_artist"), artist))),
+        h("div", {class: "acts"}, btn(t("cancel"), () => done(null)), btn(t("save"), save, "go")));
+    });
+    if (next != null) editTags(next);
   }
   async function share() {
     if (sharing) return unshare();
@@ -243,6 +274,7 @@ pages.dl = (() => {
 
   function render() {
     finder.render(!link); renderReady(); renderCard(); renderList(); renderLog();
+    block("#off", Q.busy); $("#off-b").setAttribute("aria-checked", !!Q.off);
     P.toggleAttribute("data-empty", !link && !finder.open && !current() && !Q.items.length);
     url.placeholder = t(link || Q.items.length ? "dl_ph_more" : "dl_ph");
   }
@@ -312,6 +344,7 @@ pages.dl = (() => {
     $("#n-x").onclick = closeCard; $("#qr-stop").onclick = unshare;
     $("#l-go").onclick = () => { dismissed = null; call("queue_start"); };
     $("#l-clear").onclick = () => { if (!Q.busy) dismissed = Q.current; call("queue_clear_finished"); };
+    $("#off-b").onclick = () => call("off_set", !Q.off);
     fold($("#log-t"), $("#log")); $("#log-c").onclick = () => { $("#log-lines").replaceChildren(); $("#log-t").click(); renderLog(); call("log_clear"); };
     texts(); addLog(d.log);
     url.focus();
@@ -327,10 +360,22 @@ pages.dl = (() => {
     renderProgress();
   });
   on("log", s => addLog([s]));
+  // Tout est fini et l'ordinateur va s'éteindre : une minute pour changer d'avis
+  let offTimer;
+  on("off", async seconds => {
+    clearInterval(offTimer);
+    if (!seconds) { if (offTimer) closeSheet("over"); offTimer = null; return; }
+    const end = Date.now() + seconds * 1000, left = () => t("off_text", {n: Math.max(0, Math.round((end - Date.now()) / 1000))});
+    const asked = alertSheet({title: t("off_title"), text: left(), ok: t("off_now"), cancel: t("cancel"), danger: true});       // « danger » : Entrée ne suffit pas
+    offTimer = setInterval(() => { sheet.querySelector(".alert p").textContent = left(); }, 500);
+    const yes = await asked;
+    if (yes === "over") return;
+    clearInterval(offTimer); offTimer = null; call(yes ? "off_now" : "off_cancel");
+  });
   on("clip", showCopied);
   on("browser", u => { closeSheet(null); dismissed = Q.busy ? dismissed : Q.current; open(u); });
   on("browser_added", r => { go("dl"); answer(r); });
   on("dropped", r => { if (r.text) note(r.text); if (r.files) go("conv"); else if (r.links) go("dl"); });
 
-  return {start, texts, open, render, show() { folder(); renderReady(); url.focus(); }, hideCopied};
+  return {start, texts, open, render, show() { folder(); renderReady(); recount(); url.focus(); }, hideCopied};
 })();

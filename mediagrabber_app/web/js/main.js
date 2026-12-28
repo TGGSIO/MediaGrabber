@@ -7,7 +7,7 @@
   pages.dl.start(BOOT.download); pages.conv.start(BOOT.convert); pages.hist.start(); pages.set.start();
   for (const b of document.querySelectorAll("#nav button")) b.onclick = () => go(b.dataset.page);
   go("dl");
-  $("#theme").onclick = () => setLook(SET.appearance === "dark" ? "light" : "dark");
+  $("#theme").onclick = () => setLook(isDark() ? "light" : "dark");
   $("#main").addEventListener("scroll", e => { $("#bartop").classList.toggle("on", e.target.scrollTop > 8); closeMenu(); });
 
   for (const b of document.querySelectorAll("#ctl button")) b.onclick = () => call(b.dataset.win).catch(() => {});

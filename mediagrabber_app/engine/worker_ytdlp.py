@@ -12,12 +12,12 @@ import time
 from .. import lyrics
 from ..logs import log
 from ..i18n import FORMATS_DATA
-from ..media_info import estimate, fmt_time
+from ..media_info import estimate, fmt_time, format_for, reads_everywhere
 from ..paths import ffmpeg_location
 from ..utils import cache_key, safe_name, send_notification, set_hidden
 from ..ytdlp_update import load as yt_dlp
-from .downloads import _PICTURES, ranges
-from .explore import subtitles_of
+from .downloads import _PICTURES, EVERYWHERE, ranges
+from .explore import lang3, subtitles_of
 
 
 # Ce qu'on retient d'une vidéo reçue : de quoi trouver ses paroles et la reconnaître
@@ -34,9 +34,12 @@ def _stem(path):
     return os.path.normcase(_STREAM.sub("", path) if _STREAM.search(path) else os.path.splitext(path)[0])
 
 
-def _video_id(info):
-    """Reconnaît une vidéo d'une fois sur l'autre. Le numéro seul ne suffit pas : hors des grands sites, c'est le nom du fichier."""
-    return f"{cache_key(info.get('webpage_url'))}|{info.get('id')}"
+def _video_id(info, everywhere=False):
+    """
+    Reconnaît une vidéo d'une fois sur l'autre. Le numéro seul ne suffit pas : hors des grands sites, c'est le nom du fichier.
+    « Compatible partout » compte aussi : sinon, une fois l'option changée, l'ancien fichier passait pour le bon.
+    """
+    return f"{cache_key(info.get('webpage_url'))}|{info.get('id')}{EVERYWHERE if everywhere else ''}"
 
 
 class _SkipLogger:
@@ -108,9 +111,10 @@ class YtdlpWorkerMixin:
                 log.warning("Paroles : %s", ex)
 
     def _dl_worker(self, url, fmt_label, fmt, clip=None, items=None, lang=None):
-        from .ytdlp_tools import (DownloadCancelled, DownloadError, _CutSponsors, _Sponsors, _clip_stream,
-                                  _WantedName, get_postprocessor, in_language, retry_refused, subtitles_optional, yt_dlp)
+        from .ytdlp_tools import (DownloadCancelled, DownloadError, NoRoom, _CutSponsors, _Inside, _Sponsors, _clip_stream,
+                                  _WantedName, add_steps, in_language, retry_refused, subtitles_optional, yt_dlp)
         ext = fmt["ext"]; is_audio = fmt.get("audio_only", False)
+        everywhere = bool(self._item.get("everywhere")) and not is_audio
         ctr = {"i": 0, "total": 1}
         last_ui = [0.0]; last_save = [0.0]
         skip_count = [0]
@@ -139,7 +143,7 @@ class YtdlpWorkerMixin:
             Jamais le fichier d'une autre vidéo, ni la même dans une autre qualité, ni un fichier de l'utilisateur :
             « titre (2) » dans ce cas. Avant, yt-dlp croyait le travail déjà fait, ou écrasait le fichier.
             """
-            vid = _video_id(info); info["mg_raw"] = ""
+            vid = _video_id(info, everywhere); info["mg_raw"] = ""
             # Morceaux d'un autre téléchargement en pause, au même titre : les reprendre mélangeait les deux vidéos
             with self._queue_lock:
                 others = {_stem(p) for q in self._queue if q is not self._item and q["status"] != "done" for p in q.get("temp") or () if p.endswith(".part")}
@@ -169,9 +173,11 @@ class YtdlpWorkerMixin:
             """Juste avant chaque vidéo. Rendre un texte la fait passer."""
             if info.get("id") in got: return "déjà reçue avant la pause"
             if incomplete: return None
+            self._check_room(out_folder, info, fmt, clip)
             seen.clear(); seen.update({k: info.get(k) for k in _KEPT})
             if lang and lang not in [f.get("language") for f in info.get("requested_formats") or [info]]:
                 self._log(self.t("log_lang_no"))
+            if everywhere and not clip and not is_playlist and not reads_everywhere(info): self._log(self.t("log_plays_no"))
             if with_subs:
                 info["requested_subtitles"] = subtitles_of(info, self._sub_lang(), self._subtitle_mode == "auto")
                 if not info["requested_subtitles"] and not is_playlist: self._log(self.t("log_subs_no"))
@@ -235,7 +241,7 @@ class YtdlpWorkerMixin:
                 now = time.monotonic()
                 save = now - last_save[0] >= 10.0
                 if save: last_save[0] = now
-                self._history_add(song_title, url, fmt_label, out_folder, save=save, files={os.path.basename(filepath): _video_id(seen)})
+                self._history_add(song_title, url, fmt_label, out_folder, save=save, files={os.path.basename(filepath): _video_id(seen, everywhere)})
                 n = len(produced)
                 if n == 1 or n % 10 == 0:
                     self._log(f"{n}. {song_title[:70]}")
@@ -245,7 +251,7 @@ class YtdlpWorkerMixin:
         def template(name):
             base = os.path.join(out_folder.replace("%", "%%"), name + "%(mg_n|)s%(mg_raw|)s")     # « % » doublé : un dossier « 100% » est permis
             return base + ".%(ext)s"
-        opts = {"format": in_language(fmt, lang) if lang else fmt["format"], "outtmpl": template(named),
+        opts = {"format": in_language(fmt, lang, everywhere) if lang else format_for(fmt, everywhere), "outtmpl": template(named),
                 "match_filter": look,
                 "progress_hooks": [hook], "post_hooks": [post_hook], "postprocessor_hooks": [pp_hook],
                 "quiet": True, "no_warnings": True, "logger": logger,
@@ -270,7 +276,7 @@ class YtdlpWorkerMixin:
             # détecté plus bas (produced vide), au lieu d'un faux "Terminé !".
             opts["ignoreerrors"] = True if not (is_playlist or several) else "only_download"
         if not is_audio:
-            # Sous-titres écrits en .srt/.vtt à côté (pas FFmpegEmbedSubtitle,
+            # Sous-titres écrits à côté, puis mis dans la vidéo par _Inside (pas FFmpegEmbedSubtitle,
             # qui plantait la vidéo entière quand les sous-titres échouaient)
             opts["merge_output_format"] = "mp4"
         else:
@@ -300,7 +306,7 @@ class YtdlpWorkerMixin:
             opts["download_ranges"] = _ranges
             opts["force_keyframes_at_cuts"] = True   # coupe précise (sinon décalée à l'image-clé)
             if re.match(r"https?://([\w-]+\.)*(youtube\.com|youtu\.be)/", url, re.I):
-                opts["format"], opts["external_downloader_args"] = _clip_stream(fmt, lang)
+                opts["format"], opts["external_downloader_args"] = _clip_stream(fmt, lang, everywhere)
             tag = f"{fmt_time(start, '.')}-{fmt_time(end, '.') if end is not None else 'fin'}"
             opts["outtmpl"] = template(f"{named} [{tag}]")
             self._log(self.t("log_clip").format(
@@ -308,7 +314,8 @@ class YtdlpWorkerMixin:
 
         # Un extrait a ses propres temps : ceux de SponsorBlock ne correspondraient plus
         sponsors = self._config.get("skip_sponsors", False) and not clip and self._ffmpeg
-        steps = opts.pop("postprocessors", []) if sponsors else []
+        level = self._config.get("same_volume", False)
+        steps = opts.pop("postprocessors", []) if sponsors or level else []
 
         logger.enabled = "ignoreerrors" in opts
         try:
@@ -317,12 +324,10 @@ class YtdlpWorkerMixin:
                 retry_refused(ydl, self._cancel_event, lambda: cur.update(before=0))
                 if with_subs: subtitles_optional(ydl, lambda: self._log(self.t("log_subs_no")))
                 if is_audio: ydl.add_post_processor(_WantedName(), when="after_move")
-                if sponsors:
-                    ydl.add_post_processor(_Sponsors(self), when="after_filter")
-                    # La coupe vient après l'extraction du son, mais avant les infos et la pochette
-                    pps = [get_postprocessor(s["key"])(ydl, **{k: v for k, v in s.items() if k != "key"}) for s in steps]
-                    pps.insert(1 if is_audio else 0, _CutSponsors(self))
-                    for pp in pps: ydl.add_post_processor(pp)
+                if sponsors: ydl.add_post_processor(_Sponsors(self), when="after_filter")
+                add_steps(ydl, steps, level, _CutSponsors(self) if sponsors else None)
+                if not is_audio and self._ffmpeg:
+                    ydl.add_post_processor(_Inside(self, lang3(self._sub_lang()), self._config.get("keep_chapters", False), clip))
                 info = ydl.extract_info(url, download=True)
             if self._cancel_event.is_set():
                 raise DownloadCancelled("__CANCEL__")
@@ -367,12 +372,14 @@ class YtdlpWorkerMixin:
             self._finish_ok(out_folder, produced)
             if not is_playlist:
                 self._history_add(title, url, fmt_label, out_folder, save=False,
-                                  files={os.path.basename(f): _video_id(e) for e, f in tracks})
+                                  files={os.path.basename(f): _video_id(e, everywhere) for e, f in tracks})
             self._history_save()
             send_notification("MediaGrabber", f"{self.t('notif_done')}\n{title[:60]}")
         except Exception as e:
             msg = str(e)
-            if "__CANCEL__" in msg or isinstance(e, DownloadCancelled) or self._cancel_event.is_set():
+            if isinstance(e, NoRoom) or "No space left" in msg:
+                self._fail(self._room_text if isinstance(e, NoRoom) else self.t("log_disk_full"))
+            elif "__CANCEL__" in msg or isinstance(e, DownloadCancelled) or self._cancel_event.is_set():
                 self._say_stopped()
                 if clip and not is_playlist:        # un extrait interrompu ne peut pas être repris
                     for part in glob.glob(os.path.join(glob.escape(out_folder), f"*{glob.escape(f'[{tag}]')}*.part")):
@@ -461,4 +468,6 @@ class YtdlpWorkerMixin:
         key = next((k for k, v in FORMATS_DATA.items() if v is fmt), None)
         if not q or not key or fmt.get("audio_only"):
             return 0
-        return estimate(q, key)[1]
+        everywhere = bool(self._item.get("everywhere"))
+        if everywhere and "easy" not in q: return 0         # aperçu d'une ancienne version : la taille serait celle de l'autre format
+        return estimate(q, key, everywhere)[1]

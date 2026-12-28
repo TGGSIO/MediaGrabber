@@ -1,11 +1,13 @@
 """Avant de télécharger : recherche par nom, titres d'une playlist, images le long d'une vidéo."""
 
 import base64
+import subprocess
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 
 from ..logs import log
+from ..paths import FFMPEG_EXE, NO_WINDOW
 from ..utils import cache_key
 from ..ytdlp_update import load as yt_dlp
 
@@ -62,6 +64,11 @@ _SUB_CODES = {
     "VI": "vi vie", "TH": "th tha", "ID": "id ind in", "TL": "fil tl tgl", "SW": "sw swa swh"}
 
 
+def lang3(lang):
+    """« FR » → « fra » : le code attendu dans un fichier vidéo."""
+    return next(c for c in _SUB_CODES[lang].split() if len(c) == 3)
+
+
 def subtitles_of(info, lang, auto):
     """Les sous-titres à prendre, sous la forme attendue par yt-dlp : {code: fichier}. Officiels d'abord, un seul par vidéo."""
     codes = _SUB_CODES[lang].split()
@@ -78,6 +85,7 @@ class ExploreMixin:
 
     def _init_explore(self):
         self._found_pics = {}       # adresse d'une vidéo trouvée : adresse de sa miniature
+        self._heard = {}            # extraits déjà écoutés
         self._lists = {}            # titres des playlists ouvertes pendant cette session
 
     # ── Recherche par nom ────────────────────────────────────────────────────
@@ -117,6 +125,29 @@ class ExploreMixin:
                 return pair[0], ""
         with ThreadPoolExecutor(6) as pool:
             return dict(pool.map(one, list(self._found_pics.items())))
+
+    # ── Écouter avant de télécharger ─────────────────────────────────────────
+
+    def listen(self, url):
+        """Dix secondes de son, prises un peu après le début : une introduction ne permet pas de reconnaître une chanson."""
+        url = str(url or "")
+        try:
+            if url not in self._heard:
+                # Le flux de lecture (m3u8) : YouTube refuse souvent les fichiers directs à ffmpeg
+                with yt_dlp().YoutubeDL({"quiet": True, "no_warnings": True, "noplaylist": True, "format": "ba[protocol*=m3u8]/ba/b[protocol*=m3u8]/b",
+                                         **self._ytdlp_cookie_opts()}) as ydl:
+                    info = ydl.extract_info(url, download=False)
+                headers = "".join(f"{k}: {v}\r\n" for k, v in (info.get("http_headers") or {}).items())
+                r = subprocess.run([FFMPEG_EXE, "-v", "error", "-nostdin", *(["-headers", headers] if headers else []),
+                                    "-ss", str(int(min((info.get("duration") or 0) * .3, 60))), "-i", info["url"], "-t", "10", "-vn", "-ac", "2",
+                                    "-b:a", "128k", "-f", "mp3", "pipe:1"], capture_output=True, timeout=30, **NO_WINDOW)
+                if len(r.stdout) < 4000: raise OSError(r.stderr.decode("utf-8", "replace")[-300:] or "aucun son")
+                if len(self._heard) >= 12: del self._heard[next(iter(self._heard))]
+                self._heard[url] = data_uri(r.stdout, "audio/mpeg")
+        except Exception as e:
+            log.info("Écoute impossible : %s", str(e).splitlines()[-1] if str(e) else e)
+            return {"ok": False, "text": self.t("listen_fail")}
+        return {"ok": True, "sound": self._heard[url]}
 
     # ── Titres d'une playlist ────────────────────────────────────────────────
 

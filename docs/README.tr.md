@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/tr/button-mac.svg" height="46" alt="Mac için indir"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/tr/button-linux.svg" height="46" alt="Linux için indir"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/tr/button-linux.svg" height="46" alt="Linux için indir"></a>
 </p>
 
 <p align="center">
@@ -56,14 +56,14 @@ MediaGrabber, videoları ve müzikleri bilgisayarınıza kaydeden bir masaüstü
 - **Gizli**: hiçbir şey toplanmaz. Geçmişiniz ve ayarlarınız bilgisayarınızda kalır.
 - **25 dil**: Türkçe ve İngilizceden Arapça, Hintçe, Çince ve Japoncaya. Tam liste bu sayfanın başındadır.
 
-### Sürüm 2.6'daki yenilikler
+### Sürüm 2.7'daki yenilikler
 
-- MediaGrabber artık Apple çipli veya Intel işlemcili **Mac**'lerde de çalışıyor.
-- Bir **tarayıcı uzantısı** videoları tek tıklamayla uygulamaya gönderiyor.
-- İndirmeler, uygulama kapatılsa bile **duraklatılıp sürdürülebiliyor**.
-- Videoda birden fazla dil varsa **ses dilini** seçebiliyorsunuz.
-- **Canlı yayınlar** kaydedilebiliyor.
-- Uygulama **25 dilde** kullanılabiliyor.
+- **Altyazılar** artık yandaki dosyanın yanı sıra videonun içinde de var.
+- İndirmeden önce **10 saniye dinleyebilirsin**.
+- Videonun **küçük resmi** klasöründe görünür.
+- Diskte yeterli yer yoksa uygulama **başlamadan önce uyarır**.
+- Her şey bitince bilgisayarın **kapanabilir**.
+- Ayarlar'da **yeni seçenekler**: Her yerde oynar, Tüm şarkılar için aynı ses düzeyi, Bölümleri koru, Şarkı bilgilerini düzelt, Uyku modunu engelle ve bilgisayarını izleyen açık veya koyu tema.
 
 Her sürümdeki değişikliklerin listesi [sürümler sayfasında](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -78,7 +78,7 @@ Her sürümdeki değişikliklerin listesi [sürümler sayfasında](https://githu
 | Kesitler | Videonun bir veya birkaç bölümünü saklayın; sürükleyerek, bölüme veya süreye göre seçin |
 | Canlı yayınlar | Kaydedin ve istediğiniz zaman durdurun |
 | Ses dili | Dublajlı veya özgün sürümü seçin |
-| Altyazılar | Seçtiğin dilde, videonun yanına kaydedilir |
+| Altyazılar | Seçtiğin dilde, videonun içinde ve yanındaki bir dosyada |
 | Şarkı sözleri | MP3'e eklenir ve eşzamanlı bir dosyaya kaydedilir |
 | Sponsorlu bölümler | İsterseniz YouTube videolarından çıkarılır |
 
@@ -89,7 +89,7 @@ Her sürümdeki değişikliklerin listesi [sürümler sayfasında](https://githu
 | Dönüştürme | 11 dosya türü, 9 çıktı biçimi, tek seferde bütün bir klasör |
 | Telefon | Dosyayı QR koduyla telefonunuza gönderin |
 | Tarayıcı uzantısı | Chrome, Edge ve Brave'de videoların üzerinde bir düğme |
-| Görünüm | Açık veya koyu, üç renk |
+| Görünüm | Açık, koyu veya otomatik, üç renk |
 
 ## Desteklenen siteler
 
@@ -111,9 +111,9 @@ Netflix, Disney+ veya Prime Video gibi korumalı hizmetler çalışmaz, çalış
 
 | Bilgisayar | Dosya | Gerekenler |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 veya 11 |
-| Apple çipli Mac (M1 veya sonrası) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 veya sonrası |
-| Intel işlemcili Mac | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 veya sonrası |
+| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 veya 11 |
+| Apple çipli Mac (M1 veya sonrası) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 veya sonrası |
+| Intel işlemcili Mac | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 veya sonrası |
 
 Bütün dosyalar [sürümler sayfasında](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -141,11 +141,11 @@ Uygulama Fransızca başlar. Değiştirmek için sol alttaki **FR** düğmesine 
 Her dosyanın SHA-256 parmak izi sürüm sayfasındadır. Sizinkiyle karşılaştırmak için:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
 ```
 
 ### Güncelleme
@@ -203,6 +203,8 @@ Duraklatma düğmesi, gelen kısmı kaybetmeden indirmeyi durdurur. Uygulamayı 
 
 Kesitler ve canlı yayınlar duraklatılamaz.
 
+İndirme sırasında **Bitince bilgisayarı kapat** seçeneğini açabilirsin. Sonra fikrini değiştirmek için bir dakikan olur. Uygulama bu seçimi asla hatırlamaz.
+
 <p align="center"><img src="images/tr/queue.webp" width="760" alt="Koyu modda indirme sırası"></p>
 
 ### Canlı yayınlar ve ses dili
@@ -214,7 +216,7 @@ Kesitler ve canlı yayınlar duraklatılamaz.
 
 **Dönüştür** sekmesine dosyaları veya bütün bir klasörü bırakın, biçimi seçin ve **Dönüştür** düğmesine tıklayın. Özgün dosyalarınız değişmez.
 
-Hedef klasörde sonuçla aynı adda bir dosya varsa üzerine yazılır. Listenizdeki dosyaların üzerine asla yazılmaz.
+Hedef klasörde aynı adda bir dosya varsa korunur: yeni dosya bir numara alır, örneğin “başlık (2)”. Dosyalarının üzerine asla yazılmaz.
 
 <p align="center"><img src="images/tr/convert.webp" width="760" alt="Dört dosyayla Dönüştür sekmesi"></p>
 
@@ -289,15 +291,20 @@ Ayarlanacak bir şey yok: bir parça, albüm veya oynatma listesi bağlantısı 
 
 | Ayar | Ne yapar | Başlangıçta |
 |---|---|---|
-| **Tema**, **Renk** | Açık veya koyu; mavi, yeşil veya lacivert | Koyu, mavi |
+| **Tema**, **Renk** | Açık, koyu veya bilgisayarınla aynı; mavi, yeşil veya lacivert | Koyu, mavi |
 | **Dil** | Uygulamanın dili | Kurulumdaki |
-| **Altyazılar** | Yalnızca resmî veya otomatik de | Yok |
-| **Altyazı dili** | 25 dil. Altyazılar açıkken görünür | Uygulamanın dili |
 | **En yüksek hız** | İndirmeleri sınırlar, 1 ile 20 MB/s arası | Sınırsız |
 | **Oynatma listeleri: yalnızca yeniler** | Zaten sahip olduğunuz parçaları atlar | Açık |
-| **Müziğe şarkı sözü ekle** | Her şarkının sözlerini arar | Açık |
 | **Kopyalanan bağlantıları öner** | Bir bağlantı kopyaladığınız anda indirmeyi önerir | Açık (Mac: kapalı) |
+| **Uyku modunu engelle** | İndirme sırasında bilgisayar uyumaz. Ekran kapanabilir | Kapalı |
+| **Her yerde oynar** | iPhone, televizyon ve eski cihazlar için. Çoğu zaman en fazla 1080p | Kapalı |
+| **Altyazılar** | Yalnızca resmî veya otomatik de | Yok |
+| **Altyazı dili** | 25 dil. Altyazılar açıkken görünür | Uygulamanın dili |
+| **Bölümleri koru** | Bölümleri varsa videonun bir kısmından diğerine geçmek için | Kapalı |
 | **Sponsorlu kısımları kes** | SponsorBlock'ta bildirilen sponsorlu bölümleri çıkarır | Kapalı |
+| **Müziğe şarkı sözü ekle** | Her şarkının sözlerini arar | Açık |
+| **Tüm şarkılar için aynı ses düzeyi** | Çok yüksek şarkılar kısılır, çok kısık olanlar yükseltilir | Kapalı |
+| **Şarkı bilgilerini düzelt** | Sonunda bir düğmeyle başlığı, sanatçıyı ve kapağı değiştirebilirsin | Kapalı |
 | **Tarayıcıdaki oturumu kullan** | Gerektiren videolarda oturumunuzu kullanır | Yok |
 | **Aynı anda indirilen şarkı** | Aynı anda indirilen Deezer parçaları, 1 ile 10 arası | 3 |
 | **Otomatik denetle** | Uygulamanın ve yt-dlp'nin yeni sürümlerini arar | Açık |
@@ -324,7 +331,7 @@ Ayarlanacak bir şey yok: bir parça, albüm veya oynatma listesi bağlantısı 
 | YouTube oturum açmanızı istiyor veya sizi bot sanıyor | **Ayarlar**, **YouTube** bölümünde **Tarayıcıdaki oturumu kullan** seçeneğini açın ve oturumunuzun açık olduğu tarayıcıyı seçin. En güveniliri Firefox'tur |
 | Tarayıcının oturumu okunamıyor | Tarayıcıyı tamamen kapatın ya da Firefox'u veya bir cookies.txt dosyasını seçin |
 | Bir indirme başarısız oluyor | Yeniden deneyin. Ardından **Ayarlar**, **Güncellemeler** bölümünde **Şimdi denetle** düğmesine tıklayın ve uygulamayı yeniden başlatın |
-| Bir video oynamıyor veya sesi yok | Oynatıcınız bu biçimi tanımıyor. [VLC](https://www.videolan.org) ile açın ya da uygulamada MP4'e dönüştürün |
+| Bir video oynamıyor veya sesi yok | Oynatıcınız bu biçimi tanımıyor. [VLC](https://www.videolan.org) ile açın ya da uygulamada MP4'e dönüştürün. Sonraki videolar için Ayarlar'da **Her yerde oynar** seçeneğini aç |
 | Spotify bağlantıları çalışmıyor | **Ayarlar**, **Spotify** bölümünde anahtarınızı kontrol edin |
 | Uzantının düğmesi görünmüyor | Sayfayı yenileyin. Ardından tarayıcıdaki MediaGrabber simgesine tıklayıp açık olduğunu kontrol edin |
 | Uzantı, uygulamanın yanıt vermediğini söylüyor | Uygulamayı, ardından **Ayarlar**, **Tarayıcı uzantısı** bölümünü açın ve **Yükle** düğmesine yeniden tıklayın |
@@ -380,7 +387,7 @@ Uygulama bir araçtır. Önemli olan ne indirdiğinizdir: kendi videolarınız, 
 <details>
 <summary>Android, iPhone veya Linux sürümü var mı?</summary>
 
-Linux için evet: bir [deneme sürümü (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta) var. Android ve iPhone için yok.
+Linux için evet: bir [deneme sürümü (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta) var. Android ve iPhone için yok.
 
 </details>
 

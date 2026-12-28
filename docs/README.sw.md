@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/sw/button-mac.svg" height="46" alt="Pakua kwa Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/sw/button-linux.svg" height="46" alt="Pakua kwa Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/sw/button-linux.svg" height="46" alt="Pakua kwa Linux"></a>
 </p>
 
 <p align="center">
@@ -56,14 +56,14 @@ Inategemea [yt-dlp](https://github.com/yt-dlp/yt-dlp), zana kuu ya kupakua kutok
 - **Faragha**: hakuna kinachokusanywa. Historia na mipangilio yako hubaki kwenye kompyuta yako.
 - **Lugha 25**: kutoka Kiswahili na Kiingereza hadi Kiarabu, Kihindi, Kichina na Kijapani. Orodha kamili iko juu ya ukurasa huu.
 
-### Mapya katika toleo la 2.6
+### Mapya katika toleo la 2.7
 
-- MediaGrabber sasa inafanya kazi kwenye **Mac**, yenye chipu ya Apple au kichakataji cha Intel.
-- **Kiendelezi cha kivinjari** hutuma video kwenye programu kwa mbofyo mmoja.
-- Upakuaji unaweza **kusitishwa na kuendelezwa**, hata baada ya kufunga programu.
-- Unaweza kuchagua **lugha ya sauti** video ikiwa na lugha kadhaa.
-- **Matangazo ya moja kwa moja** yanaweza kurekodiwa.
-- Programu inapatikana kwa **lugha 25**.
+- **Manukuu** sasa yako ndani ya video, pamoja na faili kando yake.
+- Unaweza **kusikiliza sekunde 10** kabla ya kupakua.
+- **Picha ndogo** ya video huonekana kwenye folda yako.
+- Programu **hukuonya kabla ya kuanza** ikiwa nafasi ya diski haitoshi.
+- Kompyuta yako inaweza **kuzimika** kila kitu kikikamilika.
+- **Chaguo mpya** kwenye Mipangilio: Inacheza popote, Sauti sawa kwa nyimbo zote, Hifadhi sura, Rekebisha taarifa za nyimbo, Zuia hali ya kulala, na mandhari angavu au giza yanayofuata kompyuta yako.
 
 Orodha ya mabadiliko ya kila toleo iko kwenye [ukurasa wa matoleo](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -78,7 +78,7 @@ Orodha ya mabadiliko ya kila toleo iko kwenye [ukurasa wa matoleo](https://githu
 | Vipande | Hifadhi sehemu moja au kadhaa za video, kwa kuburuta, kwa sura au kwa muda |
 | Matangazo ya moja kwa moja | Rekodi na usimamishe wakati wowote |
 | Lugha ya sauti | Chagua toleo lililotafsiriwa au la asili |
-| Manukuu | Kwa lugha unayochagua, huhifadhiwa kando ya video |
+| Manukuu | Kwa lugha unayochagua, ndani ya video na kwenye faili kando yake |
 | Mashairi ya nyimbo | Huongezwa kwenye MP3 na kuhifadhiwa kwenye faili iliyosawazishwa |
 | Sehemu za wadhamini | Hukatwa kwenye video za YouTube, ukitaka |
 
@@ -89,7 +89,7 @@ Orodha ya mabadiliko ya kila toleo iko kwenye [ukurasa wa matoleo](https://githu
 | Ubadilishaji | Aina 11 za faili, miundo 9 ya matokeo, folda nzima kwa pamoja |
 | Simu | Tuma faili kwenye simu yako kwa msimbo wa QR |
 | Kiendelezi cha kivinjari | Kitufe juu ya video kwenye Chrome, Edge na Brave |
-| Mwonekano | Angavu au giza, rangi tatu |
+| Mwonekano | Angavu, giza au otomatiki, rangi tatu |
 
 ## Tovuti zinazotumika
 
@@ -111,9 +111,9 @@ Huduma zilizolindwa kama Netflix, Disney+ au Prime Video hazifanyi kazi, na hazi
 
 | Kompyuta | Faili | Unahitaji |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 au 11 |
-| Mac yenye chipu ya Apple (M1 au mpya zaidi) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 au mpya zaidi |
-| Mac yenye kichakataji cha Intel | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 au mpya zaidi |
+| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 au 11 |
+| Mac yenye chipu ya Apple (M1 au mpya zaidi) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 au mpya zaidi |
+| Mac yenye kichakataji cha Intel | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 au mpya zaidi |
 
 Faili zote ziko kwenye [ukurasa wa matoleo](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -141,11 +141,11 @@ Programu huanza kwa Kifaransa. Ili kubadilisha, bofya **FR** chini kushoto na uc
 Alama ya SHA-256 ya kila faili iko kwenye ukurasa wa toleo lake. Ili kuilinganisha na yako:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
 ```
 
 ### Kusasisha
@@ -203,6 +203,8 @@ Kitufe cha kusitisha husimamisha upakuaji bila kupoteza kilichofika. Foleni huba
 
 Vipande na matangazo ya moja kwa moja hayawezi kusitishwa.
 
+Wakati wa kupakua, unaweza kuwasha **Zima kompyuta ikikamilika**. Kisha una dakika moja ya kubadilisha mawazo. Programu haikumbuki chaguo hili kamwe.
+
 <p align="center"><img src="images/sw/queue.webp" width="760" alt="Foleni ya upakuaji, katika hali ya giza"></p>
 
 ### Matangazo ya moja kwa moja na lugha ya sauti
@@ -214,7 +216,7 @@ Vipande na matangazo ya moja kwa moja hayawezi kusitishwa.
 
 Kwenye **Badilisha**, dondosha faili au folda nzima, chagua muundo na ubofye **Badilisha**. Faili zako za asili hazibadilishwi.
 
-Ikiwa faili yenye jina sawa na tokeo tayari ipo kwenye folda lengwa, hubadilishwa. Faili zilizo kwenye orodha yako haziandikwi juu kamwe.
+Ikiwa faili yenye jina sawa tayari ipo kwenye folda lengwa, inabaki: mpya hupewa namba, kwa mfano “kichwa (2)”. Faili zako haziandikwi juu kamwe.
 
 <p align="center"><img src="images/sw/convert.webp" width="760" alt="Kichupo cha Badilisha chenye faili nne"></p>
 
@@ -289,15 +291,20 @@ Hakuna cha kuweka: bandika kiungo cha wimbo, albamu au orodha ya kucheza. Nyimbo
 
 | Mpangilio | Hufanya nini | Mwanzoni |
 |---|---|---|
-| **Mandhari**, **Rangi** | Angavu au giza; bluu, kijani au bluu iliyokolea | Giza, bluu |
+| **Mandhari**, **Rangi** | Angavu, giza au kama kompyuta yako; bluu, kijani au bluu iliyokolea | Giza, bluu |
 | **Lugha** | Lugha ya programu | Ya kisakinishi |
-| **Manukuu** | Rasmi tu au pia ya kiotomatiki | Hakuna |
-| **Lugha ya manukuu** | Lugha 25. Huonekana manukuu yakiwashwa | Lugha ya programu |
 | **Kasi ya juu** | Hupunguza kasi ya kupakua, kutoka 1 hadi 20 MB/s | Bila kikomo |
 | **Orodha za nyimbo: mpya pekee** | Huruka nyimbo ambazo tayari unazo | Imewashwa |
-| **Ongeza maneno kwenye muziki** | Hutafuta mashairi ya kila wimbo | Imewashwa |
 | **Pendekeza viungo vilivyonakiliwa** | Hupendekeza kupakua kiungo mara unapokinakili | Imewashwa (Mac: imezimwa) |
+| **Zuia hali ya kulala** | Kompyuta hailali wakati wa kupakua. Skrini inaweza kuzimika | Imezimwa |
+| **Inacheza popote** | Kwa iPhone, TV na vifaa vya zamani. Mara nyingi, 1080p kwa kiwango cha juu | Imezimwa |
+| **Manukuu** | Rasmi tu au pia ya kiotomatiki | Hakuna |
+| **Lugha ya manukuu** | Lugha 25. Huonekana manukuu yakiwashwa | Lugha ya programu |
+| **Hifadhi sura** | Kuruka kutoka sehemu moja ya video hadi nyingine, ikiwa ina sura | Imezimwa |
 | **Kata sehemu za wadhamini** | Huondoa sehemu za wadhamini zilizoripotiwa kwenye SponsorBlock | Imezimwa |
+| **Ongeza maneno kwenye muziki** | Hutafuta mashairi ya kila wimbo | Imewashwa |
+| **Sauti sawa kwa nyimbo zote** | Nyimbo zenye sauti kubwa mno hupunguzwa, zenye sauti ndogo huongezwa | Imezimwa |
+| **Rekebisha taarifa za nyimbo** | Mwishoni, kitufe hukuwezesha kubadilisha jina, msanii na jalada | Imezimwa |
 | **Tumia kuingia kwa kivinjari** | Hutumia akaunti uliyoingia kwa video zinazohitaji | Hakuna |
 | **Nyimbo zinazopakuliwa kwa pamoja** | Nyimbo za Deezer zinazopakuliwa kwa wakati mmoja, kutoka 1 hadi 10 | 3 |
 | **Angalia kiotomatiki** | Hutafuta matoleo mapya ya programu na ya yt-dlp | Imewashwa |
@@ -324,7 +331,7 @@ Hakuna cha kuweka: bandika kiungo cha wimbo, albamu au orodha ya kucheza. Nyimbo
 | YouTube inaomba uingie, au inadhani wewe ni roboti | Kwenye **Mipangilio**, **YouTube**, washa **Tumia kuingia kwa kivinjari** na uchague kivinjari ulichoingia. Firefox ndiyo ya kuaminika zaidi |
 | Akaunti ya kivinjari haiwezi kusomwa | Funga kivinjari kabisa, au chagua Firefox au faili ya cookies.txt |
 | Upakuaji unashindwa | Jaribu tena. Kisha, kwenye **Mipangilio**, **Masasisho**, bofya **Angalia sasa** na uanzishe upya programu |
-| Video haichezi, au haina sauti | Kichezaji chako hakijui muundo wake. Ifungue kwa [VLC](https://www.videolan.org), au ibadilishe kuwa MP4 kwenye programu |
+| Video haichezi, au haina sauti | Kichezaji chako hakijui muundo wake. Ifungue kwa [VLC](https://www.videolan.org), au ibadilishe kuwa MP4 kwenye programu. Kwa video zijazo, washa **Inacheza popote** kwenye Mipangilio |
 | Viungo vya Spotify havifanyi kazi | Kagua ufunguo wako kwenye **Mipangilio**, **Spotify** |
 | Kitufe cha kiendelezi hakionekani | Pakia upya ukurasa. Kisha hakikisha kimewashwa, kwa kubofya ikoni ya MediaGrabber kwenye kivinjari |
 | Kiendelezi kinasema programu haijibu | Fungua programu, kisha **Mipangilio**, **Kiendelezi cha kivinjari**, na ubofye **Sakinisha** tena |
@@ -380,7 +387,7 @@ Kwa sababu programu haijatiwa sahihi na ni watu wachache walioipakua hadi sasa. 
 <details>
 <summary>Kuna toleo la Android, iPhone au Linux?</summary>
 
-Kwa Linux, ndiyo: kuna [toleo la majaribio (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta). Kwa Android na iPhone, hapana.
+Kwa Linux, ndiyo: kuna [toleo la majaribio (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Kwa Android na iPhone, hapana.
 
 </details>
 

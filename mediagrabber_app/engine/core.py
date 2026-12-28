@@ -42,6 +42,10 @@ class Host:
     def clipboard_seq(self): return 0
     def set_clipboard(self, text): pass
     def taskbar(self, value): pass      # 0 à 1, -1 si inconnu, None pour effacer
+    def awake(self, yes): pass          # empêche la mise en veille
+    def allow_shutdown(self): pass      # Mac : demande la permission à l'avance
+    def shutdown(self): pass            # éteint l'ordinateur
+    def system_dark(self): return True  # thème du système
     def close(self): pass
 
 

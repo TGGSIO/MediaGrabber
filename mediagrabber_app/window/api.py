@@ -4,9 +4,9 @@ from ..logs import log
 
 ENGINE_ACTIONS = frozenset({
     "boot", "events", "strings", "guide_done",
-    "preview", "search", "search_pics", "playlist_items", "film_sheet", "thumbs", "add", "paste", "import_list", "set_format", "choose_folder",
+    "preview", "search", "search_pics", "playlist_items", "film_sheet", "listen", "thumbs", "add", "paste", "import_list", "set_format", "choose_folder",
     "queue_start", "queue_remove", "queue_clear_finished", "queue_retry", "queue_retry_all", "cancel", "pause", "live_stop", "log_clear",
-    "open_result", "share_start", "share_stop", "drop",
+    "open_result", "share_start", "share_stop", "drop", "off_set", "off_cancel", "off_now", "tags_read", "tags_cover", "tags_save",
     "conv_pick", "conv_pick_folder", "conv_remove", "conv_clear", "conv_set_format", "conv_choose_folder",
     "conv_start", "conv_cancel", "conv_open",
     "history", "history_delete", "history_clear", "history_open", "history_export",

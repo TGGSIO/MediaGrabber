@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/nl/button-mac.svg" height="46" alt="Downloaden voor Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/nl/button-linux.svg" height="46" alt="Downloaden voor Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/nl/button-linux.svg" height="46" alt="Downloaden voor Linux"></a>
 </p>
 
 <p align="center">
@@ -56,14 +56,14 @@ Het werkt met [yt-dlp](https://github.com/yt-dlp/yt-dlp), de standaard voor down
 - **Privé**: er wordt niets verzameld. Je geschiedenis en instellingen blijven op je computer.
 - **25 talen**: van Nederlands en Engels tot Arabisch, Hindi, Chinees en Japans. De volledige lijst staat bovenaan deze pagina.
 
-### Nieuw in versie 2.6
+### Nieuw in versie 2.7
 
-- MediaGrabber werkt nu ook op **Mac**, met een Apple-chip of een Intel-processor.
-- Een **browserextensie** stuurt video's met één klik naar de app.
-- Downloads kunnen worden **gepauzeerd en hervat**, zelfs na het sluiten van de app.
-- Je kunt de **taal van het geluid** kiezen als een video er meerdere heeft.
-- **Livestreams** kunnen worden opgenomen.
-- De app is beschikbaar in **25 talen**.
+- **Ondertitels** zitten nu in de video, naast het bestand ernaast.
+- Je kunt **10 seconden luisteren** voordat je downloadt.
+- De **miniatuur** van de video is zichtbaar in je map.
+- De app **waarschuwt je voor het begin** als er te weinig ruimte op je schijf is.
+- Je computer kan **uitgaan** als alles klaar is.
+- **Nieuwe opties** in de Instellingen: Overal afspeelbaar, Zelfde volume voor alle nummers, Hoofdstukken behouden, Gegevens van nummers corrigeren, Slaapstand voorkomen, en een licht of donker thema dat je computer volgt.
 
 De lijst met wijzigingen per versie staat op de [releasepagina](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -78,7 +78,7 @@ De lijst met wijzigingen per versie staat op de [releasepagina](https://github.c
 | Fragmenten | Bewaar een of meer delen van een video, gekozen door te slepen, per hoofdstuk of op tijd |
 | Livestreams | Neem er een op en stop wanneer je wilt |
 | Taal van het geluid | Kies de nagesynchroniseerde of de originele versie |
-| Ondertitels | In de taal van je keuze, opgeslagen naast de video |
+| Ondertitels | In de taal van je keuze, in de video en in een bestand ernaast |
 | Songteksten | Toegevoegd aan de MP3 en opgeslagen in een gesynchroniseerd bestand |
 | Gesponsorde stukken | Uit YouTube-video's geknipt, als je dat wilt |
 
@@ -89,7 +89,7 @@ De lijst met wijzigingen per versie staat op de [releasepagina](https://github.c
 | Conversie | 11 bestandstypen, 9 uitvoerformaten, een hele map in één keer |
 | Telefoon | Stuur het bestand naar je telefoon met een QR-code |
 | Browserextensie | Een knop op video's in Chrome, Edge en Brave |
-| Uiterlijk | Licht of donker, drie kleuren |
+| Uiterlijk | Licht, donker of automatisch, drie kleuren |
 
 ## Ondersteunde sites
 
@@ -111,9 +111,9 @@ Beveiligde diensten zoals Netflix, Disney+ of Prime Video werken niet, en dat bl
 
 | Computer | Bestand | Je hebt nodig |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 of 11 |
-| Mac met een Apple-chip (M1 of nieuwer) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 of nieuwer |
-| Mac met een Intel-processor | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 of nieuwer |
+| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 of 11 |
+| Mac met een Apple-chip (M1 of nieuwer) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 of nieuwer |
+| Mac met een Intel-processor | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 of nieuwer |
 
 Alle bestanden staan op de [releasepagina](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -141,11 +141,11 @@ De app start in het Frans. Klik linksonder op **FR** om je taal te kiezen.
 De SHA-256-vingerafdruk van elk bestand staat op de releasepagina. Zo vergelijk je hem met die van jou:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
 ```
 
 ### Bijwerken
@@ -203,6 +203,8 @@ De pauzeknop stopt een download zonder te verliezen wat al binnen is. De wachtri
 
 Fragmenten en livestreams kunnen niet worden gepauzeerd.
 
+Tijdens een download kun je **Computer uitzetten als alles klaar is** aanzetten. Je hebt daarna een minuut om je te bedenken. De app onthoudt deze keuze nooit.
+
 <p align="center"><img src="images/nl/queue.webp" width="760" alt="De downloadwachtrij, in de donkere modus"></p>
 
 ### Livestreams en taal van het geluid
@@ -214,7 +216,7 @@ Fragmenten en livestreams kunnen niet worden gepauzeerd.
 
 Sleep in **Converteren** bestanden of een hele map naar het venster, kies het formaat en klik op **Converteren**. Je originele bestanden veranderen niet.
 
-Staat er in de doelmap al een bestand met dezelfde naam als het resultaat, dan wordt het vervangen. De bestanden in je lijst worden nooit overschreven.
+Staat er in de doelmap al een bestand met dezelfde naam, dan blijft het bewaard: het nieuwe krijgt een nummer, bijvoorbeeld ‘titel (2)’. Je bestanden worden nooit overschreven.
 
 <p align="center"><img src="images/nl/convert.webp" width="760" alt="Het tabblad Converteren met vier bestanden"></p>
 
@@ -289,15 +291,20 @@ Niets in te stellen: plak een link naar een nummer, album of playlist. Worden so
 
 | Instelling | Wat het doet | In het begin |
 |---|---|---|
-| **Thema**, **Kleur** | Licht of donker, blauw, groen of donkerblauw | Donker, blauw |
+| **Thema**, **Kleur** | Licht, donker of hetzelfde als je computer; blauw, groen of donkerblauw | Donker, blauw |
 | **Taal** | Taal van de app | Die van de installatie |
-| **Ondertitels** | Alleen officiële of ook automatische | Geen |
-| **Taal van de ondertitels** | 25 talen. Zichtbaar als ondertitels aanstaan | Die van de app |
 | **Maximale snelheid** | Beperkt downloads, van 1 tot 20 MB/s | Onbeperkt |
 | **Afspeellijsten: alleen nieuwe nummers** | Slaat nummers over die je al hebt | Aan |
-| **Songteksten aan muziek toevoegen** | Zoekt de songtekst van elk nummer | Aan |
 | **Gekopieerde links voorstellen** | Stelt voor een link te downloaden zodra je hem kopieert | Aan (Mac: uit) |
+| **Slaapstand voorkomen** | De computer blijft wakker tijdens het downloaden. Het scherm mag uitgaan | Uit |
+| **Overal afspeelbaar** | Voor iPhones, tv's en oudere apparaten. Meestal hoogstens 1080p | Uit |
+| **Ondertitels** | Alleen officiële of ook automatische | Geen |
+| **Taal van de ondertitels** | 25 talen. Zichtbaar als ondertitels aanstaan | Die van de app |
+| **Hoofdstukken behouden** | Om van deel naar deel te springen, als de video hoofdstukken heeft | Uit |
 | **Gesponsorde stukken wegknippen** | Verwijdert de gesponsorde stukken die op SponsorBlock zijn gemeld | Uit |
+| **Songteksten aan muziek toevoegen** | Zoekt de songtekst van elk nummer | Aan |
+| **Zelfde volume voor alle nummers** | Te harde nummers gaan zachter, te zachte nummers harder | Uit |
+| **Gegevens van nummers corrigeren** | Aan het eind kun je met een knop de titel, artiest en hoes wijzigen | Uit |
 | **De aanmelding van de browser gebruiken** | Gebruikt je login voor video's die dat vereisen | Geen |
 | **Nummers tegelijk downloaden** | Deezer-nummers die tegelijk worden gedownload, van 1 tot 10 | 3 |
 | **Automatisch controleren** | Zoekt nieuwe versies van de app en van yt-dlp | Aan |
@@ -324,7 +331,7 @@ Niets in te stellen: plak een link naar een nummer, album of playlist. Worden so
 | YouTube vraagt om in te loggen, of denkt dat je een bot bent | Zet in **Instellingen**, **YouTube** **De aanmelding van de browser gebruiken** aan en kies de browser waarin je bent ingelogd. Firefox is het betrouwbaarst |
 | De login van de browser kan niet worden gelezen | Sluit de browser helemaal, of kies Firefox of een cookies.txt-bestand |
 | Een download mislukt | Probeer het opnieuw. Klik daarna in **Instellingen**, **Updates** op **Nu controleren** en start de app opnieuw |
-| Een video speelt niet af of heeft geen geluid | Je speler kent het formaat niet. Open de video met [VLC](https://www.videolan.org), of converteer hem in de app naar MP4 |
+| Een video speelt niet af of heeft geen geluid | Je speler kent het formaat niet. Open de video met [VLC](https://www.videolan.org), of converteer hem in de app naar MP4. Zet voor de volgende video's **Overal afspeelbaar** aan in de Instellingen |
 | Spotify-links werken niet | Controleer je sleutel in **Instellingen**, **Spotify** |
 | De knop van de extensie verschijnt niet | Laad de pagina opnieuw. Controleer daarna of de knop aanstaat, via het MediaGrabber-pictogram in de browser |
 | De extensie meldt dat de app niet antwoordt | Open de app, dan **Instellingen**, **Browserextensie**, en klik nog eens op **Installeren** |
@@ -380,7 +387,7 @@ Omdat de app niet ondertekend is en nog weinig mensen hem hebben gedownload. Je 
 <details>
 <summary>Is er een versie voor Android, iPhone of Linux?</summary>
 
-Voor Linux wel: er is een [testversie (bèta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta). Voor Android en iPhone niet.
+Voor Linux wel: er is een [testversie (bèta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Voor Android en iPhone niet.
 
 </details>
 

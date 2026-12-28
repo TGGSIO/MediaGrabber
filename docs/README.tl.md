@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/tl/button-mac.svg" height="46" alt="I-download para sa Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/tl/button-linux.svg" height="46" alt="I-download para sa Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/tl/button-linux.svg" height="46" alt="I-download para sa Linux"></a>
 </p>
 
 <p align="center">
@@ -56,14 +56,14 @@ Gumagamit ito ng [yt-dlp](https://github.com/yt-dlp/yt-dlp), ang pangunahing too
 - **Pribado**: walang kinokolekta. Nananatili sa computer mo ang kasaysayan at mga setting.
 - **25 wika**: mula Filipino at Ingles hanggang Arabic, Hindi, Chinese at Japanese. Nasa itaas ng page na ito ang buong listahan.
 
-### Bago sa bersyon 2.6
+### Bago sa bersyon 2.7
 
-- Gumagana na ang MediaGrabber sa **Mac**, may Apple chip man o Intel processor.
-- Nagpapadala ang **extension ng browser** ng mga video sa app sa isang click.
-- Puwedeng **i-pause at ituloy** ang mga download, kahit isara ang app.
-- Puwede mong piliin ang **wika ng tunog** kapag marami ang nasa video.
-- Puwedeng i-record ang mga **live stream**.
-- Available ang app sa **25 wika**.
+- Nasa loob na ng video ang mga **subtitle**, bukod sa file sa tabi nito.
+- Puwede kang **makinig nang 10 segundo** bago mag-download.
+- Makikita sa folder mo ang **thumbnail** ng video.
+- **Nagbababala ang app bago magsimula** kung kulang ang espasyo sa disk.
+- Puwedeng **mamatay ang computer mo** kapag tapos na ang lahat.
+- **Mga bagong opsyon** sa Mga Setting: Gumagana kahit saan, Parehong volume sa lahat ng kanta, Panatilihin ang mga kabanata, Itama ang detalye ng mga kanta, Pigilan ang sleep, at temang maliwanag o madilim na sumusunod sa computer mo.
 
 Nasa [page ng mga release](https://github.com/TGGSIO/MediaGrabber/releases/latest) ang listahan ng mga pagbabago sa bawat bersyon.
 
@@ -78,7 +78,7 @@ Nasa [page ng mga release](https://github.com/TGGSIO/MediaGrabber/releases/lates
 | Mga clip | Itago ang isa o ilang bahagi ng video, pinili sa pag-drag, ayon sa chapter o oras |
 | Mga live stream | Mag-record at ihinto kung kailan mo gusto |
 | Wika ng tunog | Piliin ang dubbed o orihinal na bersyon |
-| Mga subtitle | Sa wikang pipiliin mo, naka-save sa tabi ng video |
+| Mga subtitle | Sa wikang pipiliin mo, nasa loob ng video at nasa file sa tabi nito |
 | Lyrics | Idinadagdag sa MP3 at sine-save sa naka-sync na file |
 | Mga bahaging may sponsor | Inaalis sa mga video sa YouTube, kung gusto mo |
 
@@ -89,7 +89,7 @@ Nasa [page ng mga release](https://github.com/TGGSIO/MediaGrabber/releases/lates
 | Pag-convert | 11 uri ng file, 9 na format, isang buong folder nang sabay |
 | Telepono | Ipadala ang file sa telepono gamit ang QR code |
 | Extension ng browser | Isang button sa mga video sa Chrome, Edge at Brave |
-| Hitsura | Maliwanag o madilim, tatlong kulay |
+| Hitsura | Maliwanag, madilim o awtomatiko, tatlong kulay |
 
 ## Mga suportadong site
 
@@ -111,9 +111,9 @@ Hindi gumagana, at hindi gagana, ang mga protektadong serbisyo gaya ng Netflix, 
 
 | Computer | File | Kailangan mo |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 o 11 |
-| Mac na may Apple chip (M1 o mas bago) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 o mas bago |
-| Mac na may Intel processor | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 o mas bago |
+| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 o 11 |
+| Mac na may Apple chip (M1 o mas bago) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 o mas bago |
+| Mac na may Intel processor | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 o mas bago |
 
 Nasa [page ng mga release](https://github.com/TGGSIO/MediaGrabber/releases/latest) ang lahat ng file.
 
@@ -141,11 +141,11 @@ Nagsisimula sa French ang app. Para palitan, i-click ang **FR** sa ibabang kaliw
 Nasa page ng release ang SHA-256 fingerprint ng bawat file. Para ihambing ito sa iyo:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
 ```
 
 ### Pag-update
@@ -203,6 +203,8 @@ Inihihinto ng pause button ang download nang hindi nawawala ang dumating na. Nan
 
 Hindi puwedeng i-pause ang mga clip at live stream.
 
+Habang nagda-download, puwede mong i-on ang **Patayin ang computer kapag tapos na**. May isang minuto ka pagkatapos para magbago ng isip. Hindi kailanman tinatandaan ng app ang pinili mong ito.
+
 <p align="center"><img src="images/tl/queue.webp" width="760" alt="Ang pila ng download, sa madilim na mode"></p>
 
 ### Mga live stream at wika ng tunog
@@ -214,7 +216,7 @@ Hindi puwedeng i-pause ang mga clip at live stream.
 
 Sa **Mag-convert**, mag-drop ng mga file o buong folder, piliin ang format at i-click ang **I-convert**. Hindi nababago ang mga orihinal mong file.
 
-Kung may file nang kapangalan ng resulta sa folder na pupuntahan, papalitan ito. Hindi kailanman napapatungan ang mga file sa listahan mo.
+Kung may file nang kapangalan sa folder na pupuntahan, mananatili ito: may numero ang bago, halimbawa “pamagat (2)”. Hindi kailanman napapatungan ang mga file mo.
 
 <p align="center"><img src="images/tl/convert.webp" width="760" alt="Ang tab na Mag-convert na may apat na file"></p>
 
@@ -289,15 +291,20 @@ Walang kailangang ayusin: mag-paste ng link ng kanta, album o playlist. Kung may
 
 | Setting | Ano ang ginagawa | Sa simula |
 |---|---|---|
-| **Tema**, **Kulay** | Maliwanag o madilim; asul, berde o madilim na asul | Madilim, asul |
+| **Tema**, **Kulay** | Maliwanag, madilim o kapareho ng computer mo; asul, berde o madilim na asul | Madilim, asul |
 | **Wika** | Wika ng app | Ang sa installer |
-| **Mga subtitle** | Opisyal lang o pati awtomatiko | Wala |
-| **Wika ng subtitle** | 25 wika. Makikita kapag naka-on ang subtitle | Wika ng app |
 | **Pinakamabilis na bilis** | Nililimitahan ang mga download, mula 1 hanggang 20 MB/s | Walang limitasyon |
 | **Mga playlist: mga bago lang** | Nilalaktawan ang mga kantang mayroon ka na | Naka-on |
-| **Idagdag ang lyrics sa musika** | Hinahanap ang lyrics ng bawat kanta | Naka-on |
 | **Ialok ang mga nakopyang link** | Nag-aalok na i-download ang link pagkakopya mo | Naka-on (Mac: naka-off) |
+| **Pigilan ang sleep** | Gising ang computer habang nagda-download. Puwedeng mamatay ang screen | Naka-off |
+| **Gumagana kahit saan** | Para sa iPhone, TV at mga lumang device. Kadalasan, hanggang 1080p | Naka-off |
+| **Mga subtitle** | Opisyal lang o pati awtomatiko | Wala |
+| **Wika ng subtitle** | 25 wika. Makikita kapag naka-on ang subtitle | Wika ng app |
+| **Panatilihin ang mga kabanata** | Para lumipat sa ibang bahagi ng video, kung may mga kabanata | Naka-off |
 | **Putulin ang mga bahaging may sponsor** | Inaalis ang mga bahaging may sponsor na iniulat sa SponsorBlock | Naka-off |
+| **Idagdag ang lyrics sa musika** | Hinahanap ang lyrics ng bawat kanta | Naka-on |
+| **Parehong volume sa lahat ng kanta** | Hinihinaan ang masyadong malakas, nilalakasan ang masyadong mahina | Naka-off |
+| **Itama ang detalye ng mga kanta** | Kapag tapos na, may button para palitan ang pamagat, artist at cover | Naka-off |
 | **Gamitin ang sign-in ng browser** | Ginagamit ang iyong sign-in para sa mga video na nangangailangan nito | Wala |
 | **Mga kantang sabay na dina-download** | Mga kanta sa Deezer na sabay na dina-download, mula 1 hanggang 10 | 3 |
 | **Awtomatikong tumingin** | Naghahanap ng mga bagong bersyon ng app at ng yt-dlp | Naka-on |
@@ -324,7 +331,7 @@ Walang kailangang ayusin: mag-paste ng link ng kanta, album o playlist. Kung may
 | Humihingi ng sign-in ang YouTube, o iniisip na bot ka | Sa **Mga Setting**, **YouTube**, i-on ang **Gamitin ang sign-in ng browser** at piliin ang browser kung saan ka naka-sign in. Firefox ang pinakamaaasahan |
 | Hindi mabasa ang sign-in ng browser | Isara nang tuluyan ang browser, o piliin ang Firefox o isang cookies.txt file |
 | Pumapalya ang download | Subukan ulit. Pagkatapos, sa **Mga Setting**, **Mga update**, i-click ang **Tumingin ngayon** at buksan muli ang app |
-| Hindi nagpe-play ang video, o walang tunog | Hindi kilala ng player mo ang format. Buksan ito sa [VLC](https://www.videolan.org), o i-convert sa MP4 sa app |
+| Hindi nagpe-play ang video, o walang tunog | Hindi kilala ng player mo ang format. Buksan ito sa [VLC](https://www.videolan.org), o i-convert sa MP4 sa app. Para sa mga susunod na video, i-on ang **Gumagana kahit saan** sa Mga Setting |
 | Hindi gumagana ang mga link ng Spotify | Suriin ang key mo sa **Mga Setting**, **Spotify** |
 | Hindi lumalabas ang button ng extension | I-reload ang page. Pagkatapos, tiyaking naka-on ito sa pag-click sa icon ng MediaGrabber sa browser |
 | Sinasabi ng extension na hindi sumasagot ang app | Buksan ang app, pagkatapos ang **Mga Setting**, **Extension ng browser**, at i-click ulit ang **I-install** |
@@ -380,7 +387,7 @@ Dahil hindi naka-sign ang app at kaunti pa lang ang nag-download nito. Puwede mo
 <details>
 <summary>May bersyon ba para sa Android, iPhone o Linux?</summary>
 
-Para sa Linux, mayroon: may [bersyong pansubok (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta). Para sa Android at iPhone, wala.
+Para sa Linux, mayroon: may [bersyong pansubok (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Para sa Android at iPhone, wala.
 
 </details>
 

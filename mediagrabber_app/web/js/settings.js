@@ -1,9 +1,13 @@
 "use strict";
 // Page Réglages.
 
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => SET.appearance === "auto" ? systemDark.matches : SET.appearance === "dark";
+systemDark.addEventListener("change", () => { if (SET?.appearance === "auto") { applyLook(); call("win_theme", isDark(), true).catch(() => {}); } });
 function applyLook() {
-  root.dataset.theme = SET.appearance; root.dataset.accent = SET.theme;
-  const dark = SET.appearance === "dark", b = $("#theme"), s = t(dark ? "to_light" : "to_dark");
+  const dark = isDark();
+  root.dataset.theme = dark ? "dark" : "light"; root.dataset.accent = SET.theme;
+  const b = $("#theme"), s = t(dark ? "to_light" : "to_dark");
   b.querySelector("use").setAttribute("href", dark ? "#i-sun" : "#i-moon"); b.title = s; b.setAttribute("aria-label", s);
   const old = $("#lang"), had = old === document.activeElement, menu = langMenu(v => v);
   menu.id = "lang"; menu.title = t("s_lang"); old.replaceWith(menu); if (had) menu.focus();
@@ -11,7 +15,7 @@ function applyLook() {
 const langMenu = short => popup(() => BOOT.languages, LANG, setLang, t("s_lang"), short);
 let changes = 0;       // une lecture partie avant un changement ne doit pas l'écraser
 async function setOption(key, value) { changes++; SET = await call("set_option", key, value); return SET; }
-async function setLook(v) { await setOption("appearance", v); applyLook(); call("win_theme", v === "dark").catch(() => {}); pages.set.build(); }
+async function setLook(v) { await setOption("appearance", v); applyLook(); call("win_theme", isDark(), v === "auto").catch(() => {}); pages.set.build(); }
 async function setLang(v) {
   await setOption("lang", v); T = await call("strings"); LANG = SET.lang;
   applyTexts(); applyLook(); for (const p of Object.values(pages)) p.texts?.();
@@ -22,7 +26,8 @@ pages.set = (() => {
   let updBox, howOpen = false;
 
   const group = (id, title, intro, ...rows) => h("section", {class: "group", id: `g-${id}`}, h("h3", null, title), intro && h("p", null, intro), h("div", {class: "card"}, rows));
-  const sw = (key, small) => { const label = t({clipboard_watch: "s_watch", playlist_sync: "s_sync", lyrics: "s_lyrics", auto_update: "u_auto", skip_sponsors: "s_sponsor"}[key]);
+  const sw = (key, small) => { const label = t({clipboard_watch: "s_watch", playlist_sync: "s_sync", lyrics: "s_lyrics", auto_update: "u_auto", skip_sponsors: "s_sponsor",
+    keep_awake: "s_awake", same_volume: "s_level", edit_tags: "edit_go", keep_chapters: "s_chapters", plays_everywhere: "s_plays"}[key]);
     return row(label, toggle(SET[key], v => { setOption(key, v); if (key === "clipboard_watch" && !v) pages.dl.hideCopied(); }, label), small && t(small)); };
 
   function spotify() {
@@ -81,14 +86,16 @@ pages.set = (() => {
     subLang.hidden = SET.subtitle_mode === "none";
     P.replaceChildren(h("div", {class: "col"}, h("div", {class: "head"}, h("h1", null, t("nav_set"))),
       group("look", t("g_look"), null,
-        row(t("s_theme"), segmented([["light", t("light")], ["dark", t("dark")]], SET.appearance, setLook, t("s_theme"))),
+        row(t("s_theme"), segmented([["light", t("light")], ["dark", t("dark")], ["auto", t("auto")]], SET.appearance, setLook, t("s_theme"))),
         row(t("s_color"), colors),
         row(t("s_lang"), langMenu())),
       group("dl", t("g_dl"), null,
-        row(t("s_subs"), popup(() => ["none", "auto", "all"].map(k => [k, t("sub_" + k)]), SET.subtitle_mode, v => { subLang.hidden = v === "none"; setOption("subtitle_mode", v); }, t("s_subs"))),
-        subLang,
         row(t("s_limit"), slider(0, 20, SET.speed_limit, v => v ? `${v} ${LANG === "FR" ? "Mo/s" : "MB/s"}` : t("unlimited"), v => setOption("speed_limit", v), t("s_limit"))),
-        sw("playlist_sync", "s_sync_t"), sw("lyrics", "s_lyrics_t"), sw("clipboard_watch", "s_watch_t"), sw("skip_sponsors", "s_sponsor_t")),
+        sw("playlist_sync", "s_sync_t"), sw("clipboard_watch", "s_watch_t"), sw("keep_awake", "s_awake_t")),
+      group("video", t("video"), null, sw("plays_everywhere", "s_plays_t"),
+        row(t("s_subs"), popup(() => ["none", "auto", "all"].map(k => [k, t("sub_" + k)]), SET.subtitle_mode, v => { subLang.hidden = v === "none"; setOption("subtitle_mode", v); }, t("s_subs")), t("s_subs_t")),
+        subLang, sw("keep_chapters", "s_chapters_t"), sw("skip_sponsors", "s_sponsor_t")),
+      group("audio", t("audio"), null, sw("lyrics", "s_lyrics_t"), sw("same_volume", "s_level_t"), sw("edit_tags", "s_edit_t")),
       extension(), cookies(), spotify(),
       group("deezer", t("g_dz"), t("dz_intro"), row(t("s_parallel"), slider(1, 10, SET.deezer_parallel, v => String(v), v => setOption("deezer_parallel", v), t("s_parallel")), t("s_parallel_t"))),
       updates(),

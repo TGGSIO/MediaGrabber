@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/pl/button-mac.svg" height="46" alt="Pobierz na Maca"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/pl/button-linux.svg" height="46" alt="Pobierz na Linuksa"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/pl/button-linux.svg" height="46" alt="Pobierz na Linuksa"></a>
 </p>
 
 <p align="center">
@@ -56,14 +56,14 @@ Opiera się na [yt-dlp](https://github.com/yt-dlp/yt-dlp), najważniejszym narz�
 - **Prywatny**: niczego nie zbiera. Historia i ustawienia zostają na twoim komputerze.
 - **25 języków**: od polskiego i angielskiego po arabski, hindi, chiński i japoński. Pełna lista jest na górze tej strony.
 
-### Nowości w wersji 2.6
+### Nowości w wersji 2.7
 
-- MediaGrabber działa teraz na **Macu**, z układem Apple lub procesorem Intel.
-- **Rozszerzenie przeglądarki** wysyła filmy do aplikacji jednym kliknięciem.
-- Pobieranie można **wstrzymać i wznowić**, nawet po zamknięciu aplikacji.
-- Możesz wybrać **język dźwięku**, gdy film ma ich kilka.
-- **Transmisje na żywo** można nagrywać.
-- Aplikacja jest dostępna w **25 językach**.
+- **Napisy** są teraz w filmie, a także w pliku obok.
+- Możesz **posłuchać 10 sekund** przed pobraniem.
+- **Miniatura** filmu jest widoczna w folderze.
+- Aplikacja **ostrzega przed rozpoczęciem**, jeśli na dysku jest za mało miejsca.
+- Komputer może się **wyłączyć**, gdy wszystko będzie gotowe.
+- **Nowe opcje** w Ustawieniach: Działa wszędzie, Ta sama głośność wszystkich utworów, Zachowaj rozdziały, Popraw dane utworów, Nie usypiaj komputera oraz jasny lub ciemny motyw zgodny z komputerem.
 
 Lista zmian w każdej wersji jest na [stronie wydań](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -78,7 +78,7 @@ Lista zmian w każdej wersji jest na [stronie wydań](https://github.com/TGGSIO/
 | Fragmenty | Zachowaj jedną lub kilka części filmu, wybranych przeciąganiem, według rozdziału lub czasu |
 | Transmisje na żywo | Nagrywaj i zatrzymaj, kiedy chcesz |
 | Język dźwięku | Wybierz dubbing lub wersję oryginalną |
-| Napisy | W wybranym języku, zapisane obok filmu |
+| Napisy | W wybranym języku, w filmie i w pliku obok |
 | Teksty piosenek | Dodane do MP3 i zapisane w zsynchronizowanym pliku |
 | Fragmenty sponsorowane | Wycięte z filmów z YouTube, jeśli chcesz |
 
@@ -89,7 +89,7 @@ Lista zmian w każdej wersji jest na [stronie wydań](https://github.com/TGGSIO/
 | Konwersja | 11 typów plików, 9 formatów wyjściowych, cały folder naraz |
 | Telefon | Wyślij plik na telefon za pomocą kodu QR |
 | Rozszerzenie przeglądarki | Przycisk na filmach w Chrome, Edge i Brave |
-| Wygląd | Jasny lub ciemny, trzy kolory |
+| Wygląd | Jasny, ciemny lub automatyczny, trzy kolory |
 
 ## Obsługiwane strony
 
@@ -111,9 +111,9 @@ Chronione serwisy, takie jak Netflix, Disney+ czy Prime Video, nie działają i 
 
 | Komputer | Plik | Wymagania |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 lub 11 |
-| Mac z układem Apple (M1 lub nowszy) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 lub nowszy |
-| Mac z procesorem Intel | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 lub nowszy |
+| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 lub 11 |
+| Mac z układem Apple (M1 lub nowszy) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 lub nowszy |
+| Mac z procesorem Intel | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 lub nowszy |
 
 Wszystkie pliki są na [stronie wydań](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -141,11 +141,11 @@ Aplikacja uruchamia się po francusku. Aby to zmienić, kliknij **FR** w lewym d
 Odcisk SHA-256 każdego pliku jest na stronie jego wydania. Aby porównać go ze swoim:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
 ```
 
 ### Aktualizacja
@@ -203,6 +203,8 @@ Pauza zatrzymuje pobieranie bez utraty tego, co już dotarło. Kolejka zostaje p
 
 Fragmentów i transmisji na żywo nie można wstrzymać.
 
+Podczas pobierania możesz włączyć **Wyłącz komputer po zakończeniu**. Masz potem minutę, żeby zmienić zdanie. Aplikacja nigdy nie zapamiętuje tego wyboru.
+
 <p align="center"><img src="images/pl/queue.webp" width="760" alt="Kolejka pobierania w trybie ciemnym"></p>
 
 ### Transmisje na żywo i język dźwięku
@@ -214,7 +216,7 @@ Fragmentów i transmisji na żywo nie można wstrzymać.
 
 W zakładce **Konwersja** upuść pliki lub cały folder, wybierz format i kliknij **Konwertuj**. Oryginalne pliki nie są zmieniane.
 
-Jeśli w folderze docelowym jest już plik o takiej samej nazwie jak wynik, zostanie zastąpiony. Pliki z listy nigdy nie są nadpisywane.
+Jeśli w folderze docelowym jest już plik o takiej samej nazwie, zostaje zachowany: nowy dostaje numer, na przykład „tytuł (2)”. Twoje pliki nigdy nie są nadpisywane.
 
 <p align="center"><img src="images/pl/convert.webp" width="760" alt="Zakładka Konwersja z czterema plikami"></p>
 
@@ -289,15 +291,20 @@ Nie trzeba niczego ustawiać: wklej link do utworu, albumu lub playlisty. Jeśli
 
 | Ustawienie | Co robi | Na początku |
 |---|---|---|
-| **Motyw**, **Kolor** | Jasny lub ciemny, niebieski, zielony lub granatowy | Ciemny, niebieski |
+| **Motyw**, **Kolor** | Jasny, ciemny lub taki jak w komputerze; niebieski, zielony lub granatowy | Ciemny, niebieski |
 | **Język** | Język aplikacji | Ten z instalatora |
-| **Napisy** | Tylko oficjalne lub także automatyczne | Brak |
-| **Język napisów** | 25 języków. Widoczne, gdy napisy są włączone | Język aplikacji |
 | **Maksymalna prędkość** | Ogranicza pobieranie, od 1 do 20 MB/s | Bez limitu |
 | **Playlisty: pobieraj tylko nowości** | Pomija utwory, które już masz | Włączone |
-| **Dodawaj tekst do muzyki** | Szuka tekstu każdej piosenki | Włączone |
 | **Proponuj skopiowane linki** | Proponuje pobranie linku zaraz po skopiowaniu | Włączone (Mac: wyłączone) |
+| **Nie usypiaj komputera** | Komputer nie zasypia podczas pobierania. Ekran może się wyłączyć | Wyłączone |
+| **Działa wszędzie** | Dla iPhone'ów, telewizorów i starszych urządzeń. Najczęściej najwyżej 1080p | Wyłączone |
+| **Napisy** | Tylko oficjalne lub także automatyczne | Brak |
+| **Język napisów** | 25 języków. Widoczne, gdy napisy są włączone | Język aplikacji |
+| **Zachowaj rozdziały** | Aby przechodzić między częściami filmu, jeśli ma rozdziały | Wyłączone |
 | **Wycinaj fragmenty sponsorowane** | Usuwa fragmenty sponsorowane zgłoszone w SponsorBlock | Wyłączone |
+| **Dodawaj tekst do muzyki** | Szuka tekstu każdej piosenki | Włączone |
+| **Ta sama głośność wszystkich utworów** | Zbyt głośne utwory są ściszane, a zbyt ciche pogłaśniane | Wyłączone |
+| **Popraw dane utworów** | Na koniec przycisk pozwala zmienić tytuł, wykonawcę i okładkę | Wyłączone |
 | **Używaj logowania z przeglądarki** | Używa twojego logowania przy filmach, które tego wymagają | Brak |
 | **Utwory pobierane jednocześnie** | Utwory z Deezera pobierane jednocześnie, od 1 do 10 | 3 |
 | **Sprawdzaj automatycznie** | Szuka nowych wersji aplikacji i yt-dlp | Włączone |
@@ -324,7 +331,7 @@ Nie trzeba niczego ustawiać: wklej link do utworu, albumu lub playlisty. Jeśli
 | YouTube prosi o zalogowanie albo bierze cię za bota | W **Ustawienia**, **YouTube** włącz **Używaj logowania z przeglądarki** i wybierz przeglądarkę, w której jesteś na swoim koncie. Firefox jest najpewniejszy |
 | Nie można odczytać logowania z przeglądarki | Zamknij całkowicie przeglądarkę albo wybierz Firefoksa lub plik cookies.txt |
 | Pobieranie się nie udaje | Spróbuj ponownie. Potem w **Ustawienia**, **Aktualizacje** kliknij **Sprawdź teraz** i uruchom aplikację ponownie |
-| Film się nie odtwarza lub nie ma dźwięku | Odtwarzacz nie zna tego formatu. Otwórz film w [VLC](https://www.videolan.org) albo przekonwertuj go w aplikacji na MP4 |
+| Film się nie odtwarza lub nie ma dźwięku | Odtwarzacz nie zna tego formatu. Otwórz film w [VLC](https://www.videolan.org) albo przekonwertuj go w aplikacji na MP4. Przy następnych filmach włącz **Działa wszędzie** w Ustawieniach |
 | Linki Spotify nie działają | Sprawdź klucz w **Ustawienia**, **Spotify** |
 | Przycisk rozszerzenia się nie pojawia | Odśwież stronę. Potem sprawdź, czy jest włączony, klikając ikonę MediaGrabber w przeglądarce |
 | Rozszerzenie informuje, że aplikacja nie odpowiada | Otwórz aplikację, potem **Ustawienia**, **Rozszerzenie przeglądarki** i kliknij ponownie **Zainstaluj** |
@@ -380,7 +387,7 @@ Bo aplikacja nie jest podpisana i na razie pobrało ją niewiele osób. Możesz 
 <details>
 <summary>Czy jest wersja na Androida, iPhone'a lub Linuksa?</summary>
 
-Na Linuksa tak: dostępna jest [wersja testowa (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta). Na Androida i iPhone'a nie.
+Na Linuksa tak: dostępna jest [wersja testowa (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Na Androida i iPhone'a nie.
 
 </details>
 

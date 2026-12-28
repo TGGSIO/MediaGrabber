@@ -5,6 +5,7 @@ import threading
 
 from ..engine import Host
 from ..logs import log
+from . import power
 
 WEB_DIR = os.path.realpath(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web"))
 BACKGROUND = {"light": "#f5f5f7", "dark": "#1c1c1e"}
@@ -49,6 +50,10 @@ class PageHost(Host):
     def close(self):
         self._quit_ok = True
         self.window.destroy()
+
+    awake = staticmethod(power.awake)
+    allow_shutdown = staticmethod(power.allow_shutdown)
+    shutdown = staticmethod(power.shutdown)
 
     # ── Pour la page ─────────────────────────────────────────────────────────
 
