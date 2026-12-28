@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/sw/button-windows.svg" height="46" alt="Pakua kwa Windows"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/sw/button-mac.svg" height="46" alt="Pakua kwa Mac"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/sw/button-linux.svg" height="46" alt="Pakua kwa Linux"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ Orodha ya mabadiliko ya kila toleo iko kwenye [ukurasa wa matoleo](https://githu
 | Vipande | Hifadhi sehemu moja au kadhaa za video, kwa kuburuta, kwa sura au kwa muda |
 | Matangazo ya moja kwa moja | Rekodi na usimamishe wakati wowote |
 | Lugha ya sauti | Chagua toleo lililotafsiriwa au la asili |
-| Manukuu | Kifaransa na Kiingereza, huhifadhiwa kando ya video |
+| Manukuu | Kwa lugha unayochagua, huhifadhiwa kando ya video |
 | Mashairi ya nyimbo | Huongezwa kwenye MP3 na kuhifadhiwa kwenye faili iliyosawazishwa |
 | Sehemu za wadhamini | Hukatwa kwenye video za YouTube, ukitaka |
 
@@ -109,9 +111,9 @@ Huduma zilizolindwa kama Netflix, Disney+ au Prime Video hazifanyi kazi, na hazi
 
 | Kompyuta | Faili | Unahitaji |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 au 11 |
-| Mac yenye chipu ya Apple (M1 au mpya zaidi) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 au mpya zaidi |
-| Mac yenye kichakataji cha Intel | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 au mpya zaidi |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 au 11 |
+| Mac yenye chipu ya Apple (M1 au mpya zaidi) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 au mpya zaidi |
+| Mac yenye kichakataji cha Intel | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 au mpya zaidi |
 
 Faili zote ziko kwenye [ukurasa wa matoleo](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,11 +141,11 @@ Programu huanza kwa Kifaransa. Ili kubadilisha, bofya **FR** chini kushoto na uc
 Alama ya SHA-256 ya kila faili iko kwenye ukurasa wa toleo lake. Ili kuilinganisha na yako:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### Kusasisha
@@ -289,7 +291,8 @@ Hakuna cha kuweka: bandika kiungo cha wimbo, albamu au orodha ya kucheza. Nyimbo
 |---|---|---|
 | **Mandhari**, **Rangi** | Angavu au giza; bluu, kijani au bluu iliyokolea | Giza, bluu |
 | **Lugha** | Lugha ya programu | Ya kisakinishi |
-| **Manukuu** | Manukuu ya Kifaransa na Kiingereza, rasmi tu au pia ya kiotomatiki | Hakuna |
+| **Manukuu** | Rasmi tu au pia ya kiotomatiki | Hakuna |
+| **Lugha ya manukuu** | Lugha 25. Huonekana manukuu yakiwashwa | Lugha ya programu |
 | **Kasi ya juu** | Hupunguza kasi ya kupakua, kutoka 1 hadi 20 MB/s | Bila kikomo |
 | **Orodha za nyimbo: mpya pekee** | Huruka nyimbo ambazo tayari unazo | Imewashwa |
 | **Ongeza maneno kwenye muziki** | Hutafuta mashairi ya kila wimbo | Imewashwa |
@@ -377,7 +380,7 @@ Kwa sababu programu haijatiwa sahihi na ni watu wachache walioipakua hadi sasa. 
 <details>
 <summary>Kuna toleo la Android, iPhone au Linux?</summary>
 
-Kwa Linux, ndiyo: kuna [toleo la majaribio (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta). Kwa Android na iPhone, hapana.
+Kwa Linux, ndiyo: kuna [toleo la majaribio (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta). Kwa Android na iPhone, hapana.
 
 </details>
 

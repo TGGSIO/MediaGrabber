@@ -17,6 +17,7 @@ from ..paths import ffmpeg_location
 from ..utils import cache_key, safe_name, send_notification, set_hidden
 from ..ytdlp_update import load as yt_dlp
 from .downloads import _PICTURES, ranges
+from .explore import subtitles_of
 
 
 # Ce qu'on retient d'une vidéo reçue : de quoi trouver ses paroles et la reconnaître
@@ -108,7 +109,7 @@ class YtdlpWorkerMixin:
 
     def _dl_worker(self, url, fmt_label, fmt, clip=None, items=None, lang=None):
         from .ytdlp_tools import (DownloadCancelled, DownloadError, _CutSponsors, _Sponsors, _clip_stream,
-                                  _WantedName, get_postprocessor, in_language, retry_refused, yt_dlp)
+                                  _WantedName, get_postprocessor, in_language, retry_refused, subtitles_optional, yt_dlp)
         ext = fmt["ext"]; is_audio = fmt.get("audio_only", False)
         ctr = {"i": 0, "total": 1}
         last_ui = [0.0]; last_save = [0.0]
@@ -160,6 +161,7 @@ class YtdlpWorkerMixin:
                 info["mg_raw"] = ".son"; info["mg_want"] = final; stem += ".son"
             if stem not in ours: ours.append(stem)
 
+        with_subs = self._subtitle_mode != "none" and not is_audio
         expected = 0 if clip or is_playlist else self._expected_size(url, fmt)
         cur = {"id": None, "before": 0, "best": 0.0}    # flux déjà reçus de l'élément en cours
 
@@ -170,6 +172,9 @@ class YtdlpWorkerMixin:
             seen.clear(); seen.update({k: info.get(k) for k in _KEPT})
             if lang and lang not in [f.get("language") for f in info.get("requested_formats") or [info]]:
                 self._log(self.t("log_lang_no"))
+            if with_subs:
+                info["requested_subtitles"] = subtitles_of(info, self._sub_lang(), self._subtitle_mode == "auto")
+                if not info["requested_subtitles"] and not is_playlist: self._log(self.t("log_subs_no"))
             if not is_playlist and (info.get("n_entries") or 0) > 1 and "ignoreerrors" not in ydl.params:
                 ydl.params["ignoreerrors"] = "only_download"; logger.enabled = True
             if info.get("is_live") and not live.is_set():
@@ -256,9 +261,8 @@ class YtdlpWorkerMixin:
         if self._speed_limit > 0: opts["ratelimit"] = self._speed_limit
         else: opts["concurrent_fragment_downloads"] = 4     # Twitch et les flux en morceaux : 4 à la fois
         if ffmpeg_location(): opts["ffmpeg_location"] = ffmpeg_location()
-        if self._subtitle_mode != "none" and not is_audio:
-            opts["writesubtitles"] = True
-            opts["subtitleslangs"] = ["fr", "en"]
+        if with_subs:
+            opts["writesubtitles"] = True               # lesquels : choisis dans look(), vidéo par vidéo
             opts["writeautomaticsub"] = (self._subtitle_mode == "auto")
             opts["skip_unavailable_fragments"] = True
             # Un échec de sous-titres (429…) ne doit pas faire échouer la vidéo.
@@ -311,6 +315,7 @@ class YtdlpWorkerMixin:
             with yt_dlp.YoutubeDL(opts) as ydl:
                 # Ce qui est déjà reçu sera compté de nouveau : la barre repart du même point
                 retry_refused(ydl, self._cancel_event, lambda: cur.update(before=0))
+                if with_subs: subtitles_optional(ydl, lambda: self._log(self.t("log_subs_no")))
                 if is_audio: ydl.add_post_processor(_WantedName(), when="after_move")
                 if sponsors:
                     ydl.add_post_processor(_Sponsors(self), when="after_filter")

@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ja/button-windows.svg" height="46" alt="Windows 版をダウンロード"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ja/button-mac.svg" height="46" alt="Mac 版をダウンロード"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/ja/button-linux.svg" height="46" alt="Linux 版をダウンロード"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ MediaGrabber は、動画と音楽をパソコンに保存するデスクトッ�
 | クリップ | 動画の一部分または複数の部分を保存。ドラッグ、チャプター、時間で選べます |
 | ライブ配信 | 録画して、好きなときに停止 |
 | 音声の言語 | 吹き替え版かオリジナル版を選択 |
-| 字幕 | フランス語と英語。動画と同じ場所に保存 |
+| 字幕 | 選んだ言語で、動画と同じ場所に保存 |
 | 歌詞 | MP3 に追加し、同期ファイルとしても保存 |
 | スポンサー部分 | 希望すれば YouTube 動画からカット |
 
@@ -109,9 +111,9 @@ Netflix、Disney+、Prime Video などの保護されたサービスには対応
 
 | パソコン | ファイル | 必要なもの |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 または 11 |
-| Apple チップの Mac（M1 以降） | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 以降 |
-| Intel プロセッサの Mac | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 以降 |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 または 11 |
+| Apple チップの Mac（M1 以降） | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 以降 |
+| Intel プロセッサの Mac | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 以降 |
 
 すべてのファイルは[リリースページ](https://github.com/TGGSIO/MediaGrabber/releases/latest)にあります。
 
@@ -139,11 +141,11 @@ Netflix、Disney+、Prime Video などの保護されたサービスには対応
 各ファイルの SHA-256 値はリリースページにあります。手元のファイルと比べるには：
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### 更新
@@ -289,7 +291,8 @@ Spotify には無料のキーが必要です。作るのは一度だけ、2 分�
 |---|---|---|
 | **テーマ**, **色** | ライトまたはダーク。青、緑、紺 | ダーク、青 |
 | **言語** | アプリの言語 | インストーラーと同じ |
-| **字幕** | フランス語と英語の字幕。公式のみ、または自動生成も含む | なし |
+| **字幕** | 公式のみ、または自動生成も含む | なし |
+| **字幕の言語** | 25 言語。字幕をオンにすると表示 | アプリの言語 |
 | **最高速度** | ダウンロード速度を 1 から 20 MB/s に制限 | 無制限 |
 | **プレイリスト：新しい曲だけ** | すでに持っている曲を飛ばす | オン |
 | **音楽に歌詞を追加** | 各曲の歌詞を探す | オン |
@@ -377,7 +380,7 @@ Spotify のキーはこのフォルダに保存され、Spotify にのみ使わ�
 <details>
 <summary>Android、iPhone、Linux 版はありますか？</summary>
 
-Linux 版はあります。[テスト版（ベータ）](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta)を利用できます。Android 版と iPhone 版はありません。
+Linux 版はあります。[テスト版（ベータ）](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta)を利用できます。Android 版と iPhone 版はありません。
 
 </details>
 

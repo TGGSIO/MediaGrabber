@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/tr/button-windows.svg" height="46" alt="Windows için indir"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/tr/button-mac.svg" height="46" alt="Mac için indir"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/tr/button-linux.svg" height="46" alt="Linux için indir"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ Her sürümdeki değişikliklerin listesi [sürümler sayfasında](https://githu
 | Kesitler | Videonun bir veya birkaç bölümünü saklayın; sürükleyerek, bölüme veya süreye göre seçin |
 | Canlı yayınlar | Kaydedin ve istediğiniz zaman durdurun |
 | Ses dili | Dublajlı veya özgün sürümü seçin |
-| Altyazılar | Fransızca ve İngilizce, videonun yanına kaydedilir |
+| Altyazılar | Seçtiğin dilde, videonun yanına kaydedilir |
 | Şarkı sözleri | MP3'e eklenir ve eşzamanlı bir dosyaya kaydedilir |
 | Sponsorlu bölümler | İsterseniz YouTube videolarından çıkarılır |
 
@@ -109,9 +111,9 @@ Netflix, Disney+ veya Prime Video gibi korumalı hizmetler çalışmaz, çalış
 
 | Bilgisayar | Dosya | Gerekenler |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 veya 11 |
-| Apple çipli Mac (M1 veya sonrası) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 veya sonrası |
-| Intel işlemcili Mac | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 veya sonrası |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 veya 11 |
+| Apple çipli Mac (M1 veya sonrası) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 veya sonrası |
+| Intel işlemcili Mac | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 veya sonrası |
 
 Bütün dosyalar [sürümler sayfasında](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,11 +141,11 @@ Uygulama Fransızca başlar. Değiştirmek için sol alttaki **FR** düğmesine 
 Her dosyanın SHA-256 parmak izi sürüm sayfasındadır. Sizinkiyle karşılaştırmak için:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### Güncelleme
@@ -289,7 +291,8 @@ Ayarlanacak bir şey yok: bir parça, albüm veya oynatma listesi bağlantısı 
 |---|---|---|
 | **Tema**, **Renk** | Açık veya koyu; mavi, yeşil veya lacivert | Koyu, mavi |
 | **Dil** | Uygulamanın dili | Kurulumdaki |
-| **Altyazılar** | Fransızca ve İngilizce altyazılar, yalnızca resmî veya otomatik de | Yok |
+| **Altyazılar** | Yalnızca resmî veya otomatik de | Yok |
+| **Altyazı dili** | 25 dil. Altyazılar açıkken görünür | Uygulamanın dili |
 | **En yüksek hız** | İndirmeleri sınırlar, 1 ile 20 MB/s arası | Sınırsız |
 | **Oynatma listeleri: yalnızca yeniler** | Zaten sahip olduğunuz parçaları atlar | Açık |
 | **Müziğe şarkı sözü ekle** | Her şarkının sözlerini arar | Açık |
@@ -377,7 +380,7 @@ Uygulama bir araçtır. Önemli olan ne indirdiğinizdir: kendi videolarınız, 
 <details>
 <summary>Android, iPhone veya Linux sürümü var mı?</summary>
 
-Linux için evet: bir [deneme sürümü (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta) var. Android ve iPhone için yok.
+Linux için evet: bir [deneme sürümü (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta) var. Android ve iPhone için yok.
 
 </details>
 

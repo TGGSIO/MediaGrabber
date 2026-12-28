@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/uk/button-windows.svg" height="46" alt="Завантажити для Windows"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/uk/button-mac.svg" height="46" alt="Завантажити для Mac"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/uk/button-linux.svg" height="46" alt="Завантажити для Linux"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ MediaGrabber зберігає відео та музику на ваш комп'
 | Фрагменти | Збережіть одну чи кілька частин відео: перетягуванням, за розділами або за часом |
 | Прямі трансляції | Записуйте й зупиняйте, коли захочете |
 | Мова звуку | Виберіть дубляж або оригінал |
-| Субтитри | Французькі та англійські, зберігаються поруч із відео |
+| Субтитри | Обраною мовою, зберігаються поруч із відео |
 | Тексти пісень | Додаються до MP3 і зберігаються в синхронізованому файлі |
 | Рекламні вставки | Вирізаються з відео YouTube, якщо хочете |
 
@@ -109,9 +111,9 @@ MediaGrabber зберігає відео та музику на ваш комп'
 
 | Комп'ютер | Файл | Що потрібно |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 або 11 |
-| Mac із чипом Apple (M1 або новіший) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 або новіша |
-| Mac із процесором Intel | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 або новіша |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 або 11 |
+| Mac із чипом Apple (M1 або новіший) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 або новіша |
+| Mac із процесором Intel | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 або новіша |
 
 Усі файли є на [сторінці випусків](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,11 +141,11 @@ MediaGrabber зберігає відео та музику на ваш комп'
 Відбиток SHA-256 кожного файлу є на сторінці випуску. Щоб порівняти його зі своїм:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### Оновлення
@@ -289,7 +291,8 @@ Spotify вимагає безкоштовний ключ. Його створю�
 |---|---|---|
 | **Тема**, **Колір** | Світлий або темний; синій, зелений або темно-синій | Темний, синій |
 | **Мова** | Мова застосунку | Як в інсталяторі |
-| **Субтитри** | Субтитри французькою та англійською, лише офіційні або й автоматичні | Немає |
+| **Субтитри** | Лише офіційні або й автоматичні | Немає |
+| **Мова субтитрів** | 25 мов. Видно, коли субтитри ввімкнено | Мова застосунку |
 | **Максимальна швидкість** | Обмежує завантаження, від 1 до 20 МБ/с | Без обмежень |
 | **Плейлисти: лише нове** | Пропускає треки, які у вас уже є | Увімк. |
 | **Додавати тексти до музики** | Шукає текст кожної пісні | Увімк. |
@@ -377,7 +380,7 @@ MediaGrabber нічого не збирає: ні облікового запи�
 <details>
 <summary>Чи є версія для Android, iPhone або Linux?</summary>
 
-Для Linux — так: доступна [тестова версія (бета)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta). Для Android та iPhone — ні.
+Для Linux — так: доступна [тестова версія (бета)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta). Для Android та iPhone — ні.
 
 </details>
 

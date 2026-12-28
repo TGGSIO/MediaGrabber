@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/bn/button-windows.svg" height="46" alt="Windows-এর জন্য ডাউনলোড"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/bn/button-mac.svg" height="46" alt="Mac-এর জন্য ডাউনলোড"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/bn/button-linux.svg" height="46" alt="Linux-এর জন্য ডাউনলোড"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ MediaGrabber একটি ডেস্কটপ অ্যাপ যা ভিড
 | ক্লিপ | ভিডিওর এক বা একাধিক অংশ রাখুন, টেনে, অধ্যায় ধরে বা সময় দিয়ে বেছে |
 | লাইভ স্ট্রিম | রেকর্ড করুন, যখন খুশি থামান |
 | শব্দের ভাষা | ডাব করা বা মূল সংস্করণ বেছে নিন |
-| সাবটাইটেল | ফরাসি ও ইংরেজি, ভিডিওর পাশে সংরক্ষিত |
+| সাবটাইটেল | পছন্দের ভাষায়, ভিডিওর পাশে সংরক্ষিত |
 | গানের কথা | MP3-তে যোগ হয় এবং সিঙ্ক করা ফাইলে সংরক্ষিত হয় |
 | স্পনসর করা অংশ | চাইলে YouTube ভিডিও থেকে কেটে বাদ দেওয়া হয় |
 
@@ -109,9 +111,9 @@ Netflix, Disney+ বা Prime Video-র মতো সুরক্ষিত স�
 
 | কম্পিউটার | ফাইল | যা লাগবে |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 বা 11 |
-| Apple চিপের Mac (M1 বা পরের) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 বা পরের |
-| Intel প্রসেসরের Mac | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 বা পরের |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 বা 11 |
+| Apple চিপের Mac (M1 বা পরের) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 বা পরের |
+| Intel প্রসেসরের Mac | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 বা পরের |
 
 সব ফাইল [রিলিজ পাতায়](https://github.com/TGGSIO/MediaGrabber/releases/latest) আছে।
 
@@ -139,11 +141,11 @@ Netflix, Disney+ বা Prime Video-র মতো সুরক্ষিত স�
 প্রতিটি ফাইলের SHA-256 ছাপ তার রিলিজ পাতায় আছে। আপনার ফাইলের সঙ্গে মেলাতে:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### হালনাগাদ
@@ -289,7 +291,8 @@ Spotify একটি বিনামূল্যের কী চায়। �
 |---|---|---|
 | **থিম**, **রং** | হালকা বা গাঢ়; নীল, সবুজ বা গাঢ় নীল | গাঢ়, নীল |
 | **ভাষা** | অ্যাপের ভাষা | ইনস্টলারে বাছা ভাষা |
-| **সাবটাইটেল** | ফরাসি ও ইংরেজি সাবটাইটেল, শুধু অফিসিয়াল বা স্বয়ংক্রিয়ও | কোনোটি নয় |
+| **সাবটাইটেল** | শুধু অফিসিয়াল বা স্বয়ংক্রিয়ও | কোনোটি নয় |
+| **সাবটাইটেলের ভাষা** | ২৫টি ভাষা। সাবটাইটেল চালু থাকলে দেখা যায় | অ্যাপের ভাষা |
 | **সর্বোচ্চ গতি** | ডাউনলোডের গতি সীমিত করে, 1 থেকে 20 MB/s | সীমাহীন |
 | **প্লেলিস্ট: শুধু নতুনগুলো** | আগে থেকে থাকা গান বাদ দেয় | চালু |
 | **গানে কথা যোগ করুন** | প্রতিটি গানের কথা খোঁজে | চালু |
@@ -377,7 +380,7 @@ MediaGrabber কিছুই সংগ্রহ করে না: অ্যা�
 <details>
 <summary>Android, iPhone বা Linux-এর সংস্করণ আছে?</summary>
 
-Linux-এর জন্য হ্যাঁ: একটি [পরীক্ষামূলক সংস্করণ (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta) আছে। Android ও iPhone-এর জন্য নেই।
+Linux-এর জন্য হ্যাঁ: একটি [পরীক্ষামূলক সংস্করণ (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta) আছে। Android ও iPhone-এর জন্য নেই।
 
 </details>
 

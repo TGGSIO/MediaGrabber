@@ -46,6 +46,17 @@ def _clip_stream(fmt, lang=None):
     return "/".join([f"{v}+ba{hls}{own}" for v in video] + [rest]), {"ffmpeg_o": ["-vf", f"scale=-2:'min({h},ih)'"]}
 
 
+def subtitles_optional(ydl, refused):
+    """Des sous-titres refusés (429…) ne font jamais perdre la vidéo : dans une playlist, yt-dlp la sautait sans rien dire."""
+    def write(info, filename):
+        keep = ydl.params.get("ignoreerrors"); ydl.params["ignoreerrors"] = True
+        try: done = type(ydl)._write_subtitles(ydl, info, filename)
+        finally: ydl.params["ignoreerrors"] = keep
+        if info.get("requested_subtitles") and not done: refused()
+        return done or []
+    ydl._write_subtitles = write
+
+
 def retry_refused(ydl, stop, again=lambda: None, tries=5):
     """
     YouTube refuse au hasard certaines visites (erreur 403) : tant qu'on garde les cookies anonymes qu'il vient de

@@ -220,7 +220,10 @@ def scenario(host):
     # ── Réglages : menus, mises à jour, guide ──
     def pick(scope, label):
         js(f"document.querySelector({scope + ' .pop'!r}).click()"); r = js(f"const b=[...document.querySelectorAll('.menu button')].find(b=>b.firstChild.nextSibling.textContent==={label!r}); if(!b) return false; b.click(); return true"); time.sleep(.3); return r
+    sub_row = "[...document.querySelectorAll('#g-dl .row')].find(r => r.textContent.includes(T.s_sub_lang))"; check("langue des sous-titres : cachée sans sous-titres", js(f"return {sub_row}.hidden"))
     check("sous-titres : 3 choix, retenu", pick("#g-dl", js("return T.sub_all")) and e.settings()["subtitle_mode"] == "all")
+    js(f"{sub_row}.querySelector('.pop').click()"); names = js("return [...document.querySelectorAll('.menu button')].map(b => b.textContent)"); js("[...document.querySelectorAll('.menu button')].find(b => b.textContent === '日本語').click()"); time.sleep(.3)
+    check("puis visible, avec les 25 langues", not js(f"return {sub_row}.hidden") and names == [n for _, n in i18n.LANGUAGES] and e.settings()["subtitle_lang"] == "JA", (names, e.settings()["subtitle_lang"]))
     cookies = os.path.join(SANDBOX, "cookies.txt"); open(cookies, "w").write("# Netscape HTTP Cookie File\n"); host.pick_files = lambda *a, **k: [cookies]
     check("cookies : Firefox", pick("#g-youtube", "Firefox") and e.settings()["cookies_source"] == "firefox")
     js("document.querySelector('#g-youtube .pop').click()"); n = js("return document.querySelectorAll('.menu button').length"); js("document.body.click()"); check("cookies : 8 choix", n == 8, n)

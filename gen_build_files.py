@@ -5,6 +5,8 @@ Appelé automatiquement par build.bat et build_installer.bat.
 """
 import os
 import re
+import subprocess
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -32,6 +34,18 @@ except Exception:
     ytdlp_version = "0"
 with open(os.path.join(HERE, "mediagrabber_app", "_build_info.py"), "w", encoding="utf-8") as f:
     f.write(f'# Généré par gen_build_files.py\nYTDLP_VERSION = "{ytdlp_version}"\n')
+
+# ── yt-dlp-ejs : le composant de yt-dlp qui répond aux vérifications de YouTube ─
+# Chaque yt-dlp veut sa version exacte. Avant la 2.6.5, elle était trop ancienne sous Windows et absente sur Mac et Linux :
+# yt-dlp s'en passait, avec moins de formats.
+if ytdlp_version != "0":
+    from importlib.metadata import PackageNotFoundError, requires
+    wanted = next(m[1] for r in requires("yt-dlp") if (m := re.match(r"yt-dlp-ejs==([\d.]+)", r)))
+    try: found = _pkg_version("yt-dlp-ejs")
+    except PackageNotFoundError: found = None
+    if found != wanted:
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", f"yt-dlp-ejs=={wanted}"], check=True)
+    print(f"yt-dlp {ytdlp_version}, yt-dlp-ejs {wanted}")
 
 # ── version_info.txt (PyInstaller --version-file) ───────────────────────────
 version_info = f"""# Généré par gen_build_files.py — ne pas modifier à la main

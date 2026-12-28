@@ -46,7 +46,7 @@ class Host:
 
 
 _CONFIG_TYPES = {"speed_limit": int, "last_update_check": (int, float)} | dict.fromkeys(
-    ("lang", "install_lang", "out_folder", "conv_folder", "subtitle_mode", "conv_format", "format", "format_key", "appearance",
+    ("lang", "install_lang", "out_folder", "conv_folder", "subtitle_mode", "subtitle_lang", "conv_format", "format", "format_key", "appearance",
      "cookies_source", "cookies_file", "spotify_client_id", "spotify_client_secret"), str)
 _ABSENT = type(None)
 _INFO_TYPES = {"duration": (int, float, _ABSENT), "chapters": (list, _ABSENT), "langs": (list, _ABSENT), "film": (dict, _ABSENT), "q": (dict, _ABSENT),

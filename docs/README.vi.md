@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/vi/button-windows.svg" height="46" alt="Tải cho Windows"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/vi/button-mac.svg" height="46" alt="Tải cho Mac"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/vi/button-linux.svg" height="46" alt="Tải cho Linux"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ Danh sách thay đổi của từng phiên bản ở [trang phát hành](https:/
 | Đoạn cắt | Giữ một hay nhiều phần của video, chọn bằng cách kéo, theo chương hoặc theo thời gian |
 | Phát trực tiếp | Ghi lại và dừng bất cứ lúc nào |
 | Ngôn ngữ âm thanh | Chọn bản lồng tiếng hoặc bản gốc |
-| Phụ đề | Tiếng Pháp và tiếng Anh, lưu cạnh video |
+| Phụ đề | Bằng ngôn ngữ bạn chọn, lưu cạnh video |
 | Lời bài hát | Thêm vào MP3 và lưu trong tệp đồng bộ |
 | Đoạn được tài trợ | Cắt khỏi video YouTube nếu bạn muốn |
 
@@ -109,9 +111,9 @@ Các dịch vụ có bảo vệ như Netflix, Disney+ hay Prime Video không ho�
 
 | Máy tính | Tệp | Bạn cần |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 hoặc 11 |
-| Mac có chip Apple (M1 trở lên) | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 trở lên |
-| Mac có bộ xử lý Intel | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 trở lên |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 hoặc 11 |
+| Mac có chip Apple (M1 trở lên) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 trở lên |
+| Mac có bộ xử lý Intel | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 trở lên |
 
 Tất cả các tệp ở [trang phát hành](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -139,11 +141,11 @@ Tất cả các tệp ở [trang phát hành](https://github.com/TGGSIO/MediaGra
 Mã SHA-256 của mỗi tệp có trên trang phát hành. Để so sánh với tệp của bạn:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### Cập nhật
@@ -289,7 +291,8 @@ Không phải thiết lập gì: dán liên kết bài hát, album hoặc danh s
 |---|---|---|
 | **Nền**, **Màu** | Sáng hoặc tối, xanh dương, xanh lá hoặc xanh đậm | Tối, xanh dương |
 | **Ngôn ngữ** | Ngôn ngữ của ứng dụng | Theo trình cài đặt |
-| **Phụ đề** | Phụ đề tiếng Pháp và tiếng Anh, chỉ bản chính thức hoặc cả bản tự động | Không có |
+| **Phụ đề** | Chỉ bản chính thức hoặc cả bản tự động | Không có |
+| **Ngôn ngữ phụ đề** | 25 ngôn ngữ. Hiện khi bật phụ đề | Ngôn ngữ của ứng dụng |
 | **Tốc độ tối đa** | Giới hạn tốc độ tải, từ 1 đến 20 MB/s | Không giới hạn |
 | **Danh sách phát: chỉ lấy bài mới** | Bỏ qua những bài bạn đã có | Bật |
 | **Thêm lời vào bài hát** | Tìm lời của từng bài hát | Bật |
@@ -377,7 +380,7 @@ Vì ứng dụng chưa được ký và chưa nhiều người tải. Bạn có 
 <details>
 <summary>Có phiên bản cho Android, iPhone hay Linux không?</summary>
 
-Với Linux thì có: hiện có [bản thử nghiệm (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta). Với Android và iPhone thì không.
+Với Linux thì có: hiện có [bản thử nghiệm (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta). Với Android và iPhone thì không.
 
 </details>
 

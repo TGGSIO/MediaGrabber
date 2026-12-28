@@ -8,6 +8,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/zh/button-windows.svg" height="46" alt="下载 Windows 版"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/zh/button-mac.svg" height="46" alt="下载 Mac 版"></a>
+  &nbsp;
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/zh/button-linux.svg" height="46" alt="下载 Linux 版"></a>
 </p>
 
 <p align="center">
@@ -76,7 +78,7 @@ MediaGrabber 是一款桌面应用，可以把视频和音乐保存到你的电�
 | 片段 | 保留视频的一段或几段，可以拖动选择，也可以按章节或时间选择 |
 | 直播 | 录制直播，随时停止 |
 | 声音语言 | 选择配音版或原版 |
-| 字幕 | 法语和英语，保存在视频旁边 |
+| 字幕 | 使用你选择的语言，保存在视频旁边 |
 | 歌词 | 写入 MP3，并保存为同步歌词文件 |
 | 赞助内容 | 如果你愿意，可从 YouTube 视频中剪掉 |
 
@@ -109,9 +111,9 @@ Netflix、Disney+、Prime Video 等受保护的服务不支持，以后也不会
 
 | 电脑 | 文件 | 系统要求 |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.4.exe` | Windows 10 或 11 |
-| Apple 芯片的 Mac（M1 或更新） | `MediaGrabber_v2.6.4_Mac_Apple.dmg` | macOS 13 或更新版本 |
-| Intel 处理器的 Mac | `MediaGrabber_v2.6.4_Mac_Intel.dmg` | macOS 12 或更新版本 |
+| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 或 11 |
+| Apple 芯片的 Mac（M1 或更新） | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 或更新版本 |
+| Intel 处理器的 Mac | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 或更新版本 |
 
 所有文件都在[发布页面](https://github.com/TGGSIO/MediaGrabber/releases/latest)。
 
@@ -139,11 +141,11 @@ Netflix、Disney+、Prime Video 等受保护的服务不支持，以后也不会
 每个文件的 SHA-256 指纹都在它的发布页面上。要与你的文件比较：
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.4.exe
+Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 ```
 
 ### 更新
@@ -289,7 +291,8 @@ Spotify 需要一个免费密钥。只需创建一次，2 分钟即可：
 |---|---|---|
 | **主题**, **颜色** | 浅色或深色；蓝色、绿色或深蓝色 | 深色，蓝色 |
 | **语言** | 应用的语言 | 与安装程序相同 |
-| **字幕** | 法语和英语字幕，仅官方字幕或也包括自动字幕 | 无 |
+| **字幕** | 仅官方字幕，或也包括自动字幕 | 无 |
+| **字幕语言** | 25 种语言。开启字幕后显示 | 应用的语言 |
 | **最高速度** | 限制下载速度，从 1 到 20 MB/s | 不限速 |
 | **播放列表：只下载新增** | 跳过你已经有的曲目 | 开 |
 | **为音乐添加歌词** | 查找每首歌的歌词 | 开 |
@@ -377,7 +380,7 @@ MediaGrabber 不收集任何信息：没有账号，没有统计，没有广告�
 <details>
 <summary>有 Android、iPhone 或 Linux 版本吗？</summary>
 
-Linux 有：提供[测试版（beta）](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta)。Android 和 iPhone 没有。
+Linux 有：提供[测试版（beta）](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta)。Android 和 iPhone 没有。
 
 </details>
 
