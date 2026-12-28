@@ -191,7 +191,7 @@ e.off_set(True); events.clear(); get(B + "film.mp4"); wait(lambda: ("off", 1) in
 e.off_set(True); get(B + "film.mp4") if False else e.queue_start(); e.set_format("fmt_mp4_best"); e.add(B + "autre.mp4"); e.cancel(); wait(); time.sleep(1.8); check("arrêté par l'utilisateur : pas d'extinction", host.off == 1 and e._off_after is False, host.off)
 
 # ── Écouter, thème ──
-r = e.listen(B + "fort.mp3"); check("dix secondes de son", r["ok"] and r["sound"].startswith("data:audio/ogg;base64,"), str(r)[:200]); r = e.listen(B + "rien.mp3"); check("lien mort : message", r["ok"] is False and r["text"] == e.t("listen_fail"), r)
+r = e.listen(B + "fort.mp3"); check("dix secondes de son", r["ok"] and r["sound"].startswith("data:audio/mpeg;base64,"), str(r)[:200]); r = e.listen(B + "rien.mp3"); check("lien mort : message", r["ok"] is False and r["text"] == e.t("listen_fail"), r)
 e.set_option("appearance", "auto"); s = e.settings(); host.dark = False; s2 = e.settings(); check("thème automatique : suit le système", s["appearance"] == "auto" and s["dark"] is True and s2["dark"] is False)
 check("thèmes fixes", e.set_option("appearance", "dark")["dark"] is True and e.set_option("appearance", "light")["dark"] is False)
 

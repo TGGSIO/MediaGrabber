@@ -81,10 +81,6 @@ def subtitles_of(info, lang, auto):
     return None
 
 
-# Le son à écouter : le moteur d'affichage de Linux ne lit pas le MP3
-HEARD = ("audio/ogg", "-c:a", "libopus", "-b:a", "128k", "-f", "ogg")
-
-
 class ExploreMixin:
 
     def _init_explore(self):
@@ -144,10 +140,10 @@ class ExploreMixin:
                 headers = "".join(f"{k}: {v}\r\n" for k, v in (info.get("http_headers") or {}).items())
                 r = subprocess.run([FFMPEG_EXE, "-v", "error", "-nostdin", *(["-headers", headers] if headers else []),
                                     "-ss", str(int(min((info.get("duration") or 0) * .3, 60))), "-i", info["url"], "-t", "10", "-vn", "-ac", "2",
-                                    *HEARD[1:], "pipe:1"], capture_output=True, timeout=30, **NO_WINDOW)
+                                    "-b:a", "128k", "-f", "mp3", "pipe:1"], capture_output=True, timeout=30, **NO_WINDOW)
                 if len(r.stdout) < 4000: raise OSError(r.stderr.decode("utf-8", "replace")[-300:] or "aucun son")
                 if len(self._heard) >= 12: del self._heard[next(iter(self._heard))]
-                self._heard[url] = data_uri(r.stdout, HEARD[0])
+                self._heard[url] = data_uri(r.stdout, "audio/mpeg")
         except Exception as e:
             log.info("Écoute impossible : %s", str(e).splitlines()[-1] if str(e) else e)
             return {"ok": False, "text": self.t("listen_fail")}
