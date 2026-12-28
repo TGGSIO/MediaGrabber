@@ -72,12 +72,13 @@ def drive(host):
         ask(w.native.showMinimized); time.sleep(.6); hidden = ask(w.native.isMinimized); instance.ask_front()
         check("rouverte : la fenêtre réduite revient", hidden and until(lambda: not ask(w.native.isMinimized)), hidden)
         # Écouter : un vrai son, joué dans la page
-        mp3 = os.path.join(SANDBOX, "son.mp3"); subprocess.run([paths.FFMPEG_EXE, "-v", "error", "-y", "-f", "lavfi", "-i", "sine=440:d=2", "-af", "volume=-50dB", mp3])
-        with open(mp3, "rb") as f: data = base64.b64encode(f.read()).decode()
+        from mediagrabber_app.engine.explore import HEARD
+        sound = subprocess.run([paths.FFMPEG_EXE, "-v", "error", "-f", "lavfi", "-i", "sine=440:d=2", "-af", "volume=-50dB", *HEARD[1:], "pipe:1"], capture_output=True).stdout
+        data = f"data:{HEARD[0]};base64," + base64.b64encode(sound).decode()
         song = "https://www.youtube.com/watch?v=test0000002"
         e._info_cache[utils.cache_key(song)] = {"title": "Chanson d'essai", "author": "Auteur", "duration": 200, "film": None, "langs": [], "q": None}
-        e.listen = lambda url: (time.sleep(1), {"ok": True, "sound": "data:audio/mpeg;base64," + data})[1]
-        js("window.played = 0; const P = HTMLMediaElement.prototype, real = P.play; P.play = function () { this.addEventListener('ended', () => { if (this.src.startsWith('data:audio/mpeg')) window.played = this.currentTime; }); return real.call(this); }")
+        e.listen = lambda url: (time.sleep(1), {"ok": True, "sound": data})[1]
+        js("window.played = 0; const P = HTMLMediaElement.prototype, real = P.play; P.play = function () { this.addEventListener('ended', () => { if (this.src.startsWith('data:audio/ogg')) window.played = this.currentTime; }); return real.call(this); }")
         js(f"pages.dl.open({song!r})"); check("bouton pour écouter", wait("!document.querySelector('#r-hear').hidden")); js("document.querySelector('#r-hear').click()")
         check("le son est joué jusqu'au bout", wait("window.played > 1.5", 12), js("return [window.played, document.querySelector('#pill').textContent, document.querySelector('#r-hear').className]")); shot("6-ecouter")
         js("document.querySelector('#clear').click()")
