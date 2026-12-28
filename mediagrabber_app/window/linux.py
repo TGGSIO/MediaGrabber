@@ -101,9 +101,13 @@ class LinuxHost(PageHost):
         w = self.window.native
         self.desk.ask(lambda: w.showNormal() if w.isMaximized() else w.showMaximized()); return True
 
-    def win_theme(self, dark):
+    def system_dark(self):
+        return self.desk.ask(lambda: QGuiApplication.styleHints().colorScheme() == Qt.ColorScheme.Dark, False)
+
+    def win_theme(self, dark, auto=False):
         def work():
-            QGuiApplication.styleHints().setColorScheme(Qt.ColorScheme.Dark if dark else Qt.ColorScheme.Light)
+            # Automatique : aucun choix imposé, sinon la page ne verrait plus le thème du bureau changer
+            QGuiApplication.styleHints().setColorScheme(Qt.ColorScheme.Unknown if auto else Qt.ColorScheme.Dark if dark else Qt.ColorScheme.Light)
             self.window.native.webview.page().setBackgroundColor(QColor(BACKGROUND["dark" if dark else "light"]))
         self.desk.ask(work); return True
 
@@ -134,7 +138,7 @@ class LinuxHost(PageHost):
     def run_ready(self, extra=None):
         """Dans un fil à part, une fois la page chargée."""
         self._ready.wait(8)
-        self.win_theme(self.engine.settings()["appearance"] == "dark")
+        s = self.engine.settings(); self.win_theme(s["dark"], s["appearance"] == "auto")
         self.window.show()
         self.engine.start()
         if extra: extra(self)
@@ -154,7 +158,7 @@ def run(extra=None):
     import webview
     strict.prepare()
     host = LinuxHost(); engine = Engine(host); host.engine = engine
-    theme = engine.settings()["appearance"]
+    theme = "dark" if engine.settings()["dark"] else "light"
     host.window = webview.create_window(
         APP_NAME, page_url(theme, "linux"), js_api=Api(engine, host), width=SIZE[0], height=SIZE[1], min_size=MIN_SIZE,
         background_color=BACKGROUND[theme], hidden=True, text_select=True, localization=_TITLES if engine._lang == "FR" else None)

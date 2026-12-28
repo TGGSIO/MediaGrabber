@@ -1,5 +1,5 @@
 """La vraie fenêtre, sur Linux : page, thème, presse-papier, dépôt, fermeture. Avec un argument : dossier des captures. Demande xclip."""
-import json, os, subprocess, sys, tempfile, threading, time
+import base64, json, os, subprocess, sys, tempfile, threading, time
 SANDBOX = tempfile.mkdtemp(prefix="mg_linux_"); os.environ["MEDIAGRABBER_HOME"] = SANDBOX
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, PROJECT); os.chdir(PROJECT)
 SHOTS = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else SANDBOX; os.makedirs(SHOTS, exist_ok=True)
@@ -71,6 +71,23 @@ def drive(host):
         check("une seule fenêtre", instance.acquire() is None and instance.running())
         ask(w.native.showMinimized); time.sleep(.6); hidden = ask(w.native.isMinimized); instance.ask_front()
         check("rouverte : la fenêtre réduite revient", hidden and until(lambda: not ask(w.native.isMinimized)), hidden)
+        # Écouter : un vrai son, joué dans la page
+        mp3 = os.path.join(SANDBOX, "son.mp3"); subprocess.run([paths.FFMPEG_EXE, "-v", "error", "-y", "-f", "lavfi", "-i", "sine=440:d=2", "-af", "volume=-50dB", mp3])
+        with open(mp3, "rb") as f: data = base64.b64encode(f.read()).decode()
+        song = "https://www.youtube.com/watch?v=test0000002"
+        e._info_cache[utils.cache_key(song)] = {"title": "Chanson d'essai", "author": "Auteur", "duration": 200, "film": None, "langs": [], "q": None}
+        e.listen = lambda url: (time.sleep(1), {"ok": True, "sound": "data:audio/mpeg;base64," + data})[1]
+        js("window.played = 0; const P = HTMLMediaElement.prototype, real = P.play; P.play = function () { this.addEventListener('ended', () => { if (this.src.startsWith('data:audio/mpeg')) window.played = this.currentTime; }); return real.call(this); }")
+        js(f"pages.dl.open({song!r})"); check("bouton pour écouter", wait("!document.querySelector('#r-hear').hidden")); js("document.querySelector('#r-hear').click()")
+        check("le son est joué jusqu'au bout", wait("window.played > 1.5", 12), js("return [window.played, document.querySelector('#pill').textContent, document.querySelector('#r-hear').className]")); shot("6-ecouter")
+        js("document.querySelector('#clear').click()")
+        # Thème automatique : celui du système, sans rien lui imposer
+        js("go('set')"); wait("document.querySelector('#g-look')"); js("document.querySelectorAll('#g-look .seg button')[2].click()"); time.sleep(1); want = "dark" if host.system_dark() else "light"
+        check("thème automatique", e.settings()["appearance"] == "auto" and wait(f"document.documentElement.dataset.theme==={want!r}"), (want, js("return document.documentElement.dataset.theme")))
+        js("document.querySelectorAll('#g-look .seg button')[1].click()"); check("retour au sombre choisi", wait("document.documentElement.dataset.theme==='dark'") and until(lambda: back() == BACKGROUND["dark"]))
+        # Veille : le programme qui la retient tourne, puis s'arrête
+        from mediagrabber_app.window import power
+        host.awake(True); time.sleep(.5); on = power._guard is not None; host.awake(False); check("veille : retenue, puis rendue", power._guard is None, on); print("systemd-inhibit lancé :", on, flush=True)
         # Fichier lâché sur la fenêtre : Qt note le chemin, la page prévient
         wav = os.path.join(SANDBOX, "Été 100% #1.wav"); subprocess.run([paths.FFMPEG_EXE, "-v", "error", "-f", "lavfi", "-i", "sine=d=1", wav])
         mime = QMimeData(); mime.setUrls([QUrl.fromLocalFile(wav)]); host.note_drop(mime); check("chemin du fichier exact", host._dropped == [wav], host._dropped)

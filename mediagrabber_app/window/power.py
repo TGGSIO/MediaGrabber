@@ -4,7 +4,7 @@ import subprocess
 import sys
 
 from ..logs import log
-from ..paths import NO_WINDOW
+from ..paths import NO_WINDOW, outside_env
 
 _guard = None       # Mac et Linux : le programme qui empêche la veille tant qu'il tourne
 
@@ -20,7 +20,7 @@ def awake(yes):
         cmd = (["caffeinate", "-i", "-w", str(os.getpid())] if sys.platform == "darwin" else
                ["systemd-inhibit", "--what=idle:sleep", "--who=MediaGrabber", "--why=Download",
                 "tail", f"--pid={os.getpid()}", "-f", "/dev/null"])        # s'arrête aussi si l'application disparaît
-        try: _guard = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try: _guard = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=outside_env())
         except OSError: log.warning("Veille : %s indisponible", cmd[0])
     elif not yes and _guard:
         _guard.terminate(); _guard.wait(); _guard = None
@@ -37,4 +37,4 @@ def shutdown():
     cmd = {"win32": ["shutdown", "/s", "/t", "0"], "darwin": ["osascript", "-e", 'tell application "System Events" to shut down']}.get(
         sys.platform, ["systemctl", "poweroff"])
     log.info("Extinction de l'ordinateur demandée")
-    subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **NO_WINDOW)
+    subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=outside_env(), **NO_WINDOW)
