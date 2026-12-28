@@ -1,5 +1,6 @@
 pywebview>=6.2
 yt-dlp
+curl_cffi==0.15.0
 pillow>=10
 plyer>=2.1
 mutagen>=1.47
