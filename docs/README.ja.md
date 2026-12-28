@@ -377,7 +377,7 @@ Spotify のキーはこのフォルダに保存され、Spotify にのみ使わ�
 <details>
 <summary>Android、iPhone、Linux 版はありますか？</summary>
 
-いいえ。MediaGrabber は Windows と Mac のみです。
+Linux 版はあります。[テスト版（ベータ）](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta)を利用できます。Android 版と iPhone 版はありません。
 
 </details>
 

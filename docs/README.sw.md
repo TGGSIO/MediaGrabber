@@ -377,7 +377,7 @@ Kwa sababu programu haijatiwa sahihi na ni watu wachache walioipakua hadi sasa. 
 <details>
 <summary>Kuna toleo la Android, iPhone au Linux?</summary>
 
-Hapana. MediaGrabber ipo kwa Windows na Mac tu.
+Kwa Linux, ndiyo: kuna [toleo la majaribio (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta). Kwa Android na iPhone, hapana.
 
 </details>
 

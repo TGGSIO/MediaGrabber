@@ -387,7 +387,7 @@ shasum -a 256 MediaGrabber_v2.6.4_Mac_Apple.dmg
 <details>
 <summary>کیا Android، iPhone یا Linux کے لیے نسخہ ہے؟</summary>
 
-نہیں۔ MediaGrabber صرف Windows اور Mac کے لیے ہے۔
+Linux کے لیے ہاں: ایک [آزمائشی نسخہ (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta) دستیاب ہے۔ Android اور iPhone کے لیے نہیں۔
 
 </details>
 

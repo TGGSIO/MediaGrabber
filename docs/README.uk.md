@@ -377,7 +377,7 @@ MediaGrabber нічого не збирає: ні облікового запи�
 <details>
 <summary>Чи є версія для Android, iPhone або Linux?</summary>
 
-Ні. MediaGrabber є лише для Windows і Mac.
+Для Linux — так: доступна [тестова версія (бета)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta). Для Android та iPhone — ні.
 
 </details>
 

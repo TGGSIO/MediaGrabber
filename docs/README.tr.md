@@ -377,7 +377,7 @@ Uygulama bir araçtır. Önemli olan ne indirdiğinizdir: kendi videolarınız, 
 <details>
 <summary>Android, iPhone veya Linux sürümü var mı?</summary>
 
-Hayır. MediaGrabber yalnızca Windows ve Mac için vardır.
+Linux için evet: bir [deneme sürümü (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta) var. Android ve iPhone için yok.
 
 </details>
 

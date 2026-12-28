@@ -377,7 +377,7 @@ MediaGrabber ไม่เก็บข้อมูลใด ๆ ไม่มี�
 <details>
 <summary>มีเวอร์ชันสำหรับ Android, iPhone หรือ Linux ไหม</summary>
 
-ไม่มี MediaGrabber มีเฉพาะ Windows และ Mac
+สำหรับ Linux มี [เวอร์ชันทดสอบ (เบต้า)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta) ให้ใช้ ส่วน Android และ iPhone ไม่มี
 
 </details>
 

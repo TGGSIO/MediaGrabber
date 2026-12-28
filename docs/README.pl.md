@@ -377,7 +377,7 @@ Bo aplikacja nie jest podpisana i na razie pobrało ją niewiele osób. Możesz 
 <details>
 <summary>Czy jest wersja na Androida, iPhone'a lub Linuksa?</summary>
 
-Nie. MediaGrabber istnieje tylko dla Windows i Maca.
+Na Linuksa tak: dostępna jest [wersja testowa (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta). Na Androida i iPhone'a nie.
 
 </details>
 

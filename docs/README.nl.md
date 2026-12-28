@@ -377,7 +377,7 @@ Omdat de app niet ondertekend is en nog weinig mensen hem hebben gedownload. Je 
 <details>
 <summary>Is er een versie voor Android, iPhone of Linux?</summary>
 
-Nee. MediaGrabber bestaat alleen voor Windows en Mac.
+Voor Linux wel: er is een [testversie (bèta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta). Voor Android en iPhone niet.
 
 </details>
 

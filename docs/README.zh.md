@@ -377,7 +377,7 @@ MediaGrabber 不收集任何信息：没有账号，没有统计，没有广告�
 <details>
 <summary>有 Android、iPhone 或 Linux 版本吗？</summary>
 
-没有。MediaGrabber 只有 Windows 版和 Mac 版。
+Linux 有：提供[测试版（beta）](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta)。Android 和 iPhone 没有。
 
 </details>
 

@@ -377,7 +377,7 @@ MediaGrabber कुछ भी इकट्ठा नहीं करता: न 
 <details>
 <summary>क्या Android, iPhone या Linux के लिए संस्करण है?</summary>
 
-नहीं। MediaGrabber सिर्फ़ Windows और Mac के लिए है।
+Linux के लिए हाँ: एक [परीक्षण संस्करण (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta) उपलब्ध है। Android और iPhone के लिए नहीं।
 
 </details>
 

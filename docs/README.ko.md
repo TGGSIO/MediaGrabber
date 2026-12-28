@@ -377,7 +377,7 @@ Spotify 키는 이 폴더에 보관되며 Spotify에만 사용됩니다. Windows
 <details>
 <summary>Android, iPhone, Linux 버전이 있나요?</summary>
 
-아니요. MediaGrabber는 Windows와 Mac용만 있습니다.
+Linux용은 있습니다. [테스트 버전(베타)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta)을 사용할 수 있습니다. Android와 iPhone용은 없습니다.
 
 </details>
 

@@ -377,7 +377,7 @@ Dahil hindi naka-sign ang app at kaunti pa lang ang nag-download nito. Puwede mo
 <details>
 <summary>May bersyon ba para sa Android, iPhone o Linux?</summary>
 
-Wala. Para sa Windows at Mac lang ang MediaGrabber.
+Para sa Linux, mayroon: may [bersyong pansubok (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta). Para sa Android at iPhone, wala.
 
 </details>
 

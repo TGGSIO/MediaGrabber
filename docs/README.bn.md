@@ -377,7 +377,7 @@ MediaGrabber কিছুই সংগ্রহ করে না: অ্যা�
 <details>
 <summary>Android, iPhone বা Linux-এর সংস্করণ আছে?</summary>
 
-না। MediaGrabber শুধু Windows ও Mac-এর জন্য।
+Linux-এর জন্য হ্যাঁ: একটি [পরীক্ষামূলক সংস্করণ (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta) আছে। Android ও iPhone-এর জন্য নেই।
 
 </details>
 

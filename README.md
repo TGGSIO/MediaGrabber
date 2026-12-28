@@ -378,7 +378,7 @@ Because the app is not signed and few people have downloaded it yet. You can rea
 <details>
 <summary>Is there a version for Android, iPhone or Linux?</summary>
 
-No. MediaGrabber exists for Windows and Mac only.
+For Linux, yes: a [test version (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.4-linux-beta) is available. For Android and iPhone, no.
 
 </details>
 
