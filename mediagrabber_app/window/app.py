@@ -56,7 +56,14 @@ class WindowHost(PageHost):
     def win_min(self): frame.minimize(self._hwnd); return True
     def win_max(self): frame.toggle_max(self._hwnd); return True
 
-    def win_theme(self, dark): frame.set_dark(self._hwnd, dark); return True
+    def system_dark(self):
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize") as k:
+                return not winreg.QueryValueEx(k, "AppsUseLightTheme")[0]
+        except OSError:
+            return False        # Windows est clair tant que rien n'est écrit
+
+    def win_theme(self, dark, auto=False): frame.set_dark(self._hwnd, dark); return True
 
     # ── Vie de la fenêtre ────────────────────────────────────────────────────
 
@@ -74,7 +81,7 @@ class WindowHost(PageHost):
         from System import Action
         self._ready.wait(8)
         self.window.native.Invoke(Action(lambda: frame.install(self._hwnd)))
-        self.win_theme(self.engine.settings()["appearance"] == "dark")
+        self.win_theme(self.engine.settings()["dark"])
         self.window.show()
         self._taskbar = Taskbar(self._hwnd)
         self._accept_drops()
@@ -113,7 +120,7 @@ def run(extra=None):
     import webview
     _allow_drag_zones()
     host = WindowHost(); engine = Engine(host); host.engine = engine
-    theme = engine.settings()["appearance"]
+    theme = "dark" if engine.settings()["dark"] else "light"
     host.window = webview.create_window(
         APP_NAME, page_url(theme), js_api=Api(engine, host), width=SIZE[0], height=SIZE[1], min_size=MIN_SIZE,
         background_color=BACKGROUND[theme], hidden=True, text_select=True)

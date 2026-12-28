@@ -73,7 +73,7 @@ def scenario(host):
         side = js("const a=document.querySelector('aside').getBoundingClientRect(), c=document.querySelector('#ctl').getBoundingClientRect(); return [a.left, innerWidth-a.right, c.left, innerWidth-c.right]")
         want = "rtl" if code in ("AR", "FA", "UR") else "ltr"
         check(f"{code} : dans le bon sens", js("return document.documentElement.dir") == want and side[1 if want == "rtl" else 0] < 1 and side[2 if want == "rtl" else 3] < 1, side)
-        js("document.querySelector('#g-dl .pop').click()"); check(f"{code} : le menu reste dans la fenêtre", js("const r=document.querySelector('.menu').getBoundingClientRect(); return r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight")); js("document.body.click()")
+        js("document.querySelector('#g-video .pop').scrollIntoView({block:'center'})"); time.sleep(.2); js("document.querySelector('#g-video .pop').click()"); check(f"{code} : le menu reste dans la fenêtre", js("const r=document.querySelector('.menu').getBoundingClientRect(); return r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight")); js("document.body.click()")
     check("aucune erreur dans la page", js("return reported") == 0)
 
 

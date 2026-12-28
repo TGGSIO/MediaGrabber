@@ -2,14 +2,14 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">Tải video và nhạc từ YouTube, Spotify, TikTok, Twitch và hơn 1.000 trang web khác.<br>Ứng dụng miễn phí cho Windows và Mac. Không quảng cáo, không cần tài khoản.</p>
+<p align="center">Tải video và nhạc từ YouTube, Spotify, TikTok, Twitch và hơn 1.000 trang web khác.<br>Ứng dụng miễn phí cho Windows, Mac và Linux (beta). Không quảng cáo, không cần tài khoản.</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/vi/button-windows.svg" height="46" alt="Tải cho Windows"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/vi/button-mac.svg" height="46" alt="Tải cho Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/vi/button-linux.svg" height="46" alt="Tải cho Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/vi/button-linux.svg" height="46" alt="Tải cho Linux"></a>
 </p>
 
 <p align="center">
@@ -56,14 +56,14 @@ MediaGrabber là ứng dụng máy tính giúp lưu video và nhạc về máy c
 - **Riêng tư**: không thu thập gì. Lịch sử và cài đặt nằm trên máy của bạn.
 - **25 ngôn ngữ**: từ tiếng Việt và tiếng Anh đến tiếng Ả Rập, Hindi, Trung và Nhật. Danh sách đầy đủ ở đầu trang này.
 
-### Mới trong phiên bản 2.6
+### Mới trong phiên bản 2.7
 
-- MediaGrabber nay chạy trên **Mac**, với chip Apple hoặc bộ xử lý Intel.
-- **Tiện ích trình duyệt** gửi video đến ứng dụng chỉ với một cú nhấp.
-- Có thể **tạm dừng và tiếp tục** tải, kể cả sau khi đóng ứng dụng.
-- Bạn có thể chọn **ngôn ngữ âm thanh** khi video có nhiều ngôn ngữ.
-- Có thể ghi lại **buổi phát trực tiếp**.
-- Ứng dụng có **25 ngôn ngữ**.
+- **Phụ đề** giờ nằm trong video, ngoài tệp bên cạnh.
+- Bạn có thể **nghe thử 10 giây** trước khi tải.
+- **Hình thu nhỏ** của video hiện trong thư mục của bạn.
+- Ứng dụng **báo trước khi bắt đầu** nếu ổ đĩa không đủ chỗ.
+- Máy tính của bạn có thể **tắt** khi mọi thứ xong.
+- **Tùy chọn mới** trong Cài đặt: Phát được mọi nơi, Cùng âm lượng cho mọi bài hát, Giữ các chương, Sửa thông tin bài hát, Ngăn chế độ ngủ, và nền sáng hoặc tối theo máy tính của bạn.
 
 Danh sách thay đổi của từng phiên bản ở [trang phát hành](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -78,7 +78,7 @@ Danh sách thay đổi của từng phiên bản ở [trang phát hành](https:/
 | Đoạn cắt | Giữ một hay nhiều phần của video, chọn bằng cách kéo, theo chương hoặc theo thời gian |
 | Phát trực tiếp | Ghi lại và dừng bất cứ lúc nào |
 | Ngôn ngữ âm thanh | Chọn bản lồng tiếng hoặc bản gốc |
-| Phụ đề | Bằng ngôn ngữ bạn chọn, lưu cạnh video |
+| Phụ đề | Bằng ngôn ngữ bạn chọn, trong video và trong một tệp bên cạnh |
 | Lời bài hát | Thêm vào MP3 và lưu trong tệp đồng bộ |
 | Đoạn được tài trợ | Cắt khỏi video YouTube nếu bạn muốn |
 
@@ -89,7 +89,7 @@ Danh sách thay đổi của từng phiên bản ở [trang phát hành](https:/
 | Chuyển đổi | Nhận 11 loại tệp, 9 định dạng đầu ra, cả thư mục cùng lúc |
 | Điện thoại | Gửi tệp sang điện thoại bằng mã QR |
 | Tiện ích trình duyệt | Một nút trên video trong Chrome, Edge và Brave |
-| Giao diện | Sáng hoặc tối, ba màu |
+| Giao diện | Sáng, tối hoặc tự động, ba màu |
 
 ## Các trang được hỗ trợ
 
@@ -111,9 +111,9 @@ Các dịch vụ có bảo vệ như Netflix, Disney+ hay Prime Video không ho�
 
 | Máy tính | Tệp | Bạn cần |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 hoặc 11 |
-| Mac có chip Apple (M1 trở lên) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 trở lên |
-| Mac có bộ xử lý Intel | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 trở lên |
+| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 hoặc 11 |
+| Mac có chip Apple (M1 trở lên) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 trở lên |
+| Mac có bộ xử lý Intel | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 trở lên |
 
 Tất cả các tệp ở [trang phát hành](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -141,11 +141,11 @@ Tất cả các tệp ở [trang phát hành](https://github.com/TGGSIO/MediaGra
 Mã SHA-256 của mỗi tệp có trên trang phát hành. Để so sánh với tệp của bạn:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
 ```
 
 ### Cập nhật
@@ -203,6 +203,8 @@ Nút tạm dừng ngừng tải mà không mất phần đã nhận. Hàng chờ
 
 Đoạn cắt và buổi phát trực tiếp không thể tạm dừng.
 
+Trong khi tải, bạn có thể bật **Tắt máy tính khi xong**. Sau đó bạn có một phút để đổi ý. Ứng dụng không bao giờ nhớ lựa chọn này.
+
 <p align="center"><img src="images/vi/queue.webp" width="760" alt="Hàng chờ tải, ở chế độ tối"></p>
 
 ### Phát trực tiếp và ngôn ngữ âm thanh
@@ -214,7 +216,7 @@ Nút tạm dừng ngừng tải mà không mất phần đã nhận. Hàng chờ
 
 Ở **Chuyển đổi**, thả tệp hoặc cả thư mục, chọn định dạng rồi nhấp **Chuyển đổi**. Tệp gốc của bạn không bị thay đổi.
 
-Nếu trong thư mục đích đã có tệp trùng tên với kết quả, tệp đó sẽ bị thay thế. Các tệp trong danh sách của bạn không bao giờ bị ghi đè.
+Nếu trong thư mục đích đã có tệp trùng tên, tệp đó được giữ lại: tệp mới có thêm số, ví dụ “tiêu đề (2)”. Các tệp của bạn không bao giờ bị ghi đè.
 
 <p align="center"><img src="images/vi/convert.webp" width="760" alt="Thẻ Chuyển đổi với bốn tệp"></p>
 
@@ -289,15 +291,20 @@ Không phải thiết lập gì: dán liên kết bài hát, album hoặc danh s
 
 | Mục | Tác dụng | Ban đầu |
 |---|---|---|
-| **Nền**, **Màu** | Sáng hoặc tối, xanh dương, xanh lá hoặc xanh đậm | Tối, xanh dương |
+| **Nền**, **Màu** | Sáng, tối hoặc giống máy tính của bạn; xanh dương, xanh lá hoặc xanh đậm | Tối, xanh dương |
 | **Ngôn ngữ** | Ngôn ngữ của ứng dụng | Theo trình cài đặt |
-| **Phụ đề** | Chỉ bản chính thức hoặc cả bản tự động | Không có |
-| **Ngôn ngữ phụ đề** | 25 ngôn ngữ. Hiện khi bật phụ đề | Ngôn ngữ của ứng dụng |
 | **Tốc độ tối đa** | Giới hạn tốc độ tải, từ 1 đến 20 MB/s | Không giới hạn |
 | **Danh sách phát: chỉ lấy bài mới** | Bỏ qua những bài bạn đã có | Bật |
-| **Thêm lời vào bài hát** | Tìm lời của từng bài hát | Bật |
 | **Gợi ý liên kết vừa sao chép** | Đề nghị tải ngay khi bạn sao chép liên kết | Bật (Mac: tắt) |
+| **Ngăn chế độ ngủ** | Máy tính không ngủ trong khi tải. Màn hình vẫn có thể tắt | Tắt |
+| **Phát được mọi nơi** | Cho iPhone, TV và thiết bị cũ. Thường tối đa 1080p | Tắt |
+| **Phụ đề** | Chỉ bản chính thức hoặc cả bản tự động | Không có |
+| **Ngôn ngữ phụ đề** | 25 ngôn ngữ. Hiện khi bật phụ đề | Ngôn ngữ của ứng dụng |
+| **Giữ các chương** | Để chuyển giữa các phần của video, nếu video có chương | Tắt |
 | **Cắt bỏ đoạn tài trợ** | Bỏ các đoạn được tài trợ đã báo trên SponsorBlock | Tắt |
+| **Thêm lời vào bài hát** | Tìm lời của từng bài hát | Bật |
+| **Cùng âm lượng cho mọi bài hát** | Bài quá to được giảm xuống, bài quá nhỏ được tăng lên | Tắt |
+| **Sửa thông tin bài hát** | Khi xong, một nút cho phép đổi tên bài, nghệ sĩ và ảnh bìa | Tắt |
 | **Dùng đăng nhập của trình duyệt** | Dùng tài khoản đã đăng nhập cho các video cần đến | Không có |
 | **Số bài tải cùng lúc** | Số bài Deezer tải cùng lúc, từ 1 đến 10 | 3 |
 | **Tự động kiểm tra** | Tìm phiên bản mới của ứng dụng và yt-dlp | Bật |
@@ -324,7 +331,7 @@ Không phải thiết lập gì: dán liên kết bài hát, album hoặc danh s
 | YouTube yêu cầu đăng nhập, hoặc nghĩ bạn là bot | Ở **Cài đặt**, **YouTube**, bật **Dùng đăng nhập của trình duyệt** và chọn trình duyệt bạn đã đăng nhập. Firefox đáng tin cậy nhất |
 | Không đọc được đăng nhập của trình duyệt | Đóng hẳn trình duyệt, hoặc chọn Firefox hay tệp cookies.txt |
 | Tải bị lỗi | Thử lại. Sau đó ở **Cài đặt**, **Cập nhật**, nhấp **Kiểm tra ngay** và khởi động lại ứng dụng |
-| Video không phát được hoặc không có tiếng | Trình phát của bạn không biết định dạng này. Mở bằng [VLC](https://www.videolan.org), hoặc chuyển sang MP4 trong ứng dụng |
+| Video không phát được hoặc không có tiếng | Trình phát của bạn không biết định dạng này. Mở bằng [VLC](https://www.videolan.org), hoặc chuyển sang MP4 trong ứng dụng. Với các video sau, hãy bật **Phát được mọi nơi** trong Cài đặt |
 | Liên kết Spotify không hoạt động | Kiểm tra khóa ở **Cài đặt**, **Spotify** |
 | Nút của tiện ích không xuất hiện | Tải lại trang. Rồi kiểm tra nút đã bật chưa bằng cách nhấp biểu tượng MediaGrabber trong trình duyệt |
 | Tiện ích báo ứng dụng không trả lời | Mở ứng dụng, vào **Cài đặt**, **Tiện ích trình duyệt**, và nhấp **Cài đặt** lần nữa |
@@ -380,7 +387,7 @@ Vì ứng dụng chưa được ký và chưa nhiều người tải. Bạn có 
 <details>
 <summary>Có phiên bản cho Android, iPhone hay Linux không?</summary>
 
-Với Linux thì có: hiện có [bản thử nghiệm (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta). Với Android và iPhone thì không.
+Với Linux thì có: hiện có [bản thử nghiệm (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Với Android và iPhone thì không.
 
 </details>
 

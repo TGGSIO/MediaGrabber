@@ -1,5 +1,32 @@
 "use strict";
-// Recherche par nom, et choix des titres d'une playlist.
+// Recherche par nom, écoute avant de télécharger, et choix des titres d'une playlist.
+
+/** Dix secondes de son. Un seul extrait à la fois ; le bouton arrête celui qu'il a lancé. */
+const hear = (() => {
+  // Le Mac refuse un son lancé longtemps après le clic : le lecteur démarre tout de suite, sur du silence
+  const SILENCE = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==", player = new Audio();
+  let sound = false, playing = null, ticket = 0;
+  const paint = () => document.querySelectorAll("[data-hear]").forEach(b => {
+    const mine = b.dataset.hear === playing, s = t(mine ? "listen_stop" : "listen");
+    b.classList.toggle("on", mine); b.classList.toggle("load", mine && !sound); b.setAttribute("aria-label", s); b.title = s;
+    b.querySelector("use").setAttribute("href", mine ? "#i-pause" : "#i-play");
+    const text = b.querySelector("span"); if (text) text.textContent = s;
+  });
+  function stop() { ticket++; player.pause(); sound = false; playing = null; paint(); }
+  player.onended = () => sound && stop();
+  async function play(url) {
+    if (playing === url) return stop();
+    stop(); const mine = ticket; playing = url; paint();
+    player.src = SILENCE; player.play().catch(() => {});
+    const r = await call("listen", url).catch(() => ({ok: false, text: t("listen_fail")}));
+    if (mine !== ticket) return;
+    if (!r.ok) { stop(); return note(r.text); }
+    sound = true; player.src = r.sound; paint();
+    player.play().catch(() => { if (mine === ticket) { stop(); note(t("listen_fail")); } });
+  }
+  document.addEventListener("click", e => { const b = e.target.closest?.("[data-hear]"); if (b) play(b.dataset.hear); });
+  return {paint, stop, get url() { return playing; }};
+})();
 
 const finder = (() => {
   const box = $("#found"), items = $("#f-items"), head = $("#f-title");
@@ -12,9 +39,11 @@ const finder = (() => {
     head.textContent = r.items ? (r.items.length ? "YouTube" : t("search_none")) : t("searching");
     items.hidden = !r.items?.length;
     box.classList.toggle("wait", !r.items);
-    items.replaceChildren(...(r.items || []).map(v => h("button", {class: "li res", onclick: () => pick(v.url)},
+    items.replaceChildren(...(r.items || []).map(v => h("div", {class: "hear"}, h("button", {class: "li res", onclick: () => pick(v.url)},
       picture(h("span", {class: "pic"}), r.pics?.[v.url], false),
-      h("span", {class: "b"}, h("span", null, h("span", {class: "n"}, v.title), h("span", {class: "d"}, [v.author, fmtLength(v.duration)].filter(Boolean).join(", ")))))));
+      h("span", {class: "b"}, h("span", null, h("span", {class: "n"}, v.title), h("span", {class: "d"}, [v.author, fmtLength(v.duration)].filter(Boolean).join(", "))))),
+      h("button", {class: "ic i20", "data-hear": v.url}, icon("i-play")))));
+    hear.paint();
   }
   return {
     onpick(f) { pick = f; },

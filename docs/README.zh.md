@@ -2,14 +2,14 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">从 YouTube、Spotify、TikTok、Twitch 以及 1000 多个其他网站下载视频和音乐。<br>适用于 Windows 和 Mac 的免费应用。没有广告，无需账号。</p>
+<p align="center">从 YouTube、Spotify、TikTok、Twitch 以及 1000 多个其他网站下载视频和音乐。<br>适用于 Windows、Mac 和 Linux（beta）的免费应用。没有广告，无需账号。</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/zh/button-windows.svg" height="46" alt="下载 Windows 版"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/zh/button-mac.svg" height="46" alt="下载 Mac 版"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/zh/button-linux.svg" height="46" alt="下载 Linux 版"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/zh/button-linux.svg" height="46" alt="下载 Linux 版"></a>
 </p>
 
 <p align="center">
@@ -56,14 +56,14 @@ MediaGrabber 是一款桌面应用，可以把视频和音乐保存到你的电�
 - **私密**：不收集任何信息。历史记录和设置都留在你的电脑上。
 - **25 种语言**：从中文、英语到阿拉伯语、印地语、西班牙语和日语。完整列表在本页顶部。
 
-### 2.6 版新内容
+### 2.7 版新内容
 
-- MediaGrabber 现在可以在 **Mac** 上运行，支持 Apple 芯片和 Intel 处理器。
-- **浏览器扩展**一键把视频发送到应用。
-- 下载可以**暂停和继续**，关闭应用后也行。
-- 视频有多种语言时，可以选择**声音语言**。
-- 可以录制**直播**。
-- 应用提供 **25 种语言**。
+- **字幕**现在除了旁边的文件，也放在视频里。
+- 下载前可以**试听 10 秒**。
+- 视频的**缩略图**会显示在文件夹里。
+- 如果磁盘空间不足，应用会**在开始前提醒你**。
+- 全部完成后，电脑可以**自动关机**。
+- 设置中的**新选项**：到处都能播放、所有歌曲音量一致、保留章节、更正歌曲信息、防止电脑睡眠，以及跟随电脑的浅色或深色主题。
 
 每个版本的更新内容见[发布页面](https://github.com/TGGSIO/MediaGrabber/releases/latest)。
 
@@ -78,7 +78,7 @@ MediaGrabber 是一款桌面应用，可以把视频和音乐保存到你的电�
 | 片段 | 保留视频的一段或几段，可以拖动选择，也可以按章节或时间选择 |
 | 直播 | 录制直播，随时停止 |
 | 声音语言 | 选择配音版或原版 |
-| 字幕 | 使用你选择的语言，保存在视频旁边 |
+| 字幕 | 使用你选择的语言，放在视频里，也放在旁边的文件里 |
 | 歌词 | 写入 MP3，并保存为同步歌词文件 |
 | 赞助内容 | 如果你愿意，可从 YouTube 视频中剪掉 |
 
@@ -89,7 +89,7 @@ MediaGrabber 是一款桌面应用，可以把视频和音乐保存到你的电�
 | 转换 | 支持 11 种文件类型、9 种输出格式，可一次处理整个文件夹 |
 | 手机 | 用二维码把文件发送到手机 |
 | 浏览器扩展 | 在 Chrome、Edge 和 Brave 的视频上显示一个按钮 |
-| 外观 | 浅色或深色，三种颜色 |
+| 外观 | 浅色、深色或自动，三种颜色 |
 
 ## 支持的网站
 
@@ -111,9 +111,9 @@ Netflix、Disney+、Prime Video 等受保护的服务不支持，以后也不会
 
 | 电脑 | 文件 | 系统要求 |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 或 11 |
-| Apple 芯片的 Mac（M1 或更新） | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 或更新版本 |
-| Intel 处理器的 Mac | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 或更新版本 |
+| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 或 11 |
+| Apple 芯片的 Mac（M1 或更新） | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 或更新版本 |
+| Intel 处理器的 Mac | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 或更新版本 |
 
 所有文件都在[发布页面](https://github.com/TGGSIO/MediaGrabber/releases/latest)。
 
@@ -141,11 +141,11 @@ Netflix、Disney+、Prime Video 等受保护的服务不支持，以后也不会
 每个文件的 SHA-256 指纹都在它的发布页面上。要与你的文件比较：
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
 ```
 
 ### 更新
@@ -203,6 +203,8 @@ shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 
 片段和直播不能暂停。
 
+下载时，可以打开“**完成后关闭电脑**”。之后你有一分钟时间改变主意。应用不会记住这个选择。
+
 <p align="center"><img src="images/zh/queue.webp" width="760" alt="深色模式下的下载队列"></p>
 
 ### 直播和声音语言
@@ -214,7 +216,7 @@ shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
 
 在 **转换** 中放入文件或整个文件夹，选择格式，然后点击 **转换**。原始文件不会改变。
 
-如果目标文件夹中已有与结果同名的文件，它会被替换。列表中的文件绝不会被覆盖。
+如果目标文件夹中已有同名文件，它会被保留：新文件会加上编号，例如“标题 (2)”。你的文件绝不会被覆盖。
 
 <p align="center"><img src="images/zh/convert.webp" width="760" alt="包含四个文件的“转换”标签页"></p>
 
@@ -289,15 +291,20 @@ Spotify 需要一个免费密钥。只需创建一次，2 分钟即可：
 
 | 设置项 | 作用 | 初始值 |
 |---|---|---|
-| **主题**, **颜色** | 浅色或深色；蓝色、绿色或深蓝色 | 深色，蓝色 |
+| **主题**, **颜色** | 浅色、深色或跟随电脑；蓝色、绿色或深蓝色 | 深色，蓝色 |
 | **语言** | 应用的语言 | 与安装程序相同 |
-| **字幕** | 仅官方字幕，或也包括自动字幕 | 无 |
-| **字幕语言** | 25 种语言。开启字幕后显示 | 应用的语言 |
 | **最高速度** | 限制下载速度，从 1 到 20 MB/s | 不限速 |
 | **播放列表：只下载新增** | 跳过你已经有的曲目 | 开 |
-| **为音乐添加歌词** | 查找每首歌的歌词 | 开 |
 | **复制链接后提示下载** | 复制链接后立即提示下载 | 开（Mac：关） |
+| **防止电脑睡眠** | 下载期间电脑保持唤醒，屏幕可以关闭 | 关 |
+| **到处都能播放** | 适用于 iPhone、电视和较旧的设备。通常最高 1080p | 关 |
+| **字幕** | 仅官方字幕，或也包括自动字幕 | 无 |
+| **字幕语言** | 25 种语言。开启字幕后显示 | 应用的语言 |
+| **保留章节** | 如果视频有章节，可在各部分之间跳转 | 关 |
 | **剪掉赞助内容** | 去掉 SponsorBlock 上标记的赞助内容 | 关 |
+| **为音乐添加歌词** | 查找每首歌的歌词 | 开 |
+| **所有歌曲音量一致** | 声音太大的歌曲会调低，太小的会调高 | 关 |
+| **更正歌曲信息** | 完成后，可通过按钮修改标题、歌手和封面 | 关 |
 | **使用浏览器的登录状态** | 对需要登录的视频使用你的登录状态 | 无 |
 | **同时下载的曲目数** | 同时下载的 Deezer 曲目数，从 1 到 10 | 3 |
 | **自动检查** | 查找应用和 yt-dlp 的新版本 | 开 |
@@ -324,7 +331,7 @@ Spotify 需要一个免费密钥。只需创建一次，2 分钟即可：
 | YouTube 要求登录，或认为你是机器人 | 在 **设置**，**YouTube** 中打开 **使用浏览器的登录状态**，选择你已登录的浏览器。Firefox 最可靠 |
 | 无法读取浏览器的登录状态 | 完全关闭浏览器，或选择 Firefox 或 cookies.txt 文件 |
 | 下载失败 | 再试一次。然后在 **设置**，**更新** 中点击 **立即检查**，并重启应用 |
-| 视频无法播放或没有声音 | 你的播放器不支持该格式。用 [VLC](https://www.videolan.org) 打开，或在应用中转换为 MP4 |
+| 视频无法播放或没有声音 | 你的播放器不支持该格式。用 [VLC](https://www.videolan.org) 打开，或在应用中转换为 MP4。以后的视频，请在设置中打开“**到处都能播放**” |
 | Spotify 链接不能用 | 在 **设置**，**Spotify** 中检查密钥 |
 | 扩展按钮没有出现 | 刷新页面。然后点击浏览器中的 MediaGrabber 图标，确认按钮已打开 |
 | 扩展提示应用没有响应 | 打开应用，进入 **设置**，**浏览器扩展**，再次点击 **安装** |
@@ -380,7 +387,7 @@ MediaGrabber 不收集任何信息：没有账号，没有统计，没有广告�
 <details>
 <summary>有 Android、iPhone 或 Linux 版本吗？</summary>
 
-Linux 有：提供[测试版（beta）](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta)。Android 和 iPhone 没有。
+Linux 有：提供[测试版（beta）](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta)。Android 和 iPhone 没有。
 
 </details>
 

@@ -421,6 +421,7 @@ class FakeYDL:
     def __init__(s, opts): s.opts = opts; FakeYDL.calls.append(opts)
     def __enter__(s): return s
     def __exit__(s, *a): pass
+    def add_post_processor(s, *a, **k): pass
     def extract_info(s, url, download=False):
         for st in FakeYDL.steps if download else []:
             time.sleep(0.27); s.opts["progress_hooks"][0]({**st, "info_dict": {"id": "v"}})

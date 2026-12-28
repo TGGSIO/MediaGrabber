@@ -12,6 +12,7 @@ import time
 import urllib.request
 from http.client import HTTPException
 
+from .. import media_edit
 from ..logs import log
 from ..paths import FFMPEG_EXE, SPOTDL_EXE
 from ..utils import list_media, safe_name, send_notification
@@ -189,6 +190,13 @@ class SpotdlWorkerMixin:
                 self._log(self.t("log_uptodate")); self._set_status(self.t("log_uptodate"), "ok"); self._set_progress(value=1.0)
                 self._finish_ok(out_folder, []); return
             self._fail(self.t("sp_failed")); return
+
+        if self._config.get("same_volume", False):
+            self._set_status(self.t("w_level"))
+            for f in files:
+                if self._cancel_event.is_set(): break
+                try: media_edit.level_file(f)
+                except Exception: log.exception("Réglage du volume")
 
         self._log(self.t("log_saved").format(folder=out_folder))
         self._set_status(self.t("st_done"), "ok"); self._set_progress(value=1.0)

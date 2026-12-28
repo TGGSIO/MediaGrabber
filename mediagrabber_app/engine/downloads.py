@@ -6,6 +6,7 @@ import http.client
 import itertools
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -14,10 +15,10 @@ import urllib.request
 from datetime import datetime
 from io import BytesIO
 
-from .. import browser
+from .. import browser, media_edit
 from ..i18n import DEFAULT_FORMAT_KEY, FORMAT_KEYS, FORMATS_DATA, format_display, format_key_from_label
 from ..logs import log
-from ..media_info import estimate, parse_time, quality_summary
+from ..media_info import estimate, fmt_size, parse_time, quality_summary, space_needed
 from ..paths import HISTORY_FILE, INFO_CACHE, MEDIA_EXTS, NO_WINDOW, QUEUE_FILE, THUMB_DIR
 from ..storage import load_json, save_json
 from ..utils import cache_key, extract_domain, is_media_url, now_str, open_in_explorer
@@ -29,6 +30,9 @@ LOG_MAX = 350
 THUMB_SIZE = (640, 360)
 CLIP_DEFAULT = sys.platform != "darwin"         # macOS demande une autorisation à chaque lecture du presse-papier : au choix
 WAITING = ("pending", "running", "paused")      # pas encore terminé
+ROOM_MIN = 50 * 1024 ** 2         # place toujours gardée libre sur le disque
+OFF_DELAY = 60                     # secondes pour changer d'avis avant l'extinction
+EVERYWHERE = "|partout"             # noté dans l'historique : fichier pris avec « Compatible partout »
 _PICTURES = (".jpg", ".jpeg", ".png", ".webp", ".gif")
 
 
@@ -68,10 +72,12 @@ class DownloadsMixin:
         self._log_lines = []; self._log_lock = threading.Lock()
         self._spotdl_proc = None; self._spotdl_work = None      # (dossier, fichiers déjà là, heure de départ)
         self._last_dl_path = None; self._last_dl_files = []
-        self._share = None; self._share_info = None
+        self._share = None; self._share_info = None; self._new_cover = None
         self._thumb_small = {}
         self._clip_last = ""
         self._queue_saved = None
+        self._off_after = False           # éteindre l'ordinateur quand la file est finie : jamais gardé d'une fois sur l'autre
+        self._off_stop = threading.Event()
         self._run_done = 0                # éléments déjà passés depuis le lancement de la file
         self._queue_restore()
 
@@ -95,9 +101,10 @@ class DownloadsMixin:
                 "had": self._already(url)}
         if base["source"]:
             return base          # yt-dlp ne sait pas lire Spotify / Deezer : inutile d'attendre un échec
+        everywhere = bool(self._config.get("plays_everywhere"))
         info = self._info_cache.get(cache_key(url))
         # Aperçu gardé par une ancienne version, ou direct qui s'est peut-être terminé depuis
-        if not info or "langs" not in info or info.get("live"):
+        if not info or "langs" not in info or info.get("live") or everywhere and (info.get("q") or {}).get("sel") and "easy" not in info["q"]:
             info = self._fetch_info(url) or info
         if not info:
             return base
@@ -106,14 +113,14 @@ class DownloadsMixin:
         film = info.get("film") if (info.get("film") or {}).get("sheets") else None; formats = {}
         if q:
             for key in FORMAT_KEYS:
-                res, size, wanted = estimate(q, key)
+                res, size, wanted = estimate(q, key, everywhere)
                 formats[key] = {"res": res, "size": size, "wanted": wanted}
         return {**base, "found": True, "title": info["title"], "author": info.get("author", ""),
                 "duration": info.get("duration", 0), "count": info.get("count"),
                 "live": live, "langs": info.get("langs") or [],
                 "clip": base["clip"] and not info.get("count") and not live, "chapters": info.get("chapters") or [],
                 "film": {k: v for k, v in film.items() if k != "sheets"} | {"sheets": len(film["sheets"])} if film else None,
-                "best": f"{q['h'][0][0]}p" if q else "", "formats": formats, "thumb": self._thumb_big(url)}
+                "best": (everywhere and formats["fmt_mp4_best"]["res"] or f"{q['h'][0][0]}p") if q else "", "formats": formats, "everywhere": everywhere, "thumb": self._thumb_big(url)}
 
     def _fetch_info(self, url):
         try:
@@ -272,7 +279,7 @@ class DownloadsMixin:
             files = e.get("files")
             if isinstance(files, dict):
                 if name in files: return files[name] == vid and same_format(e)
-            elif cache_key(str(e.get("url", ""))) == key and same_format(e) and (not playlist or e.get("title") == os.path.splitext(name)[0]):
+            elif cache_key(str(e.get("url", ""))) == key and same_format(e) and not vid.endswith(EVERYWHERE) and (not playlist or e.get("title") == os.path.splitext(name)[0]):
                 return True             # noté par une version d'avant 2.6.4
         return False
 
@@ -329,7 +336,7 @@ class DownloadsMixin:
         with self._queue_lock:
             if self.closing.is_set():       # en fermant, l'élément en cours passe à « annulé » : on garde la file d'avant
                 return
-            keep = [{"url": q["url"], "fmt_key": q["fmt_key"], "clip": q["clip"], "items": q["items"], "lang": q["lang"],
+            keep = [{"url": q["url"], "fmt_key": q["fmt_key"], "clip": q["clip"], "items": q["items"], "lang": q["lang"], "everywhere": q["everywhere"],
                      "paused": q["status"] == "paused",
                      "title": q.get("title") or self._cached_info(q["url"]).get("title") or "",
                      "error": q.get("error") if q["status"] == "error" else None,
@@ -350,6 +357,7 @@ class DownloadsMixin:
                 item, err = self._make_item(s["url"], key, clip, [int(i) for i in items] if items else None, _lang(s.get("lang")),
                                             check=False)        # l'ouverture de la fenêtre n'attend pas la réponse de ffmpeg
                 if err: continue
+                item["everywhere"] = bool(s.get("everywhere"))
                 if s.get("paused"): item["status"] = "paused"
                 item["title"] = str(s.get("title") or "")
                 item["temp"] = {p for p in s.get("temp") or () if isinstance(p, str) and p.endswith(".part")}
@@ -363,7 +371,7 @@ class DownloadsMixin:
     def _queue_state(self):
         with self._queue_lock:
             return {"items": [self._queue_item_public(q) for q in self._queue[-200:]],
-                    "current": self._current, "busy": self._is_downloading, "result": self._result}
+                    "current": self._current, "busy": self._is_downloading, "result": self._result, "off": self._off_after}
 
     def _download_state(self):
         with self._log_lock:
@@ -381,7 +389,8 @@ class DownloadsMixin:
         elif check and fmt.get("audio_only") and not self._ffmpeg:
             return None, "no_ffmpeg"
         return {"id": next(self._queue_ids), "url": url, "fmt_key": fmt_key, "fmt_label": label, "fmt": fmt,
-                "audio": bool(fmt.get("audio_only")), "clip": clip, "items": items, "lang": lang, "status": "pending"}, None
+                "audio": bool(fmt.get("audio_only")), "clip": clip, "items": items, "lang": lang, "status": "pending",
+                "everywhere": bool(self._config.get("plays_everywhere"))}, None
 
     def _queue_add(self, urls, clip=None, fmt_key=None, items=None, lang=None):
         """Ajoute des liens (doublons ignorés). Renvoie (nombre ajouté, dernier code d'erreur)."""
@@ -526,8 +535,52 @@ class DownloadsMixin:
             self._kill_spotdl(); self._kill_clip()
         return True
 
+    # ── Place sur le disque ──────────────────────────────────────────────────
+
+    def _no_room(self, folder, need=0, mine=()):
+        """Le message à montrer s'il n'y a pas la place, sinon None. mine : morceaux déjà reçus, qui n'en prendront pas plus."""
+        try: free = shutil.disk_usage(folder).free
+        except OSError: return None             # disque réseau muet : on essaie quand même
+        have = 0
+        for p in mine:
+            try: have += os.path.getsize(p)
+            except OSError: pass
+        need = max(0, need - have) + ROOM_MIN
+        return None if free >= need else self.t("log_no_room").format(need=fmt_size(need, self._lang), free=fmt_size(free, self._lang))
+
+    def _check_room(self, folder, info, fmt, clip=None):
+        """Avant de recevoir une vidéo. Lève NoRoom, qui arrête aussi une playlist : la suite ne tiendrait pas non plus."""
+        from .ytdlp_tools import NoRoom
+        if text := self._no_room(folder, space_needed(info, fmt, clip), list(self._item.get("temp") or ())):
+            self._room_text = text; raise NoRoom(text)        # yt-dlp relance l'arrêt sans son texte
+
+    # ── Éteindre l'ordinateur à la fin ───────────────────────────────────────
+
+    def off_set(self, yes):
+        if yes: self.host.allow_shutdown()
+        self._off_after = bool(yes); self._emit_queue(); return self._off_after
+
+    def off_cancel(self):
+        self._off_stop.set(); self.emit("off", 0); return True
+
+    def off_now(self):
+        self._off_stop.set(); self.emit("off", 0); self.host.shutdown(); return True
+
+    def _off_wait(self):
+        """Compte à rebours, une fois tout fini. Un nouveau téléchargement l'annule ; une conversion en cours le retarde."""
+        while self._conv_running:
+            if self._off_stop.wait(1): return
+        if self._is_downloading or self.closing.is_set(): return
+        self.emit("off", OFF_DELAY)
+        for _ in range(OFF_DELAY * 4):
+            if self._off_stop.wait(.25): return
+            if self._is_downloading or self._conv_running or self.closing.is_set(): return self.emit("off", 0)
+        self.emit("off", 0); self.host.shutdown()
+
     def _run_item(self, item):
         url = item["url"]; self._item = item
+        self.host.awake(bool(self._config.get("keep_awake", False)))
+        if text := self._no_room(self._out_folder): return self._fail(text)
         more = {k: item[k] for k in ("items", "lang") if item[k]}
         self._log(self.t("log_resume" if item.get("resumed") else "log_start").format(url=url))
         if self._is_deezer_url(url):
@@ -574,9 +627,14 @@ class DownloadsMixin:
             files.extend(self._last_dl_files)
         self._last_dl_files = [f for f in files if os.path.isfile(f)]
         self._result = {**tally, "files": len(self._last_dl_files),
-                        "bytes": sum(os.path.getsize(f) for f in self._last_dl_files)}
+                        "bytes": sum(os.path.getsize(f) for f in self._last_dl_files),
+                        "songs": len(self._songs())}
+        self.host.awake(False)
+        off, self._off_after = self._off_after and not self._stop_queue, False
         self._show_taskbar()
         self._emit_queue()
+        if off and not self._is_downloading:
+            self._off_stop.clear(); threading.Thread(target=self._off_wait, daemon=True, name="off").start()
 
     def _finish_ok(self, out_folder, files):
         """À appeler par un téléchargement réussi."""
@@ -677,6 +735,39 @@ class DownloadsMixin:
         else:
             open_in_explorer(self._last_dl_path or self._out_folder)
         return True
+
+    # ── Titre, artiste et pochette des chansons reçues ───────────────────────
+
+    def _songs(self):
+        return [f for f in self._last_dl_files if f.lower().endswith(media_edit.TAGGED)]
+
+    def tags_read(self, i=0):
+        songs = self._songs(); self._new_cover = None
+        try:
+            title, artist, pic = media_edit.read_tags(songs[int(i)])
+            cover = _data_uri(media_edit.as_jpeg(pic, 320)) if pic else ""
+        except Exception:
+            log.exception("Lecture des infos"); return self._refused("edit_fail")
+        return {"ok": True, "i": int(i), "files": [os.path.splitext(os.path.basename(f))[0] for f in songs[:500]],
+                "title": title, "artist": artist, "cover": cover}
+
+    def tags_cover(self):
+        """L'image choisie est gardée jusqu'à l'enregistrement."""
+        picked = self.host.pick_files(self.t("edit_cover"), [(self.t("edit_pics"), tuple("*" + e for e in _PICTURES))])
+        if not picked: return {"ok": False, "code": "none"}
+        try:
+            with open(picked[0], "rb") as f: self._new_cover = media_edit.as_jpeg(f.read())
+        except Exception:
+            log.exception("Image choisie"); return self._refused("edit_fail")
+        return {"ok": True, "cover": _data_uri(media_edit.as_jpeg(self._new_cover, 320))}
+
+    def tags_save(self, i, title, artist):
+        try:
+            media_edit.write_tags(self._songs()[int(i)], str(title or "").strip()[:300], str(artist or "").strip()[:300], self._new_cover)
+        except Exception:
+            log.exception("Écriture des infos"); return self._refused("edit_fail")
+        self._new_cover = None
+        return {"ok": True, "text": self.t("edit_ok")}
 
     # ── Partage vers le téléphone ────────────────────────────────────────────
 

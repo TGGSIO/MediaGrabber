@@ -5,8 +5,11 @@ import re
 import subprocess
 import threading
 import time
+import urllib.request
 
+from .. import media_edit
 from ..logs import log
+from ..media_info import easy_first, format_for
 from ..paths import NO_WINDOW
 from ..ytdlp_update import load
 
@@ -14,36 +17,45 @@ yt_dlp = load()
 
 from yt_dlp.downloader import external
 from yt_dlp.networking.exceptions import HTTPError
-from yt_dlp.postprocessor import ModifyChaptersPP, SponsorBlockPP, get_postprocessor
+from yt_dlp.postprocessor import FFmpegExtractAudioPP, ModifyChaptersPP, SponsorBlockPP, get_postprocessor
 from yt_dlp.postprocessor.common import PostProcessor
 from yt_dlp.utils import DownloadCancelled, DownloadError, ReExtractInfo
 
 
-def in_language(fmt, lang):
+class NoRoom(DownloadCancelled):
+    """Pas assez de place sur le disque. Arrête tout de suite, même au milieu d'une playlist."""
+
+
+def in_language(fmt, lang, everywhere=False):
     """Même choix de qualité, avec le son dans cette langue. Si elle manque, on garde le choix habituel."""
     own, limit = f"[language={lang}]", "".join(re.findall(r"\[height<=\d+\]", fmt["format"])[:1])
     if fmt.get("audio_only"):
         first = f"ba[ext=m4a]{own}/" if "m4a" in fmt["format"] else ""
         return f"{first}ba{own}/b{own}/{fmt['format']}"
     # « bv » (image seule) : une image qui a déjà un son empêcherait d'ajouter celui qu'on veut
-    return f"bv{limit}+ba{own}/b{limit}{own}/bv+ba{own}/{fmt['format']}"
+    mine = f"bv{limit}+ba{own}/b{limit}{own}/bv+ba{own}"
+    if everywhere: mine = f"{easy_first(mine)}/{mine}"          # la langue demandée passe avant le format
+    return f"{mine}/{format_for(fmt, everywhere)}"
 
 
-def _clip_stream(fmt, lang=None):
+def _clip_stream(fmt, lang=None, everywhere=False):
     """
     Extrait YouTube : (format, réglages ffmpeg). C'est ffmpeg qui lit la portion voulue, et YouTube lui refuse
     ou lui bloque au hasard les fichiers directs ; le flux de lecture (m3u8) passe toujours.
     S'il manque à la hauteur demandée, on prend celle du dessus, réduite.
+    ffmpeg refait l'image en H.264 : un extrait est déjà lu partout, sauf en 10 bits ou au-delà de 1080p.
     """
     hls = "[protocol*=m3u8]"; own = f"[language={lang}]" if lang else ""
-    rest, bv, wv = (in_language(fmt, lang), "bv", "wv") if lang else (fmt["format"], "bv*", "wv*")
+    rest, bv, wv = (in_language(fmt, lang, everywhere), "bv", "wv") if lang else (format_for(fmt, everywhere), "bv*", "wv*")
     if fmt.get("audio_only"):
         return f"ba{hls}{own}/{rest}", {}
     m = re.search(r"height<=(\d+)", fmt["format"])
-    if not m:
-        return f"{bv}{hls}+ba{hls}{own}/{rest}", {}
+    plain = ["-pix_fmt", "yuv420p"] if everywhere else []
+    if not m or everywhere and int(m[1]) > 1080:
+        first = f"{bv}{hls}{m and f'[height<={m[1]}]' or ''}+ba{hls}{own}"
+        return "/".join([easy_first(first)] * everywhere + [first, rest]), {"ffmpeg_o": plain} if plain else {}
     h = m[1]; video = [f"{bv}{hls}[height={h}]", f"{wv}{hls}[height>{h}]", f"{bv}{hls}[height<{h}]"]
-    return "/".join([f"{v}+ba{hls}{own}" for v in video] + [rest]), {"ffmpeg_o": ["-vf", f"scale=-2:'min({h},ih)'"]}
+    return "/".join([f"{v}+ba{hls}{own}" for v in video] + [rest]), {"ffmpeg_o": ["-vf", f"scale=-2:'min({h},ih)'", *plain]}
 
 
 def subtitles_optional(ydl, refused):
@@ -124,6 +136,64 @@ class _WantedName(PostProcessor):
         if want and info["filepath"] != want:
             os.replace(info["filepath"], want); info["filepath"] = want
         return [], info
+
+
+class _Level(FFmpegExtractAudioPP):
+    """Extrait le son, au même volume pour toutes les chansons. Si la mesure échoue, la chanson garde le sien."""
+
+    @classmethod
+    def pp_key(cls): return "ExtractAudio"
+
+    def run_ffmpeg(self, path, out_path, codec, more_opts):
+        if codec != "copy":         # sinon le son est repris tel quel : il est réglé juste après
+            self._done = True
+            try: af = media_edit.level_filter(path)
+            except OSError: log.exception("Mesure du volume"); af = None
+            if af: more_opts = [*more_opts, "-af", af]
+        super().run_ffmpeg(path, out_path, codec, more_opts)
+
+    def run(self, info):
+        self._done = False
+        files, info = super().run(info)
+        if not self._done:
+            try: media_edit.level_file(info["filepath"])
+            except Exception: log.exception("Réglage du volume")
+        return files, info
+
+
+class _Inside(PostProcessor):
+    """Met dans la vidéo ses sous-titres, ses chapitres et sa miniature. Rien de tout ça ne peut la faire échouer."""
+
+    def __init__(self, app, lang="", chapters=False, clip=None):
+        super().__init__(None); self._app, self._lang, self._chapters, self._clip = app, lang, chapters, clip
+
+    def run(self, info):
+        path = info["filepath"]
+        if not path.lower().endswith(".mp4"): return [], info
+        subs = [(self._lang, s["filepath"]) for s in (info.get("requested_subtitles") or {}).values()
+                if s.get("filepath") and os.path.isfile(s["filepath"])]
+        chapters = info.get("chapters") if self._chapters and not self._clip else None      # un extrait a ses propres temps
+        if subs or chapters:
+            try:
+                media_edit.put_inside(path, subs, chapters, self._clip)
+            except Exception:
+                log.exception("Sous-titres et chapitres dans la vidéo")
+                if subs: self._app._log(self._app.t("log_subs_beside"))
+        if info.get("thumbnail"):
+            try:
+                with urllib.request.urlopen(info["thumbnail"], timeout=8) as r: raw = r.read()
+                media_edit.put_cover(path, media_edit.as_jpeg(raw))
+            except Exception as e:
+                log.info("Miniature non ajoutée : %s", e)
+        return [], info
+
+
+def add_steps(ydl, steps, level=False, cut=None):
+    """Étapes qui suivent le téléchargement. level : même volume. cut : coupe des sponsors, après le son mais avant les infos et la pochette."""
+    pps = [(_Level if level and s["key"] == "FFmpegExtractAudio" else get_postprocessor(s["key"]))(
+        ydl, **{k: v for k, v in s.items() if k != "key"}) for s in steps]
+    if cut: pps.insert(1 if steps else 0, cut)
+    for pp in pps: ydl.add_post_processor(pp)
 
 
 class _Sponsors(SponsorBlockPP):

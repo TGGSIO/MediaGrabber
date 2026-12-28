@@ -115,7 +115,7 @@ def scene(host):
     check("échecs : bouton Réessayer", wait("!$('#l-retry').hidden")); time.sleep(.4); e._dl_worker = fake; click("#l-retry"); check("tout repart", wait("$('#l-retry').hidden") and all(q["status"] == "done" for q in e._queue), [q["status"] for q in e._queue])
 
     # ── Réglage, thème sombre, barre Windows ──
-    js("go('set')"); time.sleep(.2); js("document.querySelectorAll('#g-dl .sw')[3].click()"); time.sleep(.3); check("réglage sponsors", e.settings()["skip_sponsors"] is True)
+    js("go('set')"); time.sleep(.2); js("document.querySelectorAll('#g-video .sw')[2].click()"); time.sleep(.3); check("réglage sponsors", e.settings()["skip_sponsors"] is True)
     host.taskbar(.4); time.sleep(.4); check("avancement sur l'icône accepté par Windows", host._taskbar.error == 0, host._taskbar.error); host.taskbar(None)
     check("aucune erreur dans la page", js("return reported") == 0)
 

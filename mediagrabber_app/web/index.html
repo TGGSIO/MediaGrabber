@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="light" data-accent="blue">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; media-src data:; connect-src 'self'">
 <title>MediaGrabber</title>
 <link rel="stylesheet" href="style.css">
 <script src="js/theme.js"></script>
@@ -15,6 +15,7 @@
   <symbol id="i-slid" viewBox="0 0 20 20"><path d="M3 6.2h7.6M15.4 6.2H17M3 13.8h1.6M9.4 13.8H17"/><circle cx="13" cy="6.2" r="2.3"/><circle cx="7" cy="13.8" r="2.3"/></symbol>
   <symbol id="i-link" viewBox="0 0 20 20"><path d="M8.4 11.6a3.4 3.4 0 0 0 4.8 0l2.7-2.7a3.4 3.4 0 0 0-4.8-4.8l-1 1M11.6 8.4a3.4 3.4 0 0 0-4.8 0l-2.7 2.7a3.4 3.4 0 0 0 4.8 4.8l1-1"/></symbol>
   <symbol id="i-x" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M6.8 4.6v10.8l8.7-5.4z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 12 12"><path d="M3.8 2v8M8.2 2v8"/></symbol>
   <symbol id="i-ud" viewBox="0 0 12 16"><path d="M3 6l3-3 3 3M3 10l3 3 3-3"/></symbol>
   <symbol id="i-ok" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></symbol>
@@ -75,7 +76,7 @@
       <section class="block" id="ready">
         <button class="disc back" id="back" hidden><svg><use href="#i-chev"/></svg><span data-t="search_back"></span></button>
         <div class="card">
-          <div class="media"><div class="pic" id="r-pic"></div><div><h2 id="r-title" dir="auto"></h2><p id="r-sub"></p><p id="r-sub2"></p></div></div>
+          <div class="media"><div class="pic" id="r-pic"></div><div><h2 id="r-title" dir="auto"></h2><p id="r-sub"></p><p id="r-sub2"></p><button class="hearb" id="r-hear" hidden><svg><use href="#i-play"/></svg><span data-t="listen"></span></button></div></div>
           <div class="rows">
             <div class="row had" id="row-had" hidden><span><svg><use href="#i-okc"/></svg><span id="had-t"></span></span><span><button class="btn small" id="had-b" data-t="open_folder"></button></span></div>
             <div class="row" id="row-fmt"><span data-t="fmt"></span><span id="r-seg"></span></div>
@@ -113,6 +114,8 @@
           </div>
         </div>
       </section>
+
+      <label class="block offline" id="off"><span id="off-l" data-t="off_after"></span><button class="sw" id="off-b" role="switch" aria-checked="false" aria-labelledby="off-l"></button></label>
 
       <section class="block" id="list">
         <div class="lhead"><h3 id="l-title"></h3><button class="link" id="l-retry" data-t="queue_retry_all"></button><button class="link" id="l-clear" data-t="queue_clear_done"></button><button class="btn go small" id="l-go" data-t="queue_start"></button></div>

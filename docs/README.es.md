@@ -2,14 +2,14 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">Descarga vídeos y música de YouTube, Spotify, TikTok, Twitch y más de 1000 sitios.<br>Una app gratuita para Windows y Mac. Sin anuncios y sin cuenta.</p>
+<p align="center">Descarga vídeos y música de YouTube, Spotify, TikTok, Twitch y más de 1000 sitios.<br>Una app gratuita para Windows, Mac y Linux (beta). Sin anuncios y sin cuenta.</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/es/button-windows.svg" height="46" alt="Descargar para Windows"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/es/button-mac.svg" height="46" alt="Descargar para Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/es/button-linux.svg" height="46" alt="Descargar para Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/es/button-linux.svg" height="46" alt="Descargar para Linux"></a>
 </p>
 
 <p align="center">
@@ -56,14 +56,14 @@ Se apoya en [yt-dlp](https://github.com/yt-dlp/yt-dlp), la herramienta de refere
 - **Privada**: no se recopila nada. Tu historial y tus ajustes se quedan en tu ordenador.
 - **25 idiomas**: del español y el inglés al árabe, el hindi, el chino y el japonés. La lista completa está al principio de esta página.
 
-### Novedades de la versión 2.6
+### Novedades de la versión 2.7
 
-- MediaGrabber ya funciona en **Mac**, con chip de Apple o procesador Intel.
-- Una **extensión para el navegador** envía los vídeos a la app con un clic.
-- Las descargas se pueden **pausar y reanudar**, incluso después de cerrar la app.
-- Puedes elegir el **idioma del audio** cuando un vídeo tiene varios.
-- Los **directos** se pueden grabar.
-- La app está disponible en **25 idiomas**.
+- Los **subtítulos** están ahora dentro del vídeo, además del archivo al lado.
+- Puedes **escuchar 10 segundos** antes de descargar.
+- La **miniatura** del vídeo se ve en tu carpeta.
+- La app **te avisa antes de empezar** si no hay espacio suficiente en el disco.
+- Tu ordenador puede **apagarse** cuando todo haya terminado.
+- **Nuevas opciones** en Ajustes: Compatible con todo, Mismo volumen en todas las canciones, Conservar los capítulos, Corregir los datos de las canciones, Impedir la suspensión, y un tema claro u oscuro que sigue a tu ordenador.
 
 La lista de cambios de cada versión está en la [página de versiones](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -78,7 +78,7 @@ La lista de cambios de cada versión está en la [página de versiones](https://
 | Fragmentos | Guarda una o varias partes, elegidas arrastrando, por capítulo o por tiempo |
 | Directos | Grábalos y para cuando quieras |
 | Idioma del audio | Elige la versión doblada o la original |
-| Subtítulos | En el idioma que elijas, guardados junto al vídeo |
+| Subtítulos | En el idioma que elijas, dentro del vídeo y en un archivo al lado |
 | Letras | Añadidas al MP3 y guardadas en un archivo sincronizado |
 | Partes patrocinadas | Cortadas de los vídeos de YouTube, si quieres |
 
@@ -89,7 +89,7 @@ La lista de cambios de cada versión está en la [página de versiones](https://
 | Conversión | 11 tipos de archivo aceptados, 9 formatos de salida, una carpeta entera de una vez |
 | Móvil | Envía el archivo a tu móvil con un código QR |
 | Extensión para el navegador | Un botón en los vídeos en Chrome, Edge y Brave |
-| Apariencia | Clara u oscura, tres colores |
+| Apariencia | Clara, oscura o automática, tres colores |
 
 ## Sitios compatibles
 
@@ -111,9 +111,9 @@ Los servicios protegidos como Netflix, Disney+ o Prime Video no funcionan, ni fu
 
 | Ordenador | Archivo | Necesitas |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 u 11 |
-| Mac con chip de Apple (M1 o posterior) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 o posterior |
-| Mac con procesador Intel | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 o posterior |
+| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 u 11 |
+| Mac con chip de Apple (M1 o posterior) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 o posterior |
+| Mac con procesador Intel | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 o posterior |
 
 Todos los archivos están en la [página de versiones](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -141,11 +141,11 @@ La app empieza en francés. Para cambiarlo, haz clic en **FR** abajo a la izquie
 La huella SHA-256 de cada archivo está en la página de su versión. Para compararla con la tuya:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
 ```
 
 ### Actualizar
@@ -203,6 +203,8 @@ El botón de pausa detiene una descarga sin perder lo que ya ha llegado. La cola
 
 Los fragmentos y los directos no se pueden pausar.
 
+Durante una descarga, puedes activar **Apagar el ordenador al terminar**. Después tienes un minuto para cambiar de idea. La app nunca recuerda esta elección.
+
 <p align="center"><img src="images/es/queue.webp" width="760" alt="La cola de descargas, en modo oscuro"></p>
 
 ### Directos e idioma del audio
@@ -214,7 +216,7 @@ Los fragmentos y los directos no se pueden pausar.
 
 En **Convertir**, suelta archivos o una carpeta entera, elige el formato y haz clic en **Convertir**. Tus archivos originales no se modifican.
 
-Si en la carpeta de destino ya hay un archivo con el mismo nombre que el resultado, se sustituye. Los archivos de tu lista nunca se sobrescriben.
+Si en la carpeta de destino ya hay un archivo con el mismo nombre, se conserva: el nuevo recibe un número, por ejemplo «título (2)». Tus archivos nunca se sobrescriben.
 
 <p align="center"><img src="images/es/convert.webp" width="760" alt="La pestaña Convertir con cuatro archivos"></p>
 
@@ -289,15 +291,20 @@ Nada que configurar: pega el enlace de una canción, un álbum o una lista. Si n
 
 | Ajuste | Para qué sirve | Al principio |
 |---|---|---|
-| **Tema**, **Color** | Claro u oscuro, azul, verde o azul oscuro | Oscuro, azul |
+| **Tema**, **Color** | Claro, oscuro o igual que tu ordenador; azul, verde o azul oscuro | Oscuro, azul |
 | **Idioma** | Idioma de la app | El del instalador |
-| **Subtítulos** | Solo oficiales, o también automáticos | Ninguno |
-| **Idioma de los subtítulos** | 25 idiomas. Visible cuando los subtítulos están activados | El de la app |
 | **Velocidad máxima** | Limita las descargas, de 1 a 20 MB/s | Sin límite |
 | **Listas: descargar solo lo nuevo** | Omite las canciones que ya tienes | Activado |
-| **Añadir la letra a la música** | Busca la letra de cada canción | Activado |
 | **Proponer los enlaces copiados** | Propone descargar un enlace en cuanto lo copias | Activado (Mac: desactivado) |
+| **Impedir la suspensión** | El ordenador sigue activo durante las descargas. La pantalla puede apagarse | Desactivado |
+| **Compatible con todo** | Para los iPhone, los televisores y los aparatos antiguos. Casi siempre, 1080p como máximo | Desactivado |
+| **Subtítulos** | Solo oficiales, o también automáticos | Ninguno |
+| **Idioma de los subtítulos** | 25 idiomas. Visible cuando los subtítulos están activados | El de la app |
+| **Conservar los capítulos** | Para pasar de una parte del vídeo a otra, si tiene capítulos | Desactivado |
 | **Quitar las partes patrocinadas** | Quita las partes señaladas en SponsorBlock | Desactivado |
+| **Añadir la letra a la música** | Busca la letra de cada canción | Activado |
+| **Mismo volumen en todas las canciones** | Se baja el volumen de las canciones muy altas y se sube el de las muy bajas | Desactivado |
+| **Corregir los datos de las canciones** | Al terminar, un botón permite cambiar el título, el artista y la portada | Desactivado |
 | **Usar la sesión del navegador** | Usa tu sesión para los vídeos que la piden | Ninguno |
 | **Canciones descargadas a la vez** | Canciones de Deezer descargadas a la vez, de 1 a 10 | 3 |
 | **Buscar automáticamente** | Busca versiones nuevas de la app y de yt-dlp | Activado |
@@ -324,7 +331,7 @@ Nada que configurar: pega el enlace de una canción, un álbum o una lista. Si n
 | YouTube pide iniciar sesión, o cree que eres un robot | En **Ajustes**, **YouTube**, activa **Usar la sesión del navegador** y elige el navegador donde has iniciado sesión. Firefox es el más fiable |
 | No se puede leer la sesión del navegador | Cierra el navegador por completo, o elige Firefox o un archivo cookies.txt |
 | Una descarga falla | Vuelve a intentarlo. Después, en **Ajustes**, **Actualizaciones**, haz clic en **Buscar ahora** y reinicia la app |
-| Un vídeo no se reproduce, o no tiene sonido | Tu reproductor no conoce su formato. Ábrelo con [VLC](https://www.videolan.org), o conviértelo a MP4 en la app |
+| Un vídeo no se reproduce, o no tiene sonido | Tu reproductor no conoce su formato. Ábrelo con [VLC](https://www.videolan.org), o conviértelo a MP4 en la app. Para los próximos vídeos, activa **Compatible con todo** en Ajustes |
 | Los enlaces de Spotify no funcionan | Comprueba tu clave en **Ajustes**, **Spotify** |
 | El botón de la extensión no aparece | Recarga la página. Después comprueba que está activado, haciendo clic en el icono de MediaGrabber en el navegador |
 | La extensión dice que la app no responde | Abre la app, luego **Ajustes**, **Extensión para el navegador**, y haz clic otra vez en **Instalar** |
@@ -380,7 +387,7 @@ Porque la app no está firmada y todavía la ha descargado poca gente. Puedes le
 <details>
 <summary>¿Hay una versión para Android, iPhone o Linux?</summary>
 
-Para Linux, sí: hay una [versión de prueba (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta). Para Android y iPhone, no.
+Para Linux, sí: hay una [versión de prueba (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Para Android y iPhone, no.
 
 </details>
 

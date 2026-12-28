@@ -55,10 +55,14 @@ class MacHost(PageHost):
     def win_min(self): self.window.minimize(); return True
     def win_max(self): self.window.toggle_fullscreen(); return True
 
-    def win_theme(self, dark):
+    def system_dark(self):
+        return AppKit.NSUserDefaults.standardUserDefaults().stringForKey_("AppleInterfaceStyle") == "Dark"
+
+    def win_theme(self, dark, auto=False):
         def work():
             w = self.window.native
-            w.setAppearance_(AppKit.NSAppearance.appearanceNamed_("NSAppearanceNameDarkAqua" if dark else "NSAppearanceNameAqua"))
+            # Automatique : aucun choix imposé, sinon la page ne verrait plus le thème du Mac changer
+            w.setAppearance_(None if auto else AppKit.NSAppearance.appearanceNamed_("NSAppearanceNameDarkAqua" if dark else "NSAppearanceNameAqua"))
             c = [int(BACKGROUND["dark" if dark else "light"][i:i + 2], 16) / 255 for i in (1, 3, 5)]
             w.setBackgroundColor_(AppKit.NSColor.colorWithSRGBRed_green_blue_alpha_(*c, 1))
         AppHelper.callAfter(work); return True
@@ -90,7 +94,7 @@ class MacHost(PageHost):
         """Dans un fil à part, une fois la page chargée."""
         self._ready.wait(8)
         AppHelper.callAfter(self._merge_title_bar)
-        self.win_theme(self.engine.settings()["appearance"] == "dark")
+        s = self.engine.settings(); self.win_theme(s["dark"], s["appearance"] == "auto")
         self.window.show()
         self._accept_drops()
         self.engine.start()
@@ -105,7 +109,7 @@ def run(extra=None):
     import webview
     strict.prepare()
     host = MacHost(); engine = Engine(host); host.engine = engine
-    theme = engine.settings()["appearance"]
+    theme = "dark" if engine.settings()["dark"] else "light"
     host.window = webview.create_window(
         APP_NAME, page_url(theme, "mac"), js_api=Api(engine, host), width=SIZE[0], height=SIZE[1], min_size=MIN_SIZE,
         background_color=BACKGROUND[theme], hidden=True, text_select=True, localization=_MENUS if engine._lang == "FR" else None)

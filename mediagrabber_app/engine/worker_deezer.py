@@ -9,8 +9,10 @@ import time
 from .. import deezer as dz
 from .. import lyrics
 from ..logs import log
+from ..media_info import format_for
 from ..paths import ffmpeg_location
 from ..utils import safe_name, send_notification
+from .downloads import EVERYWHERE
 
 
 def _tag_mp3(path, artist, title, album, cover_bytes):
@@ -80,7 +82,9 @@ class DeezerWorkerMixin:
             with lock: skipped.append(name)
 
         exts = (f".{ext}",) if is_audio else (".mp4", ".mkv", ".webm")
-        started = set(); last_error = [""]
+        started = set(); last_error = [""]; no_room = [""]
+        level = self._config.get("same_volume", False)
+        everywhere = bool(self._item.get("everywhere")) and not is_audio; mark = EVERYWHERE if everywhere else ""
 
         def _existing(name):
             """Fichier déjà téléchargé pour cette piste (synchro) dans ce format, ou None."""
@@ -102,12 +106,12 @@ class DeezerWorkerMixin:
                 produced.append(path)
                 save = time.monotonic() - last_save[0] >= 10      # réécrire tout l'historique à chaque chanson ralentissait les longues listes
                 if save: last_save[0] = time.monotonic()
-            self._history_add(name, track_url, fmt_txt, out_folder, save=save, files={os.path.basename(path): track_url})
+            self._history_add(name, track_url, fmt_txt, out_folder, save=save, files={os.path.basename(path): track_url + mark})
             self._log(self.t("dz_ok").format(name=name))
 
         def _youtube(i, artist, title, cover_url, duration, isrc, name):
             """Recherche de la piste sur YouTube Music puis téléchargement."""
-            from .ytdlp_tools import DownloadCancelled, retry_refused, yt_dlp
+            from .ytdlp_tools import DownloadCancelled, _Inside, add_steps, retry_refused, yt_dlp
             self._log(self.t("dz_search").format(name=name))
             best_url, source = dz.find_on_youtube(artist, title, duration, isrc)
             if best_url is None:
@@ -125,8 +129,10 @@ class DeezerWorkerMixin:
                     if show: last_ui[0] = now
                     total_speed = sum(speeds.values())
                 if show: self._set_progress(speed=total_speed)
+            def look(info, *, incomplete=False):
+                if not incomplete: self._check_room(out_folder, info, fmt)
             opts = {
-                "format": fmt["format"],
+                "format": format_for(fmt, everywhere), "match_filter": look,
                 # "%" doublé : sinon un titre comme "100% Pure" cassait le modèle yt-dlp.
                 # Nom provisoire : ce que yt-dlp efface après la conversion ne doit jamais être un fichier déjà là
                 "outtmpl": base.replace("%", "%%") + " [%(id).20s].%(ext)s",
@@ -143,14 +149,17 @@ class DeezerWorkerMixin:
                 ]
             else:
                 opts["merge_output_format"] = "mp4"
+            steps = opts.pop("postprocessors", []) if level else []
             with yt_dlp.YoutubeDL(opts) as ydl:
                 retry_refused(ydl, self._cancel_event)
+                add_steps(ydl, steps, level)
+                if not is_audio: ydl.add_post_processor(_Inside(self))
                 ydl.download([best_url])
             if not files:
                 raise ValueError(self.t("log_no_file"))
             end = os.path.splitext(files[-1])[1]; path = base + end
             for n in itertools.count(2):        # sans synchro : jamais par-dessus un fichier qui n'est pas ce morceau
-                if not os.path.exists(path) or self._same_file(path, best_url, best_url, fmt_label, True): break
+                if not os.path.exists(path) or self._same_file(path, best_url + mark, best_url, fmt_label, True): break
                 path = f"{base} ({n}){end}"
             os.replace(files[-1], path)
             if path.lower().endswith(".mp3"):
@@ -166,6 +175,7 @@ class DeezerWorkerMixin:
             if self._cancel_event.is_set():
                 return
             name = f"{artist} - {title}" if artist else title
+            if no_room[0]: return _skip(name)
             with lock:
                 done_count[0] += 1; d = done_count[0]
             self._set_status(name); self._set_progress(index=d, count=total)
@@ -185,6 +195,10 @@ class DeezerWorkerMixin:
             except Exception as e:
                 if self._cancel_event.is_set(): return
                 _skip(name); last_error[0] = str(e)
+                if type(e).__name__ == "NoRoom":
+                    with lock: first = not no_room[0]; no_room[0] = self._room_text
+                    if first: self._log(self._room_text)
+                    return
                 self._log(self.t("log_skip").format(msg=f"{name}, {str(e).splitlines()[-1][:80] if str(e) else '?'}"))
             finally:
                 with lock:
@@ -231,7 +245,7 @@ class DeezerWorkerMixin:
             except OSError:
                 pass
         if not ok_count[0]:
-            self._fail(self.t("log_no_file"), self._hint_for_error(last_error[0]))
+            self._fail(no_room[0] or self.t("log_no_file"), None if no_room[0] else self._hint_for_error(last_error[0]))
             self._history_save()
             return
         self._set_status(self.t("st_done"), "ok")

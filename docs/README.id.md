@@ -2,14 +2,14 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">Unduh video dan musik dari YouTube, Spotify, TikTok, Twitch, dan lebih dari 1.000 situs lain.<br>Aplikasi gratis untuk Windows dan Mac. Tanpa iklan, tanpa akun.</p>
+<p align="center">Unduh video dan musik dari YouTube, Spotify, TikTok, Twitch, dan lebih dari 1.000 situs lain.<br>Aplikasi gratis untuk Windows, Mac, dan Linux (beta). Tanpa iklan, tanpa akun.</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/id/button-windows.svg" height="46" alt="Unduh untuk Windows"></a>
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/id/button-mac.svg" height="46" alt="Unduh untuk Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta"><img src="images/id/button-linux.svg" height="46" alt="Unduh untuk Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/id/button-linux.svg" height="46" alt="Unduh untuk Linux"></a>
 </p>
 
 <p align="center">
@@ -56,14 +56,14 @@ Aplikasi ini memakai [yt-dlp](https://github.com/yt-dlp/yt-dlp), alat rujukan un
 - **Pribadi**: tidak ada yang dikumpulkan. Riwayat dan pengaturan tetap di komputer Anda.
 - **25 bahasa**: dari Indonesia dan Inggris hingga Arab, Hindi, Tionghoa, dan Jepang. Daftar lengkapnya ada di bagian atas halaman ini.
 
-### Yang baru di versi 2.6
+### Yang baru di versi 2.7
 
-- MediaGrabber kini berjalan di **Mac**, dengan chip Apple atau prosesor Intel.
-- **Ekstensi browser** mengirim video ke aplikasi dengan satu klik.
-- Unduhan bisa **dijeda dan dilanjutkan**, bahkan setelah aplikasi ditutup.
-- Anda bisa memilih **bahasa suara** jika video memiliki beberapa.
-- **Siaran langsung** bisa direkam.
-- Aplikasi tersedia dalam **25 bahasa**.
+- **Subtitle** kini ada di dalam video, selain di berkas di sampingnya.
+- Kamu bisa **mendengarkan 10 detik** sebelum mengunduh.
+- **Gambar mini** video terlihat di foldermu.
+- Aplikasi **memberi tahu sebelum mulai** jika ruang disk tidak cukup.
+- Komputermu bisa **mati sendiri** setelah semuanya selesai.
+- **Opsi baru** di Pengaturan: Bisa diputar di mana saja, Volume sama untuk semua lagu, Simpan bab, Perbaiki info lagu, Cegah mode tidur, serta tema terang atau gelap yang mengikuti komputermu.
 
 Daftar perubahan setiap versi ada di [halaman rilis](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -78,7 +78,7 @@ Daftar perubahan setiap versi ada di [halaman rilis](https://github.com/TGGSIO/M
 | Klip | Simpan satu atau beberapa bagian video, dipilih dengan menyeret, per bab, atau berdasarkan waktu |
 | Siaran langsung | Rekam dan hentikan kapan saja |
 | Bahasa suara | Pilih versi sulih suara atau versi asli |
-| Subtitle | Dalam bahasa pilihanmu, disimpan di samping video |
+| Subtitle | Dalam bahasa pilihanmu, di dalam video dan di berkas di sampingnya |
 | Lirik | Ditambahkan ke MP3 dan disimpan dalam berkas tersinkron |
 | Bagian sponsor | Dipotong dari video YouTube, jika Anda mau |
 
@@ -89,7 +89,7 @@ Daftar perubahan setiap versi ada di [halaman rilis](https://github.com/TGGSIO/M
 | Konversi | 11 jenis berkas, 9 format hasil, satu folder penuh sekaligus |
 | Ponsel | Kirim berkas ke ponsel dengan kode QR |
 | Ekstensi browser | Tombol di atas video di Chrome, Edge, dan Brave |
-| Tampilan | Terang atau gelap, tiga warna |
+| Tampilan | Terang, gelap, atau otomatis, tiga warna |
 
 ## Situs yang didukung
 
@@ -111,9 +111,9 @@ Layanan terlindungi seperti Netflix, Disney+, atau Prime Video tidak berfungsi, 
 
 | Komputer | Berkas | Yang dibutuhkan |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.6.5.exe` | Windows 10 atau 11 |
-| Mac dengan chip Apple (M1 atau lebih baru) | `MediaGrabber_v2.6.5_Mac_Apple.dmg` | macOS 13 atau lebih baru |
-| Mac dengan prosesor Intel | `MediaGrabber_v2.6.5_Mac_Intel.dmg` | macOS 12 atau lebih baru |
+| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 atau 11 |
+| Mac dengan chip Apple (M1 atau lebih baru) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 atau lebih baru |
+| Mac dengan prosesor Intel | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 atau lebih baru |
 
 Semua berkas ada di [halaman rilis](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -141,11 +141,11 @@ Aplikasi dimulai dalam bahasa Prancis. Untuk mengubahnya, klik **FR** di kiri ba
 Sidik SHA-256 setiap berkas ada di halaman rilisnya. Untuk membandingkannya dengan milik Anda:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.6.5.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.6.5_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
 ```
 
 ### Pembaruan
@@ -203,6 +203,8 @@ Tombol jeda menghentikan unduhan tanpa kehilangan yang sudah masuk. Antrean teta
 
 Klip dan siaran langsung tidak bisa dijeda.
 
+Saat mengunduh, kamu bisa mengaktifkan **Matikan komputer setelah selesai**. Setelah itu ada waktu satu menit untuk berubah pikiran. Aplikasi tidak pernah mengingat pilihan ini.
+
 <p align="center"><img src="images/id/queue.webp" width="760" alt="Antrean unduhan dalam mode gelap"></p>
 
 ### Siaran langsung dan bahasa suara
@@ -214,7 +216,7 @@ Klip dan siaran langsung tidak bisa dijeda.
 
 Di **Konversi**, lepaskan berkas atau satu folder penuh, pilih format, lalu klik **Konversi**. Berkas asli Anda tidak berubah.
 
-Jika di folder tujuan sudah ada berkas dengan nama yang sama, berkas itu diganti. Berkas di daftar Anda tidak pernah ditimpa.
+Jika di folder tujuan sudah ada berkas dengan nama yang sama, berkas itu tetap disimpan: yang baru diberi nomor, misalnya “judul (2)”. Berkasmu tidak pernah ditimpa.
 
 <p align="center"><img src="images/id/convert.webp" width="760" alt="Tab Konversi dengan empat berkas"></p>
 
@@ -289,15 +291,20 @@ Tidak perlu diatur: tempel tautan lagu, album, atau playlist. Jika ada lagu yang
 
 | Pengaturan | Fungsinya | Awalnya |
 |---|---|---|
-| **Tema**, **Warna** | Terang atau gelap, biru, hijau, atau biru tua | Gelap, biru |
+| **Tema**, **Warna** | Terang, gelap, atau sama seperti komputermu; biru, hijau, atau biru tua | Gelap, biru |
 | **Bahasa** | Bahasa aplikasi | Dari penginstal |
-| **Subtitle** | Hanya yang resmi atau juga yang otomatis | Tidak ada |
-| **Bahasa subtitle** | 25 bahasa. Terlihat saat subtitle aktif | Bahasa aplikasi |
 | **Kecepatan maksimum** | Membatasi unduhan, dari 1 hingga 20 MB/s | Tanpa batas |
 | **Playlist: ambil yang baru saja** | Melewati lagu yang sudah Anda punya | Aktif |
-| **Tambahkan lirik ke musik** | Mencari lirik setiap lagu | Aktif |
 | **Tawarkan tautan yang disalin** | Menawarkan unduhan begitu Anda menyalin tautan | Aktif (Mac: nonaktif) |
+| **Cegah mode tidur** | Komputer tetap menyala selama mengunduh. Layar boleh mati | Nonaktif |
+| **Bisa diputar di mana saja** | Untuk iPhone, TV, dan perangkat lama. Biasanya paling tinggi 1080p | Nonaktif |
+| **Subtitle** | Hanya yang resmi atau juga yang otomatis | Tidak ada |
+| **Bahasa subtitle** | 25 bahasa. Terlihat saat subtitle aktif | Bahasa aplikasi |
+| **Simpan bab** | Untuk berpindah antarbagian video, jika ada babnya | Nonaktif |
 | **Potong bagian bersponsor** | Membuang bagian sponsor yang dilaporkan di SponsorBlock | Nonaktif |
+| **Tambahkan lirik ke musik** | Mencari lirik setiap lagu | Aktif |
+| **Volume sama untuk semua lagu** | Lagu yang terlalu keras dikecilkan, yang terlalu pelan dikeraskan | Nonaktif |
+| **Perbaiki info lagu** | Setelah selesai, sebuah tombol bisa mengganti judul, artis, dan sampul | Nonaktif |
 | **Gunakan login dari browser** | Memakai login Anda untuk video yang memerlukannya | Tidak ada |
 | **Lagu yang diunduh bersamaan** | Lagu Deezer yang diunduh bersamaan, dari 1 hingga 10 | 3 |
 | **Periksa otomatis** | Mencari versi baru aplikasi dan yt-dlp | Aktif |
@@ -324,7 +331,7 @@ Tidak perlu diatur: tempel tautan lagu, album, atau playlist. Jika ada lagu yang
 | YouTube meminta login, atau mengira Anda bot | Di **Pengaturan**, **YouTube**, aktifkan **Gunakan login dari browser** dan pilih browser tempat Anda sudah login. Firefox paling andal |
 | Login browser tidak bisa dibaca | Tutup browser sepenuhnya, atau pilih Firefox atau berkas cookies.txt |
 | Unduhan gagal | Coba lagi. Lalu di **Pengaturan**, **Pembaruan**, klik **Periksa sekarang** dan mulai ulang aplikasi |
-| Video tidak bisa diputar atau tidak bersuara | Pemutar Anda tidak mengenal formatnya. Buka dengan [VLC](https://www.videolan.org), atau konversi ke MP4 di aplikasi |
+| Video tidak bisa diputar atau tidak bersuara | Pemutar Anda tidak mengenal formatnya. Buka dengan [VLC](https://www.videolan.org), atau konversi ke MP4 di aplikasi. Untuk video berikutnya, aktifkan **Bisa diputar di mana saja** di Pengaturan |
 | Tautan Spotify tidak berfungsi | Periksa kunci Anda di **Pengaturan**, **Spotify** |
 | Tombol ekstensi tidak muncul | Muat ulang halaman. Lalu pastikan tombolnya aktif dengan mengklik ikon MediaGrabber di browser |
 | Ekstensi mengatakan aplikasi tidak menjawab | Buka aplikasi, lalu **Pengaturan**, **Ekstensi browser**, dan klik **Instal** lagi |
@@ -380,7 +387,7 @@ Karena aplikasi tidak ditandatangani dan belum banyak yang mengunduhnya. Anda bi
 <details>
 <summary>Apakah ada versi untuk Android, iPhone, atau Linux?</summary>
 
-Untuk Linux, ya: tersedia [versi uji coba (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.6.5-linux-beta). Untuk Android dan iPhone, tidak.
+Untuk Linux, ya: tersedia [versi uji coba (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Untuk Android dan iPhone, tidak.
 
 </details>
 

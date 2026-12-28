@@ -207,8 +207,8 @@ def scenario(host):
     choose_lang("EN"); check("anglais", wait("document.documentElement.lang==='en'") and text("#nav button") == "Download", text("#nav button"))
     left = js("return [...document.querySelectorAll('[data-t]')].filter(x=>x.textContent===x.dataset.t).map(x=>x.dataset.t)"); check("tous les textes traduits", not left, left)
     choose_lang("FR"); wait("document.documentElement.lang==='fr'"); page("set")
-    for i, key in enumerate(js("return ['playlist_sync','lyrics','clipboard_watch']")):
-        before = e.settings()[key]; js(f"document.querySelectorAll('#g-dl .sw')[{i}].click()"); time.sleep(.25); check(f"réglage {key}", e.settings()[key] != before)
+    for group, i, key in (("dl", 0, "playlist_sync"), ("dl", 1, "clipboard_watch"), ("dl", 2, "keep_awake"), ("video", 0, "plays_everywhere"), ("video", 1, "keep_chapters"), ("audio", 0, "lyrics"), ("audio", 1, "same_volume"), ("audio", 2, "edit_tags")):
+        before = e.settings()[key]; js(f"document.querySelectorAll('#g-{group} .sw')[{i}].click()"); time.sleep(.25); check(f"réglage {key}", e.settings()[key] != before)
     js("const r=document.querySelector('#g-dl input[type=range]'); r.value=5; r.dispatchEvent(new Event('input')); r.dispatchEvent(new Event('change'))"); time.sleep(.3); check("vitesse maximale", e.settings()["speed_limit"] == 5)
     js("const r=document.querySelector('#g-deezer input[type=range]'); r.value=6; r.dispatchEvent(new Event('input')); r.dispatchEvent(new Event('change'))"); time.sleep(.3); check("Deezer en parallèle", e.settings()["deezer_parallel"] == 6)
     js("const i=document.querySelectorAll('#g-spotify .txt'); i[0].value='identifiant-test'; i[1].value='secret-test'"); named("#g-spotify", js("return T.save")); time.sleep(.4)
@@ -217,11 +217,35 @@ def scenario(host):
     winclip.set_text("avant"); named("#g-help", js("return T.h_copy")); time.sleep(.5); check("rapport d'erreur copié", "MediaGrabber" in winclip.get_text() and "secret-test" not in winclip.get_text())
     named("#g-help", js("return T.h_cache_go")); time.sleep(.3)
 
+    # ── Écoute, infos d'une chanson, extinction, thème automatique ──
+    from mediagrabber_app import media_edit
+    from mediagrabber_app.engine import downloads
+    song = os.path.join(OUT, "chanson.mp3"); subprocess.run([paths.FFMPEG_EXE, "-v", "error", "-y", "-f", "lavfi", "-i", "sine=440:d=2", "-af", "volume=-50dB", song], check=True, **paths.NO_WINDOW)
+    media_edit.write_tags(song, "Titre faux", "Artiste faux")
+    import base64
+    e.listen = lambda url: (time.sleep(1.5), {"ok": True, "sound": "data:audio/mpeg;base64," + base64.b64encode(open(song, "rb").read()).decode()})[1]
+    e._info_cache[utils.cache_key(URL)] = {"title": "Chanson d'essai", "author": "Auteur", "duration": 200, "film": None, "langs": [], "q": None}
+    page("dl"); js(f"pages.dl.open({URL!r})"); check("bouton pour écouter", wait("!document.querySelector('#r-hear').hidden")); click("#r-hear")
+    check("le son se lance", wait("document.querySelector('#r-hear').classList.contains('on') && !document.querySelector('#r-hear').classList.contains('load')", 5) and text("#pill") != js("return T.listen_fail"), text("#pill")); shot("ecouter")
+    check("et s'arrête tout seul", wait("!document.querySelector('#r-hear').classList.contains('on')", 6)); js("document.querySelector('#clear').click()")
+    e.set_option("edit_tags", True); js("SET.edit_tags = true"); fake_dl = e._dl_worker
+    def one_song(url, label, fmt, clip=None): time.sleep(1.2); e._finish_ok(OUT, [song])
+    e._dl_worker = one_song; offs = []; host.shutdown = lambda: offs.append(1); delay, downloads.OFF_DELAY = downloads.OFF_DELAY, 30
+    e.add(URL + "&chanson=1"); check("choix « éteindre à la fin » pendant le téléchargement", wait("document.querySelector('#off').classList.contains('in')")); click("#off-b")
+    check("compte à rebours", wait("document.querySelector('#sheet').open", 6) and "30" in text("#sheet p") or "29" in text("#sheet p"), text("#sheet")); shot("extinction")
+    js("sheet.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))"); time.sleep(.2); check("Entrée n'éteint pas", not offs); click("#sheet .acts .btn"); time.sleep(.4); check("annulé", not offs and not js("return sheet.open") and e._off_stop.is_set())
+    check("« éteindre » n'est pas retenu", not js("return document.querySelector('#off').classList.contains('in')") and not e._off_after); downloads.OFF_DELAY = delay
+    named("#n-acts", js("return T.edit_go")); check("infos de la chanson lues", wait("document.querySelector('.tags input')?.value === 'Titre faux'")); shot("infos-chanson")
+    js("const i=document.querySelectorAll('.tags input'); i[0].value='Bon titre'; i[1].value='Bon artiste'"); click(".tags .btn.go"); check("et corrigées", wait("!document.querySelector('#sheet').open") and media_edit.read_tags(song)[:2] == ("Bon titre", "Bon artiste"), media_edit.read_tags(song)[:2])
+    e._dl_worker = fake_dl; js("document.querySelector('#n-x').click()"); page("set"); time.sleep(.2)
+    js("document.querySelectorAll('#g-look .seg button')[2].click()"); time.sleep(.5); check("thème automatique : celui de Windows", js("return document.documentElement.dataset.theme") == ("dark" if host.system_dark() else "light") and e.settings()["appearance"] == "auto"); shot("reglages-auto")
+    js("document.querySelectorAll('#g-look .seg button')[1].click()"); time.sleep(.3)
+
     # ── Réglages : menus, mises à jour, guide ──
     def pick(scope, label):
         js(f"document.querySelector({scope + ' .pop'!r}).click()"); r = js(f"const b=[...document.querySelectorAll('.menu button')].find(b=>b.firstChild.nextSibling.textContent==={label!r}); if(!b) return false; b.click(); return true"); time.sleep(.3); return r
-    sub_row = "[...document.querySelectorAll('#g-dl .row')].find(r => r.textContent.includes(T.s_sub_lang))"; check("langue des sous-titres : cachée sans sous-titres", js(f"return {sub_row}.hidden"))
-    check("sous-titres : 3 choix, retenu", pick("#g-dl", js("return T.sub_all")) and e.settings()["subtitle_mode"] == "all")
+    sub_row = "[...document.querySelectorAll('#g-video .row')].find(r => r.textContent.includes(T.s_sub_lang))"; check("langue des sous-titres : cachée sans sous-titres", js(f"return {sub_row}.hidden"))
+    check("sous-titres : 3 choix, retenu", pick("#g-video", js("return T.sub_all")) and e.settings()["subtitle_mode"] == "all")
     js(f"{sub_row}.querySelector('.pop').click()"); names = js("return [...document.querySelectorAll('.menu button')].map(b => b.textContent)"); js("[...document.querySelectorAll('.menu button')].find(b => b.textContent === '日本語').click()"); time.sleep(.3)
     check("puis visible, avec les 25 langues", not js(f"return {sub_row}.hidden") and names == [n for _, n in i18n.LANGUAGES] and e.settings()["subtitle_lang"] == "JA", (names, e.settings()["subtitle_lang"]))
     cookies = os.path.join(SANDBOX, "cookies.txt"); open(cookies, "w").write("# Netscape HTTP Cookie File\n"); host.pick_files = lambda *a, **k: [cookies]
@@ -278,7 +302,7 @@ def scenario(host):
     wait("!document.querySelector('nav button i')"); page("set"); check("réglage de l'extension", js("return document.querySelector('#g-extension .btn').textContent===T.ext_go")); time.sleep(.3)
 
     # ── Lien copié, fenêtre ──
-    if not e.settings()["clipboard_watch"]: js("document.querySelectorAll('#g-dl .sw')[2].click()"); time.sleep(.3)
+    if not e.settings()["clipboard_watch"]: js("document.querySelectorAll('#g-dl .sw')[1].click()"); time.sleep(.3)
     winclip.set_text("https://www.youtube.com/watch?v=test0000002"); check("proposition du lien copié", wait("!document.querySelector('#copied').hidden || document.hidden && document.querySelector('#copied').textContent.includes('test0000002')", 6)); shot("lien-copie")      # cachée par une autre fenêtre, la page attend de revenir
     js("document.querySelector('#copied .ic').click()"); check("proposition refermée", js("return document.querySelector('#copied').hidden"))
     size = js("return [innerWidth,innerHeight]"); click("#ctl [data-win=win_max]"); time.sleep(.6); big = js("return [innerWidth,innerHeight]"); check("agrandir", big[0] > size[0], (size, big)); shot("agrandie")
