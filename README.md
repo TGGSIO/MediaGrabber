@@ -2,7 +2,7 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">Download videos and music from YouTube, Spotify, TikTok, Twitch and more than 1,000 other sites.<br>A free app for Windows and Mac. No ads, no account.</p>
+<p align="center">Download videos and music from YouTube, Spotify, TikTok, Twitch and more than 1,000 other sites.<br>A free app for Windows, Mac and Linux (beta). No ads, no account.</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="docs/images/en/button-windows.svg" height="46" alt="Download for Windows"></a>

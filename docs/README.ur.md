@@ -4,7 +4,7 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">YouTube، Spotify، TikTok، Twitch اور 1000 سے زیادہ دوسری سائٹوں سے ویڈیوز اور موسیقی ڈاؤن لوڈ کریں۔<br>Windows اور Mac کے لیے مفت ایپ۔ نہ اشتہار، نہ اکاؤنٹ۔</p>
+<p align="center">YouTube، Spotify، TikTok، Twitch اور 1000 سے زیادہ دوسری سائٹوں سے ویڈیوز اور موسیقی ڈاؤن لوڈ کریں۔<br>Windows، Mac اور Linux (beta) کے لیے مفت ایپ۔ نہ اشتہار، نہ اکاؤنٹ۔</p>
 
 <p align="center">
 ‏  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ur/button-windows.svg" height="46" alt="Windows کے لیے ڈاؤن لوڈ"></a>

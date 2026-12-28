@@ -2,7 +2,7 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">Download video's en muziek van YouTube, Spotify, TikTok, Twitch en meer dan 1000 andere sites.<br>Een gratis app voor Windows en Mac. Geen reclame, geen account.</p>
+<p align="center">Download video's en muziek van YouTube, Spotify, TikTok, Twitch en meer dan 1000 andere sites.<br>Een gratis app voor Windows, Mac en Linux (bèta). Geen reclame, geen account.</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/nl/button-windows.svg" height="46" alt="Downloaden voor Windows"></a>

@@ -2,7 +2,7 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">YouTube, Spotify, TikTok, Twitch ve 1000'den fazla başka siteden video ve müzik indirin.<br>Windows ve Mac için ücretsiz uygulama. Reklam yok, hesap yok.</p>
+<p align="center">YouTube, Spotify, TikTok, Twitch ve 1000'den fazla başka siteden video ve müzik indirin.<br>Windows, Mac ve Linux (beta) için ücretsiz uygulama. Reklam yok, hesap yok.</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/tr/button-windows.svg" height="46" alt="Windows için indir"></a>

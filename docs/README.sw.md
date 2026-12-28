@@ -2,7 +2,7 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">Pakua video na muziki kutoka YouTube, Spotify, TikTok, Twitch na tovuti nyingine zaidi ya 1,000.<br>Programu ya bure kwa Windows na Mac. Hakuna matangazo, hakuna akaunti.</p>
+<p align="center">Pakua video na muziki kutoka YouTube, Spotify, TikTok, Twitch na tovuti nyingine zaidi ya 1,000.<br>Programu ya bure kwa Windows, Mac na Linux (beta). Hakuna matangazo, hakuna akaunti.</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/sw/button-windows.svg" height="46" alt="Pakua kwa Windows"></a>

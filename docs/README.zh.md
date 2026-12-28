@@ -2,7 +2,7 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">从 YouTube、Spotify、TikTok、Twitch 以及 1000 多个其他网站下载视频和音乐。<br>适用于 Windows 和 Mac 的免费应用。没有广告，无需账号。</p>
+<p align="center">从 YouTube、Spotify、TikTok、Twitch 以及 1000 多个其他网站下载视频和音乐。<br>适用于 Windows、Mac 和 Linux（beta）的免费应用。没有广告，无需账号。</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/zh/button-windows.svg" height="46" alt="下载 Windows 版"></a>

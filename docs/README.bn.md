@@ -2,7 +2,7 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">YouTube, Spotify, TikTok, Twitch এবং আরও 1,000-এর বেশি সাইট থেকে ভিডিও ও গান ডাউনলোড করুন।<br>Windows ও Mac-এর জন্য বিনামূল্যের অ্যাপ। বিজ্ঞাপন নেই, অ্যাকাউন্ট লাগে না।</p>
+<p align="center">YouTube, Spotify, TikTok, Twitch এবং আরও 1,000-এর বেশি সাইট থেকে ভিডিও ও গান ডাউনলোড করুন।<br>Windows, Mac ও Linux (beta)-এর জন্য বিনামূল্যের অ্যাপ। বিজ্ঞাপন নেই, অ্যাকাউন্ট লাগে না।</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/bn/button-windows.svg" height="46" alt="Windows-এর জন্য ডাউনলোড"></a>

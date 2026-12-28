@@ -2,7 +2,7 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">Télécharge des vidéos et des musiques depuis YouTube, Spotify, TikTok, Twitch et plus de 1 000 autres sites.<br>Une app gratuite pour Windows et Mac. Sans pub, sans compte.</p>
+<p align="center">Télécharge des vidéos et des musiques depuis YouTube, Spotify, TikTok, Twitch et plus de 1 000 autres sites.<br>Une app gratuite pour Windows, Mac et Linux (bêta). Sans pub, sans compte.</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/fr/button-windows.svg" height="46" alt="Télécharger pour Windows"></a>

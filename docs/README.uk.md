@@ -2,7 +2,7 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">Завантажуйте відео та музику з YouTube, Spotify, TikTok, Twitch і понад 1000 інших сайтів.<br>Безкоштовна програма для Windows і Mac. Без реклами, без облікового запису.</p>
+<p align="center">Завантажуйте відео та музику з YouTube, Spotify, TikTok, Twitch і понад 1000 інших сайтів.<br>Безкоштовна програма для Windows, Mac і Linux (бета). Без реклами, без облікового запису.</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/uk/button-windows.svg" height="46" alt="Завантажити для Windows"></a>

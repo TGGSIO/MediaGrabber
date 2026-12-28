@@ -2,7 +2,7 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">Tải video và nhạc từ YouTube, Spotify, TikTok, Twitch và hơn 1.000 trang web khác.<br>Ứng dụng miễn phí cho Windows và Mac. Không quảng cáo, không cần tài khoản.</p>
+<p align="center">Tải video và nhạc từ YouTube, Spotify, TikTok, Twitch và hơn 1.000 trang web khác.<br>Ứng dụng miễn phí cho Windows, Mac và Linux (beta). Không quảng cáo, không cần tài khoản.</p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/vi/button-windows.svg" height="46" alt="Tải cho Windows"></a>

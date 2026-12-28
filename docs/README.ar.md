@@ -4,7 +4,7 @@
 
 <h1 align="center">MediaGrabber</h1>
 
-<p align="center">نزّل الفيديو والموسيقى من YouTube و Spotify و TikTok و Twitch وأكثر من 1000 موقع آخر.<br>تطبيق مجاني لنظامي Windows و Mac. بلا إعلانات وبلا حساب.</p>
+<p align="center">نزّل الفيديو والموسيقى من YouTube و Spotify و TikTok و Twitch وأكثر من 1000 موقع آخر.<br>تطبيق مجاني لأنظمة Windows و Mac و Linux (beta). بلا إعلانات وبلا حساب.</p>
 
 <p align="center">
 ‏  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ar/button-windows.svg" height="46" alt="تنزيل لنظام Windows"></a>
