@@ -119,6 +119,8 @@
 
 همهٔ فایل‌ها در [صفحهٔ نسخه‌ها](https://github.com/TGGSIO/MediaGrabber/releases/latest) هستند.
 
+پیوندهای Spotify در Mac با پردازندهٔ Intel کار نمی‌کنند.
+
 ### ‏Windows
 
 1. فایل را دانلود و اجرا کنید.

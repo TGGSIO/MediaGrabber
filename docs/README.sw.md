@@ -117,6 +117,8 @@ Huduma zilizolindwa kama Netflix, Disney+ au Prime Video hazifanyi kazi, na hazi
 
 Faili zote ziko kwenye [ukurasa wa matoleo](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
+Viungo vya Spotify havifanyi kazi kwenye Mac yenye kichakataji cha Intel.
+
 ### Windows
 
 1. Pakua faili na uiendeshe.

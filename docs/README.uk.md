@@ -117,6 +117,8 @@ MediaGrabber зберігає відео та музику на ваш комп'
 
 Усі файли є на [сторінці випусків](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
+Посилання Spotify не працюють на Mac із процесором Intel.
+
 ### Windows
 
 1. Завантажте файл і запустіть його.

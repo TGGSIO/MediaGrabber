@@ -117,6 +117,8 @@ Hindi gumagana, at hindi gagana, ang mga protektadong serbisyo gaya ng Netflix, 
 
 Nasa [page ng mga release](https://github.com/TGGSIO/MediaGrabber/releases/latest) ang lahat ng file.
 
+Hindi gumagana ang mga link ng Spotify sa Mac na may Intel processor.
+
 ### Windows
 
 1. I-download at patakbuhin ang file.

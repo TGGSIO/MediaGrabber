@@ -117,6 +117,8 @@ Layanan terlindungi seperti Netflix, Disney+, atau Prime Video tidak berfungsi, 
 
 Semua berkas ada di [halaman rilis](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
+Tautan Spotify tidak berfungsi di Mac dengan prosesor Intel.
+
 ### Windows
 
 1. Unduh dan jalankan berkasnya.

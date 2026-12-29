@@ -119,6 +119,8 @@
 
 كل الملفات موجودة في [صفحة الإصدارات](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
+روابط Spotify لا تعمل على Mac بمعالج Intel.
+
 ### ‏Windows
 
 1. نزّل الملف وشغّله.

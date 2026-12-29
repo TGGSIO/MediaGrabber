@@ -117,6 +117,8 @@ Netflix、Disney+、Prime Video 等受保护的服务不支持，以后也不会
 
 所有文件都在[发布页面](https://github.com/TGGSIO/MediaGrabber/releases/latest)。
 
+Spotify 链接无法在 Intel 处理器的 Mac 上使用。
+
 ### Windows
 
 1. 下载文件并运行。

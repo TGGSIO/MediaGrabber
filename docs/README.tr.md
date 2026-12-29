@@ -117,6 +117,8 @@ Netflix, Disney+ veya Prime Video gibi korumalı hizmetler çalışmaz, çalış
 
 Bütün dosyalar [sürümler sayfasında](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
+Spotify bağlantıları Intel işlemcili Mac'lerde çalışmaz.
+
 ### Windows
 
 1. Dosyayı indirip çalıştırın.
