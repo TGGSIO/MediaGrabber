@@ -12,6 +12,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/tl/button-linux.svg" height="46" alt="I-download para sa Linux"></a>
 </p>
 
+<p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Bersyong Rust para sa Windows (beta)</a></p>
+
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="https://img.shields.io/github/v/release/TGGSIO/MediaGrabber?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=bersiyon" alt="bersiyon"></a>
   <a href="../LICENSE"><img src="https://img.shields.io/badge/_-MIT-0071e3?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=lisensiya" alt="lisensiya MIT"></a>

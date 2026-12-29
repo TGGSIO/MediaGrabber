@@ -12,6 +12,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/vi/button-linux.svg" height="46" alt="Tải cho Linux"></a>
 </p>
 
+<p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Phiên bản Rust cho Windows (beta)</a></p>
+
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="https://img.shields.io/github/v/release/TGGSIO/MediaGrabber?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=phi%C3%AAn%20b%E1%BA%A3n" alt="phiên bản"></a>
   <a href="../LICENSE"><img src="https://img.shields.io/badge/_-MIT-0071e3?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=gi%E1%BA%A5y%20ph%C3%A9p" alt="giấy phép MIT"></a>

@@ -12,6 +12,8 @@
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/zh/button-linux.svg" height="46" alt="下载 Linux 版"></a>
 </p>
 
+<p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Windows 的 Rust 版（beta）</a></p>
+
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="https://img.shields.io/github/v/release/TGGSIO/MediaGrabber?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=%E7%89%88%E6%9C%AC" alt="版本"></a>
   <a href="../LICENSE"><img src="https://img.shields.io/badge/_-MIT-0071e3?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=%E8%AE%B8%E5%8F%AF%E8%AF%81" alt="许可证 MIT"></a>
