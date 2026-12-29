@@ -117,6 +117,8 @@ Netflix, Disney+, Prime Video 같은 보호된 서비스는 작동하지 않으�
 
 모든 파일은 [릴리스 페이지](https://github.com/TGGSIO/MediaGrabber/releases/latest)에 있습니다.
 
+Intel 프로세서가 있는 Mac에서는 Spotify 링크가 작동하지 않습니다.
+
 ### Windows
 
 1. 파일을 다운로드해 실행합니다.

@@ -118,6 +118,8 @@ Protected services such as Netflix, Disney+ or Prime Video do not work, and will
 
 All the files are on the [Releases page](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
+Spotify links do not work on a Mac with an Intel processor.
+
 ### Windows
 
 1. Download and run the file.

@@ -117,6 +117,8 @@ MediaGrabber เป็นแอปบนคอมพิวเตอร์สำ�
 
 ไฟล์ทั้งหมดอยู่ที่ [หน้ารุ่นที่เผยแพร่](https://github.com/TGGSIO/MediaGrabber/releases/latest)
 
+ลิงก์ Spotify ใช้ไม่ได้บน Mac ที่ใช้โปรเซสเซอร์ Intel
+
 ### Windows
 
 1. ดาวน์โหลดไฟล์แล้วเปิดใช้งาน

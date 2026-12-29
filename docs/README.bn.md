@@ -117,6 +117,8 @@ Netflix, Disney+ বা Prime Video-র মতো সুরক্ষিত স�
 
 সব ফাইল [রিলিজ পাতায়](https://github.com/TGGSIO/MediaGrabber/releases/latest) আছে।
 
+Intel প্রসেসরের Mac-এ Spotify লিংক কাজ করে না।
+
 ### Windows
 
 1. ফাইলটি ডাউনলোড করে চালান।

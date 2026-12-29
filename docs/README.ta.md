@@ -117,6 +117,8 @@ Netflix, Disney+, Prime Video போன்ற பாதுகாக்கப்�
 
 எல்லாக் கோப்புகளும் [வெளியீடுகள் பக்கத்தில்](https://github.com/TGGSIO/MediaGrabber/releases/latest) உள்ளன.
 
+Intel செயலி கொண்ட Mac-இல் Spotify இணைப்புகள் வேலை செய்யாது.
+
 ### Windows
 
 1. கோப்பைப் பதிவிறக்கி இயக்குங்கள்.

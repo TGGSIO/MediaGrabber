@@ -119,6 +119,8 @@
 
 تمام فائلیں [ریلیز صفحے](https://github.com/TGGSIO/MediaGrabber/releases/latest) پر ہیں۔
 
+Intel پروسیسر والے Mac پر Spotify لنکس کام نہیں کرتے۔
+
 ### ‏Windows
 
 1. فائل ڈاؤن لوڈ کر کے چلائیں۔

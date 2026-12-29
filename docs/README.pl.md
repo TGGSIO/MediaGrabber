@@ -117,6 +117,8 @@ Chronione serwisy, takie jak Netflix, Disney+ czy Prime Video, nie działają i 
 
 Wszystkie pliki są na [stronie wydań](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
+Linki Spotify nie działają na Macu z procesorem Intel.
+
 ### Windows
 
 1. Pobierz plik i uruchom go.

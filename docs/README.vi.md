@@ -117,6 +117,8 @@ Các dịch vụ có bảo vệ như Netflix, Disney+ hay Prime Video không ho�
 
 Tất cả các tệp ở [trang phát hành](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
+Liên kết Spotify không hoạt động trên Mac có bộ xử lý Intel.
+
 ### Windows
 
 1. Tải tệp về và chạy.
