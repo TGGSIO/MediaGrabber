@@ -72,7 +72,8 @@ class DownloadsMixin:
         self._log_lines = []; self._log_lock = threading.Lock()
         self._spotdl_proc = None; self._spotdl_work = None      # (dossier, fichiers déjà là, heure de départ)
         self._last_dl_path = None; self._last_dl_files = []
-        self._share = None; self._share_info = None; self._new_cover = None
+        self._share = None; self._share_info = None
+        self._tag_songs = []; self._new_cover = None      # fiche « Corriger les infos »
         self._thumb_small = {}
         self._clip_last = ""
         self._queue_saved = None
@@ -383,6 +384,8 @@ class DownloadsMixin:
         """(élément, None) ou (None, code d'erreur)."""
         fmt = FORMATS_DATA[fmt_key]; label = self.t(fmt_key)
         if self._is_spotdl_url(url):
+            if check and self._no_spotdl():
+                return None, "sp_intel"
             if not self._config.get("spotify_client_id"):
                 return None, "spot_no_key"
             fmt_key, label, fmt = None, "MP3 (Spotify)", FORMATS_DATA["fmt_mp3_320"]
@@ -678,7 +681,7 @@ class DownloadsMixin:
             return {"ok": False, "code": "file", "text": str(e)}
         added, err = self._queue_add(urls)
         if not added:
-            return self._refused(err if err in ("spot_no_key", "no_ffmpeg") else "import_empty")
+            return self._refused(err if err in ("spot_no_key", "sp_intel", "no_ffmpeg") else "import_empty")
         self._log(self.t("log_import").format(name=os.path.basename(picked[0]), n=added))
         self.queue_start(); self._fill_titles(urls)
         return {"ok": True, "text": self.t("imported").format(n=added)}
@@ -741,8 +744,10 @@ class DownloadsMixin:
     def _songs(self):
         return [f for f in self._last_dl_files if f.lower().endswith(media_edit.TAGGED)]
 
-    def tags_read(self, i=0):
-        songs = self._songs(); self._new_cover = None
+    def tags_read(self, i=None):
+        """Sans numéro : ouvre la fiche. Sa liste ne bouge plus ensuite, même si un autre téléchargement se termine."""
+        if i is None: i = 0; self._tag_songs = self._songs()
+        songs = self._tag_songs; self._new_cover = None
         try:
             title, artist, pic = media_edit.read_tags(songs[int(i)])
             cover = _data_uri(media_edit.as_jpeg(pic, 320)) if pic else ""
@@ -763,7 +768,7 @@ class DownloadsMixin:
 
     def tags_save(self, i, title, artist):
         try:
-            media_edit.write_tags(self._songs()[int(i)], str(title or "").strip()[:300], str(artist or "").strip()[:300], self._new_cover)
+            media_edit.write_tags(self._tag_songs[int(i)], str(title or "").strip()[:300], str(artist or "").strip()[:300], self._new_cover)
         except Exception:
             log.exception("Écriture des infos"); return self._refused("edit_fail")
         self._new_cover = None

@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/zh/button-mac.svg" height="46" alt="下载 Mac 版"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/zh/button-linux.svg" height="46" alt="下载 Linux 版"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/zh/button-linux.svg" height="46" alt="下载 Linux 版"></a>
 </p>
 
 <p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Windows 的 Rust 版（beta）</a></p>
@@ -113,9 +113,9 @@ Netflix、Disney+、Prime Video 等受保护的服务不支持，以后也不会
 
 | 电脑 | 文件 | 系统要求 |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 或 11 |
-| Apple 芯片的 Mac（M1 或更新） | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 或更新版本 |
-| Intel 处理器的 Mac | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 或更新版本 |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 或 11 |
+| Apple 芯片的 Mac（M1 或更新） | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 或更新版本 |
+| Intel 处理器的 Mac | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 或更新版本 |
 
 所有文件都在[发布页面](https://github.com/TGGSIO/MediaGrabber/releases/latest)。
 
@@ -145,11 +145,11 @@ Spotify 链接无法在 Intel 处理器的 Mac 上使用。
 每个文件的 SHA-256 指纹都在它的发布页面上。要与你的文件比较：
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### 更新
@@ -391,7 +391,7 @@ MediaGrabber 不收集任何信息：没有账号，没有统计，没有广告�
 <details>
 <summary>有 Android、iPhone 或 Linux 版本吗？</summary>
 
-Linux 有：提供[测试版（beta）](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta)。Android 和 iPhone 没有。
+Linux 有：提供[测试版（beta）](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta)。Android 和 iPhone 没有。
 
 </details>
 

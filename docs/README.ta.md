@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ta/button-mac.svg" height="46" alt="Mac-க்குப் பதிவிறக்கு"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/ta/button-linux.svg" height="46" alt="Linux-க்குப் பதிவிறக்கு"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/ta/button-linux.svg" height="46" alt="Linux-க்குப் பதிவிறக்கு"></a>
 </p>
 
 <p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Windows-க்கான Rust பதிப்பு (beta)</a></p>
@@ -113,9 +113,9 @@ Netflix, Disney+, Prime Video போன்ற பாதுகாக்கப்�
 
 | கணினி | கோப்பு | தேவையானவை |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 அல்லது 11 |
-| Apple சிப் கொண்ட Mac (M1 அல்லது புதியது) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 அல்லது புதியது |
-| Intel செயலி கொண்ட Mac | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 அல்லது புதியது |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 அல்லது 11 |
+| Apple சிப் கொண்ட Mac (M1 அல்லது புதியது) | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 அல்லது புதியது |
+| Intel செயலி கொண்ட Mac | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 அல்லது புதியது |
 
 எல்லாக் கோப்புகளும் [வெளியீடுகள் பக்கத்தில்](https://github.com/TGGSIO/MediaGrabber/releases/latest) உள்ளன.
 
@@ -145,11 +145,11 @@ Intel செயலி கொண்ட Mac-இல் Spotify இணைப்ப�
 ஒவ்வொரு கோப்பின் SHA-256 கைரேகையும் அதன் வெளியீட்டுப் பக்கத்தில் உள்ளது. உங்கள் கோப்புடன் ஒப்பிட:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### புதுப்பித்தல்
@@ -391,7 +391,7 @@ MediaGrabber எதையும் சேகரிப்பதில்லை: �
 <details>
 <summary>Android, iPhone அல்லது Linux பதிப்பு உள்ளதா?</summary>
 
-Linux-க்கு உண்டு: ஒரு [சோதனைப் பதிப்பு (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta) கிடைக்கிறது. Android மற்றும் iPhone-க்கு இல்லை.
+Linux-க்கு உண்டு: ஒரு [சோதனைப் பதிப்பு (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta) கிடைக்கிறது. Android மற்றும் iPhone-க்கு இல்லை.
 
 </details>
 

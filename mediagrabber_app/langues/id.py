@@ -351,6 +351,7 @@ TEXTS = {
     "missing_file": "lagu_hilang.txt",
     "missing_header": "Lagu tidak ditemukan ({n} dari {total}):",
     "sp_missing_tool": "spotDL tidak ditemukan. Instal ulang MediaGrabber.",
+    "sp_intel": "Tautan Spotify tidak berfungsi di Mac dengan prosesor Intel.",
     "sp_failed": "spotDL tidak berhasil mengunduh tautan ini.",
     "auto": "Otomatis",
     "listen": "Dengarkan 10 detik",

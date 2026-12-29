@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/hi/button-mac.svg" height="46" alt="Mac के लिए डाउनलोड"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/hi/button-linux.svg" height="46" alt="Linux के लिए डाउनलोड"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/hi/button-linux.svg" height="46" alt="Linux के लिए डाउनलोड"></a>
 </p>
 
 <p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Windows के लिए Rust संस्करण (beta)</a></p>
@@ -113,9 +113,9 @@ Netflix, Disney+ या Prime Video जैसी सुरक्षित से
 
 | कंप्यूटर | फ़ाइल | आपको चाहिए |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 या 11 |
-| Apple चिप वाला Mac (M1 या बाद का) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 या बाद का |
-| Intel प्रोसेसर वाला Mac | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 या बाद का |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 या 11 |
+| Apple चिप वाला Mac (M1 या बाद का) | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 या बाद का |
+| Intel प्रोसेसर वाला Mac | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 या बाद का |
 
 सभी फ़ाइलें [रिलीज़ पेज](https://github.com/TGGSIO/MediaGrabber/releases/latest) पर हैं।
 
@@ -145,11 +145,11 @@ Intel प्रोसेसर वाले Mac पर Spotify लिंक क�
 हर फ़ाइल का SHA-256 फ़िंगरप्रिंट उसके रिलीज़ पेज पर है। अपनी फ़ाइल से मिलाने के लिए:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### अपडेट
@@ -391,7 +391,7 @@ MediaGrabber कुछ भी इकट्ठा नहीं करता: न 
 <details>
 <summary>क्या Android, iPhone या Linux के लिए संस्करण है?</summary>
 
-Linux के लिए हाँ: एक [परीक्षण संस्करण (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta) उपलब्ध है। Android और iPhone के लिए नहीं।
+Linux के लिए हाँ: एक [परीक्षण संस्करण (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta) उपलब्ध है। Android और iPhone के लिए नहीं।
 
 </details>
 

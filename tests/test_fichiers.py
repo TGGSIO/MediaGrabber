@@ -202,6 +202,15 @@ class Out:
     def kill(self): pass
 fake = lambda lines: type("P", (), {**vars(subprocess), "run": staticmethod(lambda *a, **k: None), "Popen": staticmethod(lambda *a, **k: Out(lines))})
 folder("spotify"); e._save_config(spotify_client_id="x"); keep = worker_spotdl.subprocess
+from types import SimpleNamespace as NS
+def computer(system, chip, tool=None):
+    worker_spotdl.sys, worker_spotdl.platform, worker_spotdl.shutil = NS(platform=system), NS(machine=lambda: chip), NS(which=lambda name: tool)
+    e._save_config(spotify_client_id=""); r = e.add("https://open.spotify.com/track/9"); e._save_config(spotify_client_id="x"); return r["code"], r["text"]
+real = worker_spotdl.sys, getattr(worker_spotdl, "platform", None), getattr(worker_spotdl, "shutil", None)
+intel = "sp_intel", "Les liens Spotify ne marchent pas sur un Mac avec un processeur Intel."; key = "spot_no_key", e.t("spot_no_key")
+r = computer("darwin", "x86_64"); check("Spotify sur Mac Intel : la vraie raison, sans demander de clé", r == intel, r)
+r = [computer("darwin", "arm64"), computer("win32", "AMD64"), computer("linux", "x86_64"), computer("darwin", "x86_64", "/usr/local/bin/spotdl")]
+check("Spotify ailleurs : rien ne change", r == [key] * 4, r); worker_spotdl.sys, worker_spotdl.platform, worker_spotdl.shutil = real
 worker_spotdl.subprocess = fake(["Found 1 songs", "LookupError: No results found"]); r = get("https://open.spotify.com/track/1")
 check("Spotify : rien d'arrivé n'est pas un succès", r == "error" and e._queue[-1]["error"]["text"] == e.t("sp_failed"), r)
 worker_spotdl.subprocess = fake(["Found 1 songs", "Skipping X - Y (file already exists)"])

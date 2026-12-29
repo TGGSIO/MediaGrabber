@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ja/button-mac.svg" height="46" alt="Mac 版をダウンロード"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/ja/button-linux.svg" height="46" alt="Linux 版をダウンロード"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/ja/button-linux.svg" height="46" alt="Linux 版をダウンロード"></a>
 </p>
 
 <p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Windows 向け Rust 版（ベータ）</a></p>
@@ -113,9 +113,9 @@ Netflix、Disney+、Prime Video などの保護されたサービスには対応
 
 | パソコン | ファイル | 必要なもの |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 または 11 |
-| Apple チップの Mac（M1 以降） | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 以降 |
-| Intel プロセッサの Mac | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 以降 |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 または 11 |
+| Apple チップの Mac（M1 以降） | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 以降 |
+| Intel プロセッサの Mac | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 以降 |
 
 すべてのファイルは[リリースページ](https://github.com/TGGSIO/MediaGrabber/releases/latest)にあります。
 
@@ -145,11 +145,11 @@ Intel プロセッサの Mac では、Spotify のリンクは使えません。
 各ファイルの SHA-256 値はリリースページにあります。手元のファイルと比べるには：
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### 更新
@@ -391,7 +391,7 @@ Spotify のキーはこのフォルダに保存され、Spotify にのみ使わ�
 <details>
 <summary>Android、iPhone、Linux 版はありますか？</summary>
 
-Linux 版はあります。[テスト版（ベータ）](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta)を利用できます。Android 版と iPhone 版はありません。
+Linux 版はあります。[テスト版（ベータ）](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta)を利用できます。Android 版と iPhone 版はありません。
 
 </details>
 

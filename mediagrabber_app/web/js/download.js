@@ -128,7 +128,7 @@ pages.dl = (() => {
     hear.stop();
     const sent = link, busy = Q.busy, cut = clipper.value;
     if ($("#r-go").disabled || !await answer(call("add", link.url, cut.from, cut.to, start || busy, cut.more, picker.value, link.langs?.[0] === link.lang ? null : link.lang))) return;
-    if (link === sent) { url.value = ""; finder.close(); paintField(); setLink(null); }
+    if (link?.url === sent.url) { url.value = ""; finder.close(); paintField(); setLink(null); }
     if (busy || !start) note(t("queue_added"));
     $("#main").scrollTo({top: 0, behavior: "smooth"});
   }
@@ -200,14 +200,14 @@ pages.dl = (() => {
     $("#n-why").textContent = it.status === "error" && it.error ? [it.error.text, it.error.hint].filter(Boolean).join("\n") : "";
     if (it.status === "error" || stopped) acts.push(btn(t(paused ? "resume" : "retry"), () => { dismissed = null; call("queue_retry", it.id); }));
     if (it.status === "error" && it.error?.hint) acts.push(btn(t("go_settings"), () => go("set", "youtube")));
-    if (r.songs && SET.edit_tags) acts.push(btn(t("edit_go"), () => editTags(0)));
+    if (r.songs && SET.edit_tags) acts.push(btn(t("edit_go"), () => editTags()));
     if (r.files) acts.push(btn(t("qr_btn"), share));
     if (r.ok) acts.push(btn(t("open_folder"), () => call("open_result")));
     $("#n-acts").replaceChildren(...acts);
     if (!sharing) $("#qr").classList.remove("o");
   }
   /** Titre, artiste et pochette d'une chanson reçue. */
-  async function editTags(i) {
+  async function editTags(i = null) {
     const r = await call("tags_read", i);
     if (!await answer(r)) return;
     const title = h("input", {class: "txt", label: t("edit_title"), value: r.title, dir: "auto", spellcheck: "false", autocomplete: "off"});

@@ -485,6 +485,7 @@ _T = {
     "missing_file": ("pistes_manquantes.txt", "missing_tracks.txt"),
     "missing_header": ("Titres introuvables ({n} sur {total}) :", "Tracks not found ({n} of {total}):"),
     "sp_missing_tool": ("spotDL est introuvable. Réinstalle MediaGrabber.", "spotDL is missing. Reinstall MediaGrabber."),
+    "sp_intel": ("Les liens Spotify ne marchent pas sur un Mac avec un processeur Intel.", "Spotify links do not work on a Mac with an Intel processor."),
     "sp_failed": ("spotDL n'a pas réussi à télécharger ce lien.", "spotDL could not download this link."),
 }
 

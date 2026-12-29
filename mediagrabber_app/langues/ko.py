@@ -351,6 +351,7 @@ TEXTS = {
     "missing_file": "빠진_곡.txt",
     "missing_header": "찾지 못한 곡({n} / {total}):",
     "sp_missing_tool": "spotDL이 없습니다. MediaGrabber를 다시 설치하세요.",
+    "sp_intel": "Intel 프로세서가 있는 Mac에서는 Spotify 링크가 작동하지 않습니다.",
     "sp_failed": "spotDL이 이 링크를 다운로드하지 못했습니다.",
     "auto": "자동",
     "listen": "10초 듣기",

@@ -351,6 +351,7 @@ TEXTS = {
     "missing_file": "缺少的曲目.txt",
     "missing_header": "未找到的曲目（{n} / {total}）：",
     "sp_missing_tool": "缺少 spotDL。请重新安装 MediaGrabber。",
+    "sp_intel": "Spotify 链接无法在 Intel 处理器的 Mac 上使用。",
     "sp_failed": "spotDL 无法下载这个链接。",
     "auto": "自动",
     "listen": "试听 10 秒",

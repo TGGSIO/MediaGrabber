@@ -351,6 +351,7 @@ TEXTS = {
     "missing_file": "آهنگ‌های_جامانده.txt",
     "missing_header": "آهنگ‌های پیدانشده ({n} از {total}):",
     "sp_missing_tool": "spotDL پیدا نشد. MediaGrabber را دوباره نصب کنید.",
+    "sp_intel": "پیوندهای Spotify در Mac با پردازندهٔ Intel کار نمی‌کنند.",
     "sp_failed": "spotDL نتوانست این لینک را دانلود کند.",
     "auto": "خودکار",
     "listen": "۱۰ ثانیه گوش کن",

@@ -351,6 +351,7 @@ TEXTS = {
     "missing_file": "விடுபட்ட_பாடல்கள்.txt",
     "missing_header": "கிடைக்காத பாடல்கள் ({total} இல் {n}):",
     "sp_missing_tool": "spotDL இல்லை. MediaGrabber-ஐ மீண்டும் நிறுவவும்.",
+    "sp_intel": "Intel செயலி கொண்ட Mac-இல் Spotify இணைப்புகள் வேலை செய்யாது.",
     "sp_failed": "spotDL-ஆல் இந்த இணைப்பைப் பதிவிறக்க முடியவில்லை.",
     "auto": "தானியங்கு",
     "listen": "10 வினாடிகள் கேட்க",

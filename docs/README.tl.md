@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/tl/button-mac.svg" height="46" alt="I-download para sa Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/tl/button-linux.svg" height="46" alt="I-download para sa Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/tl/button-linux.svg" height="46" alt="I-download para sa Linux"></a>
 </p>
 
 <p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Bersyong Rust para sa Windows (beta)</a></p>
@@ -113,9 +113,9 @@ Hindi gumagana, at hindi gagana, ang mga protektadong serbisyo gaya ng Netflix, 
 
 | Computer | File | Kailangan mo |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 o 11 |
-| Mac na may Apple chip (M1 o mas bago) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 o mas bago |
-| Mac na may Intel processor | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 o mas bago |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 o 11 |
+| Mac na may Apple chip (M1 o mas bago) | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 o mas bago |
+| Mac na may Intel processor | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 o mas bago |
 
 Nasa [page ng mga release](https://github.com/TGGSIO/MediaGrabber/releases/latest) ang lahat ng file.
 
@@ -145,11 +145,11 @@ Nagsisimula sa French ang app. Para palitan, i-click ang **FR** sa ibabang kaliw
 Nasa page ng release ang SHA-256 fingerprint ng bawat file. Para ihambing ito sa iyo:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### Pag-update
@@ -391,7 +391,7 @@ Dahil hindi naka-sign ang app at kaunti pa lang ang nag-download nito. Puwede mo
 <details>
 <summary>May bersyon ba para sa Android, iPhone o Linux?</summary>
 
-Para sa Linux, mayroon: may [bersyong pansubok (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Para sa Android at iPhone, wala.
+Para sa Linux, mayroon: may [bersyong pansubok (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta). Para sa Android at iPhone, wala.
 
 </details>
 

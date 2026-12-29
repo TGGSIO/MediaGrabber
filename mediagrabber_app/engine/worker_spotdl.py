@@ -3,8 +3,10 @@
 import base64
 import json
 import os
+import platform
 import queue
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -42,6 +44,11 @@ def _remove(path):
 
 
 class SpotdlWorkerMixin:
+
+    @staticmethod
+    def _no_spotdl():
+        """spotDL n'existe pas pour les Mac Intel : ni une clé ni une réinstallation n'y changerait rien."""
+        return sys.platform == "darwin" and platform.machine() != "arm64" and not shutil.which(SPOTDL_EXE)
 
     def _spotify_collection_name(self, url, cid, sec):
         """Nom d'une playlist / d'un album Spotify (pour le sous-dossier), ou ""."""
@@ -121,7 +128,7 @@ class SpotdlWorkerMixin:
             start = len(log_lines)
             try: proc = subprocess.Popen(cmd, **popen_kwargs)
             except OSError:
-                self._fail(self.t("sp_missing_tool")); return
+                self._fail(self.t("sp_intel" if self._no_spotdl() else "sp_missing_tool")); return
             self._spotdl_proc = proc
             last_bytes = [0]; last_time = [time.monotonic()]
 

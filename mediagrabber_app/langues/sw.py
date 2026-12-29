@@ -351,6 +351,7 @@ TEXTS = {
     "missing_file": "nyimbo_zinazokosekana.txt",
     "missing_header": "Nyimbo ambazo hazikupatikana ({n} kati ya {total}):",
     "sp_missing_tool": "spotDL haipo. Sakinisha MediaGrabber tena.",
+    "sp_intel": "Viungo vya Spotify havifanyi kazi kwenye Mac yenye kichakataji cha Intel.",
     "sp_failed": "spotDL haikuweza kupakua kiungo hiki.",
     "auto": "Otomatiki",
     "listen": "Sikiliza sekunde 10",

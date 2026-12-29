@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/nl/button-mac.svg" height="46" alt="Downloaden voor Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/nl/button-linux.svg" height="46" alt="Downloaden voor Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/nl/button-linux.svg" height="46" alt="Downloaden voor Linux"></a>
 </p>
 
 <p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Rust-versie voor Windows (bèta)</a></p>
@@ -113,9 +113,9 @@ Beveiligde diensten zoals Netflix, Disney+ of Prime Video werken niet, en dat bl
 
 | Computer | Bestand | Je hebt nodig |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 of 11 |
-| Mac met een Apple-chip (M1 of nieuwer) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 of nieuwer |
-| Mac met een Intel-processor | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 of nieuwer |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 of 11 |
+| Mac met een Apple-chip (M1 of nieuwer) | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 of nieuwer |
+| Mac met een Intel-processor | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 of nieuwer |
 
 Alle bestanden staan op de [releasepagina](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -145,11 +145,11 @@ De app start in het Frans. Klik linksonder op **FR** om je taal te kiezen.
 De SHA-256-vingerafdruk van elk bestand staat op de releasepagina. Zo vergelijk je hem met die van jou:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### Bijwerken
@@ -391,7 +391,7 @@ Omdat de app niet ondertekend is en nog weinig mensen hem hebben gedownload. Je 
 <details>
 <summary>Is er een versie voor Android, iPhone of Linux?</summary>
 
-Voor Linux wel: er is een [testversie (bèta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Voor Android en iPhone niet.
+Voor Linux wel: er is een [testversie (bèta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta). Voor Android en iPhone niet.
 
 </details>
 

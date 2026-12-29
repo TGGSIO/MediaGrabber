@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/pl/button-mac.svg" height="46" alt="Pobierz na Maca"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/pl/button-linux.svg" height="46" alt="Pobierz na Linuksa"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/pl/button-linux.svg" height="46" alt="Pobierz na Linuksa"></a>
 </p>
 
 <p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Wersja w Ruście na Windows (beta)</a></p>
@@ -113,9 +113,9 @@ Chronione serwisy, takie jak Netflix, Disney+ czy Prime Video, nie działają i 
 
 | Komputer | Plik | Wymagania |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 lub 11 |
-| Mac z układem Apple (M1 lub nowszy) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 lub nowszy |
-| Mac z procesorem Intel | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 lub nowszy |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 lub 11 |
+| Mac z układem Apple (M1 lub nowszy) | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 lub nowszy |
+| Mac z procesorem Intel | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 lub nowszy |
 
 Wszystkie pliki są na [stronie wydań](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -145,11 +145,11 @@ Aplikacja uruchamia się po francusku. Aby to zmienić, kliknij **FR** w lewym d
 Odcisk SHA-256 każdego pliku jest na stronie jego wydania. Aby porównać go ze swoim:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### Aktualizacja
@@ -391,7 +391,7 @@ Bo aplikacja nie jest podpisana i na razie pobrało ją niewiele osób. Możesz 
 <details>
 <summary>Czy jest wersja na Androida, iPhone'a lub Linuksa?</summary>
 
-Na Linuksa tak: dostępna jest [wersja testowa (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Na Androida i iPhone'a nie.
+Na Linuksa tak: dostępna jest [wersja testowa (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta). Na Androida i iPhone'a nie.
 
 </details>
 

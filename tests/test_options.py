@@ -118,6 +118,11 @@ host.files = [os.path.join(SITE, "mini.png")]; c = e.tags_cover(); check("image 
 r = e.tags_save(0, " Nouveau titre ", "Artiste été"); t = e.tags_read(); check("titre, artiste et pochette changés", r["ok"] and (t["title"], t["artist"]) == ("Nouveau titre", "Artiste été") and t["cover"], (r, t["title"], t["artist"]))
 e.tags_save(0, "Encore", ""); t = e.tags_read(); check("case vide : info effacée, pochette gardée", (t["title"], t["artist"]) == ("Encore", "") and t["cover"])
 host.files = [os.path.join(SITE, "st.vtt")]; check("mauvaise image refusée", e.tags_cover()["ok"] is False); check("chanson disparue : refusé proprement", e.tags_save(5, "a", "b")["ok"] is False)
+two = [os.path.join(SANDBOX, n + ".mp3") for n in ("une", "deux")]
+for p in two: shutil.copy(q, p); media_edit.write_tags(p, os.path.basename(p), "Zoé")
+e._last_dl_files = two[:1]; e.tags_read(); e._last_dl_files = two[1:]; e.tags_save(0, "Corrigé", "Zoé")       # un autre téléchargement finit, fiche ouverte
+check("un téléchargement fini entre-temps : la bonne chanson est corrigée", [media_edit.read_tags(p)[0] for p in two] == ["Corrigé", "deux.mp3"], [media_edit.read_tags(p)[0] for p in two])
+check("et la liste de la fiche ne change pas non plus", e.tags_read(0)["files"] == ["une"]); check("fiche rouverte : les nouvelles chansons", e.tags_read()["files"] == ["deux"])
 d = folder("infos m4a"); get(B + "doux.m4a", "fmt_m4a"); host.files = [os.path.join(SITE, "mini.png")]; e.tags_read(); e.tags_cover(); e.tags_save(0, "Titre", "Artiste"); t = e.tags_read(); check("pareil en M4A", (t["title"], t["artist"]) == ("Titre", "Artiste") and t["cover"])
 get(B + "film.mp4"); check("pas de bouton pour une vidéo", e._result["songs"] == 0)
 

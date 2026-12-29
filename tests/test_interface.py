@@ -241,6 +241,13 @@ def scenario(host):
     js("document.querySelectorAll('#g-look .seg button')[2].click()"); time.sleep(.5); check("thème automatique : celui de Windows", js("return document.documentElement.dataset.theme") == ("dark" if host.system_dark() else "light") and e.settings()["appearance"] == "auto"); shot("reglages-auto")
     js("document.querySelectorAll('#g-look .seg button')[1].click()"); time.sleep(.3)
 
+    # Clic sur Télécharger pendant la lecture du lien : la lecture finit avant la réponse du clic
+    slow, keep_calls = URL + "&vite=1", (e.preview, e.add)
+    e.preview = lambda u: (time.sleep(.7), keep_calls[0](u))[1]; e.add = lambda *a: (time.sleep(1.4), {"ok": True})[1]
+    page("dl"); js(f"pages.dl.open({slow!r})"); click("#r-go"); time.sleep(1); check("fiche encore là en attendant", js("return document.querySelector('#ready').classList.contains('in')"))
+    check("clic pendant la lecture du lien : la fiche se ferme", wait("!document.querySelector('#ready').classList.contains('in')", 3) and js("return document.querySelector('#url').value") == "", js("return document.querySelector('#url').value"))
+    e.preview, e.add = keep_calls; js("document.querySelector('#clear').click()")
+
     # ── Réglages : menus, mises à jour, guide ──
     def pick(scope, label):
         js(f"document.querySelector({scope + ' .pop'!r}).click()"); r = js(f"const b=[...document.querySelectorAll('.menu button')].find(b=>b.firstChild.nextSibling.textContent==={label!r}); if(!b) return false; b.click(); return true"); time.sleep(.3); return r

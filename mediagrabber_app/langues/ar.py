@@ -351,6 +351,7 @@ TEXTS = {
     "missing_file": "الأغاني_الناقصة.txt",
     "missing_header": "أغانٍ لم يُعثر عليها ({n} من {total}):",
     "sp_missing_tool": "spotDL غير موجود. أعد تثبيت MediaGrabber.",
+    "sp_intel": "روابط Spotify لا تعمل على Mac بمعالج Intel.",
     "sp_failed": "لم يتمكن spotDL من تنزيل هذا الرابط.",
     "auto": "تلقائي",
     "listen": "الاستماع لمدة 10 ثوانٍ",

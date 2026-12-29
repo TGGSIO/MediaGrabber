@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ko/button-mac.svg" height="46" alt="Mac용 다운로드"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/ko/button-linux.svg" height="46" alt="Linux용 다운로드"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/ko/button-linux.svg" height="46" alt="Linux용 다운로드"></a>
 </p>
 
 <p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Windows용 Rust 버전(베타)</a></p>
@@ -113,9 +113,9 @@ Netflix, Disney+, Prime Video 같은 보호된 서비스는 작동하지 않으�
 
 | 컴퓨터 | 파일 | 필요한 것 |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 또는 11 |
-| Apple 칩이 있는 Mac(M1 이상) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 이상 |
-| Intel 프로세서가 있는 Mac | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 이상 |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 또는 11 |
+| Apple 칩이 있는 Mac(M1 이상) | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 이상 |
+| Intel 프로세서가 있는 Mac | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 이상 |
 
 모든 파일은 [릴리스 페이지](https://github.com/TGGSIO/MediaGrabber/releases/latest)에 있습니다.
 
@@ -145,11 +145,11 @@ Intel 프로세서가 있는 Mac에서는 Spotify 링크가 작동하지 않습�
 각 파일의 SHA-256 값은 릴리스 페이지에 있습니다. 내 파일과 비교하려면:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### 업데이트
@@ -391,7 +391,7 @@ Spotify 키는 이 폴더에 보관되며 Spotify에만 사용됩니다. Windows
 <details>
 <summary>Android, iPhone, Linux 버전이 있나요?</summary>
 
-Linux용은 있습니다. [테스트 버전(베타)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta)을 사용할 수 있습니다. Android와 iPhone용은 없습니다.
+Linux용은 있습니다. [테스트 버전(베타)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta)을 사용할 수 있습니다. Android와 iPhone용은 없습니다.
 
 </details>
 

@@ -351,6 +351,7 @@ TEXTS = {
     "missing_file": "না_পাওয়া_গান.txt",
     "missing_header": "যে গান পাওয়া যায়নি ({total}টির মধ্যে {n}টি):",
     "sp_missing_tool": "spotDL নেই। MediaGrabber আবার ইনস্টল করুন।",
+    "sp_intel": "Intel প্রসেসরের Mac-এ Spotify লিংক কাজ করে না।",
     "sp_failed": "spotDL এই লিংক ডাউনলোড করতে পারেনি।",
     "auto": "অটো",
     "listen": "১০ সেকেন্ড শুনুন",

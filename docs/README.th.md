@@ -9,7 +9,7 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/th/button-mac.svg" height="46" alt="ดาวน์โหลดสำหรับ Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/th/button-linux.svg" height="46" alt="ดาวน์โหลดสำหรับ Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/th/button-linux.svg" height="46" alt="ดาวน์โหลดสำหรับ Linux"></a>
 </p>
 
 <p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">เวอร์ชัน Rust สำหรับ Windows (เบต้า)</a></p>
@@ -113,9 +113,9 @@ MediaGrabber เป็นแอปบนคอมพิวเตอร์สำ�
 
 | คอมพิวเตอร์ | ไฟล์ | สิ่งที่ต้องมี |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 หรือ 11 |
-| Mac ที่ใช้ชิป Apple (M1 ขึ้นไป) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 ขึ้นไป |
-| Mac ที่ใช้โปรเซสเซอร์ Intel | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 ขึ้นไป |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 หรือ 11 |
+| Mac ที่ใช้ชิป Apple (M1 ขึ้นไป) | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 ขึ้นไป |
+| Mac ที่ใช้โปรเซสเซอร์ Intel | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 ขึ้นไป |
 
 ไฟล์ทั้งหมดอยู่ที่ [หน้ารุ่นที่เผยแพร่](https://github.com/TGGSIO/MediaGrabber/releases/latest)
 
@@ -145,11 +145,11 @@ MediaGrabber เป็นแอปบนคอมพิวเตอร์สำ�
 ค่า SHA-256 ของแต่ละไฟล์อยู่ในหน้ารุ่นที่เผยแพร่ วิธีเทียบกับไฟล์ของคุณ:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### อัปเดต
@@ -391,7 +391,7 @@ MediaGrabber ไม่เก็บข้อมูลใด ๆ ไม่มี�
 <details>
 <summary>มีเวอร์ชันสำหรับ Android, iPhone หรือ Linux ไหม</summary>
 
-สำหรับ Linux มี [เวอร์ชันทดสอบ (เบต้า)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta) ให้ใช้ ส่วน Android และ iPhone ไม่มี
+สำหรับ Linux มี [เวอร์ชันทดสอบ (เบต้า)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta) ให้ใช้ ส่วน Android และ iPhone ไม่มี
 
 </details>
 
