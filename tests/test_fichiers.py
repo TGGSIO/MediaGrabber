@@ -211,6 +211,7 @@ intel = "sp_intel", "Les liens Spotify ne marchent pas sur un Mac avec un proces
 r = computer("darwin", "x86_64"); check("Spotify sur Mac Intel : la vraie raison, sans demander de clé", r == intel, r)
 r = [computer("darwin", "arm64"), computer("win32", "AMD64"), computer("linux", "x86_64"), computer("darwin", "x86_64", "/usr/local/bin/spotdl")]
 check("Spotify ailleurs : rien ne change", r == [key] * 4, r); worker_spotdl.sys, worker_spotdl.platform, worker_spotdl.shutil = real
+e._no_spotdl = lambda: False      # la suite simule spotDL, même sur un Mac Intel
 worker_spotdl.subprocess = fake(["Found 1 songs", "LookupError: No results found"]); r = get("https://open.spotify.com/track/1")
 check("Spotify : rien d'arrivé n'est pas un succès", r == "error" and e._queue[-1]["error"]["text"] == e.t("sp_failed"), r)
 worker_spotdl.subprocess = fake(["Found 1 songs", "Skipping X - Y (file already exists)"])
