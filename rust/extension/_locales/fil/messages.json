@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "Ipinapadala ang video sa page sa MediaGrabber, ang libreng app sa computer mo."
+  },
+  "button": {
+    "message": "I-download"
+  },
+  "menu": {
+    "message": "I-download gamit ang MediaGrabber"
+  },
+  "open": {
+    "message": "Buksan sa MediaGrabber"
+  },
+  "open_hint": {
+    "message": "Saka mo pipiliin ang format at kalidad."
+  },
+  "now": {
+    "message": "I-download agad"
+  },
+  "now_hint": {
+    "message": "Sa huling format na pinili sa app."
+  },
+  "show": {
+    "message": "Button sa mga video"
+  },
+  "sent": {
+    "message": "Naipadala sa MediaGrabber"
+  },
+  "no_page": {
+    "message": "Magbukas ng page ng video para maipadala ito."
+  },
+  "missing": {
+    "message": "Hindi sumasagot ang MediaGrabber. Buksan ang app, pumunta sa Mga Setting, Extension ng browser, at i-click ang I-install."
+  },
+  "reload": {
+    "message": "I-reload ang page at subukan ulit."
+  }
+}

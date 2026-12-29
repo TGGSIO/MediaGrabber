@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "Gửi video trên trang tới MediaGrabber, ứng dụng miễn phí trên máy tính của bạn."
+  },
+  "button": {
+    "message": "Tải xuống"
+  },
+  "menu": {
+    "message": "Tải bằng MediaGrabber"
+  },
+  "open": {
+    "message": "Mở trong MediaGrabber"
+  },
+  "open_hint": {
+    "message": "Sau đó bạn chọn định dạng và chất lượng."
+  },
+  "now": {
+    "message": "Tải ngay"
+  },
+  "now_hint": {
+    "message": "Theo định dạng chọn lần cuối trong ứng dụng."
+  },
+  "show": {
+    "message": "Nút trên video"
+  },
+  "sent": {
+    "message": "Đã gửi tới MediaGrabber"
+  },
+  "no_page": {
+    "message": "Hãy mở trang của một video để gửi video đó."
+  },
+  "missing": {
+    "message": "MediaGrabber không trả lời. Hãy mở ứng dụng, vào Cài đặt, Tiện ích trình duyệt, rồi nhấp Cài đặt."
+  },
+  "reload": {
+    "message": "Hãy tải lại trang rồi thử lại."
+  }
+}

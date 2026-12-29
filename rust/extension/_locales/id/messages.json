@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "Mengirim video di halaman ke MediaGrabber, aplikasi gratis di komputermu."
+  },
+  "button": {
+    "message": "Unduh"
+  },
+  "menu": {
+    "message": "Unduh dengan MediaGrabber"
+  },
+  "open": {
+    "message": "Buka di MediaGrabber"
+  },
+  "open_hint": {
+    "message": "Lalu kamu memilih format dan kualitasnya."
+  },
+  "now": {
+    "message": "Unduh sekarang"
+  },
+  "now_hint": {
+    "message": "Dengan format terakhir yang dipilih di aplikasi."
+  },
+  "show": {
+    "message": "Tombol pada video"
+  },
+  "sent": {
+    "message": "Dikirim ke MediaGrabber"
+  },
+  "no_page": {
+    "message": "Buka halaman video untuk mengirimnya."
+  },
+  "missing": {
+    "message": "MediaGrabber tidak menjawab. Buka aplikasi, lalu Pengaturan, Ekstensi browser, dan klik Instal."
+  },
+  "reload": {
+    "message": "Muat ulang halaman, lalu coba lagi."
+  }
+}

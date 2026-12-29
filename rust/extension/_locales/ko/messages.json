@@ -1,0 +1,38 @@
+{
+  "about": {
+    "message": "페이지의 동영상을 컴퓨터의 무료 앱 MediaGrabber로 보냅니다."
+  },
+  "button": {
+    "message": "다운로드"
+  },
+  "menu": {
+    "message": "MediaGrabber로 다운로드"
+  },
+  "open": {
+    "message": "MediaGrabber에서 열기"
+  },
+  "open_hint": {
+    "message": "그런 다음 형식과 화질을 고릅니다."
+  },
+  "now": {
+    "message": "바로 다운로드"
+  },
+  "now_hint": {
+    "message": "앱에서 마지막으로 고른 형식으로 받습니다."
+  },
+  "show": {
+    "message": "동영상 위 버튼"
+  },
+  "sent": {
+    "message": "MediaGrabber로 보냈습니다"
+  },
+  "no_page": {
+    "message": "보내려면 동영상 페이지를 여세요."
+  },
+  "missing": {
+    "message": "MediaGrabber가 응답하지 않습니다. 앱을 열고 설정, 브라우저 확장 프로그램에서 설치를 클릭하세요."
+  },
+  "reload": {
+    "message": "페이지를 새로 고침하고 다시 시도하세요."
+  }
+}
