@@ -9,8 +9,10 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/id/button-mac.svg" height="46" alt="Unduh untuk Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/id/button-linux.svg" height="46" alt="Unduh untuk Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/id/button-linux.svg" height="46" alt="Unduh untuk Linux"></a>
 </p>
+
+<p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Versi Rust untuk Windows (beta)</a></p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="https://img.shields.io/github/v/release/TGGSIO/MediaGrabber?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=versi" alt="versi"></a>
@@ -111,9 +113,9 @@ Layanan terlindungi seperti Netflix, Disney+, atau Prime Video tidak berfungsi, 
 
 | Komputer | Berkas | Yang dibutuhkan |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 atau 11 |
-| Mac dengan chip Apple (M1 atau lebih baru) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 atau lebih baru |
-| Mac dengan prosesor Intel | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 atau lebih baru |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 atau 11 |
+| Mac dengan chip Apple (M1 atau lebih baru) | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 atau lebih baru |
+| Mac dengan prosesor Intel | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 atau lebih baru |
 
 Semua berkas ada di [halaman rilis](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -143,11 +145,11 @@ Aplikasi dimulai dalam bahasa Prancis. Untuk mengubahnya, klik **FR** di kiri ba
 Sidik SHA-256 setiap berkas ada di halaman rilisnya. Untuk membandingkannya dengan milik Anda:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### Pembaruan
@@ -389,7 +391,7 @@ Karena aplikasi tidak ditandatangani dan belum banyak yang mengunduhnya. Anda bi
 <details>
 <summary>Apakah ada versi untuk Android, iPhone, atau Linux?</summary>
 
-Untuk Linux, ya: tersedia [versi uji coba (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Untuk Android dan iPhone, tidak.
+Untuk Linux, ya: tersedia [versi uji coba (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta). Untuk Android dan iPhone, tidak.
 
 </details>
 

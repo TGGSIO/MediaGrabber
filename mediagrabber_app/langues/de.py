@@ -364,6 +364,7 @@ TEXTS = {
     "missing_file": "fehlende_titel.txt",
     "missing_header": "Nicht gefundene Titel ({n} von {total}):",
     "sp_missing_tool": "spotDL fehlt. Installiere MediaGrabber neu.",
+    "sp_intel": "Spotify-Links funktionieren nicht auf einem Mac mit Intel-Prozessor.",
     "sp_failed": "spotDL konnte diesen Link nicht herunterladen.",
     "auto": "Auto",
     "listen": "10 Sekunden anhören",

@@ -352,6 +352,7 @@ TEXTS = {
     "missing_file": "ontbrekende_nummers.txt",
     "missing_header": "Nummers niet gevonden ({n} van {total}):",
     "sp_missing_tool": "spotDL ontbreekt. Installeer MediaGrabber opnieuw.",
+    "sp_intel": "Spotify-links werken niet op een Mac met een Intel-processor.",
     "sp_failed": "spotDL kon deze link niet downloaden.",
     "auto": "Auto",
     "listen": "10 seconden luisteren",

@@ -364,6 +364,7 @@ TEXTS = {
     "missing_file": "brani_mancanti.txt",
     "missing_header": "Brani non trovati ({n} su {total}):",
     "sp_missing_tool": "spotDL non è stato trovato. Reinstalla MediaGrabber.",
+    "sp_intel": "I link di Spotify non funzionano su un Mac con processore Intel.",
     "sp_failed": "spotDL non è riuscito a scaricare questo link.",
     "auto": "Auto",
     "listen": "Ascolta 10 secondi",

@@ -352,6 +352,7 @@ TEXTS = {
     "missing_file": "eksik_sarkilar.txt",
     "missing_header": "Bulunamayan şarkılar ({n} / {total}):",
     "sp_missing_tool": "spotDL eksik. MediaGrabber'ı yeniden yükleyin.",
+    "sp_intel": "Spotify bağlantıları Intel işlemcili Mac'lerde çalışmaz.",
     "sp_failed": "spotDL bu bağlantıyı indiremedi.",
     "auto": "Otomatik",
     "listen": "10 saniye dinle",

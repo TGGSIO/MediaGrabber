@@ -9,8 +9,10 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/tr/button-mac.svg" height="46" alt="Mac için indir"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/tr/button-linux.svg" height="46" alt="Linux için indir"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/tr/button-linux.svg" height="46" alt="Linux için indir"></a>
 </p>
+
+<p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Windows için Rust sürümü (beta)</a></p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="https://img.shields.io/github/v/release/TGGSIO/MediaGrabber?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=s%C3%BCr%C3%BCm" alt="sürüm"></a>
@@ -111,9 +113,9 @@ Netflix, Disney+ veya Prime Video gibi korumalı hizmetler çalışmaz, çalış
 
 | Bilgisayar | Dosya | Gerekenler |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 veya 11 |
-| Apple çipli Mac (M1 veya sonrası) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 veya sonrası |
-| Intel işlemcili Mac | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 veya sonrası |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 veya 11 |
+| Apple çipli Mac (M1 veya sonrası) | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 veya sonrası |
+| Intel işlemcili Mac | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 veya sonrası |
 
 Bütün dosyalar [sürümler sayfasında](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -143,11 +145,11 @@ Uygulama Fransızca başlar. Değiştirmek için sol alttaki **FR** düğmesine 
 Her dosyanın SHA-256 parmak izi sürüm sayfasındadır. Sizinkiyle karşılaştırmak için:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### Güncelleme
@@ -389,7 +391,7 @@ Uygulama bir araçtır. Önemli olan ne indirdiğinizdir: kendi videolarınız, 
 <details>
 <summary>Android, iPhone veya Linux sürümü var mı?</summary>
 
-Linux için evet: bir [deneme sürümü (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta) var. Android ve iPhone için yok.
+Linux için evet: bir [deneme sürümü (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta) var. Android ve iPhone için yok.
 
 </details>
 

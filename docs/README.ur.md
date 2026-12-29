@@ -11,8 +11,10 @@
 ‏  &nbsp;
 ‏  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/ur/button-mac.svg" height="46" alt="Mac کے لیے ڈاؤن لوڈ"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/ur/button-linux.svg" height="46" alt="Linux کے لیے ڈاؤن لوڈ"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/ur/button-linux.svg" height="46" alt="Linux کے لیے ڈاؤن لوڈ"></a>
 </p>
+
+<p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Windows کے لیے Rust نسخہ (beta)</a></p>
 
 <p align="center">
 ‏  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="https://img.shields.io/github/v/release/TGGSIO/MediaGrabber?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=version" alt="ورژن"></a>
@@ -113,9 +115,9 @@
 
 | کمپیوٹر | فائل | کیا چاہیے |
 |---|---|---|
-| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.7.exe</code> | Windows 10 یا 11 |
-| Apple چپ والا Mac (M1 یا نیا) | <code dir="ltr">MediaGrabber&#95;v2.7.0&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا نیا |
-| Intel پروسیسر والا Mac | <code dir="ltr">MediaGrabber&#95;v2.7.0&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا نیا |
+| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.7.1.exe</code> | Windows 10 یا 11 |
+| Apple چپ والا Mac (M1 یا نیا) | <code dir="ltr">MediaGrabber&#95;v2.7.1&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا نیا |
+| Intel پروسیسر والا Mac | <code dir="ltr">MediaGrabber&#95;v2.7.1&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا نیا |
 
 تمام فائلیں [ریلیز صفحے](https://github.com/TGGSIO/MediaGrabber/releases/latest) پر ہیں۔
 
@@ -147,7 +149,7 @@ Intel پروسیسر والے Mac پر Spotify لنکس کام نہیں کرتے
 <div dir="ltr">
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 </div>
@@ -155,7 +157,7 @@ Get-FileHash .\MediaGrabber_Setup_v2.7.exe
 <div dir="ltr">
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 </div>
@@ -399,7 +401,7 @@ shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
 <details>
 <summary>کیا Android، iPhone یا Linux کے لیے نسخہ ہے؟</summary>
 
-Linux کے لیے ہاں: ایک [آزمائشی نسخہ (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta) دستیاب ہے۔ Android اور iPhone کے لیے نہیں۔
+Linux کے لیے ہاں: ایک [آزمائشی نسخہ (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta) دستیاب ہے۔ Android اور iPhone کے لیے نہیں۔
 
 </details>
 

@@ -352,6 +352,7 @@ TEXTS = {
     "missing_file": "bai_hat_con_thieu.txt",
     "missing_header": "Bài hát không tìm thấy ({n} trên {total}):",
     "sp_missing_tool": "Thiếu spotDL. Hãy cài lại MediaGrabber.",
+    "sp_intel": "Liên kết Spotify không hoạt động trên Mac có bộ xử lý Intel.",
     "sp_failed": "spotDL không tải được liên kết này.",
     "auto": "Tự động",
     "listen": "Nghe thử 10 giây",

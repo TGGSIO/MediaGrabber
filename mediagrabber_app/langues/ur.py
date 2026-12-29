@@ -352,6 +352,7 @@ TEXTS = {
     "missing_file": "رہ_جانے_والے_گانے.txt",
     "missing_header": "نہ ملنے والے گانے ({total} میں سے {n}):",
     "sp_missing_tool": "spotDL موجود نہیں۔ MediaGrabber دوبارہ انسٹال کریں۔",
+    "sp_intel": "Intel پروسیسر والے Mac پر Spotify لنکس کام نہیں کرتے۔",
     "sp_failed": "spotDL یہ لنک ڈاؤن لوڈ نہیں کر سکا۔",
     "auto": "خودکار",
     "listen": "10 سیکنڈ سنیں",

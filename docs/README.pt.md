@@ -9,8 +9,10 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/pt/button-mac.svg" height="46" alt="Baixar para Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/pt/button-linux.svg" height="46" alt="Baixar para Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/pt/button-linux.svg" height="46" alt="Baixar para Linux"></a>
 </p>
+
+<p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Versão em Rust para Windows (beta)</a></p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="https://img.shields.io/github/v/release/TGGSIO/MediaGrabber?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=vers%C3%A3o" alt="versão"></a>
@@ -111,9 +113,9 @@ Serviços protegidos como Netflix, Disney+ ou Prime Video não funcionam, nem v�
 
 | Computador | Arquivo | Você precisa de |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 ou 11 |
-| Mac com chip Apple (M1 ou mais recente) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 ou mais recente |
-| Mac com processador Intel | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 ou mais recente |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 ou 11 |
+| Mac com chip Apple (M1 ou mais recente) | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 ou mais recente |
+| Mac com processador Intel | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 ou mais recente |
 
 Todos os arquivos estão na [página de versões](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -143,11 +145,11 @@ O app começa em francês. Para mudar, clique em **FR** no canto inferior esquer
 A impressão digital SHA-256 de cada arquivo está na página da versão. Para compará-la com a sua:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### Atualizar
@@ -389,7 +391,7 @@ Porque o app não é assinado e ainda foi baixado por pouca gente. Você pode le
 <details>
 <summary>Existe uma versão para Android, iPhone ou Linux?</summary>
 
-Para Linux, sim: há uma [versão de teste (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Para Android e iPhone, não.
+Para Linux, sim: há uma [versão de teste (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta). Para Android e iPhone, não.
 
 </details>
 

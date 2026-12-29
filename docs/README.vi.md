@@ -9,8 +9,10 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/vi/button-mac.svg" height="46" alt="Tải cho Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/vi/button-linux.svg" height="46" alt="Tải cho Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/vi/button-linux.svg" height="46" alt="Tải cho Linux"></a>
 </p>
+
+<p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Phiên bản Rust cho Windows (beta)</a></p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="https://img.shields.io/github/v/release/TGGSIO/MediaGrabber?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=phi%C3%AAn%20b%E1%BA%A3n" alt="phiên bản"></a>
@@ -111,9 +113,9 @@ Các dịch vụ có bảo vệ như Netflix, Disney+ hay Prime Video không ho�
 
 | Máy tính | Tệp | Bạn cần |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 hoặc 11 |
-| Mac có chip Apple (M1 trở lên) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 trở lên |
-| Mac có bộ xử lý Intel | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 trở lên |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 hoặc 11 |
+| Mac có chip Apple (M1 trở lên) | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 trở lên |
+| Mac có bộ xử lý Intel | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 trở lên |
 
 Tất cả các tệp ở [trang phát hành](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -143,11 +145,11 @@ Liên kết Spotify không hoạt động trên Mac có bộ xử lý Intel.
 Mã SHA-256 của mỗi tệp có trên trang phát hành. Để so sánh với tệp của bạn:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### Cập nhật
@@ -389,7 +391,7 @@ Vì ứng dụng chưa được ký và chưa nhiều người tải. Bạn có 
 <details>
 <summary>Có phiên bản cho Android, iPhone hay Linux không?</summary>
 
-Với Linux thì có: hiện có [bản thử nghiệm (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Với Android và iPhone thì không.
+Với Linux thì có: hiện có [bản thử nghiệm (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta). Với Android và iPhone thì không.
 
 </details>
 

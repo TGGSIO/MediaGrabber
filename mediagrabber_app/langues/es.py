@@ -364,6 +364,7 @@ TEXTS = {
     "missing_file": "canciones_que_faltan.txt",
     "missing_header": "Canciones no encontradas ({n} de {total}):",
     "sp_missing_tool": "Falta spotDL. Vuelve a instalar MediaGrabber.",
+    "sp_intel": "Los enlaces de Spotify no funcionan en un Mac con procesador Intel.",
     "sp_failed": "spotDL no ha podido descargar este enlace.",
     "auto": "Auto",
     "listen": "Escuchar 10 segundos",

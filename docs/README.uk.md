@@ -9,8 +9,10 @@
   &nbsp;
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/uk/button-mac.svg" height="46" alt="Завантажити для Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/uk/button-linux.svg" height="46" alt="Завантажити для Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/uk/button-linux.svg" height="46" alt="Завантажити для Linux"></a>
 </p>
+
+<p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">Версія на Rust для Windows (бета)</a></p>
 
 <p align="center">
   <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="https://img.shields.io/github/v/release/TGGSIO/MediaGrabber?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=%D0%B2%D0%B5%D1%80%D1%81%D1%96%D1%8F" alt="версія"></a>
@@ -111,9 +113,9 @@ MediaGrabber зберігає відео та музику на ваш комп'
 
 | Комп'ютер | Файл | Що потрібно |
 |---|---|---|
-| Windows | `MediaGrabber_Setup_v2.7.exe` | Windows 10 або 11 |
-| Mac із чипом Apple (M1 або новіший) | `MediaGrabber_v2.7.0_Mac_Apple.dmg` | macOS 13 або новіша |
-| Mac із процесором Intel | `MediaGrabber_v2.7.0_Mac_Intel.dmg` | macOS 12 або новіша |
+| Windows | `MediaGrabber_Setup_v2.7.1.exe` | Windows 10 або 11 |
+| Mac із чипом Apple (M1 або новіший) | `MediaGrabber_v2.7.1_Mac_Apple.dmg` | macOS 13 або новіша |
+| Mac із процесором Intel | `MediaGrabber_v2.7.1_Mac_Intel.dmg` | macOS 12 або новіша |
 
 Усі файли є на [сторінці випусків](https://github.com/TGGSIO/MediaGrabber/releases/latest).
 
@@ -143,11 +145,11 @@ MediaGrabber зберігає відео та музику на ваш комп'
 Відбиток SHA-256 кожного файлу є на сторінці випуску. Щоб порівняти його зі своїм:
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 ### Оновлення
@@ -389,7 +391,7 @@ MediaGrabber нічого не збирає: ні облікового запи�
 <details>
 <summary>Чи є версія для Android, iPhone або Linux?</summary>
 
-Для Linux — так: доступна [тестова версія (бета)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta). Для Android та iPhone — ні.
+Для Linux — так: доступна [тестова версія (бета)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta). Для Android та iPhone — ні.
 
 </details>
 

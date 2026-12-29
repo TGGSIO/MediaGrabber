@@ -11,8 +11,10 @@
 ‏  &nbsp;
 ‏  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="images/fa/button-mac.svg" height="46" alt="دانلود برای Mac"></a>
   &nbsp;
-  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta"><img src="images/fa/button-linux.svg" height="46" alt="دانلود برای Linux"></a>
+  <a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta"><img src="images/fa/button-linux.svg" height="46" alt="دانلود برای Linux"></a>
 </p>
+
+<p align="center"><a href="https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-rust-beta">نسخهٔ Rust برای Windows (beta)</a></p>
 
 <p align="center">
 ‏  <a href="https://github.com/TGGSIO/MediaGrabber/releases/latest"><img src="https://img.shields.io/github/v/release/TGGSIO/MediaGrabber?color=0071e3&amp;style=flat-square&amp;labelColor=3a3a3c&amp;label=version" alt="نسخه"></a>
@@ -113,9 +115,9 @@
 
 | رایانه | فایل | چه لازم دارید |
 |---|---|---|
-| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.7.exe</code> | Windows 10 یا 11 |
-| Mac با تراشهٔ Apple (M1 یا جدیدتر) | <code dir="ltr">MediaGrabber&#95;v2.7.0&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا جدیدتر |
-| Mac با پردازندهٔ Intel | <code dir="ltr">MediaGrabber&#95;v2.7.0&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا جدیدتر |
+| Windows | <code dir="ltr">MediaGrabber&#95;Setup&#95;v2.7.1.exe</code> | Windows 10 یا 11 |
+| Mac با تراشهٔ Apple (M1 یا جدیدتر) | <code dir="ltr">MediaGrabber&#95;v2.7.1&#95;Mac&#95;Apple.dmg</code> | macOS 13 یا جدیدتر |
+| Mac با پردازندهٔ Intel | <code dir="ltr">MediaGrabber&#95;v2.7.1&#95;Mac&#95;Intel.dmg</code> | macOS 12 یا جدیدتر |
 
 همهٔ فایل‌ها در [صفحهٔ نسخه‌ها](https://github.com/TGGSIO/MediaGrabber/releases/latest) هستند.
 
@@ -147,7 +149,7 @@
 <div dir="ltr">
 
 ```powershell
-Get-FileHash .\MediaGrabber_Setup_v2.7.exe
+Get-FileHash .\MediaGrabber_Setup_v2.7.1.exe
 ```
 
 </div>
@@ -155,7 +157,7 @@ Get-FileHash .\MediaGrabber_Setup_v2.7.exe
 <div dir="ltr">
 
 ```bash
-shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
+shasum -a 256 MediaGrabber_v2.7.1_Mac_Apple.dmg
 ```
 
 </div>
@@ -399,7 +401,7 @@ shasum -a 256 MediaGrabber_v2.7.0_Mac_Apple.dmg
 <details>
 <summary>نسخه‌ای برای Android، iPhone یا Linux هست؟</summary>
 
-برای Linux بله: یک [نسخهٔ آزمایشی (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.0-linux-beta) هست. برای Android و iPhone نه.
+برای Linux بله: یک [نسخهٔ آزمایشی (beta)](https://github.com/TGGSIO/MediaGrabber/releases/tag/v2.7.1-linux-beta) هست. برای Android و iPhone نه.
 
 </details>
 

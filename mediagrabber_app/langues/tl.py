@@ -352,6 +352,7 @@ TEXTS = {
     "missing_file": "mga_kulang_na_kanta.txt",
     "missing_header": "Mga kantang hindi nakita ({n} sa {total}):",
     "sp_missing_tool": "Wala ang spotDL. I-install muli ang MediaGrabber.",
+    "sp_intel": "Hindi gumagana ang mga link ng Spotify sa Mac na may Intel processor.",
     "sp_failed": "Hindi na-download ng spotDL ang link na ito.",
     "auto": "Awtomatiko",
     "listen": "Pakinggan nang 10 segundo",

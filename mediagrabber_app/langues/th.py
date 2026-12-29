@@ -352,6 +352,7 @@ TEXTS = {
     "missing_file": "เพลงที่ขาด.txt",
     "missing_header": "เพลงที่ไม่พบ ({n} จาก {total}):",
     "sp_missing_tool": "ไม่พบ spotDL ติดตั้ง MediaGrabber ใหม่",
+    "sp_intel": "ลิงก์ Spotify ใช้ไม่ได้บน Mac ที่ใช้โปรเซสเซอร์ Intel",
     "sp_failed": "spotDL ดาวน์โหลดลิงก์นี้ไม่ได้",
     "auto": "อัตโนมัติ",
     "listen": "ฟัง 10 วินาที",
